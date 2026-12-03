@@ -14,6 +14,9 @@ on:
 
 concurrency: bot   # kad du paleidimai nesidubliuotų
 
+permissions:
+  contents: write   # svetainės duomenų failui (public/signals.enc.json)
+
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -40,12 +43,24 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: |
           case "${{ github.event.inputs.mode || 'auto' }}" in
             backtest) python backtest.py ;;
             optimize) python backtest.py --optimize ;;
             *) python run.py --${{ github.event.inputs.mode || 'auto' }} ;;
           esac
+      - name: Įrašyti svetainės duomenis
+        if: always()
+        run: |
+          [ -f public/signals.enc.json ] || exit 0
+          git config user.name "signal-bot"
+          git config user.email "signal-bot@users.noreply.github.com"
+          git add -f public/signals.enc.json
+          if git diff --cached --quiet; then echo "Nėra pakeitimų"; exit 0; fi
+          git commit -m "Signalai svetainei $(date -u +%Y-%m-%dT%H:%M)Z"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
       - if: always()
         continue-on-error: true
         uses: actions/cache/save@v4

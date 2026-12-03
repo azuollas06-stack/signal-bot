@@ -97,6 +97,12 @@ SECTOR_CACHE_FILE = os.getenv("SECTOR_CACHE_FILE", "sectors.json")
 ALPACA_KEY = os.getenv("ALPACA_KEY") or ""
 ALPACA_SECRET = os.getenv("ALPACA_SECRET") or ""
 
+# --- Svetainė (investai → Signalai) -----------------------------------------
+# Slaptažodis, kuriuo užšifruojami svetainės duomenys. Nustatyk GitHub Secrets kaip SITE_PASSWORD.
+SITE_PASSWORD = os.getenv("SITE_PASSWORD") or ""
+EXPORT_FILE = "public/signals.enc.json"
+EXPORT_STATE_FILE = os.getenv("EXPORT_STATE_FILE", "export_state.json")
+
 # --- Nuolatinis režimas (python run.py --daemon) -----------------------------
 NEWS_EVERY_MIN = 5
 SCAN_EVERY_MIN = 60

@@ -20,6 +20,8 @@ import time
 from zoneinfo import ZoneInfo
 
 import activist as A
+import export as X
+import scan as S
 import insider as I
 import listings as L
 import news as N
@@ -34,6 +36,15 @@ from scan import filter_new, log_alerts, run_scan
 def once(args):
     markets = (args.only,) if args.only else ("stocks", "crypto")
     alerts, errors = run_scan(markets)
+    if not args.dry_run and not args.only:
+        try:
+            rep = build_report()
+            rows = [] if rep is None or rep.empty else [
+                {**r, "date": str(r["date"]), "ret": float(r["ret"])} for r in rep.to_dict("records")]
+        except Exception as e:
+            print("KLAIDA (ataskaita svetainei):", e)
+            rows = None
+        X.save_scan(list(S.RANKED), dict(S.REGIME), rows)
     new = alerts if args.dry_run else filter_new(alerts)
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     for e in errors:
@@ -182,6 +193,12 @@ def tick(args):
         if C.PAPER_ENABLED:
             _send_or_print(args, P.summary(P.load()))
         st["report_week"] = week
+    if not args.dry_run:
+        try:
+            if X.export():
+                print("Svetainės duomenys atnaujinti")
+        except Exception as e:
+            print("KLAIDA (svetainės eksportas):", e)
     with open(C.RUN_STATE_FILE, "w") as fh:
         json.dump(st, fh)
 
