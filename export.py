@@ -173,3 +173,9 @@ def export():
     st["digest"] = digest
     _save(C.EXPORT_STATE_FILE, st)
     return True
+
+
+def needs_rescan():
+    """Po atnaujinimo: jei reitinge dar nėra naujų laukų (grafiko istorijos), skenuoti iš karto."""
+    r = _load(C.EXPORT_STATE_FILE, {}).get("ranked") or []
+    return bool(r) and not any("hist" in a for a in r)

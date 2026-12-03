@@ -174,7 +174,7 @@ def tick(args):
         except Exception as e:
             print("KLAIDA (treniruočių sąskaita):", e)
             failed["treniruočių sąskaita"] = str(e)[:150]
-    if time.time() - st.get("scan", 0) >= C.SCAN_EVERY_MIN * 60 - 120:
+    if time.time() - st.get("scan", 0) >= C.SCAN_EVERY_MIN * 60 - 120 or X.needs_rescan():
         try:
             n, errs = once(args)
             stats["signals"] = stats.get("signals", 0) + n
