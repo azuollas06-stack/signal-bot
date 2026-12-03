@@ -40,7 +40,7 @@ def once(args):
         print("KLAIDA:", e)
     print(f"[{stamp}] signalų: {len(alerts)}, naujų: {len(new)}")
     if not new:
-        return
+        return 0, errors
     if C.PAPER_ENABLED and not args.dry_run:
         st = P.load()
         for a in new:
@@ -57,6 +57,7 @@ def once(args):
     else:
         log_alerts(new)
         T.send(msg)
+    return len(new), errors
 
 
 def _send_or_print(args, msg):
@@ -67,8 +68,10 @@ def _send_or_print(args, msg):
 
 
 def news_once(args):
+    """Grąžina (išsiųstų įvykių skaičius, {dalis: klaida} visiškai neveikusioms dalims, smulkios klaidos)."""
     watch = set(C.STOCK_WATCHLIST) | set(C.MY_PORTFOLIO)
     stamp = dt.datetime.now().strftime("%H:%M")
+    sent, failed, minor = 0, {}, []
     for name, fn, fmt in (("pranešimai", N.check_news, N.format_event),
                           ("insideriai", I.check_insiders, I.format_insider),
                           ("aktyvistai", A.check_activists, A.format_activist),
@@ -77,15 +80,19 @@ def news_once(args):
             events, errors, first = fn(watch)
         except Exception as e:
             print(f"KLAIDA ({name}): {e}")
+            failed[name] = f"{type(e).__name__}: {str(e)[:120]}"
             continue
         for e in errors:
             print("KLAIDA:", e)
+        minor += [f"{name}: {str(e)[:100]}" for e in errors]
         if first:
             print(f"[{stamp}] {name}: pirmas paleidimas – esami įsiminti, nauji bus siunčiami nuo dabar.")
             continue
         print(f"[{stamp}] {name}: naujų {len(events)}")
         for ev in events:
             _send_or_print(args, fmt(ev))
+            sent += 1
+    return sent, failed, minor
 
 
 def _run_state():
@@ -96,10 +103,57 @@ def _run_state():
         return {}
 
 
+def _health(args, st, failed):
+    """Įspėja Telegram'e, jei kuri nors dalis neveikia 3 kartus iš eilės (ir kai vėl pradeda veikti)."""
+    fails = st.setdefault("fails", {})
+    for name in set(fails) | set(failed):
+        if name in failed:
+            fails[name] = fails.get(name, 0) + 1
+            if fails[name] == 3:
+                _send_or_print(args, f"⚠️ <b>Botas:</b> neveikia „{name}“ (3 kartus iš eilės).\n"
+                                     f"<code>{failed[name][:200]}</code>\nKitos dalys veikia toliau.")
+        else:
+            if fails.get(name, 0) >= 3:
+                _send_or_print(args, f"✅ <b>Botas:</b> „{name}“ vėl veikia.")
+            fails.pop(name, None)
+
+
+def _daily_heartbeat(args, st, now):
+    """Kasdien 9 val.: trumpa ataskaita, kad botas gyvas."""
+    today = now.strftime("%Y-%m-%d")
+    if now.hour < 9 or st.get("hb_day") == today:
+        return
+    s = st.get("stats", {})
+    if st.get("hb_day"):     # pirmą dieną (be statistikos) nesiunčiam
+        lines = [f"☀️ <b>Botas veikia</b> ✅",
+                 f"Per parą: {s.get('runs', 0)} patikrinimai · {s.get('news', 0)} pranešimai · "
+                 f"{s.get('signals', 0)} signalai"]
+        if C.PAPER_ENABLED:
+            try:
+                ps = P.load()
+                eq = P.equity(ps, P.current_prices(ps["positions"]))
+                lines.append(f"🧪 Treniruočių sąskaita: ${eq:,.0f} ({(eq / ps['start_cash'] - 1) * 100:+.1f} %), "
+                             f"atvirų pozicijų: {len(ps['positions'])}")
+            except Exception:
+                pass
+        broken = [n for n, c in st.get("fails", {}).items() if c >= 3]
+        if broken:
+            lines.append("⚠️ Neveikia: " + ", ".join(broken))
+        minor = sorted(set(s.get("minor", [])))
+        if minor:
+            lines.append(f"ℹ️ Smulkių klaidų: {len(minor)} (pvz. {minor[0][:80]})")
+        _send_or_print(args, "\n".join(lines))
+    st["hb_day"] = today
+    st["stats"] = {}
+
+
 def tick(args):
-    """Vienas „žingsnis“: pranešimai visada; signalai ir savaitės ataskaita – kai ateina laikas."""
+    """Vienas „žingsnis“: pranešimai visada; signalai, ryto ir savaitės ataskaitos – kai ateina laikas."""
     st = _run_state()
-    news_once(args)
+    stats = st.setdefault("stats", {})
+    stats["runs"] = stats.get("runs", 0) + 1
+    sent, failed, minor = news_once(args)
+    stats["news"] = stats.get("news", 0) + sent
     if C.PAPER_ENABLED and not args.dry_run:
         try:
             ps = P.load()
@@ -108,13 +162,20 @@ def tick(args):
             P.save(ps)
         except Exception as e:
             print("KLAIDA (treniruočių sąskaita):", e)
+            failed["treniruočių sąskaita"] = str(e)[:150]
     if time.time() - st.get("scan", 0) >= C.SCAN_EVERY_MIN * 60 - 120:
         try:
-            once(args)
+            n, errs = once(args)
+            stats["signals"] = stats.get("signals", 0) + n
+            minor += [f"signalai: {e[:100]}" for e in errs]
         except Exception as e:
             print("KLAIDA (signalai):", e)
+            failed["signalai"] = f"{type(e).__name__}: {str(e)[:120]}"
         st["scan"] = time.time()
+    stats["minor"] = sorted(set(stats.get("minor", []) + minor))[:30]
+    _health(args, st, failed)
     now = dt.datetime.now(ZoneInfo("Europe/Vilnius"))
+    _daily_heartbeat(args, st, now)
     week = now.strftime("%G-%V")
     if now.weekday() == 6 and now.hour >= 19 and st.get("report_week") != week:
         _send_or_print(args, format_report(build_report()))
