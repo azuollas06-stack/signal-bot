@@ -127,7 +127,8 @@ def maybe_calibrate():
     """Kartą per 7 d. perskaičiuoja istorinę statistiką pagal balą (užtrunka kelias min.)."""
     st = _load(C.EXPORT_STATE_FILE, {})
     cal = st.get("calibration") or {}
-    if cal.get("computed") and (dt.date.today() - dt.date.fromisoformat(cal["computed"])).days < 7:
+    small = C.SCAN_SP500 and ((cal.get("stocks") or {}).get("symbols") or 0) < 200   # skaičiuota ant mažo sąrašo
+    if cal.get("computed") and (dt.date.today() - dt.date.fromisoformat(cal["computed"])).days < 7 and not small:
         return False
     import calibrate
     print("Skaičiuojama istorinė statistika (kelios min.)…")
@@ -199,5 +200,6 @@ def export():
 
 def needs_rescan():
     """Po atnaujinimo: jei reitinge dar nėra naujų laukų (grafiko istorijos), skenuoti iš karto."""
-    r = _load(C.EXPORT_STATE_FILE, {}).get("ranked") or []
-    return bool(r) and not any("hist" in a for a in r)
+    st = _load(C.EXPORT_STATE_FILE, {})
+    r = st.get("ranked") or []
+    return bool(r) and (not any("hist" in a for a in r) or not st.get("radar"))
