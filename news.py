@@ -15,6 +15,9 @@ import config as C
 import data as D
 
 ATOM = "{http://www.w3.org/2005/Atom}"
+BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                         "Chrome/131.0 Safari/537.36",
+           "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"}
 
 # (kodas, emoji, pavadinimas, svarba 1-3, kryptis +1/0/-1, regex)
 RULES = [
@@ -152,7 +155,7 @@ def rss_items(seen):
     out = []
     for feed in C.NEWS_RSS_FEEDS:
         try:
-            r = requests.get(feed, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+            r = requests.get(feed, headers=BROWSER, timeout=20)
             r.raise_for_status()
             root = ET.fromstring(r.content)
         except Exception as e:

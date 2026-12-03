@@ -9,15 +9,30 @@ from signals import MAX_SCORE
 LIMIT = 4000
 
 
+def _token():
+    return "".join(C.TELEGRAM_TOKEN.split())     # be tarpų ir eilučių lūžių
+
+
+def _chat():
+    return "".join(C.TELEGRAM_CHAT_ID.split())
+
+
 def send(text):
-    if not C.TELEGRAM_TOKEN or not C.TELEGRAM_CHAT_ID:
+    if not _token() or not _chat():
         raise SystemExit("Nenustatytas TELEGRAM_TOKEN arba TELEGRAM_CHAT_ID (žr. README).")
-    url = f"https://api.telegram.org/bot{C.TELEGRAM_TOKEN}/sendMessage"
+    url = f"https://api.telegram.org/bot{_token()}/sendMessage"
     for chunk in _chunks(text):
-        r = requests.post(url, data={"chat_id": C.TELEGRAM_CHAT_ID, "text": chunk,
-                                     "parse_mode": "HTML", "disable_web_page_preview": True},
-                          timeout=20)
-        r.raise_for_status()
+        try:
+            r = requests.post(url, data={"chat_id": _chat(), "text": chunk, "parse_mode": "HTML",
+                                         "disable_web_page_preview": True}, timeout=20)
+        except requests.RequestException as e:
+            raise RuntimeError(f"Telegram nepasiekiamas: {type(e).__name__}") from None
+        if r.status_code == 404 or r.status_code == 401:
+            raise RuntimeError("Telegram atmetė raktą: patikrink TELEGRAM_TOKEN (nukopijuok iš BotFather, neperrašyk ranka)")
+        if r.status_code == 400 and "chat not found" in r.text:
+            raise RuntimeError("Telegram nerado pokalbio: patikrink TELEGRAM_CHAT_ID ir ar parašei botui /start")
+        if not r.ok:
+            raise RuntimeError(f"Telegram klaida {r.status_code}: {r.text[:200]}")
 
 
 def _chunks(text):
@@ -36,7 +51,7 @@ def print_chat_id():
     """Parodo chat ID: pirma parašyk savo botui bet kokią žinutę."""
     if not C.TELEGRAM_TOKEN:
         raise SystemExit("Pirma nustatyk TELEGRAM_TOKEN.")
-    j = requests.get(f"https://api.telegram.org/bot{C.TELEGRAM_TOKEN}/getUpdates", timeout=20).json()
+    j = requests.get(f"https://api.telegram.org/bot{_token()}/getUpdates", timeout=20).json()
     seen = set()
     for u in j.get("result", []):
         chat = (u.get("message") or u.get("channel_post") or {}).get("chat")

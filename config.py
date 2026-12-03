@@ -14,7 +14,7 @@ STOCK_WATCHLIST = [
     "GRAB", "PLTR", "SOFI", "HOOD", "COIN", "MSTR", "RKLB", "NU", "SHOP", "UBER",
     "SNOW", "CRWD", "NET", "DDOG", "ARM", "SMCI", "MU", "INTC", "TSM", "ASML",
     "SE", "MELI", "BABA", "PDD", "JD", "RIVN", "LCID", "NIO", "IONQ", "RGTI",
-    "SOUN", "AFRM", "UPST", "ROKU", "DKNG", "ABNB", "DASH", "SPOT", "PYPL", "SQ",
+    "SOUN", "AFRM", "UPST", "ROKU", "DKNG", "ABNB", "DASH", "SPOT", "PYPL", "XYZ",
     "OKLO", "SMR", "ASTS", "HIMS", "CELH", "ENPH", "MARA", "RIOT", "CLSK", "APP",
 ]
 ADD_TRENDING_STOCKS = 30   # papildomai paimti tiek labiausiai Reddit aptarinėjamų akcijų
