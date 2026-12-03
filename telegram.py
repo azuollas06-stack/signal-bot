@@ -1,5 +1,6 @@
 """Žinučių siuntimas į Telegram."""
 import html
+import re
 
 import requests
 
@@ -17,7 +18,16 @@ def _chat():
     return "".join(C.TELEGRAM_CHAT_ID.split())
 
 
+_TAG = re.compile(r"<(?!/?(?:b|i|u|s|a|code|pre)(?:\s|>|$))")
+
+
+def _safe(text):
+    """Telegram HTML: palieka mūsų žymes (<b>, <a> …), o pavienius „<“ (pvz. „balas < 7“) paverčia &lt;."""
+    return _TAG.sub("&lt;", text)
+
+
 def send(text):
+    text = _safe(text)
     if not _token() or not _chat():
         raise SystemExit("Nenustatytas TELEGRAM_TOKEN arba TELEGRAM_CHAT_ID (žr. README).")
     url = f"https://api.telegram.org/bot{_token()}/sendMessage"
