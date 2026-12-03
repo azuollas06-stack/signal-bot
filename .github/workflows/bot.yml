@@ -10,14 +10,14 @@ on:
         description: "Ką daryti"
         type: choice
         default: auto
-        options: [auto, test, paper, report]
+        options: [auto, test, paper, report, backtest, optimize]
 
 concurrency: bot   # kad du paleidimai nesidubliuotų
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +40,12 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-        run: python run.py --${{ github.event.inputs.mode || 'auto' }}
+        run: |
+          case "${{ github.event.inputs.mode || 'auto' }}" in
+            backtest) python backtest.py ;;
+            optimize) python backtest.py --optimize ;;
+            *) python run.py --${{ github.event.inputs.mode || 'auto' }} ;;
+          esac
       - if: always()
         continue-on-error: true
         uses: actions/cache/save@v4
