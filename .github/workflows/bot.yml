@@ -5,6 +5,12 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Ką daryti"
+        type: choice
+        default: auto
+        options: [auto, test, paper, report]
 
 concurrency: bot   # kad du paleidimai nesidubliuotų
 
@@ -34,7 +40,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
-        run: python run.py --auto
+        run: python run.py --${{ github.event.inputs.mode || 'auto' }}
       - if: always()
         continue-on-error: true
         uses: actions/cache/save@v4
