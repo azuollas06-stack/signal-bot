@@ -1,5 +1,23 @@
 # Signalų botas: JAV akcijos ir kripta → Telegram
 
+**Naujausia:** skenuojama visa S&P 500 + Nasdaq 100 (~550 akcijų) ir ~60 kriptovaliutų; Telegram komandos; AI analizės; duomenys svetainei (investai → Signalai).
+
+## Telegram komandos
+| Komanda | Ką daro |
+|---|---|
+| `/check GRAB` arba tiesiog `GRAB` | Pilna analizė: balas, priežastys, rizikos, tikslas/stop, įmonės duomenys, analitikai, istorinė statistika |
+| `/top` | 5 stipriausi šiandienos kandidatai |
+| `/paper` | Treniruočių sąskaitos būklė |
+| `/help` | Komandų sąrašas |
+
+Atsakymas ateina per ~15 min. (botas tikrina žinutes kiekvieno paleidimo metu). Atsakoma tik tavo pokalbiui.
+
+## Svetainė
+Kas valandą botas sudeda reitingą, radarą, istorinę statistiką, treniruočių sąskaitą ir įvykius į `public/signals.enc.json`, užšifruotą `SITE_PASSWORD` slaptažodžiu (AES-GCM). Svetainė iššifruoja naršyklėje.
+
+## Insideriai: oportunistiniai ir rutininiai
+Jei insideris pateikė Form 4 tą patį mėnesį 3 ankstesnius metus iš eilės, jo pirkimas laikomas rutininiu (Cohen, Malloy, Pomorski, 2012) ir duoda tik +1 balą. Oportunistiniai (neįprasti) pirkimai duoda +2 arba +3.
+
 Dalys, kurios dalinasi bendra atmintimi:
 1. **Signalai** – akcijos ir kripta, kuriomis staiga pradedama neįprastai aktyviai prekiauti (žr. žemiau).
 2. **Įmonių pranešimai** – kai įmonė kažką paskelbia ar pažada (supirkimas, prognozės pakėlimas, įsigijimas, FDA…). Žr. 5 skyrių.
