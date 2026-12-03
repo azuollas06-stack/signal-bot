@@ -83,11 +83,15 @@ def score_row(r, social=None, cats=None):
             score -= 2
             warns.append("⚠️ Neseniai: " + ", ".join(dict.fromkeys(x["label"] for x in bad)))
         buys = cats.get("insider", [])
-        if buys:
-            owners = {x["owner"] for x in buys}
-            total = sum(x["value"] or 0 for x in buys)
+        opp = [x for x in buys if not x.get("routine")]
+        if opp:
+            owners = {x["owner"] for x in opp}
+            total = sum(x["value"] or 0 for x in opp)
             score += 3 if len(owners) >= 2 else 2
             reasons.append(f"👤 Insideriai pirko per {C.INSIDER_BOOST_DAYS} d.: {len(owners)} asm., ${total / 1e6:.2f} mln.")
+        elif buys:
+            score += 1
+            reasons.append(f"👤 Rutininiai insiderių pirkimai per {C.INSIDER_BOOST_DAYS} d. (silpnesnis signalas)")
 
     if _ok(r.regime_up) and r.regime_up == 0:
         score -= C.REGIME_PENALTY

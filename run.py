@@ -20,6 +20,7 @@ import time
 from zoneinfo import ZoneInfo
 
 import activist as A
+import commands as CMD
 import export as X
 import scan as S
 import insider as I
@@ -44,7 +45,7 @@ def once(args):
         except Exception as e:
             print("KLAIDA (ataskaita svetainei):", e)
             rows = None
-        X.save_scan(list(S.RANKED), dict(S.REGIME), rows)
+        X.save_scan(list(S.RANKED), dict(S.REGIME), rows, list(S.RADAR), dict(S.STATS))
     new = alerts if args.dry_run else filter_new(alerts)
     stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     for e in errors:
@@ -163,6 +164,13 @@ def tick(args):
     st = _run_state()
     stats = st.setdefault("stats", {})
     stats["runs"] = stats.get("runs", 0) + 1
+    if not args.dry_run:
+        try:
+            n = CMD.poll(st)
+            if n:
+                print(f"Atsakyta į {n} komandas")
+        except Exception as e:
+            print("KLAIDA (komandos):", e)
     sent, failed, minor = news_once(args)
     stats["news"] = stats.get("news", 0) + sent
     if C.PAPER_ENABLED and not args.dry_run:
@@ -229,6 +237,7 @@ def main():
     p.add_argument("--daemon", action="store_true")
     p.add_argument("--auto", action="store_true")
     p.add_argument("--paper", action="store_true")
+    p.add_argument("--keyhash", action="store_true")
     args = p.parse_args()
 
     if args.chat_id:
@@ -245,6 +254,10 @@ def main():
         return daemon(args)
     if args.auto:
         return tick(args)
+    if args.keyhash:          # AI serverio raktui: spausdina tik dvigubą maišos kodą (saugu rodyti)
+        import hashlib
+        print("BOT_KEY_HASH =", hashlib.sha256(X.bot_key().encode()).hexdigest())
+        return
     if args.paper:
         msg = P.summary(P.load())
         print(msg)

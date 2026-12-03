@@ -10,7 +10,7 @@ on:
         description: "Ką daryti"
         type: choice
         default: auto
-        options: [auto, test, paper, report, backtest, optimize]
+        options: [auto, test, paper, report, backtest, optimize, keyhash]
 
 concurrency: bot   # kad du paleidimai nesidubliuotų
 

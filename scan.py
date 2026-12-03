@@ -9,11 +9,25 @@ import catalysts as K
 import config as C
 import data as D
 import earnings as E
+import universe as U
 from signals import MAX_SCORE, compute_features, score_row, trade_levels
 
 BENCH_STOCK, BENCH_CRYPTO = "SPY", "BTCUSDT"
 RANKED = []      # visi kandidatai su balu (svetainės reitingui)
 REGIME = {}      # rinkos būklė: SPY ir BTC
+RADAR = []       # visi peržiūrėti simboliai radarui: [simbolis, rūšis, apimtis ×, 3 d. %, 20 d. %, balas, dienos %]
+STATS = {}       # kiek peržiūrėta
+NAMES = {}       # tikeris → (pavadinimas, sektorius)
+
+
+def _radar(kind, symbol, r, score):
+    def n(x, d=3):
+        try:
+            x = float(x)
+            return None if x != x else round(x, d)
+        except (TypeError, ValueError):
+            return None
+    RADAR.append([symbol, 1 if kind == "crypto" else 0, n(r.rel_vol, 2), n(r.ret_3d), n(r.ret20), int(score), n(r.ret_1d)])
 
 
 def _num(x, nd=4):
@@ -33,6 +47,8 @@ def _rank(kind, symbol, r, score, reasons, warns, alert, df=None):
                 stop=float(stop), target=float(target), reasons=reasons, warns=warns, alert=bool(alert),
                 rel_vol=_num(r.rel_vol, 2), ret20=_num(r.ret20), rs20=_num(r.rs20), rsi=_num(r.rsi, 1),
                 atr_pct=_num(r.atr / r.close), ma50=_num(r.ma50, 6), ma200=_num(r.ma200, 6))
+    if symbol in NAMES:
+        item["name"], item["sector"] = NAMES[symbol]
     if df is not None and len(df):
         closes = df["close"].iloc[-90:]
         item["hist"] = [float(f"{v:.6g}") for v in closes]
@@ -80,7 +96,9 @@ def scan_stocks(errors):
     except Exception as e:
         errors.append(f"Reddit (akcijos): {e}")
     trending = [t for t, _ in sorted(social.items(), key=lambda kv: kv[1]["rank"])][:C.ADD_TRENDING_STOCKS]
-    tickers = list(dict.fromkeys([BENCH_STOCK] + C.STOCK_WATCHLIST + C.MY_PORTFOLIO + trending))
+    base, names = U.stock_universe()
+    NAMES.update(names)
+    tickers = list(dict.fromkeys([BENCH_STOCK] + base + trending))
 
     data = D.fetch_stocks(tickers)
     bench = data.get(BENCH_STOCK)
@@ -108,6 +126,8 @@ def scan_stocks(errors):
             continue
         cats = K.recent(t, cat_data)
         ok, score, reasons, warns = score_row(r, social.get(t), cats)
+        _radar("stock", t, r, score)
+        STATS["stocks"] = STATS.get("stocks", 0) + 1
         _rank("stock", t, r, score, reasons, warns, ok, df)
         if ok:
             alerts.append(_alert("stock", t, r, score, reasons, warns))
@@ -162,6 +182,8 @@ def scan_crypto(errors):
             df.iloc[-1, df.columns.get_loc("volume")] = universe[s]
         r = compute_features(df, None if s == BENCH_CRYPTO else bench).iloc[-1]
         ok, score, reasons, warns = score_row(r, social.get(s[:-4]))   # kriptai SEC naujienų nėra
+        _radar("crypto", s, r, score)
+        STATS["crypto"] = STATS.get("crypto", 0) + 1
         _rank("crypto", s, r, score, reasons, warns, ok, df)
         if ok:
             alerts.append(_alert("crypto", s, r, score, reasons, warns))
@@ -173,6 +195,8 @@ def run_scan(markets=("stocks", "crypto")):
     errors, alerts = [], []
     RANKED.clear()
     REGIME.clear()
+    RADAR.clear()
+    STATS.clear()
     if "stocks" in markets:
         try:
             alerts += scan_stocks(errors)

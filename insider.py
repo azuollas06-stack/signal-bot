@@ -23,9 +23,10 @@ def _txt(node, path):
 def parse_form4(xml_text):
     root = ET.fromstring(xml_text)
     ticker = (_txt(root, "issuer/issuerTradingSymbol") or "").upper().replace(".", "-")
-    owners = []
+    owners, ciks = [], []
     for o in root.findall("reportingOwner"):
         name = _txt(o, "reportingOwnerId/rptOwnerName") or "?"
+        ciks.append(_txt(o, "reportingOwnerId/rptOwnerCik"))
         rel = o.find("reportingOwnerRelationship")
         role = []
         if rel is not None:
@@ -49,8 +50,33 @@ def parse_form4(xml_text):
         px = float(_txt(t, "transactionAmounts/transactionPricePerShare/value") or 0)
         shares += sh
         value += sh * px
-    return dict(ticker=ticker, owners=owners, shares=shares, value=value,
+    return dict(ticker=ticker, owners=owners, owner_ciks=ciks, shares=shares, value=value,
                 price=value / shares if shares else None)
+
+
+_ROUTINE = {}
+
+
+def is_routine(owner_cik, month=None, year=None):
+    """Cohen-Malloy-Pomorski: „rutininis“ insideris – teikė Form 4 tą patį mėnesį 3 ankstesnius metus iš eilės.
+    Tokių pirkimai beveik nieko nepasako; vertingi tik „oportunistiniai“."""
+    if not owner_cik:
+        return None
+    import datetime as dt
+    today = dt.date.today()
+    month, year = month or today.month, year or today.year
+    key = f"{owner_cik}:{year}-{month}"
+    if key in _ROUTINE:
+        return _ROUTINE[key]
+    try:
+        j = N._sec_get(f"https://data.sec.gov/submissions/CIK{int(owner_cik):010d}.json", as_json=True)
+        rec = j.get("filings", {}).get("recent", {})
+        seen = {(d[:4], d[5:7]) for f, d in zip(rec.get("form", []), rec.get("filingDate", [])) if f in ("4", "4/A")}
+        res = all((str(year - k), f"{month:02d}") in seen for k in (1, 2, 3))
+    except Exception:
+        res = None
+    _ROUTINE[key] = res
+    return res
 
 
 def _is_key_role(role):
@@ -96,12 +122,14 @@ def check_insiders(watchlist):
         if not in_watch and mk.get("mcap") and mk["mcap"] < C.NEWS_MIN_MARKET_CAP:
             continue
         name, role = f["owners"][0]
-        K.add(f["ticker"], "insider", "Insiderio pirkimas", +1, value=f["value"], owner=name)
+        routine = is_routine((f.get("owner_ciks") or [None])[0])
+        K.add(f["ticker"], "insider", "Rutininis insiderio pirkimas" if routine else "Insiderio pirkimas", +1,
+              value=f["value"], owner=name, routine=bool(routine))
         buys = K.recent(f["ticker"])["insider"]
         n_owners, total = K.insider_summary(buys)
         events.append(dict(ticker=f["ticker"], owner=name, role=role, shares=f["shares"], price=f["price"],
                            value=f["value"], n_owners=n_owners, total=total, link=link, watch=in_watch,
-                           key_role=_is_key_role(role), **{"mk": mk}))
+                           key_role=_is_key_role(role), routine=routine, **{"mk": mk}))
 
     now = time.time()
     with open(C.INSIDER_STATE_FILE, "w") as fh:
@@ -113,12 +141,20 @@ def format_insider(ev):
     mk = ev["mk"]
     star = "⭐ " if ev["watch"] else ""
     tag = "Vadovo pirkimas" if ev["key_role"] else "Insiderio pirkimas"
+    if ev.get("routine"):
+        tag += " (rutininis)"
+    elif ev.get("routine") is False:
+        tag = "🔥 Oportunistinis " + tag[0].lower() + tag[1:]
     lines = [f"👤 {star}<b><a href=\"https://finance.yahoo.com/quote/{ev['ticker']}\">{ev['ticker']}</a></b> · {tag}",
              f"{N.html.escape(ev['owner'].title())} ({N.html.escape(ev['role'])}) nupirko "
              f"{ev['shares']:,.0f} akc. po ${ev['price']:,.2f} = <b>{K.fmt_money(ev['value'])}</b>"]
     if ev["n_owners"] >= 2:
         lines.append(f"👥 <b>Klasteris:</b> per {C.INSIDER_BOOST_DAYS} d. pirko {ev['n_owners']} insideriai, "
                      f"iš viso {K.fmt_money(ev['total'])} (stipriausias variantas)")
+    if ev.get("routine"):
+        lines.append("ℹ️ Šis insideris kasmet prekiauja tuo pačiu mėnesiu – tokie pirkimai istoriškai beveik nieko neprognozuoja.")
+    elif ev.get("routine") is False:
+        lines.append("✅ Neįprastas pirkimas: tyrimai rodo, kad būtent tokie insiderių pirkimai turi prognozinę vertę.")
     lines += N.market_lines(mk)
     lines.append(f"🔗 <a href=\"{N.html.escape(ev['link'])}\">SEC Form 4</a>")
     return "\n".join(lines)

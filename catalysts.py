@@ -13,11 +13,12 @@ def _load():
         return {}
 
 
-def add(ticker, kind, label, direction, value=None, owner=None):
+def add(ticker, kind, label, direction, value=None, owner=None, routine=False):
     """kind: 'news' arba 'insider'."""
     data = _load()
     data.setdefault(ticker, []).append(
-        {"t": time.time(), "kind": kind, "label": label, "dir": direction, "value": value, "owner": owner})
+        {"t": time.time(), "kind": kind, "label": label, "dir": direction, "value": value, "owner": owner,
+         "routine": bool(routine)})
     cutoff = time.time() - 45 * 86400
     data = {k: [x for x in v if x["t"] > cutoff] for k, v in data.items()}
     with open(C.CATALYST_FILE, "w") as fh:

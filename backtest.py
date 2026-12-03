@@ -27,7 +27,9 @@ def load(market, years):
     """[(simbolis, požymiai)]"""
     out = []
     if market == "stocks":
-        data = D.fetch_stocks(["SPY"] + C.STOCK_WATCHLIST, period=f"{years}y")
+        import universe as U
+        tickers = U.stock_universe()[0]
+        data = D.fetch_stocks(["SPY"] + tickers, period=f"{years}y")
         bench = data.pop("SPY", None)
         for t, df in data.items():
             out.append((t, _prep(df, bench, C.MIN_PRICE_STOCK)))

@@ -41,7 +41,7 @@ def _save(path, obj):
         json.dump(obj, fh, ensure_ascii=False)
 
 
-def save_scan(ranked, regime, report_rows=None):
+def save_scan(ranked, regime, report_rows=None, radar=None, stats=None):
     """Iškviečiama po kiekvieno skenavimo: įsimena reitingą, įmonių duomenis ir signalų rezultatus."""
     st = _load(C.EXPORT_STATE_FILE, {})
     ranked = sorted(ranked, key=lambda a: -a["score"])[:30]
@@ -58,11 +58,11 @@ def save_scan(ranked, regime, report_rows=None):
             print("Įmonių duomenų klaida:", e)
     # AI santrauka (jei yra ANTHROPIC_API_KEY): 5 stipriausiems, kartą per dieną
     theses = st.get("theses", {})
-    if C.ANTHROPIC_API_KEY:
+    if C.ANTHROPIC_API_KEY or (C.AI_THESIS and bot_key()):
         today = str(dt.date.today())
         for a in ranked[:5]:
             key = f"{a['symbol']}:{today}"
-            if key not in theses:
+            if not theses.get(key):
                 theses[key] = _ai_thesis(a)
         theses = {k: v for k, v in theses.items() if k.endswith(today)}
         for a in ranked:
@@ -71,6 +71,10 @@ def save_scan(ranked, regime, report_rows=None):
                 a["ai"] = t
     st["theses"] = theses
     st["ranked"] = ranked
+    if radar is not None:
+        st["radar"] = radar
+    if stats is not None:
+        st["stats"] = stats
     st["regime"] = regime or st.get("regime", {})
     st["scan_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     if report_rows is not None:
@@ -78,8 +82,15 @@ def save_scan(ranked, regime, report_rows=None):
     _save(C.EXPORT_STATE_FILE, st)
 
 
+def bot_key():
+    """Raktas AI serveriui: išvestas iš Telegram rakto (serveris žino tik jo maišos kodą)."""
+    tok = "".join((C.TELEGRAM_TOKEN or "").split())
+    return hashlib.sha256(("investai-bot|" + tok).encode()).hexdigest() if tok else ""
+
+
 def _ai_thesis(a):
-    """Claude parašo trumpą, sąžiningą analizę lietuviškai iš boto duomenų (ne iš atminties)."""
+    """Trumpa, sąžininga AI analizė lietuviškai iš boto duomenų (ne iš atminties).
+    Per tavo InvestAI AI serverį (Cloudflare), arba per Anthropic, jei nustatytas ANTHROPIC_API_KEY."""
     import requests
     f = a.get("fund", {})
     facts = json.dumps({k: a.get(k) for k in ("symbol", "kind", "score", "price", "ret_1d", "stop", "target",
@@ -89,6 +100,17 @@ def _ai_thesis(a):
               "1) 2–3 sakinius, kodėl šis kandidatas gali kilti; 2) 2 sakinius, kas gali nepavykti; "
               "3) vieną sakinį: kam šis sandoris tinka (pvz. trumpalaikis, didelė rizika). Be įžangos, be pažadų. "
               "Atsakyk JSON: {\"kodel\": \"...\", \"rizika\": \"...\", \"kam\": \"...\"}\n\nDUOMENYS: " + facts)
+    if not C.ANTHROPIC_API_KEY:
+        try:
+            facts_obj = json.loads(facts) if facts.endswith("}") else {"duomenys": facts}
+            r = requests.post(C.AI_WORKER_URL + "/thesis", timeout=90, json={"facts": facts_obj},
+                              headers={"X-Bot-Key": bot_key(), "Content-Type": "application/json"})
+            if r.ok:
+                return r.json()
+            print("AI serveris:", r.status_code, r.text[:120])
+        except Exception as e:
+            print("AI serverio klaida:", e)
+        return None
     try:
         r = requests.post("https://api.anthropic.com/v1/messages", timeout=60, headers={
             "x-api-key": C.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"},
@@ -121,7 +143,7 @@ def _catalysts(days=30):
         for x in items:
             if now - x["t"] < days * 86400:
                 out.append(dict(ticker=t, kind=x["kind"], label=x["label"], dir=x["dir"],
-                                value=x.get("value"), owner=x.get("owner"),
+                                value=x.get("value"), owner=x.get("owner"), routine=x.get("routine", False),
                                 at=dt.datetime.fromtimestamp(x["t"], dt.timezone.utc).isoformat(timespec="minutes")))
     return sorted(out, key=lambda x: x["at"], reverse=True)[:80]
 
@@ -159,7 +181,7 @@ def export():
         return False
     st = _load(C.EXPORT_STATE_FILE, {})
     payload = dict(regime=st.get("regime", {}), ranked=st.get("ranked", []), signals=st.get("signals", []),
-                   calibration=st.get("calibration"),
+                   calibration=st.get("calibration"), radar=st.get("radar", []), stats=st.get("stats", {}),
                    risk=dict(stop_atr=C.STOP_ATR, target_atr=C.TARGET_ATR, max_days=C.MAX_HOLD_DAYS, risk_pct=C.RISK_PCT),
                    scan_at=st.get("scan_at"), catalysts=_catalysts(),
                    paper=_paper() if C.PAPER_ENABLED else None,

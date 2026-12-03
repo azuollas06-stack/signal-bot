@@ -17,6 +17,8 @@ STOCK_WATCHLIST = [
     "SOUN", "AFRM", "UPST", "ROKU", "DKNG", "ABNB", "DASH", "SPOT", "PYPL", "XYZ",
     "OKLO", "SMR", "ASTS", "HIMS", "CELH", "ENPH", "MARA", "RIOT", "CLSK", "APP",
 ]
+SCAN_SP500 = True           # skenuoti visą S&P 500 + Nasdaq 100 (~550 akcijų)
+UNIVERSE_CACHE_FILE = os.getenv("UNIVERSE_CACHE_FILE", "universe_cache.json")
 ADD_TRENDING_STOCKS = 30   # papildomai paimti tiek labiausiai Reddit aptarinėjamų akcijų
 CRYPTO_TOP_N = 60          # tiek didžiausios apyvartos USDT porų Binance biržoje
 CRYPTO_EXTRA = []          # pvz. ["PEPEUSDT"] – visada sekti
@@ -59,6 +61,9 @@ NEWS_STATE_FILE = os.getenv("NEWS_STATE_FILE", "news_state.json")
 # Neprivaloma: Claude perskaito pranešimą ir parašo santrauką lietuviškai (console.anthropic.com)
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY") or ""
 AI_MODEL = "claude-haiku-5-5"
+# AI analizės kandidatams per tavo InvestAI AI serverį (be atskiro rakto; 5 stipriausiems kartą per dieną)
+AI_THESIS = True
+AI_WORKER_URL = "https://investai-ai.azuollas06.workers.dev"
 
 # --- Insiderių pirkimai (insider.py) -------------------------------------------
 INSIDER_MIN_VALUE = 100_000          # pranešti apie pirkimus nuo 100 tūkst. $
