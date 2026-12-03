@@ -49,7 +49,7 @@ NEWS_MIN_IMPORTANCE_ALL = 3          # visoms įmonėms: tik svarbiausi (3) įvy
 NEWS_MIN_IMPORTANCE_WATCHLIST = 2    # stebimoms ir tavo akcijoms: ir vidutinės svarbos (2)
 NEWS_MIN_MARKET_CAP = 300_000_000    # nepranešti apie mažesnes nei 300 mln. $ įmones (jei ne sąraše)
 NEWS_RSS_FEEDS = [
-    "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies",
+    # GlobeNewswire blokuoja GitHub serverius (403); savame kompiuteryje galima grąžinti
     "https://www.prnewswire.com/rss/news-releases-list.rss",
 ]
 # SEC reikalauja nurodyti savo vardą ir el. paštą, kitaip neatsakys:
