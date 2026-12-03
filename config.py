@@ -38,8 +38,8 @@ REGIME_PENALTY = 2      # minus taškai, kai bendra rinka žemiau 50 d. vidurkio
 EARNINGS_WARN_DAYS = 7  # įspėti, jei įmonės ataskaita greitai
 
 # --- Rizikos valdymas -------------------------------------------------------
-STOP_ATR = 2.0          # stop-loss = kaina − 2 × ATR (vidutinis dienos svyravimas)
-TARGET_ATR = 3.0        # tikslas  = kaina + 3 × ATR
+STOP_ATR = 3.0          # stop-loss = kaina − 3 × ATR (patikrinta istoriškai: geriau nei 2)
+TARGET_ATR = 6.0        # tikslas  = kaina + 6 × ATR (patikrinta istoriškai: geriau nei 3)
 MAX_HOLD_DAYS = 20      # jei per tiek dienų nei tikslas, nei stop – parduodam
 RISK_PER_TRADE = 50     # kiek $ sutinki prarasti vienu sandoriu (pozicijos dydžiui)
 
