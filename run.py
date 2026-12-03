@@ -1,0 +1,186 @@
+"""Paleidimas.
+
+  python run.py              – vienas skenavimas, signalai į Telegram
+  python run.py --loop 60    – skenuoti kas 60 min. (palik veikti kompiuteryje)
+  python run.py --dry-run    – tik parodyti ekrane, nieko nesiųsti
+  python run.py --chat-id    – sužinoti savo Telegram chat ID
+  python run.py --test       – išsiųsti bandomąją žinutę
+  python run.py --only crypto (arba stocks)
+  python run.py --report     – kaip sekėsi jau išsiųstiems signalams (ir į Telegram)
+  python run.py --news       – įmonių pranešimai ir insiderių pirkimai (vieną kartą)
+  python run.py --auto       – viskas, kas tuo metu priklauso (naudoja GitHub kas 15 min.)
+  python run.py --paper      – treniruočių sąskaitos būklė
+  python run.py --daemon     – veikia nuolat: pranešimai kas 5 min., signalai kas 60 min.,
+                               sekmadienį 19 val. – savaitės ataskaita
+"""
+import argparse
+import datetime as dt
+import json
+import time
+from zoneinfo import ZoneInfo
+
+import activist as A
+import insider as I
+import listings as L
+import news as N
+import paper as P
+
+import config as C
+import telegram as T
+from report import build_report, format_report
+from scan import filter_new, log_alerts, run_scan
+
+
+def once(args):
+    markets = (args.only,) if args.only else ("stocks", "crypto")
+    alerts, errors = run_scan(markets)
+    new = alerts if args.dry_run else filter_new(alerts)
+    stamp = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    for e in errors:
+        print("KLAIDA:", e)
+    print(f"[{stamp}] signalų: {len(alerts)}, naujų: {len(new)}")
+    if not new:
+        return
+    if C.PAPER_ENABLED and not args.dry_run:
+        st = P.load()
+        for a in new:
+            try:
+                a["paper"] = P.try_open(st, a)
+            except Exception as e:
+                a["paper"] = f"🧪 Treniruočių sąskaitos klaida: {e}"
+        P.save(st)
+    msg = (f"🔎 <b>Signalai {stamp}</b> ({len(new)})\n\n"
+           + "\n\n".join(T.format_alert(a) for a in new)
+           + "\n\n<i>Tai neįprasto aktyvumo signalai, ne patarimas pirkti.</i>")
+    if args.dry_run:
+        print(msg)
+    else:
+        log_alerts(new)
+        T.send(msg)
+
+
+def _send_or_print(args, msg):
+    if args.dry_run:
+        print(msg, "\n")
+    else:
+        T.send(msg)
+
+
+def news_once(args):
+    watch = set(C.STOCK_WATCHLIST) | set(C.MY_PORTFOLIO)
+    stamp = dt.datetime.now().strftime("%H:%M")
+    for name, fn, fmt in (("pranešimai", N.check_news, N.format_event),
+                          ("insideriai", I.check_insiders, I.format_insider),
+                          ("aktyvistai", A.check_activists, A.format_activist),
+                          ("kriptos listingai", lambda w: L.check_listings(), L.format_listing)):
+        try:
+            events, errors, first = fn(watch)
+        except Exception as e:
+            print(f"KLAIDA ({name}): {e}")
+            continue
+        for e in errors:
+            print("KLAIDA:", e)
+        if first:
+            print(f"[{stamp}] {name}: pirmas paleidimas – esami įsiminti, nauji bus siunčiami nuo dabar.")
+            continue
+        print(f"[{stamp}] {name}: naujų {len(events)}")
+        for ev in events:
+            _send_or_print(args, fmt(ev))
+
+
+def _run_state():
+    try:
+        with open(C.RUN_STATE_FILE) as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def tick(args):
+    """Vienas „žingsnis“: pranešimai visada; signalai ir savaitės ataskaita – kai ateina laikas."""
+    st = _run_state()
+    news_once(args)
+    if C.PAPER_ENABLED and not args.dry_run:
+        try:
+            ps = P.load()
+            for m in P.update(ps):
+                _send_or_print(args, m)
+            P.save(ps)
+        except Exception as e:
+            print("KLAIDA (treniruočių sąskaita):", e)
+    if time.time() - st.get("scan", 0) >= C.SCAN_EVERY_MIN * 60 - 120:
+        try:
+            once(args)
+        except Exception as e:
+            print("KLAIDA (signalai):", e)
+        st["scan"] = time.time()
+    now = dt.datetime.now(ZoneInfo("Europe/Vilnius"))
+    week = now.strftime("%G-%V")
+    if now.weekday() == 6 and now.hour >= 19 and st.get("report_week") != week:
+        _send_or_print(args, format_report(build_report()))
+        if C.PAPER_ENABLED:
+            _send_or_print(args, P.summary(P.load()))
+        st["report_week"] = week
+    with open(C.RUN_STATE_FILE, "w") as fh:
+        json.dump(st, fh)
+
+
+def daemon(args):
+    print("Veikia nuolat. Sustabdyti: Ctrl+C")
+    while True:
+        try:
+            tick(args)
+        except Exception as e:
+            print("KLAIDA:", e)
+        time.sleep(C.NEWS_EVERY_MIN * 60)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--loop", type=int, metavar="MIN")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--chat-id", action="store_true")
+    p.add_argument("--test", action="store_true")
+    p.add_argument("--only", choices=["stocks", "crypto"])
+    p.add_argument("--report", action="store_true")
+    p.add_argument("--news", action="store_true")
+    p.add_argument("--daemon", action="store_true")
+    p.add_argument("--auto", action="store_true")
+    p.add_argument("--paper", action="store_true")
+    args = p.parse_args()
+
+    if args.chat_id:
+        return T.print_chat_id()
+    if args.report:
+        msg = format_report(build_report())
+        print(msg)
+        if not args.dry_run and C.TELEGRAM_TOKEN:
+            T.send(msg)
+        return
+    if args.news:
+        return news_once(args)
+    if args.daemon:
+        return daemon(args)
+    if args.auto:
+        return tick(args)
+    if args.paper:
+        msg = P.summary(P.load())
+        print(msg)
+        if not args.dry_run and C.TELEGRAM_TOKEN:
+            T.send(msg)
+        return
+    if args.test:
+        T.send("✅ Botas veikia! Signalai ateis čia.")
+        return print("Išsiųsta.")
+    while True:
+        try:
+            once(args)
+        except Exception as e:
+            print("KLAIDA:", e)
+        if not args.loop:
+            break
+        time.sleep(args.loop * 60)
+
+
+if __name__ == "__main__":
+    main()
