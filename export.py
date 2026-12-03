@@ -42,14 +42,77 @@ def _save(path, obj):
 
 
 def save_scan(ranked, regime, report_rows=None):
-    """Iškviečiama po kiekvieno skenavimo: įsimena reitingą ir signalų rezultatus."""
+    """Iškviečiama po kiekvieno skenavimo: įsimena reitingą, įmonių duomenis ir signalų rezultatus."""
     st = _load(C.EXPORT_STATE_FILE, {})
-    st["ranked"] = sorted(ranked, key=lambda a: -a["score"])[:30]
+    ranked = sorted(ranked, key=lambda a: -a["score"])[:30]
+    # Įmonių duomenys stipriausiems akcijų kandidatams
+    top = [a["symbol"] for a in ranked if a["kind"] == "stock" and a["score"] >= 4][:12]
+    if top:
+        try:
+            import fundamentals as F
+            fund = F.get(top)
+            for a in ranked:
+                if a["symbol"] in fund:
+                    a["fund"] = {k: v for k, v in fund[a["symbol"]].items() if not k.startswith("_")}
+        except Exception as e:
+            print("Įmonių duomenų klaida:", e)
+    # AI santrauka (jei yra ANTHROPIC_API_KEY): 5 stipriausiems, kartą per dieną
+    theses = st.get("theses", {})
+    if C.ANTHROPIC_API_KEY:
+        today = str(dt.date.today())
+        for a in ranked[:5]:
+            key = f"{a['symbol']}:{today}"
+            if key not in theses:
+                theses[key] = _ai_thesis(a)
+        theses = {k: v for k, v in theses.items() if k.endswith(today)}
+        for a in ranked:
+            t = theses.get(f"{a['symbol']}:{today}")
+            if t:
+                a["ai"] = t
+    st["theses"] = theses
+    st["ranked"] = ranked
     st["regime"] = regime or st.get("regime", {})
     st["scan_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     if report_rows is not None:
         st["signals"] = report_rows
     _save(C.EXPORT_STATE_FILE, st)
+
+
+def _ai_thesis(a):
+    """Claude parašo trumpą, sąžiningą analizę lietuviškai iš boto duomenų (ne iš atminties)."""
+    import requests
+    f = a.get("fund", {})
+    facts = json.dumps({k: a.get(k) for k in ("symbol", "kind", "score", "price", "ret_1d", "stop", "target",
+                                                "reasons", "warns", "rel_vol", "ret20", "rs20", "rsi")} | {"fund": f},
+                       ensure_ascii=False, default=str)[:5000]
+    prompt = ("Tu esi atsargus akcijų analitikas. Remdamasis TIK šiais duomenimis (nieko neišgalvok), parašyk lietuviškai: "
+              "1) 2–3 sakinius, kodėl šis kandidatas gali kilti; 2) 2 sakinius, kas gali nepavykti; "
+              "3) vieną sakinį: kam šis sandoris tinka (pvz. trumpalaikis, didelė rizika). Be įžangos, be pažadų. "
+              "Atsakyk JSON: {\"kodel\": \"...\", \"rizika\": \"...\", \"kam\": \"...\"}\n\nDUOMENYS: " + facts)
+    try:
+        r = requests.post("https://api.anthropic.com/v1/messages", timeout=60, headers={
+            "x-api-key": C.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+            json={"model": C.AI_MODEL, "max_tokens": 500, "messages": [{"role": "user", "content": prompt}]})
+        r.raise_for_status()
+        txt = r.json()["content"][0]["text"]
+        return json.loads(txt[txt.index("{"): txt.rindex("}") + 1])
+    except Exception as e:
+        print("AI analizės klaida:", e)
+        return None
+
+
+def maybe_calibrate():
+    """Kartą per 7 d. perskaičiuoja istorinę statistiką pagal balą (užtrunka kelias min.)."""
+    st = _load(C.EXPORT_STATE_FILE, {})
+    cal = st.get("calibration") or {}
+    if cal.get("computed") and (dt.date.today() - dt.date.fromisoformat(cal["computed"])).days < 7:
+        return False
+    import calibrate
+    print("Skaičiuojama istorinė statistika (kelios min.)…")
+    st = _load(C.EXPORT_STATE_FILE, {})
+    st["calibration"] = calibrate.run()
+    _save(C.EXPORT_STATE_FILE, st)
+    return True
 
 
 def _catalysts(days=30):
@@ -96,6 +159,8 @@ def export():
         return False
     st = _load(C.EXPORT_STATE_FILE, {})
     payload = dict(regime=st.get("regime", {}), ranked=st.get("ranked", []), signals=st.get("signals", []),
+                   calibration=st.get("calibration"),
+                   risk=dict(stop_atr=C.STOP_ATR, target_atr=C.TARGET_ATR, max_days=C.MAX_HOLD_DAYS, risk_pct=C.RISK_PCT),
                    scan_at=st.get("scan_at"), catalysts=_catalysts(),
                    paper=_paper() if C.PAPER_ENABLED else None,
                    settings=dict(min_score=C.MIN_SCORE, paper_min_score=C.PAPER_MIN_SCORE, max_score=15))

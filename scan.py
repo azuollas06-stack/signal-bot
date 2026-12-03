@@ -16,13 +16,30 @@ RANKED = []      # visi kandidatai su balu (svetainės reitingui)
 REGIME = {}      # rinkos būklė: SPY ir BTC
 
 
-def _rank(kind, symbol, r, score, reasons, warns, alert):
+def _num(x, nd=4):
+    try:
+        x = float(x)
+        return None if x != x else round(x, nd)
+    except (TypeError, ValueError):
+        return None
+
+
+def _rank(kind, symbol, r, score, reasons, warns, alert, df=None):
     if score < 3:
         return
     stop, target = trade_levels(r.close, r.atr)
-    RANKED.append(dict(kind=kind, symbol=symbol, score=int(score), price=float(r.close),
-                       ret_1d=float(r.ret_1d) if r.ret_1d == r.ret_1d else 0.0,
-                       stop=float(stop), target=float(target), reasons=reasons, warns=warns, alert=bool(alert)))
+    item = dict(kind=kind, symbol=symbol, score=int(score), price=float(r.close),
+                ret_1d=float(r.ret_1d) if r.ret_1d == r.ret_1d else 0.0,
+                stop=float(stop), target=float(target), reasons=reasons, warns=warns, alert=bool(alert),
+                rel_vol=_num(r.rel_vol, 2), ret20=_num(r.ret20), rs20=_num(r.rs20), rsi=_num(r.rsi, 1),
+                atr_pct=_num(r.atr / r.close), ma50=_num(r.ma50, 6), ma200=_num(r.ma200, 6))
+    if df is not None and len(df):
+        closes = df["close"].iloc[-90:]
+        item["hist"] = [float(f"{v:.6g}") for v in closes]
+        item["hist_start"] = str(closes.index[0].date())
+        item["hi52"] = float(df["high"].iloc[-252:].max())
+        item["lo52"] = float(df["low"].iloc[-252:].min())
+    RANKED.append(item)
 
 
 def _regime(name, df):
@@ -91,7 +108,7 @@ def scan_stocks(errors):
             continue
         cats = K.recent(t, cat_data)
         ok, score, reasons, warns = score_row(r, social.get(t), cats)
-        _rank("stock", t, r, score, reasons, warns, ok)
+        _rank("stock", t, r, score, reasons, warns, ok, df)
         if ok:
             alerts.append(_alert("stock", t, r, score, reasons, warns))
         if t in earn_universe:
@@ -145,7 +162,7 @@ def scan_crypto(errors):
             df.iloc[-1, df.columns.get_loc("volume")] = universe[s]
         r = compute_features(df, None if s == BENCH_CRYPTO else bench).iloc[-1]
         ok, score, reasons, warns = score_row(r, social.get(s[:-4]))   # kriptai SEC naujienų nėra
-        _rank("crypto", s, r, score, reasons, warns, ok)
+        _rank("crypto", s, r, score, reasons, warns, ok, df)
         if ok:
             alerts.append(_alert("crypto", s, r, score, reasons, warns))
         time.sleep(0.05)

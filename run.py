@@ -195,6 +195,10 @@ def tick(args):
         st["report_week"] = week
     if not args.dry_run:
         try:
+            X.maybe_calibrate()
+        except Exception as e:
+            print("KLAIDA (kalibracija):", e)
+        try:
             if X.export():
                 print("Svetainės duomenys atnaujinti")
         except Exception as e:

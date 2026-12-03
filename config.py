@@ -102,6 +102,7 @@ ALPACA_SECRET = os.getenv("ALPACA_SECRET") or ""
 SITE_PASSWORD = os.getenv("SITE_PASSWORD") or ""
 EXPORT_FILE = "public/signals.enc.json"
 EXPORT_STATE_FILE = os.getenv("EXPORT_STATE_FILE", "export_state.json")
+FUND_CACHE_FILE = os.getenv("FUND_CACHE_FILE", "fund_cache.json")
 
 # --- Nuolatinis režimas (python run.py --daemon) -----------------------------
 NEWS_EVERY_MIN = 5
