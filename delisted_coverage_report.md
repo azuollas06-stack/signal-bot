@@ -1,6 +1,6 @@
 # Išbrauktų įmonių duomenų aprėptis (delisted_coverage_report)
 
-Sugeneruota 2026-12-04T15:48+00:00. Tai empirinis nemokamų šaltinių patikrinimas, NE pataisytas vertinimas.
+Sugeneruota 2026-12-04T16:17+00:00. Tai empirinis nemokamų šaltinių patikrinimas, NE pataisytas vertinimas.
 
 ## 1. Kas trūksta (tuo metu biržoje, bet be kainų)
 
