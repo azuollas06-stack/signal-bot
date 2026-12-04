@@ -1,4 +1,5 @@
 """V3 automatinės ataskaitos (skaičiai tik iš paleidimo): INVESTAI_V3_DATA_QUALITY.md, INVESTAI_V3_VALIDATION_RESULTS.md, grafikai docs/v3/."""
+import datetime as dt
 import json
 import os
 
@@ -192,11 +193,17 @@ def val_md(res):
 
 
 def write_all(res):
-    try:
-        plots(res)
-    except Exception as e:
-        print("grafikų klaida:", e)
-    with open("INVESTAI_V3_DATA_QUALITY.md", "w") as fh:
+    # V4 pakeitimas: suplanuoti savaitiniai paleidimai neperrašo užfiksuotų V3 ataskaitų – rašo į reports/v3_runs/<data>/
+    d = "."
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and os.path.exists("INVESTAI_V3_VALIDATION_RESULTS.md"):
+        d = os.path.join("reports", "v3_runs", dt.date.today().isoformat())
+        os.makedirs(d, exist_ok=True)
+    else:
+        try:
+            plots(res)
+        except Exception as e:
+            print("grafikų klaida:", e)
+    with open(os.path.join(d, "INVESTAI_V3_DATA_QUALITY.md"), "w") as fh:
         fh.write(dq_md(res))
-    with open("INVESTAI_V3_VALIDATION_RESULTS.md", "w") as fh:
+    with open(os.path.join(d, "INVESTAI_V3_VALIDATION_RESULTS.md"), "w") as fh:
         fh.write(val_md(res))

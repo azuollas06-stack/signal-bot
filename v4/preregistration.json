@@ -1,0 +1,76 @@
+{
+ "title": "InvestAI V4 – dydžiui neutralaus multibagger tyrimo išankstinė registracija",
+ "registered_at": "2026-12-04",
+ "registered_before": "Bet kokio V4 skaičiavimo su realiais duomenimis. V3 rezultatai (2017–2021 walk-forward) jau žinomi, įskaitant V3 HGB AUC dydžio kvintilių viduje 0,590 (3×) – būtent jis paskatino V4 hipotezę. Todėl 2017–2021 m. V4 rezultatai laikomi TIRIAMAISIAIS, ne įrodymu.",
+ "research_question": "Ar InvestAI geriau nei paprasta kapitalizacijos taisyklė atrenka būsimas multibagger įmones, lyginant panašaus dydžio įmones?",
+ "evidence_levels": {
+  "exploratory": "Walk-forward 2017–2021 (3×, 5× – 3 m. embargo; 10× – 5 m.). Naudojama tik sprendimui, ar verta tęsti, NE pranašumo įrodymui.",
+  "confirmatory": "2023-12-31 kohorta (3× per 36 mėn., langas baigiasi 2026-12). V4 modelis treniruojamas tik kohortomis, kurių tikslas baigėsi ≤ 2023-12-31 (2012–2020), prognozės įrašomos nekeičiamame snapshot'e PRIEŠ rezultatų paaiškėjimą ir vertinamos vieną kartą, kai 2026-12 mėn. kainos bus pilnos (≥ 2027-01-05).",
+  "untouched": "2022 m. V2 holdout – nenaudojamas nei mokymui, nei vertinimui, nei pasirinkimui. 2026-11-30 V3 live snapshot nekeičiamas."
+ },
+ "size_groups": {
+  "quintiles": "Kiekvienai prognozės datai atskirai: kapitalizacija = kaina tą dieną × naujausias iki tos dienos pateiktas akcijų skaičius; 5 kvintiliai (pd.qcut pagal rangą).",
+  "absolute_bins_usd": [
+   0,
+   100000000.0,
+   300000000.0,
+   1000000000.0,
+   2000000000.0,
+   10000000000.0,
+   1e+16
+  ]
+ },
+ "primary": {
+  "target": "y3x36 (galutinė bendra grąža po 36 mėn. ≥ 3×)",
+  "model": "Size-Neutral Ranker = HGB (tie patys V3 parametrai, seed 42) su B požymiais",
+  "features_B": "Visi V4 požymiai, IŠSKYRUS log_mcap ir liq (dolerinė apyvarta, ρ su dydžiu 0,93), paversti procentiliais kiekvienos datos × dydžio kvintilio viduje (tik tos dienos skerspjūvis – ateities informacijos nėra). Trūkstamos reikšmės – 0,5 + trūkumo žymė.",
+  "comparator": "Kapitalizacijos taisyklė (mažesnė = aukščiau)",
+  "selection_rule": "Šis modelis pasirinktas iš anksto. A metodas (be log_mcap, be normalizavimo), kiti 5 algoritmai, rezidualizavimas ir submodeliai – antriniai; net jei kuris nors atrodys geriau, galutiniu jis nebus parinktas šiame tyrime."
+ },
+ "metrics": {
+  "SN_AUC": "AUC kiekvieno (metai, kvintilis) viduje, svertinis vidurkis pagal n.",
+  "WG_P30": "Kasmet top 6 iš kiekvieno kvintilio (30 įmonių) – tikslo dažnis.",
+  "P30": "Kasmet top 30 iš visos visatos.",
+  "Top10_within": "Top 10 % kiekviename kvintilyje – tikslo dažnis ir recall.",
+  "CI": "Įmonių bootstrap metų × kvintilio viduje, 2000 kartojimų, seed 42. Pastaba: neįvertina bendrų metų šokų – todėl papildomai reikalaujamas pastovumas per metus."
+ },
+ "criteria_exploratory": {
+  "C1": "SN_AUC(modelis) − SN_AUC(dydis): 95 % PI apatinė riba > 0",
+  "C2": "WG_P30(modelis) − WG_P30(dydis): 95 % PI apatinė riba > 0",
+  "C3": "WG_P30 modelis > dydis bent 4 iš 5 testo metų IR SN_AUC > 0,5 kiekvienais metais",
+  "C4": "Metinio perbalansavimo top 30 (WG) portfelio didžiausias nuosmukis ne daugiau kaip 10 p. p. blogesnis už dydžio taisyklės ir ne daugiau kaip 15 p. p. blogesnis už IWM",
+  "C5": "Grynoji (po kaštų) metinio perbalansavimo top 30 (WG) CAGR > dydžio taisyklės ir > IWM",
+  "C6": "Su likvidumo filtru (≥ 1 mln. $ per dieną): WG_P30 ir grynoji CAGR vis dar > dydžio taisyklės",
+  "decision": "„Tiriamasis signalas yra“ tik jei C1–C6 visi tenkinami. Kitaip – „dydžiui neutralus pranašumas neįrodytas“, sudėtingesnis produkcinis modelis nekuriamas."
+ },
+ "criteria_confirmatory_2023": {
+  "K1": "SN_AUC skirtumas vs dydis: 95 % PI apatinė riba > 0",
+  "K2": "WG_P30 skirtumas vs dydis: 95 % PI apatinė riba > 0",
+  "K3": "36 mėn. top 30 (WG) grynoji grąža > dydžio taisyklės ir > IWM",
+  "K4": "Įmonių be žinomo rezultato (išbrauktos be kainų) dalis ≤ 10 %, arba išvada patikrinama konservatyviu scenarijumi (išbrauktos = 0,1×, bankrutavusios = 0)",
+  "decision": "Pranašumas „patvirtintas“ tik jei K1–K4 ir tiriamieji C1–C6 tenkinami. Rezultatas skelbiamas bet kokiu atveju."
+ },
+ "strong_tier": "Papildomai (ne sprendimui): ar modelis pranoksta momentum ir kokybę dydžio grupių viduje (SN_AUC PI > 0). Jei ne – tai aiškiai parašoma.",
+ "multiple_comparisons": "Pirminis palyginimas – vienas (C1/C2, 95 %). Visi antriniai palyginimai prieš dydį (6 algoritmai × A/B/rezidualizavimas × 3 tikslai, submodeliai, vertinimo prieaugis) – Holm-Bonferroni korekcija (šeimos α = 0,05) iš bootstrap vienpusių p reikšmių. Antrinis rezultatas be korekcijos vadinamas tik „užuomina“.",
+ "secondary_models": {
+  "growth_detector": "Tik augimo požymiai. Du tikslai: (a) verslo – TTM pajamos po 4 ketvirčių ≥ 1,25 × dabartinės (pagal vėliau pateiktus duomenis, tik etiketė); (b) akcijų – y3x36. Tikrinama, ar augimo prognozė virsta grąža.",
+  "financial_survival": "Tikslai atskirai: S1 – bankrotas per 36 mėn. (SEC 8-K 1.03 ir kt., V2 klasifikacija); S2 – bankrotas ARBA išbraukimas be įsigijimo (delisted_other); S3 – tik su kainomis: 36 mėn. grąža ≤ 0,2×. Pagrindinis – S2. Visata – visos tuo metu listinguotos įmonės (su kainomis ir be), todėl S1/S2 neturi išgyvenusiųjų šališkumo. Požymiai – tik finansiniai santykiai be kainos ir be kapitalizacijos (kad neatsirastų „turi kainą“ nuotėkis).",
+  "valuation": "Vertinimo požymiai (ir jų istoriniai / sektoriaus procentiliai, santykis su augimu). Prieaugis tikrinamas: logit[dydis, momentum] vs logit[dydis, momentum, vertinimas], SN_AUC skirtumas su PI.",
+  "ownership": "SEC Form 3/4/5 duomenų rinkiniai (insider sandoriai). Įtraukiama tik jei aprėptis ≥ 50 % eilučių ir PIT (pateikimo data ≤ t). Institucinė nuosavybė, short interest, analitikų revizijos – tik prieinamumo auditas."
+ },
+ "risk_adjusted": {
+  "rankings": "A – didelio potencialo (pirminis modelis). B – rizikos koreguotas: pct(potencialas) − λs·pct(žlugimo rizika S2) − λv·pct(vol12), kur λs, λv ∈ {0; 0,25; 0,5; 1}.",
+  "weight_selection": "λ parenkami TIK mokymo duomenimis: vidinis walk-forward – vidiniai metai v = dvi paskutinės mokymo kohortos; modeliai jiems treniruojami kohortomis ≤ v − 3 (embargo). Tikslas: maksimizuoti vidutinį [1(3×) − 1(r36 ≤ 0,2)] tarp WG top 30. Testo metai, kuriems nėra nė vieno vidinio fold'o su ≥ 20 teigiamų mokymo etikečių, rizikos koreguotam reitingui pažymimi „nevertinama“ (λ nespėliojami).",
+  "presentation": "Du reitingai niekada nepateikiami kaip lygiaverčės strategijos."
+ },
+ "portfolio": "Top 10 / 30 / 50, vienodi svoriai; (1) 36 mėn. buy & hold kiekvienai kohortai; (2) metinis perbalansavimas gruodžio 31 d., mėnesinė vertės kreivė. Kaštai round-trip pagal dydį (2 % / 1 % / 0,3 %) nuo apyvartos. Mėnesinis perbalansavimas nevertinamas – požymiai skaičiuojami tik metų pabaigai.",
+ "freeze_rule": "Po tiriamojo paleidimo leidžiama taisyti tik programavimo klaidas (kiekviena dokumentuojama žurnale). Modelio, požymių, parametrų ir kriterijų keisti negalima. Snapshot'ai (2023-12-31 patvirtinamajam testui ir live) rašomi tik atskiru paleidimu su V4_FREEZE=1.",
+ "product_rule": "V4 vartotojo sąsaja ir Telegram neįjungiami, kol nėra patvirtinamojo rezultato. V3 lieka produkcijoje.",
+ "amendments": [
+  {
+   "date": "2026-12-04",
+   "before_any_run": true,
+   "change": "Patikslinta rizikos koreguoto reitingo λ parinkimo tvarka ankstyviems testo metams (nepakanka mokymo kohortų vidiniam walk-forward)."
+  }
+ ]
+}

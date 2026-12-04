@@ -191,7 +191,7 @@ def main():
         except Exception as e:
             da = {"error": f"{type(e).__name__}: {e}"}
         res["delisted_audit"] = da
-        with open("delisted_coverage_report.md", "w") as fh:
+        with open("delisted_coverage_report.md" if os.getenv("GITHUB_EVENT_NAME") != "schedule" else os.path.join(S.OUT, "delisted_coverage_report.md"), "w") as fh:
             fh.write(DA.report_md(da) if "error" not in da else f"# Išbrauktų įmonių aprėptis\n\nKlaida: {da['error']}\n")
         # ---------------- ateities snapshot'ai (nekeičiami)
         labeled_all = pd.concat([df, df22])

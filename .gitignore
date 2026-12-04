@@ -19,3 +19,11 @@ v2_out/
 !prediction_snapshots/*.json
 v3_work/
 v3_out/
+work_v4/
+out_v4/*
+!out_v4/v4_results.json
+!v4/START.json
+!v4/preregistration.json
+!INVESTAI_V4_EXPERIMENT_LOG.json
+!INVESTAI_V4_CONFIRMATORY_RESULT.json
+!prediction_snapshots/v4/*.json

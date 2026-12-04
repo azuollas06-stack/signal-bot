@@ -1,0 +1,19 @@
+{
+ "branch": "investai-v4-size-neutral",
+ "started_from_commit": "bb89d11ac8e34115f6ee052ccd3d02dd972cdf45",
+ "v3_reference_run": "47363878242",
+ "v3_data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+ "v3_code_commit": "8d7e404064a6b6f8dce45ea0b1967408e35b86f6",
+ "v3_snapshots_sha256": {
+  "2023-12-31_future_cohort.csv": "cce131b2b4bf4783d07d95cd9eec006c15ecfcb349ebd3c90ba5d0d16907176a",
+  "2023-12-31_future_cohort.meta.json": "d442743422c71863f35c1d6fbfbe85f005971088dee484ec18756b69a69f4bd5",
+  "2024-12-31_future_cohort.csv": "a81b77289888242a57495e25dbc24d87146e366ee6f45b7eadff2dc67e795d56",
+  "2024-12-31_future_cohort.meta.json": "8783565f47e9554f5805c578453e97ebd6129f9a3f77ea560c2a7e9a17475d5f",
+  "2025-12-31_future_cohort.csv": "c2601fd0ed4f3846ffe6a6f63761a4b59ebd58408521ba8c5856f954149fb046",
+  "2025-12-31_future_cohort.meta.json": "05663854ec2c7d1ea72d39d8a752fd8eabac437c75c8e35c6b340a76a9653ab6",
+  "2026-11-30_live.csv": "8ddb66d798c7b99a24e7713e13fcb2de201051b37e30e62e7905fd7ed3720e2a",
+  "2026-11-30_live.meta.json": "bf045f392e05d4ef8644a37958543d22484f06d8f0562c25ecd09524bb28fdea"
+ },
+ "v2_holdout_protocol_sha256": "7da7e448a76bd3f96cae53a4bcc32dbeea017daf02609000ffb9ccfe3685732a",
+ "preregistration_sha256": "cdc9ac091a2c979b2c2bd69ca7def21ec12f0008e03544ed9c4028ad65a4ebad"
+}
