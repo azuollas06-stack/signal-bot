@@ -1,0 +1,32 @@
+name: Modelio auditas
+
+# Tik matavimas: esamas kodas ir modelis nekeičiami. Paleidžiama tik iš „audit“ šakos.
+on:
+  push:
+    branches: [audit]
+    paths: ["audit/**", ".github/workflows/audit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt orjson
+      - name: Auditas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python audit/audit_run.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit
+          path: audit_out/
+          retention-days: 30
