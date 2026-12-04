@@ -4,3 +4,11 @@ signals_log.csv
 backtest_*.csv
 .env
 mb_work/
+
+# InvestAI v2: šie JSON failai yra dalis audito pėdsako (saugomi Git'e)
+!INVESTAI_V2_EXPERIMENT_LOG.json
+!v2/*.json
+!docs/v2/*.json
+!public/model_validation.json
+v2_work/
+v2_out/
