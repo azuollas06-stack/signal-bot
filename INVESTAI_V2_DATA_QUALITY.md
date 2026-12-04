@@ -1,6 +1,6 @@
 # INVESTAI V2 – DUOMENŲ KOKYBĖ
 
-Automatiškai sugeneruota iš paleidimo (2026-12-04T14:16:57+00:00). Duomenų versija `e4f9cb507f54bffe-ff08c5e3`, konfigūracija `704c070d3536354c`.
+Automatiškai sugeneruota iš paleidimo (2026-12-04T14:27:25+00:00). Duomenų versija `e4f9cb507f54bffe-3a6189f9`, konfigūracija `704c070d3536354c`.
 
 ## 1. Šaltiniai ir versijos
 
@@ -9,7 +9,7 @@ Automatiškai sugeneruota iš paleidimo (2026-12-04T14:16:57+00:00). Duomenų ve
 | companyfacts | 1 429 902 097 | `066a1798bbe4973a` | Fri, 04 Dec 2026 04:52:07 GMT |
 | submissions | 1 579 582 423 | `d111d7c2786d9712` | Fri, 04 Dec 2026 04:59:45 GMT |
 | company_tickers_exchange | 519 514 | `d5bd684c242fa193` | Wed, 02 Dec 2026 22:07:24 GMT |
-| yahoo_prices | 3769 | `ff08c5e35f56b283` | 2026-12-04T14:15:25+00:00 |
+| yahoo_prices | 3767 | `3a6189f955b62ba9` | 2026-12-04T14:26:00+00:00 |
 
 ## 2. Istorinė visata (SEC Submissions)
 
@@ -19,7 +19,7 @@ Automatiškai sugeneruota iš paleidimo (2026-12-04T14:16:57+00:00). Duomenų ve
 | Su XBRL finansinėmis ataskaitomis | 8266 |
 | Su SIC sektoriumi | 9485 |
 | Su dabartiniu tickeriu | 4846 |
-| Su Yahoo kainų istorija | 3769 |
+| Su Yahoo kainų istorija | 3767 |
 | CIK su keliomis biržoje listinguotomis klasėmis | 454 |
 | Listingo intervalų | 12698 |
 
@@ -31,50 +31,50 @@ Automatiškai sugeneruota iš paleidimo (2026-12-04T14:16:57+00:00). Duomenų ve
 
 **Listingo pabaigos patikimumas:** document: 7799, open: 4572, approx: 327
 
-**Listingo pradžios patikra** (8-A12B data po 2012 m. vs pirmasis Yahoo kainos mėnuo, n = 1482): per 92 d. – 77,8 %, per 365 d. – 82,6 %, mediana 20 d.
+**Listingo pradžios patikra** (8-A12B data po 2012 m. vs pirmasis Yahoo kainos mėnuo, n = 1481): per 92 d. – 77,8 %, per 365 d. – 82,7 %, mediana 20 d.
 
-Kainų istorija prasideda > 2 m. po listingo pradžios (galimas tickerio pasikeitimas / trūkstama istorija): 214 CIK.
+Kainų istorija prasideda > 2 m. po listingo pradžios (galimas tickerio pasikeitimas / trūkstama istorija): 213 CIK.
 
 ## 3. Kohortų eilutės pagal metus
 
 | Metai | Biržoje (PIT) | Be XBRL | Be kainos | Kaina vėliau | Be požymių | Atmesta < 30 mln./< 1 $ | Eilutės su kaina | Be kainų (jautrumui) | Tikslas pilnas | Išėjo per langą | Langas nepasibaigęs | 3× (n) | 3× dažnis | Senojoje visatoje |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2012 | 5084 | 798 | 2481 | 100 | 577 | 149 | 1079 | 333 | 1079 | 0 | 0 | 59 | 5,5 % | 98,6 % |
-| 2013 | 5194 | 831 | 2442 | 99 | 611 | 121 | 1189 | 295 | 1189 | 0 | 0 | 14 | 1,2 % | 98,3 % |
-| 2014 | 5379 | 863 | 2442 | 96 | 661 | 138 | 1275 | 281 | 1275 | 0 | 0 | 39 | 3,1 % | 98,5 % |
-| 2015 | 5422 | 895 | 2310 | 87 | 719 | 156 | 1342 | 241 | 1342 | 0 | 0 | 47 | 3,5 % | 98,7 % |
-| 2016 | 5276 | 903 | 2050 | 82 | 733 | 161 | 1429 | 213 | 1429 | 0 | 0 | 64 | 4,5 % | 98,6 % |
-| 2017 | 5295 | 958 | 1885 | 90 | 823 | 172 | 1457 | 170 | 1457 | 0 | 0 | 103 | 7,1 % | 98,6 % |
-| 2018 | 5363 | 1017 | 1726 | 85 | 766 | 238 | 1616 | 137 | 1616 | 0 | 0 | 207 | 12,8 % | 98,6 % |
-| 2019 | 5369 | 1059 | 1561 | 85 | 691 | 227 | 1831 | 133 | 1831 | 0 | 0 | 61 | 3,3 % | 98,7 % |
-| 2020 | 5704 | 1130 | 1575 | 90 | 822 | 155 | 2022 | 107 | 2022 | 0 | 0 | 90 | 4,5 % | 98,6 % |
-| 2021 | 6636 | 1302 | 1918 | 81 | 970 | 167 | 2279 | 108 | 2271 | 0 | 0 | 87 | 3,8 % | 97,8 % |
-| 2022 | 6488 | 1347 | 1562 | 54 | 1011 | 333 | 2235 | 97 | 2227 | 0 | 0 | 193 | 8,7 % | 98,6 % |
+| 2012 | 5084 | 798 | 2481 | 99 | 577 | 149 | 1079 | 333 | 1079 | 0 | 0 | 59 | 5,5 % | 98,6 % |
+| 2013 | 5194 | 831 | 2442 | 98 | 611 | 121 | 1189 | 295 | 1189 | 0 | 0 | 14 | 1,2 % | 98,3 % |
+| 2014 | 5379 | 863 | 2443 | 96 | 660 | 138 | 1275 | 281 | 1275 | 0 | 0 | 39 | 3,1 % | 98,5 % |
+| 2015 | 5422 | 895 | 2311 | 87 | 718 | 156 | 1342 | 241 | 1342 | 0 | 0 | 47 | 3,5 % | 98,7 % |
+| 2016 | 5276 | 903 | 2051 | 82 | 732 | 161 | 1429 | 213 | 1429 | 0 | 0 | 64 | 4,5 % | 98,6 % |
+| 2017 | 5295 | 958 | 1886 | 90 | 822 | 172 | 1457 | 170 | 1457 | 0 | 0 | 103 | 7,1 % | 98,6 % |
+| 2018 | 5363 | 1017 | 1727 | 85 | 765 | 238 | 1616 | 137 | 1616 | 0 | 0 | 207 | 12,8 % | 98,6 % |
+| 2019 | 5369 | 1059 | 1562 | 85 | 691 | 227 | 1830 | 133 | 1830 | 0 | 0 | 61 | 3,3 % | 98,8 % |
+| 2020 | 5704 | 1130 | 1576 | 90 | 822 | 154 | 2022 | 107 | 2022 | 0 | 0 | 90 | 4,5 % | 98,6 % |
+| 2021 | 6636 | 1302 | 1919 | 80 | 970 | 166 | 2279 | 108 | 2271 | 0 | 0 | 87 | 3,8 % | 97,8 % |
+| 2022 | 6488 | 1347 | 1564 | 54 | 1010 | 332 | 2235 | 97 | 2227 | 0 | 0 | 193 | 8,7 % | 98,6 % |
 
-Iš viso eilučių su kainomis: **17754**, su pilnu tikslu: **17738**, unikalių CIK: **2649**, teigiamų: **964**, neigiamų: **16774**, pasikartojančių (CIK, t): **0**. Eilutės be kainų (tik jautrumo analizei): **2115**.
+Iš viso eilučių su kainomis: **17753**, su pilnu tikslu: **17737**, unikalių CIK: **2648**, teigiamų: **964**, neigiamų: **16773**, pasikartojančių (CIK, t): **0**. Eilutės be kainų (tik jautrumo analizei): **2115**.
 
 ## 4. Praleistos reikšmės
 
 | Požymis | Trūksta |
 |---|---|
-| log_mcap | 0.0 % |
-| fcf_yield | 4.22 % |
-| bm | 1.53 % |
-| roa | 1.95 % |
-| rev_g | 7.5 % |
-| g0 | 2.86 % |
-| g1 | 4.38 % |
-| accel | 0.0 % |
-| gm | 42.54 % |
-| gm_up | 0.0 % |
-| rs12 | 2.93 % |
-| ret12 | 2.93 % |
-| dist_low | 0.0 % |
-| dilution | 4.6 % |
-| ebitda_g | 37.71 % |
-| asset_g | 3.32 % |
-| rnd_int | 66.55 % |
-| ps | 1.54 % |
+| log_mcap | 0,0 % |
+| fcf_yield | 4,22 % |
+| bm | 1,53 % |
+| roa | 1,95 % |
+| rev_g | 7,5 % |
+| g0 | 2,86 % |
+| g1 | 4,38 % |
+| accel | 0,0 % |
+| gm | 42,54 % |
+| gm_up | 0,0 % |
+| rs12 | 2,92 % |
+| ret12 | 2,92 % |
+| dist_low | 0,0 % |
+| dilution | 4,6 % |
+| ebitda_g | 37,71 % |
+| asset_g | 3,32 % |
+| rnd_int | 66,55 % |
+| ps | 1,54 % |
 
 ## 5. Pasiskirstymas
 
@@ -82,7 +82,7 @@ Iš viso eilučių su kainomis: **17754**, su pilnu tikslu: **17738**, unikalių
 
 | Dydis | n | 3× dažnis |
 |---|---|---|
-| <100M | 1673 | 9,0 % |
+| <100M | 1672 | 9,0 % |
 | 100-300M | 1993 | 8,2 % |
 | 300M-1B | 3248 | 7,4 % |
 | 1-2B | 2279 | 6,1 % |
@@ -96,7 +96,7 @@ Iš viso eilučių su kainomis: **17754**, su pilnu tikslu: **17738**, unikalių
 | Gamyba | 8230 | 5,9 % |
 | Finansai ir nekilnojamas turtas | 3085 | 2,4 % |
 | Paslaugos | 2572 | 7,1 % |
-| Transportas, ryšiai, komunalinės | 1338 | 3,6 % |
+| Transportas, ryšiai, komunalinės | 1337 | 3,6 % |
 | Mažmeninė prekyba | 1069 | 5,0 % |
 | Kasyba ir energetika | 584 | 8,9 % |
 | Didmeninė prekyba | 546 | 5,9 % |
@@ -165,7 +165,7 @@ Kiekvienam ketvirčio galui: kokia dalis biržoje esančių įmonių turi švie�
 
 | Testas | Rezultatas | Detalės |
 |---|---|---|
-| duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša) | ✅ | `{"companyfacts": "066a1798bbe4", "submissions": "d111d7c2786d", "company_tickers_exchange": "d5bd684c242f", "yahoo_prices": "ff08c5e35f56", "prices": "ff08c5e35` |
+| duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša) | ✅ | `{"companyfacts": "066a1798bbe4", "submissions": "d111d7c2786d", "company_tickers_exchange": "d5bd684c242f", "yahoo_prices": "3a6189f955b6", "prices": "3a6189f95` |
 | kainose nėra nebaigto / ateities mėnesio | ✅ | `{"tickers_with_future_rows": [], "n": 0}` |
 | skaidymai atstatyti teisingai (AAPL/NVDA/KO 2016-12 faktinė kaina) | ✅ | `{"AAPL": 115.82, "NVDA": 106.74, "KO": 41.46}` |
 | mėnesinių kainų datų suderinimas (2016-12) | ✅ | `{"checked": ["AAPL", "MSFT", "KO", "JPM"], "mismatch": {}}` |
@@ -174,7 +174,7 @@ Kiekvienam ketvirčio galui: kokia dalis biržoje esančių įmonių turi švie�
 | tikslas skaičiuojamas tik pasibaigusiems 36 mėn. langams | ✅ | `{"rows_with_open_window": 0, "cutoff": "2026-11-01"}` |
 | nėra ateities finansinių duomenų (filed ≤ t) | ✅ | `{"checked": 400, "differences": 0}` |
 | požymių kaina paimta ne vėliau nei t | ✅ | `{"checked": 300, "bad": 0}` |
-| užtenka svarbių duomenų (kapitalizacija, kaina; ≥ 500 eilučių kasmet) | ✅ | `{"rows_per_year": {"2012": 1079, "2013": 1189, "2014": 1275, "2015": 1342, "2016": 1429, "2017": 1457, "2018": 1616, "2019": 1831, "2020": 2022, "2021": 2279, "` |
+| užtenka svarbių duomenų (kapitalizacija, kaina; ≥ 500 eilučių kasmet) | ✅ | `{"rows_per_year": {"2012": 1079, "2013": 1189, "2014": 1275, "2015": 1342, "2016": 1429, "2017": 1457, "2018": 1616, "2019": 1830, "2020": 2022, "2021": 2279, "` |
 | modelis atkuriamas (du mokymai → identiškos prognozės) | ✅ | `{"max_abs_diff": 0.0}` |
 | mokymas ir testas nepersidengia (embargo, testas 2015) | ✅ | `{"train_years": [2012], "max_train_label_end": "2015-12-01"}` |
 | mokymas ir testas nepersidengia (embargo, testas 2016) | ✅ | `{"train_years": [2012, 2013], "max_train_label_end": "2016-12-01"}` |
@@ -184,3 +184,8 @@ Kiekvienam ketvirčio galui: kokia dalis biržoje esančių įmonių turi švie�
 | mokymas ir testas nepersidengia (embargo, testas 2020) | ✅ | `{"train_years": [2012, 2013, 2014, 2015, 2016, 2017], "max_train_label_end": "2020-12-01"}` |
 | mokymas ir testas nepersidengia (embargo, testas 2021) | ✅ | `{"train_years": [2012, 2013, 2014, 2015, 2016, 2017, 2018], "max_train_label_end": "2021-12-01"}` |
 | mokymas ir testas nepersidengia (group-purged, testas 2021) | ✅ | `{"train_years": [2012, 2013, 2014, 2015, 2016, 2017, 2018], "max_train_label_end": "2021-12-01"}` |
+| holdout protokolas užregistruotas Git'e prieš paleidimą | ✅ | `{"protocol_sha": "7da7e448a76bd3f9", "committed_unix": 1796394001}` |
+| holdout konfigūracija sutampa su protokolu | ✅ | `{"protocol": "704c070d3536354c", "current": "704c070d3536354c"}` |
+| holdout neperleidžiamas su pakeistu protokolu | ✅ | `{"previous_runs": 0}` |
+| mokymas ir testas nepersidengia (holdout-primary, testas 2022) | ✅ | `{"train_years": [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019], "max_train_label_end": "2022-12-01"}` |
+| mokymas ir testas nepersidengia (holdout-strict, testas 2022) | ✅ | `{"train_years": [2012, 2013, 2014, 2015, 2016], "max_train_label_end": "2019-12-01"}` |

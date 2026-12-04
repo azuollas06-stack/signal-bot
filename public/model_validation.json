@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T14:16:57+00:00",
- "data_version": "e4f9cb507f54bffe-ff08c5e3",
+ "generated_at": "2026-12-04T14:27:25+00:00",
+ "data_version": "e4f9cb507f54bffe-3a6189f9",
  "config_hash": "704c070d3536354c",
  "method": "3 m. embargo walk-forward, testas 2017–2021, istorinė SEC visata (su vėliau išbrauktomis įmonėmis, kurios turi kainas)",
  "gbm": {
-  "auc": 0.6179,
+  "auc": 0.618,
   "pr_auc": 0.0816,
   "size_neutral_auc": 0.5823,
   "p_at_30": 0.1,
@@ -13,23 +13,23 @@
    0.1584
   ],
   "base": 0.0596,
-  "n": 9197
+  "n": 9196
  },
  "logit": {
-  "auc": 0.621,
+  "auc": 0.6209,
   "pr_auc": 0.0934,
-  "size_neutral_auc": 0.5298,
+  "size_neutral_auc": 0.5297,
   "p_at_30": 0.12,
   "p_at_30_ci95": [
    0.0773,
    0.1817
   ],
   "base": 0.0596,
-  "n": 9197
+  "n": 9196
  },
  "size_only": {
-  "auc": 0.6252,
-  "pr_auc": 0.0864,
+  "auc": 0.6253,
+  "pr_auc": 0.0865,
   "size_neutral_auc": 0.4939,
   "p_at_30": 0.08,
   "p_at_30_ci95": [
@@ -37,24 +37,24 @@
    0.1346
   ],
   "base": 0.0596,
-  "n": 9197
+  "n": 9196
  },
  "random": {
-  "p_at_30_mean": 0.0627,
+  "p_at_30_mean": 0.0625,
   "p_at_30_p2_5": 0.0267,
   "p_at_30_p97_5": 0.1,
   "draws": 2000
  },
  "gbm_minus_size": {
-  "auc_diff_mean": -0.0074,
+  "auc_diff_mean": -0.007,
   "auc_diff_ci95": [
-   -0.0331,
-   0.0191
+   -0.0335,
+   0.0203
   ],
-  "p30_diff_mean": 0.0195,
+  "p30_diff_mean": 0.0194,
   "p30_diff_ci95": [
    -0.0467,
-   0.0867
+   0.08
   ],
   "draws": 1000
  },
@@ -86,8 +86,8 @@
   },
   "2019": {
    "unpriced": 133,
-   "priced": 1831,
-   "unpriced_share": 0.0677,
+   "priced": 1830,
+   "unpriced_share": 0.0678,
    "exit_in_window": 58,
    "by_exit": {
     "acquired": 40,
@@ -132,5 +132,60 @@
   "Išbrauktų įmonių be kainų istorijos grąžos nežinomos (jautrumo analizė atskirai)",
   "Biržos pavadinimas istoriškai nežinomas: visata = JAV nacionalinės biržos",
   "Modelio architektūra sukurta matant 2017–2021 m. rezultatus"
- ]
+ ],
+ "holdout_2022": {
+  "gbm": {
+   "auc": 0.62,
+   "size_neutral_auc": 0.5833,
+   "p_at_30": 0.2,
+   "p_at_30_ci95": [
+    0.095,
+    0.3731
+   ],
+   "base": 0.0867,
+   "n": 2227
+  },
+  "logit": {
+   "auc": 0.6361,
+   "size_neutral_auc": 0.6057,
+   "p_at_30": 0.1333,
+   "p_at_30_ci95": [
+    0.0531,
+    0.2968
+   ],
+   "base": 0.0867,
+   "n": 2227
+  },
+  "size": {
+   "auc": 0.5991,
+   "size_neutral_auc": 0.4947,
+   "p_at_30": 0.1333,
+   "p_at_30_ci95": [
+    0.0531,
+    0.2968
+   ],
+   "base": 0.0867,
+   "n": 2227
+  },
+  "random": {
+   "auc": 0.4825,
+   "size_neutral_auc": 0.4816,
+   "p_at_30": 0.0333,
+   "p_at_30_ci95": [
+    0.0059,
+    0.1667
+   ],
+   "base": 0.0867,
+   "n": 2227
+  },
+  "decision": {
+   "auc_beats_size_with_ci": false,
+   "size_neutral_auc_ge_055": true,
+   "p30_beats_random_97_5": false,
+   "model_adds_value_beyond_size": false,
+   "show_probabilities": false,
+   "holdout_bss": 0.0166,
+   "walk_forward_calibration_ok": false
+  }
+ }
 }
