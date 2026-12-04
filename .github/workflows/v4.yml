@@ -45,8 +45,12 @@ jobs:
         if: always()
         run: |
           git config user.name "investai-v4"; git config user.email "investai-v4@users.noreply.github.com"
-          git add -f INVESTAI_V4_EXPERIMENT_LOG.json INVESTAI_V4_*.md reports/v4_runs prediction_snapshots/v4 2>/dev/null || true
-          git add -f INVESTAI_V4_CONFIRMATORY_RESULT.json out_v4/v4_results.json 2>/dev/null || true
+          # kiekvienas kelias atskirai – vienas trūkstamas failas neturi sustabdyti kitų įrašymo
+          for p in INVESTAI_V4_EXPERIMENT_LOG.json INVESTAI_V4_*.md reports/v4_runs prediction_snapshots/v4 \
+                   INVESTAI_V4_CONFIRMATORY_RESULT.json out_v4/v4_results.json; do
+            [ -e "$p" ] && git add -f "$p"
+          done
+          git status --short
           git diff --cached --quiet && exit 0
           git commit -m "v4: paleidimo rezultatai ${GITHUB_RUN_ID} [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
