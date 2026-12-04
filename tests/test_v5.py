@@ -207,3 +207,22 @@ def test_needed_table_uses_sec_exit():
     n = EO.needed_table(el, uni, listing_at).set_index("cik")
     assert n.loc[1, "exited"] and n.loc[1, "exit_type"] == "acquired" and n.loc[1, "years"] == [2014, 2015]
     assert not n.loc[2, "exited"]
+
+
+def test_fsn_audit_reads_dimensions_from_dim_table(tmp_path):
+    """16. FS&Notes: dimensijos imamos iš dim.tsv (dimh → segments); klientų koncentracija atskiriama nuo nedimensinės."""
+    import zipfile
+    p = tmp_path / "x_notes.zip"
+    with zipfile.ZipFile(p, "w") as z:
+        z.writestr("sub.tsv", "adsh\tcik\tform\na1\t1\t10-K\na2\t2\t10-K\na3\t3\t10-Q\n")
+        z.writestr("num.tsv", "adsh\ttag\tdimh\tdimn\tvalue\n"
+                              "a1\tConcentrationRiskPercentage1\th1\t2\t0.4\n"
+                              "a2\tConcentrationRiskPercentage1\th0\t0\t0.2\n"
+                              "a3\tLongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo\th0\t0\t5\n"
+                              "a3\tRevenues\th0\t0\t9\n")
+        z.writestr("dim.tsv", "dimhash\tsegments\tsegt\nh1\tConcentrationRiskByBenchmark=Revenue;MajorCustomers=CustomerA;\t\nh0\t\t\n")
+    r = XC.fsn_audit(lambda url: str(p), dt.date(2026, 12, 4), {1, 2, 3})
+    assert r["status"] == "ok" and r["universe_filers"] == 3
+    assert r["concentration_customer_dim_share"] == round(1 / 3, 4)
+    assert r["concentration_nondim_share"] == round(1 / 3, 4)
+    assert r["debt_maturity_share"] == round(1 / 3, 4)

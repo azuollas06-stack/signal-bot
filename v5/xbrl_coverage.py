@@ -131,11 +131,20 @@ def fsn_audit(get, today, universe_ciks, log=print):
             sub = pd.read_csv(z.open(names["sub.tsv"]), sep="\t", usecols=["adsh", "cik", "form"], dtype=str, on_bad_lines="skip")
             sub = sub[sub.form.isin(PERIODIC)]
             keep = []
-            for ch in pd.read_csv(z.open(names["num.tsv"]), sep="\t", usecols=lambda c: c in ("adsh", "tag", "segments"), dtype=str,
+            for ch in pd.read_csv(z.open(names["num.tsv"]), sep="\t", usecols=lambda c: c in ("adsh", "tag", "dimh", "dimn"), dtype=str,
                                   chunksize=500_000, on_bad_lines="skip"):
                 ch = ch[ch.tag.str.match(r"^(ConcentrationRiskPercentage\d*|LongTermDebtMaturitiesRepaymentsOfPrincipal.*)$", na=False)]
                 keep.append(ch)
-            num = pd.concat(keep) if keep else pd.DataFrame(columns=["adsh", "tag", "segments"])
+            num = pd.concat(keep) if keep else pd.DataFrame(columns=["adsh", "tag", "dimh", "dimn"])
+            # dimensijos – atskiroje lentelėje dim.tsv (dimhash → segments)
+            need = set(num.dimh.dropna())
+            dims = []
+            for ch in pd.read_csv(z.open(names["dim.tsv"]), sep="\t", usecols=lambda c: c in ("dimhash", "segments"), dtype=str,
+                                  chunksize=500_000, on_bad_lines="skip"):
+                dims.append(ch[ch.dimhash.isin(need)])
+            dim = pd.concat(dims) if dims else pd.DataFrame(columns=["dimhash", "segments"])
+            num = num.merge(dim.drop_duplicates("dimhash"), left_on="dimh", right_on="dimhash", how="left")
+            num["segments"] = num.segments.where(pd.to_numeric(num.dimn, errors="coerce").fillna(0) > 0)
             num = num.merge(sub, on="adsh")
             num["cik"] = num.cik.astype(int)
             filers = sub.cik.astype(int)
