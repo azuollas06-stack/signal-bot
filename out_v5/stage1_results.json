@@ -1,7 +1,7 @@
 {
  "stage": 1,
- "started": "2026-12-04T21:39:59+00:00",
- "code_commit": "6cf80de4246efbdbf07a33e2016b497e9355feb3",
+ "started": "2026-12-04T21:50:33+00:00",
+ "code_commit": "317e6a6ad6b3f155b85930eddd13968e5e83a916",
  "status": "ok",
  "guards": [
   {
@@ -20,7 +20,7 @@
   {
    "name": "visi processed rinkiniai atsekami iki raw",
    "ok": true,
-   "detail": 2
+   "detail": 4
   },
   {
    "name": "manifestuose nėra API raktų",
@@ -1026,15 +1026,9 @@
    "6.04": 4,
    "6.01": 1
   },
-  "unknown_items": [
-   "6.01",
-   "6.02",
-   "6.03",
-   "6.04",
-   "6.05"
-  ],
+  "unknown_items": [],
   "rows": 1251441,
-  "processed_sha256": "aaa8c6ab8e80ca25",
+  "processed_sha256": "c5cce70fa5f64a07",
   "feature_example": {
    "k8_agreement_12m": 1.397,
    "k8_agreement_termination_12m": 0.127,
@@ -1074,89 +1068,69 @@
   "status": "nepavyko gauti nė vieno rinkinio",
   "tried": [
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_10_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2025q1_notes.zip",
+    "ok": true,
+    "bytes": 663293756,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_09_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2024q1_notes.zip",
+    "ok": true,
+    "bytes": 619443584,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026q3_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_10_notes.zip",
+    "ok": true,
+    "bytes": 91722505,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_08_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_09_notes.zip",
+    "ok": true,
+    "bytes": 56074923,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_07_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_08_notes.zip",
+    "ok": true,
+    "bytes": 312729503,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_06_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_07_notes.zip",
+    "ok": true,
+    "bytes": 107907905,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026q2_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_06_notes.zip",
+    "ok": true,
+    "bytes": 75305795,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_05_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_05_notes.zip",
+    "ok": true,
+    "bytes": 304197920,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_04_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_04_notes.zip",
+    "ok": true,
+    "bytes": 178348604,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    },
    {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_03_notes.zip",
-    "ok": false,
-    "bytes": 0
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026q1_notes.zip",
-    "ok": false,
-    "bytes": 0
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_02_notes.zip",
-    "ok": false,
-    "bytes": 0
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_01_notes.zip",
-    "ok": false,
-    "bytes": 0
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2025_12_notes.zip",
-    "ok": false,
-    "bytes": 0
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2025q4_notes.zip",
-    "ok": false,
-    "bytes": 0
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2025_11_notes.zip",
-    "ok": false,
-    "bytes": 0
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_03_notes.zip",
+    "ok": true,
+    "bytes": 307533198,
+    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
    }
   ]
  },
  "eodhd": {
   "status": "laukiama EODHD_API_KEY (GitHub secret) – auditas nevykdytas"
  },
- "finished": "2026-12-04T21:47:07+00:00"
+ "finished": "2026-12-04T22:01:03+00:00"
 }

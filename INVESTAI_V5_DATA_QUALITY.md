@@ -1,6 +1,6 @@
 # InvestAI V5 – duomenų kokybė (1 etapas: duomenų pagrindas)
 
-Paleidimas: 2026-12-04T21:47:07+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `6cf80de` · būsena **ok**
+Paleidimas: 2026-12-04T22:01:03+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `317e6a6` · būsena **ok**
 
 ## 1. Raw / processed atskyrimas ir kilmė
 
@@ -51,7 +51,7 @@ Pranešimų (8-K ir 8-K/A) tinkamoms įmonėms: **1251441**. PIT: įvykis žinom
 | governance | 3.03, 5.03, 5.05, 5.07, 5.08 | valdymas | 115821 |
 | disclosure | 7.01, 8.01 | katalizatorius | 510312 |
 
-Nežinomi punktų kodai: ['6.01', '6.02', '6.03', '6.04', '6.05'].
+Nežinomi punktų kodai: nėra.
 Ribos: punktas rodo tik įvykio tipą, ne turinį ar svarbą (pvz., 5.02 apima ir rutininius atlyginimų pakeitimus).
 
 ## 3. Klientų koncentracija ir skolų grąžinimo grafikas (companyfacts, nedimensiniai faktai)
@@ -87,7 +87,7 @@ Dažniausios žymos: customer_concentration: ConcentrationRiskPercentage1 (1475)
 
 ## 4. Dimensiniai duomenys (SEC Financial Statement and Notes)
 
-Būsena: nepavyko gauti nė vieno rinkinio. Bandyti URL: 2026_10_notes.zip (nėra), 2026_09_notes.zip (nėra), 2026q3_notes.zip (nėra), 2026_08_notes.zip (nėra), 2026_07_notes.zip (nėra), 2026_06_notes.zip (nėra), 2026q2_notes.zip (nėra), 2026_05_notes.zip (nėra)
+Būsena: nepavyko gauti nė vieno rinkinio. Bandyti URL: 2025q1_notes.zip (ok), 2024q1_notes.zip (ok), 2026_10_notes.zip (ok), 2026_09_notes.zip (ok), 2026_08_notes.zip (ok), 2026_07_notes.zip (ok), 2026_06_notes.zip (ok), 2026_05_notes.zip (ok)
 
 ## 5. EODHD (išbrauktų įmonių kainos)
 
