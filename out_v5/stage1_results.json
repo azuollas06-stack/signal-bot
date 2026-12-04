@@ -1,8 +1,8 @@
 {
  "stage": 1,
- "started": "2026-12-04T22:50:59+00:00",
- "code_commit": "50b00fc0c4bd52be9b62a7a7fdfcbcb9f73c881c",
- "status": "error",
+ "started": "2026-12-04T23:26:10+00:00",
+ "code_commit": "9503a1577656fe2ec22ba680663dcce83b7e4049",
+ "status": "ok",
  "guards": [
   {
    "name": "8-K požymiai nenaudoja vėliau pateiktų pranešimų (filing_date ≤ t)",
@@ -11,6 +11,36 @@
     "max_diff": 0.0,
     "sample": 300
    }
+  },
+  {
+   "name": "dviprasmiški atitikmenys nelaikomi patvirtintais",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "raw failai nepakeisti (SHA-256)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "visi processed rinkiniai atsekami iki raw",
+   "ok": true,
+   "detail": 8
+  },
+  {
+   "name": "processed rinkiniai deterministiniai (tos pačios įvestys → ta pati SHA-256)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "manifestuose nėra API raktų",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "licencijuoti EODHD duomenys saugomi tik užšifruoti",
+   "ok": true,
+   "detail": []
   }
  ],
  "raw_sec": {
@@ -1069,7 +1099,109 @@
    "ConcentrationRiskByBenchmark=SalesRevenueNet;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=Bloomberg;"
   ]
  },
- "error": "AttributeError: 'DataFrame' object has no attribute 'years'",
- "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage1.py\", line 122, in main\n    res[\"eodhd\"] = eodhd_stage(eligible, uni, raw, guard)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage1.py\", line 175, in eodhd_stage\n    out[\"delisted\"] = EO.summarize(m_del, pc_del, \"išbrauktos tinkamos įmonės (2012–2025)\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/eodhd.py\", line 195, in summarize\n    yrs_total = int(m.years.map(len).sum()) if n else 0\n                    ^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py\", line 6434, in __getattr__\n    return object.__getattribute__(self, name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'DataFrame' object has no attribute 'years'. Did you mean: 'years_x'?\n",
- "finished": "2026-12-04T23:22:56+00:00"
+ "eodhd": {
+  "status": "ok",
+  "symbol_lists": {
+   "active_common": 17501,
+   "delisted_common": 33458,
+   "delisted_with_isin": 8404
+  },
+  "id_mapping": {
+   "records": 110615,
+   "with_cik": 46561
+  },
+  "delisted": {
+   "scope": "išbrauktos tinkamos įmonės (2012–2025)",
+   "companies": 3816,
+   "status_counts": {
+    "confirmed_cik": 2306,
+    "ambiguous_cik": 1312,
+    "not_found": 134,
+    "probable_name": 49,
+    "ambiguous_name": 15
+   },
+   "confirmed_with_prices": 2150,
+   "coverage": 0.5634,
+   "company_year_coverage": 0.6111,
+   "price_fail_reasons": {
+    "istorija baigiasi gerokai prieš SEC išbraukimą": 74,
+    "trūksta metų pabaigos kainų": 71,
+    "nėra kainų": 11
+   },
+   "by_exit_type": {
+    "acquired": {
+     "n": 2398,
+     "confirmed_with_prices": 1698
+    },
+    "bankrupt": {
+     "n": 407,
+     "confirmed_with_prices": 73
+    },
+    "delisted_other": {
+     "n": 764,
+     "confirmed_with_prices": 231
+    },
+    "unknown": {
+     "n": 40,
+     "confirmed_with_prices": 10
+    },
+    "went_private": {
+     "n": 207,
+     "confirmed_with_prices": 138
+    }
+   },
+   "decision": "sustoti"
+  },
+  "all_mapping": {
+   "companies": 7354,
+   "status_counts": {
+    "confirmed_cik": 4675,
+    "ambiguous_cik": 2387,
+    "not_found": 224,
+    "probable_name": 52,
+    "ambiguous_name": 16
+   }
+  },
+  "active_sample": {
+   "scope": "aktyvios (imtis 150)",
+   "companies": 150,
+   "status_counts": {
+    "confirmed_cik": 150
+   },
+   "confirmed_with_prices": 148,
+   "coverage": 0.9867,
+   "company_year_coverage": 0.9942,
+   "price_fail_reasons": {
+    "trūksta metų pabaigos kainų": 2
+   },
+   "by_exit_type": {
+    "none": {
+     "n": 150,
+     "confirmed_with_prices": 148
+    }
+   },
+   "decision": "tęsti"
+  },
+  "yahoo_crosscheck": {
+   "status": "ok",
+   "symbols": 141,
+   "median_abs_monthly_return_diff": 0.0,
+   "share_corr_ge_0_99": 0.9858,
+   "min_corr": 0.9894
+  },
+  "corporate_actions_sample": {
+   "sampled": 30,
+   "splits_ok": 30,
+   "div_ok": 30,
+   "with_splits": 10,
+   "with_div": 18
+  },
+  "decision": "sustoti",
+  "download": {
+   "status": "neatsisiųsta – sprendimas: sustoti"
+  },
+  "calls_used": 2629,
+  "errors": []
+ },
+ "finished": "2026-12-04T23:56:17+00:00"
 }

@@ -93,5 +93,24 @@
   "eodhd_calls": null,
   "guards_failed": [],
   "error": "AttributeError: 'DataFrame' object has no attribute 'years'"
+ },
+ {
+  "run_id": "47446468130",
+  "stage": 1,
+  "status": "ok",
+  "data_version": "v5s1-27989f662964bbed",
+  "code_commit": "9503a1577656fe2ec22ba680663dcce83b7e4049",
+  "started": "2026-12-04T23:26:10+00:00",
+  "finished": "2026-12-04T23:56:17+00:00",
+  "raw_sec": {
+   "companyfacts": "066a1798bbe4973a",
+   "submissions": "d111d7c2786d9712",
+   "tickers": "a64333df6113dcea"
+  },
+  "eodhd_decision": "sustoti",
+  "eodhd_coverage": 0.5634,
+  "eodhd_calls": 2629,
+  "guards_failed": [],
+  "error": null
  }
 ]
