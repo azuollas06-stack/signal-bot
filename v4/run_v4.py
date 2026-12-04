@@ -154,6 +154,8 @@ def main():
         df["biz25"] = np.where(df.biz_g4.notna(), (df.biz_g4 >= S.BIZ_GROWTH).astype(float), np.nan)
         df["S3"] = np.where(df.r36.notna(), (df.r36 <= S.SEVERE_LOSS).astype(float), np.nan)
         df = G.add_groups(df)
+        res["dropped_no_mcap_priced"] = df.attrs.get("dropped_no_mcap")
+        log(f"be kapitalizacijos pašalinta: {df.attrs.get('dropped_no_mcap')}")
         df = R.M.add_within_q(df, F.NON_SIZE)
         df["priced"] = 1
         unp["priced"] = 0
