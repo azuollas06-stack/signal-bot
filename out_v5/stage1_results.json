@@ -1,7 +1,7 @@
 {
  "stage": 1,
- "started": "2026-12-04T21:50:33+00:00",
- "code_commit": "317e6a6ad6b3f155b85930eddd13968e5e83a916",
+ "started": "2026-12-04T22:04:12+00:00",
+ "code_commit": "582e191424531adce2e82f4a93461844c0301c0a",
  "status": "ok",
  "guards": [
   {
@@ -20,7 +20,7 @@
   {
    "name": "visi processed rinkiniai atsekami iki raw",
    "ok": true,
-   "detail": 4
+   "detail": 6
   },
   {
    "name": "manifestuose nėra API raktų",
@@ -1028,7 +1028,7 @@
   },
   "unknown_items": [],
   "rows": 1251441,
-  "processed_sha256": "c5cce70fa5f64a07",
+  "processed_sha256": "c2b02a0658252487",
   "feature_example": {
    "k8_agreement_12m": 1.397,
    "k8_agreement_termination_12m": 0.127,
@@ -1065,72 +1065,32 @@
   }
  },
  "fsn_dimensional": {
-  "status": "nepavyko gauti nė vieno rinkinio",
+  "status": "ok",
   "tried": [
    {
     "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2025q1_notes.zip",
     "ok": true,
-    "bytes": 663293756,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2024q1_notes.zip",
-    "ok": true,
-    "bytes": 619443584,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_10_notes.zip",
-    "ok": true,
-    "bytes": 91722505,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_09_notes.zip",
-    "ok": true,
-    "bytes": 56074923,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_08_notes.zip",
-    "ok": true,
-    "bytes": 312729503,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_07_notes.zip",
-    "ok": true,
-    "bytes": 107907905,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_06_notes.zip",
-    "ok": true,
-    "bytes": 75305795,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_05_notes.zip",
-    "ok": true,
-    "bytes": 304197920,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_04_notes.zip",
-    "ok": true,
-    "bytes": 178348604,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
-   },
-   {
-    "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_03_notes.zip",
-    "ok": true,
-    "bytes": 307533198,
-    "error": "AttributeError: 'DataFrame' object has no attribute 'segments'"
+    "bytes": 663293756
    }
+  ],
+  "path": "work_v5/fsn/2025q1_notes.zip",
+  "source": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2025q1_notes.zip",
+  "periodic_filers": 5088,
+  "universe_filers": 3264,
+  "concentration_any_share": 0.4874,
+  "concentration_customer_dim_share": 0.383,
+  "concentration_nondim_share": 0.004,
+  "debt_maturity_share": 0.4482,
+  "example_segments": [
+   "ConcentrationRiskByBenchmark=RevenueFromContractWithCustomer;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=CustomerA;",
+   "ConcentrationRiskByBenchmark=RevenueFromContractWithCustomer;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=CustomerA;",
+   "ConcentrationRiskByBenchmark=AccountsReceivable;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=TopCustomerOne;",
+   "ConcentrationRiskByBenchmark=AccountsReceivable;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=TopCustomerOne;",
+   "ConcentrationRiskByBenchmark=SalesRevenueNet;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=Bloomberg;"
   ]
  },
  "eodhd": {
   "status": "laukiama EODHD_API_KEY (GitHub secret) – auditas nevykdytas"
  },
- "finished": "2026-12-04T22:01:03+00:00"
+ "finished": "2026-12-04T22:14:21+00:00"
 }

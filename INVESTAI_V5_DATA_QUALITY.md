@@ -1,6 +1,6 @@
 # InvestAI V5 – duomenų kokybė (1 etapas: duomenų pagrindas)
 
-Paleidimas: 2026-12-04T22:01:03+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `317e6a6` · būsena **ok**
+Paleidimas: 2026-12-04T22:14:21+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `582e191` · būsena **ok**
 
 ## 1. Raw / processed atskyrimas ir kilmė
 
@@ -87,7 +87,11 @@ Dažniausios žymos: customer_concentration: ConcentrationRiskPercentage1 (1475)
 
 ## 4. Dimensiniai duomenys (SEC Financial Statement and Notes)
 
-Būsena: nepavyko gauti nė vieno rinkinio. Bandyti URL: 2025q1_notes.zip (ok), 2024q1_notes.zip (ok), 2026_10_notes.zip (ok), 2026_09_notes.zip (ok), 2026_08_notes.zip (ok), 2026_07_notes.zip (ok), 2026_06_notes.zip (ok), 2026_05_notes.zip (ok)
+Rinkinys: `https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2025q1_notes.zip`. Periodines ataskaitas pateikė 5088 įmonių, iš jų mūsų visatoje 3264.
+- Klientų koncentracija su klientų dimensija: **38,3 %** visatos įmonių
+- Bet kokia koncentracijos žyma: 48,7 %; be dimensijų: 0,4 %
+- Skolų grąžinimo grafikas: 44,8 %
+- Dimensijų pavyzdžiai: ['ConcentrationRiskByBenchmark=RevenueFromContractWithCustomer;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=CustomerA;', 'ConcentrationRiskByBenchmark=RevenueFromContractWithCustomer;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=CustomerA;', 'ConcentrationRiskByBenchmark=AccountsReceivable;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=TopCustomerOne;', 'ConcentrationRiskByBenchmark=AccountsReceivable;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=TopCustomerOne;', 'ConcentrationRiskByBenchmark=SalesRevenueNet;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=Bloomberg;']
 
 ## 5. EODHD (išbrauktų įmonių kainos)
 
