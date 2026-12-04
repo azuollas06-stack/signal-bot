@@ -26,6 +26,7 @@ import export as X
 import scan as S
 import insider as I
 import listings as L
+import memes as M
 import news as N
 import paper as P
 
@@ -200,6 +201,12 @@ def tick(args):
             print("KLAIDA (komandos):", e)
     sent, failed, minor = news_once(args)
     stats["news"] = stats.get("news", 0) + sent
+    if C.MEMES_ENABLED:
+        try:
+            stats["news"] += M.relay(st, lambda t: _send_or_print(args, t))
+        except Exception as e:
+            print("KLAIDA (memecoin radaras):", e)
+            failed["memecoin radaras"] = f"{type(e).__name__}: {str(e)[:120]}"
     if C.PAPER_ENABLED and not args.dry_run:
         try:
             ps = P.load()
