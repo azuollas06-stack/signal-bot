@@ -108,7 +108,7 @@ def data_quality_md(res):
     L += ["", f"Iš viso eilučių su kainomis: **{r.get('priced_rows')}**, su pilnu tikslu: **{r.get('labeled_rows')}**, unikalių CIK: **{r.get('unique_ciks')}**, "
           f"teigiamų: **{r.get('positives_3x')}**, neigiamų: **{r.get('negatives')}**, pasikartojančių (CIK, t): **{r.get('duplicates_cik_t')}**. "
           f"Eilutės be kainų (tik jautrumo analizei): **{r.get('unpriced_rows')}**.", "", "## 4. Praleistos reikšmės", ""]
-    L.append(table(["Požymis", "Trūksta"], [[k, f"{v} %"] for k, v in (q.get("missing_pct") or {}).items()]))
+    L.append(table(["Požymis", "Trūksta"], [[k, f"{v} %".replace(".", ",")] for k, v in (q.get("missing_pct") or {}).items()]))
     L += ["", "## 5. Pasiskirstymas", "", "**Pagal kapitalizaciją (eilutės su pilnu tikslu):**", ""]
     L.append(table(["Dydis", "n", "3× dažnis"], [[k, v["n"], pct(v["rate_3x"])] for k, v in (q.get("mcap_buckets") or {}).items()]))
     L += ["", "**Pagal sektorių (SIC padalinys):**", ""]
@@ -212,6 +212,14 @@ def validation_md(res):
         L.append("Šiame paleidime holdout nevykdytas (V2_HOLDOUT=0).")
     else:
         L.append(f"Protokolas `v2/holdout_protocol.json` (SHA `{H.get('protocol_sha')}`), užregistruotas Git'e prieš paleidimą.")
+        d = H.get("decision") or {}
+        yn = lambda v: "✅ taip" if v else "❌ ne"
+        L += ["", "**Iš anksto užregistruotos sprendimo taisyklės (pagrindinis variantas):**", "", table(["Kriterijus", "Rezultatas"], [
+            ["GBM AUC > dydžio AUC (bootstrap 95 % PI > 0)", yn(d.get("auc_beats_size_with_ci"))],
+            ["GBM AUC dydžio kvintilių viduje ≥ 0,55", yn(d.get("size_neutral_auc_ge_055"))],
+            ["GBM P@30 > atsitiktinės atrankos 97,5 procentilio", yn(d.get("p30_beats_random_97_5"))],
+            ["**Modelis prideda vertės virš dydžio efekto**", f"**{yn(d.get('model_adds_value_beyond_size'))}**"],
+            ["Rodyti tikimybes (BSS > 0 holdout ir walk-forward)", yn(d.get("show_probabilities"))]])]
         for name, title in (("primary", "Pagrindinis: mokymas kohortomis ≤ 2019"), ("strict", "Griežtas: mokymas kohortomis ≤ 2016")):
             h = H.get(name) or {}
             if not h or h.get("available") is False:

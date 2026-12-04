@@ -119,6 +119,22 @@ def data_quality(uni, facts, tick_of, prices, df, unp, diag, quarterly):
     return q
 
 
+def holdout_decision(H, W):
+    """Iš anksto užregistruotos sprendimo taisyklės (v2/holdout_protocol.json → decision_rules)."""
+    p = H.get("primary") or {}
+    m = (p.get("metrics") or {}).get("gbm") or {}
+    b = p.get("bootstrap_gbm_vs_size") or {}
+    rb = p.get("random_baseline") or {}
+    c1 = (b.get("auc_diff_mean") or 0) > 0 and ((b.get("auc_diff_ci95") or [-1])[0] or -1) > 0
+    c2 = (m.get("size_neutral_auc") or 0) >= 0.55
+    c3 = (m.get("p_at_30") or 0) > (rb.get("p_at_30_p97_5") or 1)
+    cal = ((p.get("calibration") or {}).get("per_year") or {}).get(S.HOLDOUT_YEAR) or {}
+    wf_ok = bool((W.get("calibration") or {}).get("show_probabilities"))
+    return {"auc_beats_size_with_ci": c1, "size_neutral_auc_ge_055": c2, "p30_beats_random_97_5": c3,
+            "model_adds_value_beyond_size": bool(c1 and c2 and c3),
+            "show_probabilities": bool(wf_ok and (cal.get("bss") or -1) > 0), "holdout_bss": cal.get("bss"), "walk_forward_calibration_ok": wf_ok}
+
+
 def summarize_for_site(res):
     """Trumpa santrauka svetainei (public/model_validation.json) – tik agreguoti skaičiai."""
     wf = res.get("walk_forward", {})
@@ -135,7 +151,9 @@ def summarize_for_site(res):
                            "Modelio architektūra sukurta matant 2017–2021 m. rezultatus"]}
     if res.get("holdout"):
         h = res["holdout"]["primary"]["metrics"]
-        out["holdout_2022"] = {k: {x: h.get(k, {}).get(x) for x in ("auc", "p_at_30", "p_at_30_ci95", "base", "n")} for k in ("gbm", "logit", "size", "random")}
+        out["holdout_2022"] = {k: {x: h.get(k, {}).get(x) for x in ("auc", "size_neutral_auc", "p_at_30", "p_at_30_ci95", "base", "n")} for k in ("gbm", "logit", "size", "random")}
+        out["holdout_2022"]["decision"] = res["holdout"].get("decision")
+        out["show_probabilities"] = bool((res["holdout"].get("decision") or {}).get("show_probabilities"))
     return out
 
 
@@ -244,6 +262,7 @@ def main():
                     part["bootstrap_gbm_vs_size"] = VA.bootstrap_diff(ho, "p_gbm", "p_size")
                 H[name] = part
                 ho.to_pickle(os.path.join(S.WORK, f"holdout_{name}.pkl"))
+            H["decision"] = holdout_decision(H, W)
             res["holdout"] = H
             log("holdout:", {k: (H["primary"]["metrics"][k]["auc"], H["primary"]["metrics"][k]["p_at_30"]) for k in VA.KINDS})
         res["status"] = "ok"

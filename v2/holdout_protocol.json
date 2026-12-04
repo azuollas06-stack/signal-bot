@@ -1,0 +1,29 @@
+{
+  "title": "InvestAI v2 – 2022 m. nepriklausomo holdout protokolas (iš anksto užregistruotas)",
+  "registered_at": "2026-12-04",
+  "config_hash": "704c070d3536354c",
+  "status_before_run": "2022 m. kohortos rezultatai (2023-01 – 2025-12 kainos) dar nebuvo naudoti jokiame skaičiavime; walk-forward 2017–2021 rezultatai jau žinomi.",
+  "test_cohort": "2022-12-31 (JAV nacionalinėje biržoje tuo metu listinguotos įmonės su kainomis; kapitalizacija ≥ 30 mln. $, kaina ≥ 1 $)",
+  "target": "Bendra grąža (Adj Close) 2022-12-31 → 2025-12-31 ≥ 3×",
+  "features": "Tik duomenys, paskelbti iki 2022-12-31 (filed ≤ t; kaina ≤ 2022-12)",
+  "variants": {
+    "primary": "Mokymas kohortomis 2012–2019 (visų 3 m. rezultatas žinomas 2022-12-31)",
+    "strict": "Mokymas kohortomis 2012–2016 (rezultatas žinomas iki 2019 m. pabaigos)"
+  },
+  "models": ["gbm (mb_model, random_state=42)", "logit (mb_model)", "size: −log10(kapitalizacija)", "random (seed 42+2022)"],
+  "no_changes_after_run": "Po paleidimo modelio parametrai, požymiai ir pasirinkimas pagal šio testo rezultatus NEKEIČIAMI. Holdout gali būti perskaičiuotas tik su ta pačia konfigūracija (guards.holdout_protocol).",
+  "metrics": ["ROC-AUC", "PR-AUC", "AUC dydžio kvintilių viduje", "Precision@10", "Precision@30 (Wilson 95 % PI)", "Top 10 % tikslumas ir recall",
+              "3× per 3 m.", "maks. ≥ 5× per 3 m.", "maks. ≥ 10× per 3 m.", "Top 30 vienodo svorio 3 m. grąža vs visos akcijos (EW), IWM, SPY",
+              "Rezultatai pagal kapitalizaciją ir SIC sektorių", "Kalibracija: Platt iš 2015–2019 OOS prognozių, Brier ir BSS",
+              "Jautrumas: biržoje buvusios įmonės be kainų (S1/S2/S3 scenarijai)"],
+  "decision_rules": {
+    "model_adds_value_beyond_size": "TAIP tik jei VISI: (1) GBM AUC − dydžio AUC > 0 ir bootstrap 95 % PI apatinė riba > 0; (2) GBM AUC dydžio kvintilių viduje ≥ 0,55; (3) GBM P@30 > atsitiktinės atrankos 97,5-ojo procentilio. Kitaip – „neįrodyta“.",
+    "show_probabilities": "TAIP tik jei holdout BSS > 0 IR walk-forward BSS > 0 visais metais su kalibracija. Kitaip – rodomas tik reitingo balas.",
+    "primary_variant": "Sprendimams naudojamas „primary“ variantas; „strict“ – tik patikimumo patikrai."
+  },
+  "independence_limitations": [
+    "Modelio požymiai ir hiperparametrai buvo sukurti matant 2017–2021 m. testo rezultatus (ne 2022 m.).",
+    "Kūrėjas (AI asistentas) turi bendrų žinių apie 2023–2025 m. rinką (pvz., kurios temos augo), todėl holdout nėra visiškai „aklas“ – nors 2022 m. kohortos rezultatai šiame projekte nebuvo skaičiuoti.",
+    "Kainų turi tik iki šiol egzistuojančios (arba OTC prekiaujamos) įmonės – išgyvenusiųjų šališkumas lieka (žr. jautrumo analizę)."
+  ]
+}
