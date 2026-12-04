@@ -1,7 +1,7 @@
 {
  "stage": 1,
- "started": "2026-12-04T22:04:12+00:00",
- "code_commit": "582e191424531adce2e82f4a93461844c0301c0a",
+ "started": "2026-12-04T22:17:58+00:00",
+ "code_commit": "74329807bd71560921944153e522b7ab1d147680",
  "status": "ok",
  "guards": [
   {
@@ -20,7 +20,12 @@
   {
    "name": "visi processed rinkiniai atsekami iki raw",
    "ok": true,
-   "detail": 6
+   "detail": 8
+  },
+  {
+   "name": "processed rinkiniai deterministiniai (tos pačios įvestys → ta pati SHA-256)",
+   "ok": true,
+   "detail": []
   },
   {
    "name": "manifestuose nėra API raktų",
@@ -1028,7 +1033,7 @@
   },
   "unknown_items": [],
   "rows": 1251441,
-  "processed_sha256": "c2b02a0658252487",
+  "processed_sha256": "18cbc6a4c0da2de3",
   "feature_example": {
    "k8_agreement_12m": 1.397,
    "k8_agreement_termination_12m": 0.127,
@@ -1092,5 +1097,5 @@
  "eodhd": {
   "status": "laukiama EODHD_API_KEY (GitHub secret) – auditas nevykdytas"
  },
- "finished": "2026-12-04T22:14:21+00:00"
+ "finished": "2026-12-04T22:28:21+00:00"
 }
