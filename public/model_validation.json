@@ -1,0 +1,136 @@
+{
+ "generated_at": "2026-12-04T14:16:57+00:00",
+ "data_version": "e4f9cb507f54bffe-ff08c5e3",
+ "config_hash": "704c070d3536354c",
+ "method": "3 m. embargo walk-forward, testas 2017–2021, istorinė SEC visata (su vėliau išbrauktomis įmonėmis, kurios turi kainas)",
+ "gbm": {
+  "auc": 0.6179,
+  "pr_auc": 0.0816,
+  "size_neutral_auc": 0.5823,
+  "p_at_30": 0.1,
+  "p_at_30_ci95": [
+   0.0615,
+   0.1584
+  ],
+  "base": 0.0596,
+  "n": 9197
+ },
+ "logit": {
+  "auc": 0.621,
+  "pr_auc": 0.0934,
+  "size_neutral_auc": 0.5298,
+  "p_at_30": 0.12,
+  "p_at_30_ci95": [
+   0.0773,
+   0.1817
+  ],
+  "base": 0.0596,
+  "n": 9197
+ },
+ "size_only": {
+  "auc": 0.6252,
+  "pr_auc": 0.0864,
+  "size_neutral_auc": 0.4939,
+  "p_at_30": 0.08,
+  "p_at_30_ci95": [
+   0.0464,
+   0.1346
+  ],
+  "base": 0.0596,
+  "n": 9197
+ },
+ "random": {
+  "p_at_30_mean": 0.0627,
+  "p_at_30_p2_5": 0.0267,
+  "p_at_30_p97_5": 0.1,
+  "draws": 2000
+ },
+ "gbm_minus_size": {
+  "auc_diff_mean": -0.0074,
+  "auc_diff_ci95": [
+   -0.0331,
+   0.0191
+  ],
+  "p30_diff_mean": 0.0195,
+  "p30_diff_ci95": [
+   -0.0467,
+   0.0867
+  ],
+  "draws": 1000
+ },
+ "show_probabilities": false,
+ "unpriced_share": {
+  "2017": {
+   "unpriced": 170,
+   "priced": 1457,
+   "unpriced_share": 0.1045,
+   "exit_in_window": 75,
+   "by_exit": {
+    "acquired": 58,
+    "delisted_other": 8,
+    "bankrupt": 6,
+    "went_private": 3
+   }
+  },
+  "2018": {
+   "unpriced": 137,
+   "priced": 1616,
+   "unpriced_share": 0.0782,
+   "exit_in_window": 61,
+   "by_exit": {
+    "acquired": 46,
+    "bankrupt": 6,
+    "went_private": 6,
+    "delisted_other": 3
+   }
+  },
+  "2019": {
+   "unpriced": 133,
+   "priced": 1831,
+   "unpriced_share": 0.0677,
+   "exit_in_window": 58,
+   "by_exit": {
+    "acquired": 40,
+    "bankrupt": 8,
+    "went_private": 5,
+    "delisted_other": 4,
+    "unknown": 1
+   }
+  },
+  "2020": {
+   "unpriced": 107,
+   "priced": 2022,
+   "unpriced_share": 0.0503,
+   "exit_in_window": 58,
+   "by_exit": {
+    "acquired": 43,
+    "bankrupt": 7,
+    "went_private": 5,
+    "delisted_other": 3
+   }
+  },
+  "2021": {
+   "unpriced": 108,
+   "priced": 2271,
+   "unpriced_share": 0.0454,
+   "exit_in_window": 65,
+   "by_exit": {
+    "acquired": 40,
+    "bankrupt": 16,
+    "delisted_other": 6,
+    "went_private": 2,
+    "unknown": 1
+   }
+  }
+ },
+ "old_version": {
+  "auc": "0.643–0.654",
+  "p_at_30": "17.3–21.3 %",
+  "note": "be embargo, tik šiandien listinguojamos įmonės"
+ },
+ "limitations": [
+  "Išbrauktų įmonių be kainų istorijos grąžos nežinomos (jautrumo analizė atskirai)",
+  "Biržos pavadinimas istoriškai nežinomas: visata = JAV nacionalinės biržos",
+  "Modelio architektūra sukurta matant 2017–2021 m. rezultatus"
+ ]
+}
