@@ -3,6 +3,9 @@ name: InvestAI v5 stage 1 (duomenų pagrindas)
 # Tik rankinis paleidimas. Jokio Telegram, jokios svetainės.
 # Licencijuoti EODHD duomenys: tik užšifruoti (DATA_KEY), įkeliami kaip Release priedas; artefaktuose jų nėra.
 on:
+  push:                       # tik kai keičiamas pats workflow (kad GitHub jį užregistruotų); atsisiuntimo nebūna
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v5.yml"]
   workflow_dispatch:
     inputs:
       download:
