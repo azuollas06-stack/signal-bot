@@ -88,11 +88,36 @@ Kodas veikia taip (viskas tame pačiame rankiniame workflow):
 3. Parašyk man – paleisiu auditą (`download=0`) ir pateiksiu aprėptį. Tada, jei ≥ 90 %, paleisiu atsisiuntimą (`download=1`).
 4. Iškart po atsisiuntimo atšauk EODHD prenumeratą, kad nebūtų automatinio pratęsimo. Aš to padaryti negaliu.
 
+### EODHD aprėpties auditas (paleidimas 47446468130, 2026-12-05)
+
+**Rezultatas: aprėptis 56,3 % < 80 % → pagal tavo taisyklę SUSTOTA, duomenys neatsisiųsti.** Užklausų panaudota 2 629.
+
+- Išbrauktos tinkamos įmonės (2012–2025): 3 816.
+- Susiejimas pagal CIK:
+  - patvirtinta – 2 306;
+  - **dviprasmiška – 1 312** (CIK atitinka kelis paprastųjų akcijų simbolius);
+  - nerasta – 134;
+  - tik pavadinimas – 49, dviprasmiškas pavadinimas – 15.
+- Iš 2 306 patvirtintų kainos yra visais tinkamais metais ir iki išbraukimo – 2 150. Likusioms 156: istorija baigiasi per anksti – 74, trūksta metų pabaigos kainų – 71, kainų nėra – 11.
+- **Pagal išėjimo tipą:** įsigytos – 70,8 %, privatizuotos – 66,7 %, kitaip išbrauktos – 30,2 %, **bankrutavusios – tik 17,9 %**. Būtent žlugusių įmonių labiausiai trūksta, todėl dalinis rinkinys išlikimo šališkumo nepašalintų.
+- Aktyvių įmonių imtis (150): 98,7 % aprėptis.
+- Palyginimas su Yahoo (141 įmonė, 2015–2024): mėnesinių grąžų skirtumo mediana 0, koreliacija ≥ 0,99 – 98,6 % įmonių (mažiausia 0,989). EODHD duomenys aktyvioms įmonėms patikimi.
+- Splitai ir dividendai: endpoint'ai atsakė visoms 30 imties įmonių.
+
+**Siūloma alternatyva (laukia patvirtinimo):** iš anksto užrašyta dviprasmiškų CIK patikra.
+- Tai ne slenksčių mažinimas.
+- Jei kelių simbolių kainų istorijos **nepersidengia** (≤ 31 d.) ir viena tęsia kitą (tarpas ≤ 62 d.), tai to paties vertybinio popieriaus tickerio pakeitimas: istorija sujungiama.
+- Sujungta istorija turi turėti kainą kiekvienų tinkamų metų pabaigoje ir siekti SEC išbraukimą.
+- Persidengiantys simboliai (pvz., kelios akcijų klasės) lieka dviprasmiški.
+- Papildomas kriterijus: atskirai rodyti bankrutavusių įmonių aprėptį.
+- Tie patys slenksčiai (90 / 80 %).
+- Kaina: ~3 tūkst. užklausų, ~1 val.
+
 ### PR sujungimas – patikra prieš sujungimą (2026-12-05)
 
 | PR | Konfliktai | CI šakoje | Pastabos |
 |---|---|---|---|
-| signal-bot #2 (V2) | nėra (mergeable, clean) | ✅ | |
+| signal-bot #2 (V2) | nėra (mergeable, clean) | ✅ | **Sujungta 2026-12-05** |
 | signal-bot #3 (V3) | nėra | ✅ | Pagrindas pakeistas į `main` |
 | signal-bot #4 (V4) | nėra | ✅ (+ testas lokaliai) | Pagrindas pakeistas į `main`; pridėta pataisa – mėnesinis paleidimas tik vertina 2023 kohortą ir neperrašo V4 rezultatų |
 | investai #7 | nėra | – (statinė svetainė) | |
@@ -110,7 +135,7 @@ Kodas veikia taip (viskas tame pačiame rankiniame workflow):
 
 ### Neišspręsta
 
-- EODHD aprėptis nežinoma, kol nėra rakto. Nėra ir patvirtinimo, kad ID mapping apima išbrauktas įmones. Jei ne, aprėptis bus maža ir pagal taisyklę sustosime.
+- EODHD: aprėptis 56,3 % – sustota; laukia sprendimo dėl alternatyvos. Visi 5 PR sujungti 2026-12-05; `main` patikrintas – 47 testai praeina, svetainė išdiegta (Vercel ir GitHub Pages sėkmingi).
 - FS&Notes istorinė integracija (koncentracija pagal klientą) – 2 etape.
 - 8-K turinio (teksto) analizė – 3 etape, tik atrinktoms įmonėms.
 - Analitikų aprėpties istorijos nėra (mokama). „Mažai sekama“ bus tik apytikslis rodiklis.
