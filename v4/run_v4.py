@@ -337,6 +337,7 @@ def criteria(sn, pf):
 def data_quality(df, unp, dfS, diag, ins_audit, D):
     q = {"rows_priced": int(len(df)), "rows_unpriced": int(len(unp)), "per_year": {int(k): v for k, v in diag.items()},
          "priced_rows_exit_in_36m_share": G.r4(df.exit_in_36m.mean()),
+         "all_rows_exit_in_36m_share": G.r4(dfS.exit_in_36m.astype(float).mean()),
          "missing_pct_v4": {c: G.r4(df[c].isna().mean() * 100) for c in F.ALL},
          "size_quintile_bounds_musd": {int(y): [G.r4(gg[gg.szq == k].mcap.min() / 1e6) for k in range(S.N_Q)] for y, gg in df.groupby("year")},
          "abs_bins_rows": {S.ABS_LABELS[int(b)]: int(n) for b, n in df.szbin.value_counts().sort_index().items()},

@@ -129,8 +129,9 @@ def data_quality(res):
     L += ["## Visata ir išlikimo šališkumas", "", f"Eilučių su kainomis: {q['rows_priced']}; be kainų (tik finansiniai duomenys): {q['rows_unpriced']}. "
           f"Pašalinta eilučių be baigtinės kapitalizacijos: {res.get('dropped_no_mcap_priced')}; su neįtikėtina kapitalizacija (> 6 trln. $, duomenų klaida): "
           f"{(res.get('dropped_absurd_mcap_priced') or {}).get('n')} – pavyzdžiai: {(res.get('dropped_absurd_mcap_priced') or {}).get('examples')}. V3 šias eilutes naudojo.",
-          f"Eilučių su kainomis dalis, kurių įmonė išbraukta per 36 mėn.: **{pc(q['priced_rows_exit_in_36m_share'], 2)}** – t. y. multibagger vertinimas "
-          "praktiškai apima tik išlikusias įmones (V3 tai minėjo; V4 patikrino kode: tickeris imamas iš dabartinio SEC sąrašo).", "",
+          f"Eilučių su kainomis dalis, kurių įmonė išbraukta per 36 mėn.: **{pc(q['priced_rows_exit_in_36m_share'], 2)}**; visoje tinkamoje listinguotoje visatoje "
+          f"(su kainomis ir be) – **{pc(q.get('all_rows_exit_in_36m_share'), 2)}**. Tickeris imamas iš dabartinio SEC sąrašo, todėl įsigytos ir bankrutavusios "
+          "įmonės dažniausiai neturi kainų ir į multibagger vertinimą nepatenka (išimtis – perėjusios į OTC, kurių kainos lieka).", "",
           "| Metai | Biržoje | Su kainomis | Be kainų | Tapatybės neatitikimai |", "|---|---|---|---|---|"]
     for y, d in q["per_year"].items():
         L.append(f"| {y} | {d['listed_pit']} | {d['priced_rows']} | {d['unpriced_rows']} | {d['identity_mismatch']} |")
