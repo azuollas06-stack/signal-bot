@@ -1,0 +1,59 @@
+name: InvestAI v3 multibagger
+
+# V3: duomenų PIT pataisa, trys tikslai, modelių palyginimas, jautrumas, ateities snapshot'ai.
+on:
+  push:
+    branches: [investai-v3-multibagger]
+    paths: ["v3/**", "tests/test_v3.py", ".github/workflows/v3.yml", "requirements-v3.txt"]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 4 * * 0"     # sekmadienį (po radaro) – tik pagrindinėje šakoje
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v3-run
+  cancel-in-progress: false
+
+jobs:
+  v3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: Automatiniai testai (V2 + V3)
+        run: python -m pytest -q tests/test_v2.py tests/test_v3.py
+      - name: V3 paleidimas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          V3_TELEGRAM: ${{ github.ref_name == 'main' && '1' || '0' }}
+        run: python -m v3.run_v3
+      - name: Įrašyti rezultatus
+        if: always()
+        run: |
+          git config user.name "investai-v3"; git config user.email "investai-v3@users.noreply.github.com"
+          git add -f INVESTAI_V3_EXPERIMENT_LOG.json model_registry_v3.json 2>/dev/null || true
+          git add -f INVESTAI_V3_DATA_QUALITY.md INVESTAI_V3_VALIDATION_RESULTS.md delisted_coverage_report.md docs/v3 prediction_snapshots \
+                    public/model_validation_v3.json public/radar_v3.enc.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "v3: paleidimo rezultatai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-results
+          path: |
+            v3_out/
+            v3_work/*.pkl
+            v3_work/models/
+          retention-days: 30
