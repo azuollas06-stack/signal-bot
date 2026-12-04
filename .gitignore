@@ -12,3 +12,10 @@ mb_work/
 !public/model_validation.json
 v2_work/
 v2_out/
+!INVESTAI_V3_EXPERIMENT_LOG.json
+!model_registry_v3.json
+!public/model_validation_v3.json
+!public/radar_v3.enc.json
+!prediction_snapshots/*.json
+v3_work/
+v3_out/

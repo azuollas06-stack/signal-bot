@@ -1,0 +1,46 @@
+{
+ "2023-12-31_future_cohort.csv": {
+  "sha256": "cce131b2b4bf4783d07d95cd9eec006c15ecfcb349ebd3c90ba5d0d16907176a",
+  "snapshot_date": "2023-12-31",
+  "kind": "future_cohort",
+  "rows": 2230
+ },
+ "2023-12-31_future_cohort.meta.json": {
+  "sha256": "d442743422c71863f35c1d6fbfbe85f005971088dee484ec18756b69a69f4bd5",
+  "snapshot_date": "2023-12-31",
+  "kind": "future_cohort"
+ },
+ "2024-12-31_future_cohort.csv": {
+  "sha256": "a81b77289888242a57495e25dbc24d87146e366ee6f45b7eadff2dc67e795d56",
+  "snapshot_date": "2024-12-31",
+  "kind": "future_cohort",
+  "rows": 2330
+ },
+ "2024-12-31_future_cohort.meta.json": {
+  "sha256": "8783565f47e9554f5805c578453e97ebd6129f9a3f77ea560c2a7e9a17475d5f",
+  "snapshot_date": "2024-12-31",
+  "kind": "future_cohort"
+ },
+ "2025-12-31_future_cohort.csv": {
+  "sha256": "c2601fd0ed4f3846ffe6a6f63761a4b59ebd58408521ba8c5856f954149fb046",
+  "snapshot_date": "2025-12-31",
+  "kind": "future_cohort",
+  "rows": 2504
+ },
+ "2025-12-31_future_cohort.meta.json": {
+  "sha256": "05663854ec2c7d1ea72d39d8a752fd8eabac437c75c8e35c6b340a76a9653ab6",
+  "snapshot_date": "2025-12-31",
+  "kind": "future_cohort"
+ },
+ "2026-11-30_live.csv": {
+  "sha256": "8ddb66d798c7b99a24e7713e13fcb2de201051b37e30e62e7905fd7ed3720e2a",
+  "snapshot_date": "2026-11-30",
+  "kind": "live",
+  "rows": 2460
+ },
+ "2026-11-30_live.meta.json": {
+  "sha256": "bf045f392e05d4ef8644a37958543d22484f06d8f0562c25ecd09524bb28fdea",
+  "snapshot_date": "2026-11-30",
+  "kind": "live"
+ }
+}
