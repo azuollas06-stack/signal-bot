@@ -17,6 +17,7 @@ import pandas as pd
 import config as C
 import mb_data as MD
 import mb_score as MS
+import mb_model as MM
 
 WORK = os.getenv("MB_WORK", "mb_work")
 SNAPSHOTS = [dt.date(y, 12, 31) for y in range(2012, 2022)]
@@ -55,7 +56,7 @@ def evaluate(facts, prices, uni, spy):
             if r3 is None:
                 continue
             rows.append(dict(t=t.isoformat(), tic=tic, v=v if ve else None, g=g if ge else None, mcap=f["mcap"],
-                             r3=r3, m3=m3, r5=r5, m5=m5))
+                             r3=r3, m3=m3, r5=r5, m5=m5, **MM.row_features(f)))
             n += 1
         print(f"  testas {t}: {n} įmonių")
     return pd.DataFrame(rows)
@@ -101,8 +102,9 @@ def summarize(df):
     return res
 
 
-def current(facts, prices, uni, spy, today):
-    cand = {"value": [], "growth": []}
+def current(facts, prices, uni, spy, today, model=None):
+    cand = {"value": [], "growth": [], "model": []}
+    allrows = []
     for cik, tic, name, ex in uni:
         s, px = facts.get(str(cik)), prices.get(tic)
         if s is None or px is None:
@@ -113,6 +115,8 @@ def current(facts, prices, uni, spy, today):
             continue
         if not f:
             continue
+        if f["price"] >= 1 and f["mcap"] >= 30e6:
+            allrows.append((tic, name, ex, f, px))
         for key, fn in (("value", MS.score_value), ("growth", MS.score_growth)):
             sc, why, ok = fn(f)
             if ok and sc >= 40:
@@ -124,7 +128,24 @@ def current(facts, prices, uni, spy, today):
                     dilution=f["dilution"], dist_low=f["dist_low"], ret12=f["ret12"], rs12=f.get("rs12"),
                     rnd_int=f["rnd_int"], data_end=f["rev_end"],
                     hist=[float(f"{x:.5g}") for x in hist], hist_start=str(hist.index[0].date())))
-    for k in cand:
+    if model and allrows:
+        m, med, iso = model
+        X, _ = MM.matrix(pd.DataFrame([MM.row_features(f) for _, _, _, f, _ in allrows]), med)
+        prob = iso.predict(m.predict_proba(X)[:, 1])
+        order = sorted(range(len(allrows)), key=lambda i: -prob[i])[:40]
+        for i in order:
+            tic, name, ex, f, px = allrows[i]
+            why = MS.score_growth(f)[1] + MS.score_value(f)[1]
+            why = list(dict.fromkeys(why))[:6] or ["Rodiklių derinys, kuris istoriškai dažniau pirmavo 3× kilimams"]
+            hist = px["close"].iloc[-60:]
+            cand["model"].append(dict(
+                ticker=tic, name=name, exchange=ex, score=int(round(prob[i] * 100)), prob=float(prob[i]), why=why,
+                mcap=f["mcap"], price=f["price"], rev=f["rev"], rev_g=f["rev_g"], q_growth=f["q_growth"], accel=f["accel"],
+                gm=f["gm"], gm_q=f["gm_q"], roa=f["roa"], fcf_yield=f["fcf_yield"], bm=f["bm"], ebitda_g=f["ebitda_g"],
+                asset_g=f["asset_g"], dilution=f["dilution"], dist_low=f["dist_low"], ret12=f["ret12"], rs12=f.get("rs12"),
+                rnd_int=f["rnd_int"], data_end=f["rev_end"],
+                hist=[float(f"{x:.5g}") for x in hist], hist_start=str(hist.index[0].date())))
+    for k in ("value", "growth"):
         cand[k] = sorted(cand[k], key=lambda a: -a["score"])[:40]
     return cand
 
@@ -163,13 +184,27 @@ def main():
     spy = prices.pop("SPY", None)
     print(f"Kainos: {len(prices)} akcijų, {time.time() - t0:.0f} s")
     today = dt.date.today()
-    cand = current(facts, prices, uni, spy, today)
-    print(f"Kandidatai: vertės {len(cand['value'])}, augimo {len(cand['growth'])}")
-    stats = None
+    stats, model = None, None
     if not a.no_backtest:
         df = evaluate(facts, prices, uni, spy)
         stats = summarize(df)
-        print("Istorinis testas:", json.dumps(stats, default=str)[:1500])
+        df["y3"] = (df.r3 >= 3).astype(int)
+        try:
+            wf = MM.walk_forward(df, "y3")
+            best = max(wf, key=lambda k: (wf[k].get("lift10") or 0)) if wf else None
+            stats["model"] = {"walk_forward": wf, "chosen": best, "base_y3": float(df.y3.mean())}
+            if best:
+                model = MM.fit_final(df, best, "y3")
+                stats["model"]["importance"] = MM.importance(model[0], model[1], df, "y3")
+            print("Modelis:", json.dumps(stats["model"], default=str)[:1200])
+        except Exception as e:
+            print("Modelio klaida:", e)
+        for k in ("value", "growth"):
+            p = stats.get(k, {})
+            print(f"Šaka {k}: top30 3x/3m {p.get('top30', {}).get('x3_3y')}, bazė {stats['base'].get('x3_3y')}, "
+                  f"pusė prarasta {p.get('top30', {}).get('lost_half_3y')} vs {stats['base'].get('lost_half_3y')}")
+    cand = current(facts, prices, uni, spy, today, model)
+    print(f"Kandidatai: vertės {len(cand['value'])}, augimo {len(cand['growth'])}, modelio {len(cand['model'])}")
     out = clean({"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
                  "universe": len(uni), "with_data": len(prices), "candidates": cand, "stats": stats})
     with open(os.path.join(WORK, "radar.json"), "w") as fh:
@@ -196,7 +231,7 @@ def add_debates(out, n=5):
     keys = ("ticker", "name", "score", "why", "mcap", "rev", "rev_g", "q_growth", "gm", "gm_q", "roa", "fcf_yield", "bm",
             "ebitda_g", "asset_g", "dilution", "dist_low", "ret12", "rs12", "rnd_int", "data_end")
     for branch, lst in (out.get("candidates") or {}).items():
-        for a in lst[:n]:
+        for a in lst[:(n if branch == "model" else 3)]:
             d = X.ai_call("debate", {"saka": branch, **{k: a.get(k) for k in keys}})
             if d:
                 a["debate"] = d
@@ -217,9 +252,17 @@ def publish(out, telegram=True):
     import telegram as T
     c, st = out["candidates"], out.get("stats")
     lines = [f"🔭 <b>Multibagger radaras</b> · peržiūrėta {out['with_data']:,} JAV įmonių".replace(",", " ")]
+    m = (st or {}).get("model") or {}
+    if c.get("model"):
+        wf = (m.get("walk_forward") or {}).get(m.get("chosen")) or {}
+        lines.append("\n<b>🤖 Modelis: tikimybė pakilti 3× per 3 m.</b>")
+        if wf:
+            lines.append(f"<i>Tikrinant su nematytais metais: top 10 % – {wf['top10pct'] * 100:.1f} % vs bazė {wf['base'] * 100:.1f} % (×{wf['lift10']:.1f})</i>")
+        for a in c["model"][:5]:
+            lines.append(f"• <b>{a['ticker']}</b> {a['prob'] * 100:.0f} % · {a['mcap'] / 1e9:.2f} mlrd. $ – {html.escape(a['why'][0] if a['why'] else '')}")
     for key, title in (("growth", "🚀 Hiperaugimas (Nvidia 2016 profilis)"), ("value", "💎 Vertės kompaunderiai (Yartseva profilis)")):
         lines.append(f"\n<b>{title}</b>")
-        for a in c.get(key, [])[:5]:
+        for a in c.get(key, [])[:3]:
             lines.append(f"• <b>{a['ticker']}</b> {a['score']}/100 · {a['mcap'] / 1e9:.2f} mlrd. $ – {html.escape(a['why'][0] if a['why'] else '')}")
         lt = _lift_txt(st, key)
         if lt:
