@@ -13,6 +13,7 @@ import telegram as T
 from signals import MAX_SCORE, compute_features, score_row, trade_levels
 
 HELP = ("🤖 <b>Komandos</b>\n"
+        "/ca ADRESAS – memecoin rizikos patikra (Solana; galima tiesiog įklijuoti adresą)\n"
         "/check GRAB – pilna akcijos ar kriptovaliutos analizė (galima rašyti ir tiesiog <code>GRAB</code>)\n"
         "/top – 5 stipriausi šiandienos kandidatai\n"
         "/paper – treniruočių sąskaitos būklė\n"
@@ -97,6 +98,45 @@ def check(sym):
     return "\n".join(lines)
 
 
+B58 = __import__("re").compile(r"[1-9A-HJ-NP-Za-km-z]{32,44}")
+
+
+def ca(text):
+    """Memecoin rizikos skeneris per InvestAI serverį (tas pats kaip svetainės Fomo puslapyje)."""
+    import export as X
+    m = B58.search(text or "")
+    if not m:
+        return "Įklijuok Solana token'o adresą, pvz. <code>/ca DvdmEnzt…pump</code>."
+    addr = m.group(0)
+    try:
+        r = requests.get(C.AI_WORKER_URL + "/token", params={"ca": addr}, headers={"X-Bot-Key": X.bot_key()}, timeout=25)
+        j = r.json()
+    except Exception:
+        return "Skeneris šiuo metu nepasiekiamas. Pabandyk vėliau."
+    if not r.ok:
+        return html.escape(j.get("error") or f"Klaida {r.status_code}")
+    mk, sec, rk = j.get("market") or {}, j.get("security") or {}, j["risk"]
+    def usd(v):
+        if v is None:
+            return "–"
+        return f"${v / 1e6:.2f} mln." if v >= 1e6 else f"${v / 1e3:.1f} tūkst." if v >= 1e3 else f"${v:.0f}"
+    icon = {"lo": "🟢", "mid": "🟡", "hi": "🔴", "xhi": "⛔"}.get(rk["cls"], "⚪")
+    ratio = mk.get("fdv") / mk["liq"] if mk.get("fdv") and mk.get("liq") else None
+    lines = [f"{icon} <b>{html.escape(mk.get('symbol') or addr[:6])}</b> · rizika <b>{rk['score']}/100</b> – {rk['level']}",
+             f"Kaina {_money(mk['price']) if mk.get('price') else '–'} ({_pct((mk.get('ch24') or 0) / 100)} per 24 h, {_pct((mk.get('ch1') or 0) / 100)} per 1 h)",
+             f"FDV {usd(mk.get('fdv'))} · Liq {usd(mk.get('liq'))}{f' [×{ratio:.0f}]' if ratio else ''} · Vol {usd(mk.get('vol24'))}"]
+    if sec.get("holders") or sec.get("top10") is not None:
+        lines.append(f"👥 Holderių {sec.get('holders') or '?'} · top 10: {sec.get('top10', 0):.0f} %"
+                     + (f" · kūrėjas {sec['creatorPct']:.1f} %" if sec.get("creatorPct") is not None else ""))
+    lines += [f"🚩 {html.escape(f['title'])}" for f in rk["red"][:6]]
+    lines += [f"✅ {html.escape(g)}" for g in rk["green"][:4]]
+    lines.append(f"🔗 <a href=\"https://dexscreener.com/solana/{addr}\">DexScreener</a> · "
+                 f"<a href=\"https://app.bubblemaps.io/sol/token/{addr}\">Bubblemaps</a> · "
+                 f"<a href=\"https://rugcheck.xyz/tokens/{addr}\">RugCheck</a>")
+    lines.append("<i>Rizikos patikra, ne pirkimo signalas. ~98 % pump.fun token'ų baigiasi rug/dump.</i>")
+    return "\n".join(lines)
+
+
 def top():
     try:
         with open(C.EXPORT_STATE_FILE) as fh:
@@ -140,6 +180,10 @@ def poll(state):
                 reply = HELP
             elif cmd in ("/check", "/c", "/analize"):
                 reply = check(arg) if arg else "Nurodyk tikerį, pvz. <code>/check GRAB</code>."
+            elif cmd in ("/ca", "/fomo", "/rug"):
+                reply = ca(arg)
+            elif B58.fullmatch(text.strip()):
+                reply = ca(text)
             elif cmd == "/top":
                 reply = top()
             elif cmd in ("/paper", "/saskaita"):
