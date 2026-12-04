@@ -117,3 +117,6 @@ SCAN_EVERY_MIN = 60
 ALERT_COOLDOWN_HOURS = 24   # to paties simbolio nekartoti dažniau
 STATE_FILE = os.getenv("STATE_FILE", "state.json")
 LOG_FILE = os.getenv("LOG_FILE", "signals_log.csv")
+
+# Memecoin radaro įspėjimai (radaras veikia InvestAI serveryje; čia – tik persiuntimas į Telegram)
+MEMES_ENABLED = os.getenv("MEMES_ENABLED", "1") == "1"
