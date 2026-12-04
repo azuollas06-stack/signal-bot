@@ -123,6 +123,39 @@ def _ai_thesis(a):
         return None
 
 
+def ai_call(kind, facts, timeout=120):
+    """Bendra AI užklausa per InvestAI serverį: kind = thesis | debate | briefing."""
+    import requests
+    if not C.AI_THESIS or not bot_key():
+        return None
+    try:
+        r = requests.post(C.AI_WORKER_URL + "/thesis", timeout=timeout, json={"kind": kind, "facts": facts},
+                          headers={"X-Bot-Key": bot_key(), "Content-Type": "application/json"})
+        if r.ok:
+            return r.json()
+        print(f"AI ({kind}):", r.status_code, r.text[:120])
+    except Exception as e:
+        print(f"AI ({kind}) klaida:", e)
+    return None
+
+
+def load_radar():
+    """Naujausias multibagger radaras (užšifruotas faile public/radar.enc.json) – iššifruoja boto slaptažodžiu."""
+    import base64
+    pw = "".join((C.SITE_PASSWORD or "").split())
+    try:
+        with open("public/radar.enc.json") as fh:
+            enc = json.load(fh)
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+        b = base64.b64decode
+        key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=b(enc["salt"]), iterations=enc["iter"]).derive(pw.encode())
+        return json.loads(AESGCM(key).decrypt(b(enc["iv"]), b(enc["ct"]), None))
+    except Exception:
+        return None
+
+
 def maybe_calibrate():
     """Kartą per 7 d. perskaičiuoja istorinę statistiką pagal balą (užtrunka kelias min.)."""
     st = _load(C.EXPORT_STATE_FILE, {})
@@ -183,6 +216,7 @@ def export():
     st = _load(C.EXPORT_STATE_FILE, {})
     payload = dict(regime=st.get("regime", {}), ranked=st.get("ranked", []), signals=st.get("signals", []),
                    calibration=st.get("calibration"), radar=st.get("radar", []), stats=st.get("stats", {}),
+                   briefing=st.get("briefing"),
                    risk=dict(stop_atr=C.STOP_ATR, target_atr=C.TARGET_ATR, max_days=C.MAX_HOLD_DAYS, risk_pct=C.RISK_PCT),
                    scan_at=st.get("scan_at"), catalysts=_catalysts(),
                    paper=_paper() if C.PAPER_ENABLED else None,
@@ -203,3 +237,9 @@ def needs_rescan():
     st = _load(C.EXPORT_STATE_FILE, {})
     r = st.get("ranked") or []
     return bool(r) and (not any("hist" in a for a in r) or not st.get("radar"))
+
+
+def save_briefing(b):
+    st = _load(C.EXPORT_STATE_FILE, {})
+    st["briefing"] = b
+    _save(C.EXPORT_STATE_FILE, st)

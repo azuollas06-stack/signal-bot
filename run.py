@@ -15,6 +15,7 @@
 """
 import argparse
 import datetime as dt
+import html
 import json
 import time
 from zoneinfo import ZoneInfo
@@ -130,30 +131,56 @@ def _health(args, st, failed):
             fails.pop(name, None)
 
 
+def _briefing_facts():
+    """Faktai rytiniam briefing'ui (be išgalvotų dalykų – tik tai, ką botas žino)."""
+    est = X._load(C.EXPORT_STATE_FILE, {})
+    f = {"rinka": est.get("regime"), "kandidatai": [
+        {k: a.get(k) for k in ("symbol", "kind", "score", "ret_1d", "reasons", "warns")} for a in (est.get("ranked") or [])[:5]]}
+    cats = X._catalysts(2)
+    f["ivykiai_48h"] = [{k: c.get(k) for k in ("ticker", "label", "dir", "value")} for c in cats[:12]]
+    try:
+        ps = P.load()
+        eq = P.equity(ps, P.current_prices(ps["positions"]))
+        f["treniruociu_saskaita"] = {"verte": round(eq), "graza": round(eq / ps["start_cash"] - 1, 4),
+                                    "pozicijos": [p["symbol"] for p in ps["positions"]]}
+    except Exception:
+        pass
+    rad = X.load_radar()
+    if rad:
+        f["multibagger"] = {k: [{"ticker": a["ticker"], "score": a["score"], "kodel": (a.get("why") or [""])[0]} for a in v[:3]]
+                            for k, v in (rad.get("candidates") or {}).items()}
+    return f
+
+
 def _daily_heartbeat(args, st, now):
-    """Kasdien 9 val.: trumpa ataskaita, kad botas gyvas."""
+    """Kasdien 7:30: AI rytinis briefing'as (+ boto būklė). Jei AI nepasiekiamas – trumpa būklės žinutė."""
     today = now.strftime("%Y-%m-%d")
-    if now.hour < 9 or st.get("hb_day") == today:
+    if (now.hour, now.minute) < (7, 30) or st.get("hb_day") == today:
         return
     s = st.get("stats", {})
-    if st.get("hb_day"):     # pirmą dieną (be statistikos) nesiunčiam
-        lines = [f"☀️ <b>Botas veikia</b> ✅",
-                 f"Per parą: {s.get('runs', 0)} patikrinimai · {s.get('news', 0)} pranešimai · "
-                 f"{s.get('signals', 0)} signalai"]
-        if C.PAPER_ENABLED:
-            try:
-                ps = P.load()
-                eq = P.equity(ps, P.current_prices(ps["positions"]))
-                lines.append(f"🧪 Treniruočių sąskaita: ${eq:,.0f} ({(eq / ps['start_cash'] - 1) * 100:+.1f} %), "
-                             f"atvirų pozicijų: {len(ps['positions'])}")
-            except Exception:
-                pass
+    if st.get("hb_day"):
+        lines = []
+        try:
+            facts = _briefing_facts()
+            ai = X.ai_call("briefing", facts)
+        except Exception as e:
+            print("Briefing klaida:", e)
+            ai, facts = None, {}
+        if ai:
+            X.save_briefing({"date": today, **ai})
+            lines += [f"☀️ <b>{html.escape(ai.get('antraste', 'Rytinis briefing'))}</b>", html.escape(ai.get("tekstas", ""))]
+            if ai.get("stebeti"):
+                lines.append("\n👀 <b>Šiandien stebėti:</b>\n" + "\n".join(f"• {html.escape(x.strip())}" for x in ai["stebeti"].split(";") if x.strip()))
+            lines.append("")
+        else:
+            lines.append("☀️ <b>Labas rytas</b>")
+        lines.append(f"🤖 Botas veikia ✅ · per parą {s.get('runs', 0)} patikrinimai, {s.get('news', 0)} pranešimai, {s.get('signals', 0)} signalai")
+        tp = (facts or {}).get("treniruociu_saskaita")
+        if tp:
+            lines.append(f"🧪 Treniruočių sąskaita: ${tp['verte']:,} ({tp['graza'] * 100:+.1f} %)".replace(",", " "))
         broken = [n for n, c in st.get("fails", {}).items() if c >= 3]
         if broken:
             lines.append("⚠️ Neveikia: " + ", ".join(broken))
-        minor = sorted(set(s.get("minor", [])))
-        if minor:
-            lines.append(f"ℹ️ Smulkių klaidų: {len(minor)} (pvz. {minor[0][:80]})")
         _send_or_print(args, "\n".join(lines))
     st["hb_day"] = today
     st["stats"] = {}

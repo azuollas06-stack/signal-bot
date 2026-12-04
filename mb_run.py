@@ -174,6 +174,8 @@ def main():
                  "universe": len(uni), "with_data": len(prices), "candidates": cand, "stats": stats})
     with open(os.path.join(WORK, "radar.json"), "w") as fh:
         json.dump(out, fh)
+    if not a.limit:
+        add_debates(out)
     publish(out, telegram=not a.limit)
     print(f"Baigta per {time.time() - t0:.0f} s")
     return out
@@ -186,6 +188,18 @@ def _lift_txt(st, key):
         return ""
     return (f"Istoriškai (2012–2021) top 30 šios šakos: 3x per 3 m. – {t['x3_3y'] * 100:.1f} % "
             f"(bazė {b['x3_3y'] * 100:.1f} %, ×{t['x3_3y'] / b['x3_3y']:.1f})")
+
+
+def add_debates(out, n=5):
+    """Bull/bear debatas ir 3 tezės kriterijai 5 stipriausiems kiekvienos šakos kandidatams (per InvestAI AI serverį)."""
+    import export as X
+    keys = ("ticker", "name", "score", "why", "mcap", "rev", "rev_g", "q_growth", "gm", "gm_q", "roa", "fcf_yield", "bm",
+            "ebitda_g", "asset_g", "dilution", "dist_low", "ret12", "rs12", "rnd_int", "data_end")
+    for branch, lst in (out.get("candidates") or {}).items():
+        for a in lst[:n]:
+            d = X.ai_call("debate", {"saka": branch, **{k: a.get(k) for k in keys}})
+            if d:
+                a["debate"] = d
 
 
 def publish(out, telegram=True):
