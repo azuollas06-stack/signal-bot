@@ -238,3 +238,11 @@ def test_processed_output_is_deterministic(tmp_path):
     time.sleep(1.1)
     ST.write_csv_gz(df.sample(frac=1, random_state=3), str(b), ("cik", "year"))
     assert ST.sha256_file(str(a)) == ST.sha256_file(str(b))
+
+
+def test_summary_with_real_price_coverage_output():
+    """18. summarize veikia su tikru price_coverage rezultatu (stulpelių pavadinimai nesikerta)."""
+    m = _need().iloc[:1].assign(status=["confirmed_cik"], symbol=["A"], candidates=[["A"]])
+    pc = pd.DataFrame([{"cik": 10, **EO.price_coverage([{"date": "2014-12-31"}, {"date": "2015-12-31"}, {"date": "2016-04-29"}], [2014, 2015], "2016-05-01")}])
+    s = EO.summarize(m, pc, "t")
+    assert s["coverage"] == 1.0 and s["company_year_coverage"] == 1.0 and s["decision"] == "tęsti"

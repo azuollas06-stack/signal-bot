@@ -149,7 +149,7 @@ def match(needed, idmap, active, delisted):
 def price_coverage(bars, years, exit_date=None, tol_days=40, exit_tol_days=62):
     """bars: [{'date': 'YYYY-MM-DD', ...}] mėnesiniai. Ar yra kaina kiekvienų metų pabaigoje ir iki išbraukimo."""
     if not bars:
-        return {"ok": False, "reason": "nėra kainų", "years_covered": 0, "years": len(years)}
+        return {"ok": False, "reason": "nėra kainų", "years_covered": 0, "years_needed": len(years)}
     d = pd.to_datetime(pd.Series([b.get("date") for b in bars]), errors="coerce").dropna().sort_values()
     cov = 0
     for y in years:
@@ -160,7 +160,7 @@ def price_coverage(bars, years, exit_date=None, tol_days=40, exit_tol_days=62):
         reach = bool(d.max() >= pd.Timestamp(exit_date) - pd.Timedelta(days=exit_tol_days))
     ok = cov == len(years) and reach
     reason = None if ok else ("trūksta metų pabaigos kainų" if cov < len(years) else "istorija baigiasi gerokai prieš SEC išbraukimą")
-    return {"ok": ok, "reason": reason, "years_covered": cov, "years": len(years), "first": str(d.min().date()), "last": str(d.max().date()),
+    return {"ok": ok, "reason": reason, "years_covered": cov, "years_needed": len(years), "first": str(d.min().date()), "last": str(d.max().date()),
             "reaches_exit": reach}
 
 
