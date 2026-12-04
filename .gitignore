@@ -19,3 +19,6 @@ v2_out/
 !prediction_snapshots/*.json
 v3_work/
 v3_out/
+work_v4/
+out_v4/*
+!out_v4/v4_results.json

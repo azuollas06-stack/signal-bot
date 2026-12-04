@@ -32,6 +32,7 @@ LAMBDAS = (0.0, 0.25, 0.5, 1.0)
 COSTS = S3.COSTS
 LIQ_MIN = S3.LIQ_MIN_DOLLAR_VOL
 PRIMARY_MODEL = "hgb"
+PRIMARY_LABEL = "sn_hgb_B"
 MODELS = ("logit", "rf", "xgb", "lgbm", "cat", "hgb")
 SIZE_FEATS = ("log_mcap", "liq")
 
