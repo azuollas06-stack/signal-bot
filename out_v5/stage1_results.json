@@ -1,8 +1,8 @@
 {
  "stage": 1,
- "started": "2026-12-04T22:17:58+00:00",
- "code_commit": "74329807bd71560921944153e522b7ab1d147680",
- "status": "ok",
+ "started": "2026-12-04T22:50:59+00:00",
+ "code_commit": "50b00fc0c4bd52be9b62a7a7fdfcbcb9f73c881c",
+ "status": "error",
  "guards": [
   {
    "name": "8-K požymiai nenaudoja vėliau pateiktų pranešimų (filing_date ≤ t)",
@@ -11,31 +11,6 @@
     "max_diff": 0.0,
     "sample": 300
    }
-  },
-  {
-   "name": "raw failai nepakeisti (SHA-256)",
-   "ok": true,
-   "detail": []
-  },
-  {
-   "name": "visi processed rinkiniai atsekami iki raw",
-   "ok": true,
-   "detail": 8
-  },
-  {
-   "name": "processed rinkiniai deterministiniai (tos pačios įvestys → ta pati SHA-256)",
-   "ok": true,
-   "detail": []
-  },
-  {
-   "name": "manifestuose nėra API raktų",
-   "ok": true,
-   "detail": null
-  },
-  {
-   "name": "licencijuoti EODHD duomenys saugomi tik užšifruoti",
-   "ok": true,
-   "detail": []
   }
  ],
  "raw_sec": {
@@ -1094,8 +1069,7 @@
    "ConcentrationRiskByBenchmark=SalesRevenueNet;ConcentrationRiskByType=CustomerConcentrationRisk;MajorCustomers=Bloomberg;"
   ]
  },
- "eodhd": {
-  "status": "laukiama EODHD_API_KEY (GitHub secret) – auditas nevykdytas"
- },
- "finished": "2026-12-04T22:28:21+00:00"
+ "error": "AttributeError: 'DataFrame' object has no attribute 'years'",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage1.py\", line 122, in main\n    res[\"eodhd\"] = eodhd_stage(eligible, uni, raw, guard)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage1.py\", line 175, in eodhd_stage\n    out[\"delisted\"] = EO.summarize(m_del, pc_del, \"išbrauktos tinkamos įmonės (2012–2025)\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/eodhd.py\", line 195, in summarize\n    yrs_total = int(m.years.map(len).sum()) if n else 0\n                    ^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/generic.py\", line 6434, in __getattr__\n    return object.__getattribute__(self, name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'DataFrame' object has no attribute 'years'. Did you mean: 'years_x'?\n",
+ "finished": "2026-12-04T23:22:56+00:00"
 }

@@ -1,6 +1,8 @@
 # InvestAI V5 – duomenų kokybė (1 etapas: duomenų pagrindas)
 
-Paleidimas: 2026-12-04T22:28:21+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `7432980` · būsena **ok**
+Paleidimas: 2026-12-04T23:22:56+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `50b00fc` · būsena **error**
+
+**Klaida:** AttributeError: 'DataFrame' object has no attribute 'years'
 
 ## 1. Raw / processed atskyrimas ir kilmė
 
@@ -95,13 +97,8 @@ Rinkinys: `https://www.sec.gov/files/dera/data/financial-statement-notes-data-se
 
 ## 5. EODHD (išbrauktų įmonių kainos)
 
-Būsena: **laukiama EODHD_API_KEY (GitHub secret) – auditas nevykdytas**.
+Būsena: **None**.
 
 ## 6. Apsaugos
 
 - ✅ 8-K požymiai nenaudoja vėliau pateiktų pranešimų (filing_date ≤ t)
-- ✅ raw failai nepakeisti (SHA-256)
-- ✅ visi processed rinkiniai atsekami iki raw
-- ✅ processed rinkiniai deterministiniai (tos pačios įvestys → ta pati SHA-256)
-- ✅ manifestuose nėra API raktų
-- ✅ licencijuoti EODHD duomenys saugomi tik užšifruoti
