@@ -1,6 +1,6 @@
 # INVESTAI V3 – DUOMENŲ KOKYBĖ
 
-Automatiškai sugeneruota 2026-12-04T15:49:43+00:00. Duomenų versija `v3-e4f9cb507f54bffe-1dfd3873`, konfigūracija `d756a89ee3648d41`, Git `8d7e404064a6b6f8dce45ea0b1967408e35b86f6`. V2 failai nekeisti.
+Automatiškai sugeneruota 2026-12-04T16:19:46+00:00. Duomenų versija `v3-e4f9cb507f54bffe-dbf4588c`, konfigūracija `d756a89ee3648d41`, Git `bb89d11ac8e34115f6ee052ccd3d02dd972cdf45`. V2 failai nekeisti.
 
 ## 1. Aprėptis
 
@@ -191,7 +191,7 @@ Pajamų pataisymai: {'periods': 433357, 'multi_value': 93163, 'share': 0.215, 'p
 | ebitda_ev | valuation | 16,71 % |
 | mom3 | momentum | 0,62 % |
 | mom6 | momentum | 1,63 % |
-| rs_sector12 | momentum | 8,07 % |
+| rs_sector12 | momentum | 5,52 % |
 | vol12 | momentum | 1,69 % |
 | mdd12 | momentum | 1,16 % |
 | liq | momentum | 0,33 % |
@@ -204,7 +204,7 @@ Pajamų pataisymai: {'periods': 433357, 'multi_value': 93163, 'share': 0.215, 'p
 
 | Testas | Rezultatas | Detalės |
 |---|---|---|
-| duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša) | ✅ | `{"companyfacts": "066a1798bbe4", "submissions": "d111d7c2786d", "company_tickers_exchange": "d5bd684c242f", "yahoo_prices": "1dfd38734031", "prices": ` |
+| duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša) | ✅ | `{"companyfacts": "066a1798bbe4", "submissions": "d111d7c2786d", "company_tickers_exchange": "d5bd684c242f", "yahoo_prices": "dbf4588c5e43", "prices": ` |
 | mėnesinių kainų datų suderinimas (2016-12) | ✅ | `{"checked": ["AAPL", "MSFT", "KO", "XOM", "JPM"], "mismatch": {}}` |
 | skaidymai atstatyti (faktinė kaina) ir dividendai įskaičiuoti tik į grąžą | ✅ | `{"as_traded_2016_12": {"AAPL": 115.82, "NVDA": 106.74, "KO": 41.46}, "ko_total_return_gt_price_return": true}` |
 | nėra pasikartojančių įmonės-datos įrašų (su kainomis) | ✅ | `{"duplicates": 0}` |
