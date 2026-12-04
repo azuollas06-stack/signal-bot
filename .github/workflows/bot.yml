@@ -16,12 +16,14 @@ concurrency: bot   # kad du paleidimai nesidubliuotų
 
 permissions:
   contents: write   # svetainės duomenų failui (public/signals.enc.json)
+  actions: write    # kad paleidimas galėtų užsakyti kitą (GitHub grafikas kas 15 min. nepatikimas)
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -69,3 +71,12 @@ jobs:
             *.json
             signals_log.csv
           key: bot-${{ github.run_id }}
+      - name: Užsakyti kitą paleidimą po ~15 min.
+        if: always() && (github.event_name == 'schedule' || github.event.inputs.mode == 'auto')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(( 840 - ($(date +%s) - START) ))
+          [ "$left" -gt 0 ] && sleep "$left"
+          waiting=$(gh run list -R "$GITHUB_REPOSITORY" -w bot.yml -L 20 --json status --jq '[.[] | select(.status=="queued" or .status=="waiting" or .status=="pending" or .status=="requested")] | length')
+          if [ "$waiting" = "0" ]; then gh workflow run bot.yml -R "$GITHUB_REPOSITORY" -f mode=auto && echo "Kitas paleidimas užsakytas"; else echo "Jau laukia kitas paleidimas"; fi
