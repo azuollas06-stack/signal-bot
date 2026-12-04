@@ -1,0 +1,24 @@
+{
+ "2023-12-31_confirmatory.csv": {
+  "sha256": "590c9874e46e93d239b9cc34e869a9b78fc969cc9d82db27f861b48839a563a7",
+  "snapshot_date": "2023-12-31",
+  "kind": "confirmatory",
+  "rows": 2229
+ },
+ "2023-12-31_confirmatory.meta.json": {
+  "sha256": "ab1990c9da34d88a3f59e96fe996386d7d32b9a82d0fe1e9f2156792a293199d",
+  "snapshot_date": "2023-12-31",
+  "kind": "confirmatory"
+ },
+ "2026-11-30_live.csv": {
+  "sha256": "a6ca0192d1ebf865e7a0895bf5e5a0e1093d18d3171299dac0b5f8991f9385b4",
+  "snapshot_date": "2026-11-30",
+  "kind": "live",
+  "rows": 2459
+ },
+ "2026-11-30_live.meta.json": {
+  "sha256": "12d499272c78514c43ddb80e909640f10ebeff88dfd109888afa38947f19e781",
+  "snapshot_date": "2026-11-30",
+  "kind": "live"
+ }
+}
