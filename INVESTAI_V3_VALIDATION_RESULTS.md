@@ -244,30 +244,30 @@ Rizikos balas vertintas apverstas (mažesnė rizika = aukščiau). Komponentai r
 
 | Metodas | AUC | P@30 | Top 10 % | Top 30 vid. grąža | Be kainų įmonių top 30 |
 |---|---|---|---|---|---|
-| HGB (produkcinis) | 0,685 | 26,0 % | 23,9 % | 1,63 | 11,3 % |
-| Logistinė regresija | 0,734 | 32,0 % | 29,1 % | 1,78 | 12,7 % |
+| HGB (produkcinis) | 0,685 | 26,0 % | 23,9 % | 1,64 | 10,7 % |
+| Logistinė regresija | 0,734 | 32,7 % | 29,1 % | 1,80 | 11,3 % |
 | Baseline: mažiausios | 0,608 | 14,7 % | 14,8 % | 1,35 | 12,0 % |
-| Baseline: momentum 12 mėn. | 0,495 | 8,7 % | 8,7 % | 1,21 | 9,3 % |
+| Baseline: momentum 12 mėn. | 0,493 | 9,3 % | 10,0 % | 1,23 | 0,0 % |
 | Baseline: kokybė | 0,482 | 7,3 % | 9,6 % | 1,17 | 10,7 % |
 
 *base* – prielaidos: {"bankrupt": 0.05, "delisted_other": 0.3, "unknown": 0.3, "acquired": 1.3, "went_private": 1.25, "no_exit": ["bootstrap", 0.9]}
 
 | Metodas | AUC | P@30 | Top 10 % | Top 30 vid. grąža | Be kainų įmonių top 30 |
 |---|---|---|---|---|---|
-| HGB (produkcinis) | 0,672 | 27,7 % | 25,1 % | 1,69 | 11,3 % |
-| Logistinė regresija | 0,718 | 33,2 % | 30,8 % | 1,83 | 12,7 % |
+| HGB (produkcinis) | 0,673 | 27,5 % | 25,1 % | 1,69 | 10,7 % |
+| Logistinė regresija | 0,718 | 33,9 % | 30,8 % | 1,85 | 11,3 % |
 | Baseline: mažiausios | 0,603 | 15,1 % | 15,2 % | 1,39 | 12,0 % |
-| Baseline: momentum 12 mėn. | 0,500 | 9,1 % | 9,3 % | 1,23 | 9,3 % |
+| Baseline: momentum 12 mėn. | 0,493 | 9,3 % | 10,0 % | 1,23 | 0,0 % |
 | Baseline: kokybė | 0,487 | 8,3 % | 10,3 % | 1,21 | 10,7 % |
 
 *optimistic* – prielaidos: {"bankrupt": 0.1, "delisted_other": 0.5, "unknown": 0.5, "acquired": 1.5, "went_private": 1.4, "no_exit": ["bootstrap", 1.0]}
 
 | Metodas | AUC | P@30 | Top 10 % | Top 30 vid. grąža | Be kainų įmonių top 30 |
 |---|---|---|---|---|---|
-| HGB (produkcinis) | 0,673 | 26,9 % | 24,7 % | 1,69 | 11,3 % |
-| Logistinė regresija | 0,717 | 32,7 % | 30,1 % | 1,84 | 12,7 % |
+| HGB (produkcinis) | 0,673 | 26,8 % | 24,6 % | 1,69 | 10,7 % |
+| Logistinė regresija | 0,717 | 33,1 % | 30,1 % | 1,85 | 11,3 % |
 | Baseline: mažiausios | 0,605 | 15,2 % | 15,5 % | 1,41 | 12,0 % |
-| Baseline: momentum 12 mėn. | 0,495 | 9,2 % | 9,1 % | 1,25 | 9,3 % |
+| Baseline: momentum 12 mėn. | 0,493 | 9,3 % | 10,0 % | 1,23 | 0,0 % |
 | Baseline: kokybė | 0,488 | 8,7 % | 10,5 % | 1,23 | 10,7 % |
 
 Įmonių skaičius pagal metus: 2017: su kaina 400, be kainos 60; 2018: su kaina 400, be kainos 60; 2019: su kaina 400, be kainos 60; 2020: su kaina 400, be kainos 60; 2021: su kaina 400, be kainos 60

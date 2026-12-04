@@ -154,6 +154,7 @@ def wilson(k, n, z=1.96):
 
 
 def topk(o, col, k):
+    o = o.assign(**{col: pd.to_numeric(o[col], errors="coerce").astype(float)})
     return o.groupby("year", group_keys=False).apply(lambda g: g.nlargest(k, col))
 
 

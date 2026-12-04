@@ -53,7 +53,9 @@ def run(df, models, unp, years, draws=100, seed=S.SEED):
         if sc is None:
             continue
         for n, p in sc.items():
-            both[f"q_{n}"] = p
+            q = pd.to_numeric(pd.Series(np.asarray(p).ravel(), index=both.index), errors="coerce").astype(float)
+            # be kainų eilutėms kainos požymiai (pvz., momentum) nežinomi – neutralus (medianos) balas, kad nebūtų nei iškeltos, nei paslėptos
+            both[f"q_{n}"] = q.fillna(q.median())
         both["size_b"] = pd.qcut(both.log_mcap.rank(method="first"), 3, labels=False)
         combined_years.append(both)
     if not combined_years:
@@ -61,7 +63,7 @@ def run(df, models, unp, years, draws=100, seed=S.SEED):
     real = pd.concat([b[b.src == "real"] for b in combined_years])
     res["real_only"] = {n: {k: v for k, v in V.metrics(real, f"q_{n}", "y3x36").items() if k != "per_year"} for n in NAMES}
     for n in NAMES:
-        t30 = real.groupby("year", group_keys=False).apply(lambda g: g.nlargest(30, f"q_{n}"))
+        t30 = V.topk(real, f"q_{n}", 30)
         res["real_only"][n]["top30_mean_r"] = V.r4(t30.r36.mean())
     for sname, sp in SCENARIOS.items():
         agg = {n: {"auc": [], "p_at_30": [], "top10_hit": [], "top30_mean_r": [], "hyp_share_top30": []} for n in NAMES}
