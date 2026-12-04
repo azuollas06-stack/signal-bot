@@ -1,0 +1,55 @@
+name: Multibagger radaras
+
+# Kartą per savaitę: visos JAV rinkos SEC ataskaitos + kainos → balai, istorinis testas, kandidatai
+on:
+  schedule:
+    - cron: "17 3 * * 0"     # sekmadienį 05:17 Lietuvos laiku
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Kiek įmonių (0 = visos; bandymui pvz. 300)"
+        default: "0"
+      backtest:
+        description: "Daryti istorinį testą"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Radaras
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          ARGS="--limit ${{ github.event.inputs.limit || '0' }}"
+          if [ "${{ github.event.inputs.backtest }}" = "false" ]; then ARGS="$ARGS --no-backtest"; fi
+          python mb_run.py $ARGS
+      - name: Įrašyti svetainės duomenis
+        run: |
+          [ -f public/radar.enc.json ] || exit 0
+          git config user.name "signal-bot"; git config user.email "signal-bot@users.noreply.github.com"
+          git add -f public/radar.enc.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Multibagger radaras $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      - name: Išsaugoti rezultatą (peržiūrai)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar
+          path: mb_work/radar.json
+          retention-days: 7

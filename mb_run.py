@@ -1,0 +1,218 @@
+"""Multibagger radaras: savaitinis paleidimas.
+
+  python mb_run.py            – duomenys, istorinis testas, dabartiniai kandidatai, užšifruotas failas svetainei
+  python mb_run.py --no-backtest
+
+Rezultatas: public/radar.enc.json (užšifruota SITE_PASSWORD) + Telegram suvestinė.
+"""
+import argparse
+import datetime as dt
+import gzip
+import json
+import os
+import time
+
+import pandas as pd
+
+import config as C
+import mb_data as MD
+import mb_score as MS
+
+WORK = os.getenv("MB_WORK", "mb_work")
+SNAPSHOTS = [dt.date(y, 12, 31) for y in range(2012, 2022)]
+
+
+def _fwd(px, t, months):
+    """Grąža po N mėn. ir didžiausia grąža per tą laikotarpį (pakoreguotomis kainomis)."""
+    idx = px.index
+    i = idx.searchsorted(pd.Timestamp(t), side="right") - 1
+    if i < 0 or i + months >= len(px):
+        return None, None
+    p0 = float(px["close"].iloc[i])
+    win = px["close"].iloc[i + 1:i + months + 1]
+    return float(win.iloc[-1]) / p0, float(win.max()) / p0
+
+
+def evaluate(facts, prices, uni, spy):
+    """Istorinis testas: kiekvienų metų pabaigoje balai → kas nutiko per 3 ir 5 m."""
+    rows = []
+    for t in SNAPSHOTS:
+        n = 0
+        for cik, tic, name, ex in uni:
+            s, px = facts.get(str(cik)), prices.get(tic)
+            if s is None or px is None:
+                continue
+            try:
+                f = MS.features(s, px, t, spy)
+            except Exception:
+                continue
+            if not f or f["price"] < 1 or f["mcap"] < 30e6:
+                continue
+            v, _, ve = MS.score_value(f)
+            g, _, ge = MS.score_growth(f)
+            r3, m3 = _fwd(px, t, 36)
+            r5, m5 = _fwd(px, t, 60)
+            if r3 is None:
+                continue
+            rows.append(dict(t=t.isoformat(), tic=tic, v=v if ve else None, g=g if ge else None, mcap=f["mcap"],
+                             r3=r3, m3=m3, r5=r5, m5=m5))
+            n += 1
+        print(f"  testas {t}: {n} įmonių")
+    return pd.DataFrame(rows)
+
+
+def _rates(df):
+    out = {"n": int(len(df))}
+    if not len(df):
+        return out
+    out["x3_3y"] = float((df.r3 >= 3).mean())
+    out["x2_3y"] = float((df.r3 >= 2).mean())
+    out["lost_half_3y"] = float((df.r3 <= 0.5).mean())
+    d5 = df.dropna(subset=["m5"])
+    if len(d5):
+        out["n5"] = int(len(d5))
+        out["max5x_5y"] = float((d5.m5 >= 5).mean())
+        out["max10x_5y"] = float((d5.m5 >= 10).mean())
+    out["median_r3"] = float(df.r3.median())
+    return out
+
+
+def summarize(df):
+    """Bazė vs šakų top grupės → lift ir tikimybės pagal balą."""
+    res = {"base": _rates(df), "periods": sorted(df.t.unique().tolist()) if len(df) else []}
+    for key, col in (("value", "v"), ("growth", "g")):
+        d = df.dropna(subset=[col])
+        if not len(d):
+            continue
+        part = {"eligible": _rates(d)}
+        tops = []
+        for t, g in d.groupby("t"):
+            tops.append(g.sort_values(col, ascending=False).head(30))
+        top = pd.concat(tops) if tops else d.iloc[0:0]
+        part["top30"] = _rates(top)
+        part["buckets"] = {}
+        for lo, hi, lab in ((70, 101, "70+"), (50, 70, "50-69"), (30, 50, "30-49"), (0, 30, "0-29")):
+            part["buckets"][lab] = _rates(d[(d[col] >= lo) & (d[col] < hi)])
+        b = res["base"]
+        for k in ("x3_3y", "max10x_5y", "max5x_5y"):
+            if b.get(k) and part["top30"].get(k) is not None:
+                part.setdefault("lift", {})[k] = part["top30"][k] / b[k]
+        res[key] = part
+    return res
+
+
+def current(facts, prices, uni, spy, today):
+    cand = {"value": [], "growth": []}
+    for cik, tic, name, ex in uni:
+        s, px = facts.get(str(cik)), prices.get(tic)
+        if s is None or px is None:
+            continue
+        try:
+            f = MS.features(s, px, today, spy)
+        except Exception:
+            continue
+        if not f:
+            continue
+        for key, fn in (("value", MS.score_value), ("growth", MS.score_growth)):
+            sc, why, ok = fn(f)
+            if ok and sc >= 40:
+                hist = px["close"].iloc[-60:]
+                cand[key].append(dict(
+                    ticker=tic, name=name, exchange=ex, score=sc, why=why, mcap=f["mcap"], price=f["price"],
+                    rev=f["rev"], rev_g=f["rev_g"], q_growth=f["q_growth"], accel=f["accel"], gm=f["gm"], gm_q=f["gm_q"],
+                    roa=f["roa"], fcf_yield=f["fcf_yield"], bm=f["bm"], ebitda_g=f["ebitda_g"], asset_g=f["asset_g"],
+                    dilution=f["dilution"], dist_low=f["dist_low"], ret12=f["ret12"], rs12=f.get("rs12"),
+                    rnd_int=f["rnd_int"], data_end=f["rev_end"],
+                    hist=[float(f"{x:.5g}") for x in hist], hist_start=str(hist.index[0].date())))
+    for k in cand:
+        cand[k] = sorted(cand[k], key=lambda a: -a["score"])[:40]
+    return cand
+
+
+def clean(o):
+    """NaN/inf → None, kad JSON būtų tvarkingas."""
+    if isinstance(o, float):
+        return None if o != o or o in (float("inf"), float("-inf")) else round(o, 6)
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    return o
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-backtest", action="store_true")
+    ap.add_argument("--limit", type=int, default=0)
+    a = ap.parse_args()
+    os.makedirs(WORK, exist_ok=True)
+    t0 = time.time()
+    uni = MD.universe()
+    if a.limit:
+        uni = uni[:a.limit]
+    print(f"Visata: {len(uni)} įmonių (Nasdaq + NYSE)")
+    zp = os.path.join(WORK, "companyfacts.zip")
+    if not os.path.exists(zp) or time.time() - os.path.getmtime(zp) > 5 * 86400:
+        print("Atsisiunčiamas SEC companyfacts.zip…")
+        MD.download_zip(zp)
+    print(f"  {os.path.getsize(zp) / 1e9:.2f} GB, {time.time() - t0:.0f} s")
+    facts = MD.build_facts(zp, [c for c, *_ in uni], os.path.join(WORK, "facts.json.gz"))
+    print(f"XBRL eilutės: {len(facts)} įmonių, {time.time() - t0:.0f} s")
+    tickers = [t for c, t, *_ in uni if str(c) in facts]
+    prices = MD.monthly_prices(["SPY"] + tickers)
+    spy = prices.pop("SPY", None)
+    print(f"Kainos: {len(prices)} akcijų, {time.time() - t0:.0f} s")
+    today = dt.date.today()
+    cand = current(facts, prices, uni, spy, today)
+    print(f"Kandidatai: vertės {len(cand['value'])}, augimo {len(cand['growth'])}")
+    stats = None
+    if not a.no_backtest:
+        df = evaluate(facts, prices, uni, spy)
+        stats = summarize(df)
+        print("Istorinis testas:", json.dumps(stats, default=str)[:1500])
+    out = clean({"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
+                 "universe": len(uni), "with_data": len(prices), "candidates": cand, "stats": stats})
+    with open(os.path.join(WORK, "radar.json"), "w") as fh:
+        json.dump(out, fh)
+    publish(out, telegram=not a.limit)
+    print(f"Baigta per {time.time() - t0:.0f} s")
+    return out
+
+
+def _lift_txt(st, key):
+    p = (st or {}).get(key) or {}
+    b, t = (st or {}).get("base") or {}, p.get("top30") or {}
+    if not b.get("x3_3y") or t.get("x3_3y") is None:
+        return ""
+    return (f"Istoriškai (2012–2021) top 30 šios šakos: 3x per 3 m. – {t['x3_3y'] * 100:.1f} % "
+            f"(bazė {b['x3_3y'] * 100:.1f} %, ×{t['x3_3y'] / b['x3_3y']:.1f})")
+
+
+def publish(out, telegram=True):
+    """Užšifruotas failas svetainei + Telegram suvestinė."""
+    import export as X
+    pw = "".join((C.SITE_PASSWORD or "").split())
+    if pw:
+        os.makedirs("public", exist_ok=True)
+        with open("public/radar.enc.json", "w") as fh:
+            json.dump(X.encrypt(out, pw), fh)
+        print("public/radar.enc.json atnaujintas")
+    if not telegram or not C.TELEGRAM_TOKEN:
+        return
+    import html
+    import telegram as T
+    c, st = out["candidates"], out.get("stats")
+    lines = [f"🔭 <b>Multibagger radaras</b> · peržiūrėta {out['with_data']:,} JAV įmonių".replace(",", " ")]
+    for key, title in (("growth", "🚀 Hiperaugimas (Nvidia 2016 profilis)"), ("value", "💎 Vertės kompaunderiai (Yartseva profilis)")):
+        lines.append(f"\n<b>{title}</b>")
+        for a in c.get(key, [])[:5]:
+            lines.append(f"• <b>{a['ticker']}</b> {a['score']}/100 · {a['mcap'] / 1e9:.2f} mlrd. $ – {html.escape(a['why'][0] if a['why'] else '')}")
+        lt = _lift_txt(st, key)
+        if lt:
+            lines.append(f"<i>{lt}</i>")
+    lines.append("\nVisi kandidatai ir analizė – svetainės Radaro skiltyje. Tai tikimybės, ne garantijos.")
+    T.send("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
