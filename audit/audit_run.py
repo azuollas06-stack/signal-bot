@@ -346,6 +346,21 @@ def evaluate_model(df):
             m["outcomes_all_test_rows"] = outcome_rates(o)
             m["train_test"] = sorted(set(zip(o.train_years, o.t)))
             ev[label][name] = m
+    # Tos pačios įmonės persidengimas: ar testo „3x“ įmonės jau buvo „3x“ mokymo kohortose, kurių laikotarpis persidengia
+    ov = []
+    for tr, te in original_splits(sorted(df.t.unique())):
+        a, b = df[df.t.isin(tr)], df[df.t.isin(te)]
+        pos_tr = set(a[a.y3 == 1].tic)
+        late_tr = [x for x in tr if int(x[:4]) > int(min(te)[:4]) - 3]     # kohortos, kurių 3 m. langas persidengia su testu
+        pos_late = set(a[(a.y3 == 1) & a.t.isin(late_tr)].tic)
+        bp, bn = b[b.y3 == 1], b[b.y3 == 0]
+        ov.append({"train": [x[:4] for x in tr], "test": [x[:4] for x in te], "overlapping_train_cohorts": [x[:4] for x in late_tr],
+                   "test_companies_also_in_train": rnd(b.tic.isin(set(a.tic)).mean()),
+                   "test_pos_that_were_pos_in_train": rnd(bp.tic.isin(pos_tr).mean()) if len(bp) else None,
+                   "test_neg_that_were_pos_in_train": rnd(bn.tic.isin(pos_tr).mean()) if len(bn) else None,
+                   "test_pos_that_were_pos_in_overlapping_train": rnd(bp.tic.isin(pos_late).mean()) if len(bp) else None,
+                   "test_neg_that_were_pos_in_overlapping_train": rnd(bn.tic.isin(pos_late).mean()) if len(bn) else None})
+    ev["company_overlap"] = ov
     # Vienmatis kiekvieno požymio AUC (2017–2021, be modelio) – „prognozavimo nauda“
     test = df[df.t >= "2017-12-31"]
     train = df[df.t < "2017-12-31"]
