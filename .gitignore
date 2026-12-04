@@ -27,3 +27,8 @@ out_v4/*
 !INVESTAI_V4_EXPERIMENT_LOG.json
 !INVESTAI_V4_CONFIRMATORY_RESULT.json
 !prediction_snapshots/v4/*.json
+work_v5/
+out_v5/*
+!out_v5/stage1_results.json
+!data_v5/*.json
+!INVESTAI_V5_EXPERIMENT_LOG.json

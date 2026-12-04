@@ -1,0 +1,72 @@
+name: InvestAI v5 stage 1 (duomenų pagrindas)
+
+# Tik rankinis paleidimas. Jokio Telegram, jokios svetainės.
+# Licencijuoti EODHD duomenys: tik užšifruoti (DATA_KEY), įkeliami kaip Release priedas; artefaktuose jų nėra.
+on:
+  workflow_dispatch:
+    inputs:
+      download:
+        description: "1 = atsisiųsti EODHD (tik jei aprėptis ≥ 90 %)"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  stage1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: Automatiniai testai (V2–V5)
+        run: python -m pytest -q tests/test_v2.py tests/test_v3.py tests/test_v4.py tests/test_v5.py
+      - name: V5 1 etapas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+          EODHD_DOWNLOAD: ${{ github.event.inputs.download || '0' }}
+        run: python -m v5.run_stage1
+      - name: Užšifruoti EODHD duomenys → Release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ls work_v5/eodhd_parts/*.bin >/dev/null 2>&1; then
+            tag="eodhd-data-$(date -u +%Y%m%d)-${GITHUB_RUN_ID}"
+            (cd work_v5/eodhd_parts && sha256sum *.bin > SHA256SUMS.txt)
+            gh release create "$tag" work_v5/eodhd_parts/*.bin work_v5/eodhd_parts/SHA256SUMS.txt \
+              --target "$GITHUB_SHA" --prerelease --title "$tag (užšifruota, AES-256-GCM)" \
+              --notes "EODHD duomenys asmeniniam tyrimui. Užšifruota DATA_KEY. Neviešinti iššifruotų."
+          else
+            echo "EODHD dalių nėra – nieko neįkeliama"
+          fi
+      - name: Įrašyti manifestus ir ataskaitą
+        if: always()
+        run: |
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          for p in data_v5 INVESTAI_V5_DATA_QUALITY.md INVESTAI_V5_EXPERIMENT_LOG.json out_v5/stage1_results.json; do
+            if [ -e "$p" ]; then git add -f "$p"; fi
+          done
+          git status --short
+          git diff --cached --quiet && exit 0
+          git commit -m "v5: 1 etapo rezultatai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-stage1-sec-processed
+          path: |
+            work_v5/processed/
+            out_v5/stage1_results.json
+          retention-days: 90
