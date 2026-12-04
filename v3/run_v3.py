@@ -241,7 +241,9 @@ def model_status(W):
         best = {k: v.get("proven") for k, v in c.items() if k.startswith(S.PRODUCTION_MODEL)}
         out[t] = {"auc_model": (m.get(S.PRODUCTION_MODEL) or {}).get("auc"), "auc_size": (m.get("size") or {}).get("auc"),
                   "p30_model": (m.get(S.PRODUCTION_MODEL) or {}).get("p_at_30"), "p30_size": (m.get("size") or {}).get("p_at_30"),
-                  "advantage_proven_vs": best, "any_model_proven_vs_size": any(v.get("proven") for k, v in c.items() if k.endswith("_vs_size"))}
+                  "advantage_proven_vs": best,
+                  "prod_proven_vs_size": bool((c.get(f"{S.PRODUCTION_MODEL}_vs_size") or {}).get("proven")),
+                  "any_model_proven_vs_size": any(v.get("proven") for k, v in c.items() if k.endswith("_vs_size"))}
     return out
 
 
@@ -298,7 +300,7 @@ def publish(res):
 def telegram_text(p):
     import html
     st = (p.get("validation") or {}).get("model_status", {}).get("y3x36", {})
-    proven = st.get("any_model_proven_vs_size")
+    proven = st.get("prod_proven_vs_size")
     lines = ["🔭 <b>InvestAI V3 multibagger reitingas</b>",
              f"<i>Patikra (3 m. embargo): modelio AUC {st.get('auc_model')}, tik dydžio {st.get('auc_size')}. "
              + ("Pranašumas prieš dydžio taisyklę patvirtintas.</i>" if proven else "Pranašumas prieš dydžio taisyklę NEĮRODYTAS.</i>")]

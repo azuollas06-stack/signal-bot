@@ -248,6 +248,21 @@ def add_debates(out, n=5):
                 a["debate"] = d
 
 
+def _v3_fresh(days=8):
+    """True, jei V3 sistema per paskutines `days` dienas paskelbė savo reitingą (tada senas pranešimas nesiunčiamas)."""
+    try:
+        if not os.path.exists("public/radar_v3.enc.json"):
+            return False
+        with open("public/model_validation_v3.json") as fh:
+            g = json.load(fh).get("generated_at")
+        t = dt.datetime.fromisoformat(str(g).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=dt.timezone.utc)
+        return (dt.datetime.now(dt.timezone.utc) - t).days < days
+    except Exception:
+        return False
+
+
 def publish(out, telegram=True):
     """Užšifruotas failas svetainei + Telegram suvestinė."""
     import export as X
@@ -258,6 +273,9 @@ def publish(out, telegram=True):
             json.dump(X.encrypt(out, pw), fh)
         print("public/radar.enc.json atnaujintas")
     if not telegram or not C.TELEGRAM_TOKEN:
+        return
+    if _v3_fresh():
+        print("V3 reitingas šviežias (< 8 d.) – senas Telegram pranešimas praleidžiamas")
         return
     import html
     import telegram as T
