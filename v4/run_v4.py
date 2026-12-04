@@ -118,7 +118,26 @@ def survival_labels(d, today):
     return d
 
 
+def confirm_only(today):
+    """Suplanuotas (mėnesinis) paleidimas: tik vienkartinis 2023 kohortos vertinimas. Tyrimas nekartojamas,
+    ataskaitos ir v4_results.json neperrašomi."""
+    if os.path.exists("INVESTAI_V4_CONFIRMATORY_RESULT.json"):
+        log("patvirtinamasis testas jau įvertintas – nieko nedaroma")
+        return 0
+    if today < dt.date.fromisoformat(S.CONFIRM_EVAL_AFTER):
+        log(f"patvirtinamasis testas – laukiama iki {S.CONFIRM_EVAL_AFTER}; nieko nedaroma")
+        return 0
+    g = G2.Guards()
+    LT.v4_snapshots_unchanged(g)
+    D = load(today, g)
+    r = SN.evaluate_confirmatory(D["prices"], D["uni"], D["bench"], today, log)
+    log("patvirtinamasis testas:", r.get("confirmed", r.get("status")))
+    return 0
+
+
 def main():
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule":
+        return confirm_only(dt.date.today())
     os.makedirs(S.OUT, exist_ok=True)
     g = G2.Guards()
     env = RG2.environment()

@@ -240,3 +240,14 @@ def test_prereg_and_v3_snapshots_guard():
     LT.prereg_unchanged(g)
     LT.v3_snapshots_unchanged(g)
     assert all(x["ok"] for x in g.results)
+
+
+def test_scheduled_run_does_not_rerun_research(monkeypatch, tmp_path):
+    """17. Suplanuotas paleidimas iki 2027-01-05 nieko nedaro (nekartoja tyrimo, neperrašo rezultatų)."""
+    from v4 import run_v4
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    called = []
+    monkeypatch.setattr(run_v4, "load", lambda *a, **k: called.append(1))
+    assert run_v4.confirm_only(dt.date(2026, 12, 6)) == 0 and not called
+    assert not os.path.exists("out_v4")
