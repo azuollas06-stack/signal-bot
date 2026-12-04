@@ -127,7 +127,8 @@ def data_quality(res):
     if not q:
         return L + ["Duomenų kokybės etapas nepasiektas.", ""]
     L += ["## Visata ir išlikimo šališkumas", "", f"Eilučių su kainomis: {q['rows_priced']}; be kainų (tik finansiniai duomenys): {q['rows_unpriced']}. "
-          f"Pašalinta eilučių be baigtinės kapitalizacijos (V3 jas tyliai praleisdavo dydžio metrikose): {res.get('dropped_no_mcap_priced')}.",
+          f"Pašalinta eilučių be baigtinės kapitalizacijos: {res.get('dropped_no_mcap_priced')}; su neįtikėtina kapitalizacija (> 6 trln. $, duomenų klaida): "
+          f"{(res.get('dropped_absurd_mcap_priced') or {}).get('n')} – pavyzdžiai: {(res.get('dropped_absurd_mcap_priced') or {}).get('examples')}. V3 šias eilutes naudojo.",
           f"Eilučių su kainomis dalis, kurių įmonė išbraukta per 36 mėn.: **{pc(q['priced_rows_exit_in_36m_share'], 2)}** – t. y. multibagger vertinimas "
           "praktiškai apima tik išlikusias įmones (V3 tai minėjo; V4 patikrino kode: tickeris imamas iš dabartinio SEC sąrašo).", "",
           "| Metai | Biržoje | Su kainomis | Be kainų | Tapatybės neatitikimai |", "|---|---|---|---|---|"]

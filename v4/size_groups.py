@@ -14,10 +14,15 @@ def add_groups(df, date_col="t"):
     """Eilutės be baigtinės teigiamos kapitalizacijos negali būti priskirtos dydžio grupei – jos pašalinamos (skaičius – df.attrs)."""
     m = pd.to_numeric(df.mcap, errors="coerce")
     ok = np.isfinite(m) & (m > 0)
+    absurd = ok & (m > S.MAX_PLAUSIBLE_MCAP)          # didesnė už bet kurią kada egzistavusią įmonę – duomenų klaida
+    keep = ok & ~absurd
     dropped = int((~ok).sum())
-    df = df[ok].copy()
-    df["mcap"] = m[ok].astype(float)
+    examples = df.loc[absurd, [c for c in ("cik", "tic", "t", "mcap") if c in df]].head(10).to_dict("records")
+    df = df[keep].copy()
+    df["mcap"] = m[keep].astype(float)
     df.attrs["dropped_no_mcap"] = dropped
+    df.attrs["dropped_absurd_mcap"] = int(absurd.sum())
+    df.attrs["absurd_examples"] = examples
     df["szq"] = df.groupby(date_col).mcap.transform(lambda m: pd.qcut(m.rank(method="first"), S.N_Q, labels=False)).astype(int)
     df["szbin"] = pd.cut(df.mcap, S.ABS_BINS, labels=False, right=False).astype(int)
     return df

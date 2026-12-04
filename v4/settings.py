@@ -2,6 +2,8 @@
 import json
 import os
 
+import numpy as np
+
 from v3 import settings as S3
 
 SEED = S3.SEED
@@ -20,7 +22,8 @@ CONFIRM_DATE = "2023-12-31"
 CONFIRM_EVAL_AFTER = "2027-01-05"
 
 N_Q = 5
-ABS_BINS = [0, 1e8, 3e8, 1e9, 2e9, 1e10, 1e16]
+ABS_BINS = [0, 1e8, 3e8, 1e9, 2e9, 1e10, np.inf]
+MAX_PLAUSIBLE_MCAP = 6e12   # > 6 trln. $ – akivaizdi duomenų klaida (akcijų skaičiaus vienetai)
 ABS_LABELS = ["< 100 mln.", "100–300 mln.", "0,3–1 mlrd.", "1–2 mlrd.", "2–10 mlrd.", "> 10 mlrd."]
 WG_PER_Q = 6            # WG_P30: 6 iš kiekvieno kvintilio
 TOP_K = (10, 30, 50)
