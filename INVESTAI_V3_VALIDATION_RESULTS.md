@@ -31,7 +31,7 @@ Bazinis dažnis: 6,1 % (n = 9147, teigiamų 554). Atsitiktinės atrankos P@30: 6
 
 ![P@30](docs/v3/p30_y3x36.png)
 
-**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – intervalai per siauri)
+**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – tikrieji intervalai gali būti platesni)
 
 | Palyginimas | AUC skirtumas (95 %) | P@30 skirtumas (95 %) | Metų, kai P@30 geresnis | Pranašumas įrodytas |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ Bazinis dažnis: 1,8 % (n = 9147, teigiamų 165). Atsitiktinės atrankos P@30: 1
 
 ![P@30](docs/v3/p30_y5x36.png)
 
-**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – intervalai per siauri)
+**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – tikrieji intervalai gali būti platesni)
 
 | Palyginimas | AUC skirtumas (95 %) | P@30 skirtumas (95 %) | Metų, kai P@30 geresnis | Pranašumas įrodytas |
 |---|---|---|---|---|
@@ -187,7 +187,7 @@ Bazinis dažnis: 0,7 % (n = 1979, teigiamų 14). Atsitiktinės atrankos P@30: 0,
 
 ![P@30](docs/v3/p30_y10x60.png)
 
-**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – intervalai per siauri)
+**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – tikrieji intervalai gali būti platesni)
 
 | Palyginimas | AUC skirtumas (95 %) | P@30 skirtumas (95 %) | Metų, kai P@30 geresnis | Pranašumas įrodytas |
 |---|---|---|---|---|

@@ -29,14 +29,14 @@ Archyvo momentai: nepavyko gauti. CIK archyve: 0.
 
 | Šaltinis | Rasta | Baigiasi prie SEC išbraukimo (±120 d.) | Tęsiasi > 180 d. po išbraukimo (kita įmonė) |
 |---|---|---|---|
-| Yahoo | 0/1 | 0 | 0 |
-| Stooq | 0/1 | 0 | 0 |
+| Yahoo | 0/0 | 0 | 0 |
+| Stooq | 0/0 | 0 | 0 |
 
-Tiingo metaduomenyse tickeris su atitinkančia pabaigos data: 0/1 (kainoms reikia API rakto; nemokamas planas ribotas). Tiingo JAV akcijų tickerių: 49424, iš jų baigėsi iki 2026: 17795.
+Tiingo metaduomenyse tickeris su atitinkančia pabaigos data: 0/0 (kainoms reikia API rakto; nemokamas planas ribotas). Tiingo JAV akcijų tickerių: 49424, iš jų baigėsi iki 2026: 17795.
 Tapatybė patvirtinta viešąja akcijų dalimi: 0.
 
 ## 4. Išvada
 
-Nemokamais šaltiniais patikimai atkurti pavyktų tik apie 0 % trūkstamų įmonių kainų (istorinis tickeris – 0 %, iš jų kainos baigiasi prie išbraukimo – 0 %). To neužtenka pašalinti išgyvenusiųjų šališkumą; be to, Stooq kainų koregavimo metodika nedokumentuota. Todėl šie duomenys į pagrindinį vertinimą neįtraukti; poveikis vertinamas delisted_sensitivity.py scenarijais.
+Šiame paleidime patikra NEĮVYKDYTA: archyvuotų SEC tickerių sąrašų (web.archive.org) gauti nepavyko, todėl nebuvo ką tikrinti Yahoo / Stooq šaltiniuose. Tai ne įrodymas, kad nemokami šaltiniai netinka, o duomenų trūkumas – bus bandoma kitame paleidime. Iki tol išbrauktos įmonės į pagrindinį vertinimą neįtraukiamos; poveikis vertinamas delisted_sensitivity.py scenarijais.
 
 Rekomendacija: EODHD „EOD Historical Data – All World“ (~20 $/mėn.; išbraukti tickeriai, skaidymai, dividendai) arba Sharadar SEP + TICKERS (Nasdaq Data Link; turi išbraukimo datas ir lengviau susiejama su SEC). Užtenka vieno mėnesio prenumeratos istorijai atsisiųsti (asmeniniam naudojimui).

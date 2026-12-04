@@ -29,13 +29,18 @@ UA = {"User-Agent": "InvestAI research contact@example.com"}
 def wayback_ticker_history(years=range(2016, 2025), log=print):
     """{cik: [(ticker, snapshot_date)]} iš archyvuotų SEC company_tickers.json."""
     hist, snaps = {}, []
-    try:
-        r = requests.get("https://web.archive.org/cdx/search/cdx", params={"url": "www.sec.gov/files/company_tickers.json", "output": "json",
-                         "fl": "timestamp,statuscode", "filter": "statuscode:200", "collapse": "timestamp:6"}, headers=UA, timeout=60)
-        rows = r.json()[1:] if r.ok else []
-    except Exception as e:
-        log("  wayback CDX klaida:", e)
-        rows = []
+    rows = []
+    for attempt in range(4):
+        try:
+            r = requests.get("https://web.archive.org/cdx/search/cdx", params={"url": "www.sec.gov/files/company_tickers.json", "output": "json",
+                             "fl": "timestamp,statuscode", "filter": "statuscode:200", "collapse": "timestamp:6"}, headers=UA, timeout=90)
+            if r.ok:
+                rows = r.json()[1:]
+                break
+            log(f"  wayback CDX HTTP {r.status_code} (bandymas {attempt + 1})")
+        except Exception as e:
+            log(f"  wayback CDX klaida (bandymas {attempt + 1}):", e)
+        time.sleep(20 * (attempt + 1))
     by_year = {}
     for ts, _ in rows:
         y = int(ts[:4])
@@ -173,6 +178,10 @@ def run(uni, facts, unp, diag, sample_n=300, log=print):
 
 def conclusion(res):
     p = res.get("probe") or {}
+    if not res.get("wayback_snapshots") or not p.get("sampled"):
+        return ("Šiame paleidime patikra NEĮVYKDYTA: archyvuotų SEC tickerių sąrašų (web.archive.org) gauti nepavyko, todėl nebuvo ką tikrinti "
+                "Yahoo / Stooq šaltiniuose. Tai ne įrodymas, kad nemokami šaltiniai netinka, o duomenų trūkumas – bus bandoma kitame paleidime. "
+                "Iki tol išbrauktos įmonės į pagrindinį vertinimą neįtraukiamos; poveikis vertinamas delisted_sensitivity.py scenarijais.")
     n = max(1, p.get("sampled", 0))
     near = max(p.get("yahoo_ends_near_delisting") or 0, p.get("stooq_ends_near_delisting") or 0) / n
     hist = res.get("missing_with_historical_ticker_share") or 0
@@ -188,7 +197,7 @@ def conclusion(res):
 
 def report_md(res):
     p = res.get("probe") or {}
-    n = max(1, p.get("sampled", 0))
+    n = p.get("sampled", 0)
     L = ["# Išbrauktų įmonių duomenų aprėptis (delisted_coverage_report)", "",
          f"Sugeneruota {res.get('generated_at')}. Tai empirinis nemokamų šaltinių patikrinimas, NE pataisytas vertinimas.", "",
          "## 1. Kas trūksta (tuo metu biržoje, bet be kainų)", "",

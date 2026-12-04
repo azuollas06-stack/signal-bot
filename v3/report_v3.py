@@ -131,7 +131,7 @@ def val_md(res):
                           pct(v["top10pct_hit"]), pct(v["recall_top10pct"])] for n, v in m.items()]),
               "", f"Bazinis dažnis: {pct(m['hgb']['base'])} (n = {m['hgb']['n']}, teigiamų {m['hgb']['pos']}). Atsitiktinės atrankos P@30: "
               f"{pct(w['random_draws']['p_at_30_mean'])} (95 % {pct(w['random_draws']['p_at_30_p2_5'])}–{pct(w['random_draws']['p_at_30_p97_5'])}).",
-              "", f"![P@30](docs/v3/p30_{t}.png)", "", "**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – intervalai per siauri)", "",
+              "", f"![P@30](docs/v3/p30_{t}.png)", "", "**Ar modelis pranoksta paprastus baseline'us?** (bootstrap metų viduje – tikrieji intervalai gali būti platesni)", "",
               table(["Palyginimas", "AUC skirtumas (95 %)", "P@30 skirtumas (95 %)", "Metų, kai P@30 geresnis", "Pranašumas įrodytas"],
                     [[k.replace("_vs_", " vs ").replace("hgb", "HGB"), f"{num(v['auc_diff'])} ({ci(v['auc_diff_ci95'])})", f"{pct(v['p30_diff'])} ({cip(v['p30_diff_ci95'])})",
                       f"{v['years_p30_better']}/{v['years']}", "✅" if v["proven"] else "❌"] for k, v in w["comparisons"].items()]), ""]

@@ -231,3 +231,16 @@ def test_immutable_prediction_snapshots(tmp_path, monkeypatch):
         LT.snapshots_immutable(Guards(), str(tmp_path))
     m = json.load(open(tmp_path / "manifest.json"))
     assert "2023-12-31_future_cohort.csv" in m
+
+
+def test_explain_and_audit_never_invent():
+    """15. Paaiškinimai remiasi tik skaičiais; nepavykusi patikra nerašo „0 %“ išvados."""
+    from v3 import scores as SC, delisted_data_audit as DA
+    row = {"rev_g": 0.4, "accel": 3, "gm": float("nan"), "fcf_yield": None}
+    ex = SC.explain(row, {"score_growth": 91.0}, 80.0, 60.0, 70.0)
+    assert any("Pajamos +40 %" in x for x in ex["positives"])
+    assert "bendroji marža" in ex["missing"] and "laisvasis pinigų srautas" in ex["missing"]
+    assert not any("marža" in x for x in ex["positives"])
+    assert "AUKŠČIAU" in ex["vs_size_baseline"]
+    c = DA.conclusion({"wayback_snapshots": [], "probe": {"sampled": 0}})
+    assert "NEĮVYKDYTA" in c and "0 %" not in c

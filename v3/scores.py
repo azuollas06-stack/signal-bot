@@ -78,7 +78,9 @@ def explain(row, comp_row, model_pct, size_pct, peer_pct):
         detail.append(f"FCF pajamingumas {row['fcf_yield'] * 100:.1f} %")
     risks = [txt(row) for cond, txt in RISK_RULES if cond(row)]
     important = ["rev_g", "gm", "fcf_yield", "cash_runway_y", "netdebt_ebitda", "roic", "rs12", "sbc_rev"]
-    missing = [k for k in important if row.get(k) is None or (isinstance(row.get(k), float) and np.isnan(row.get(k)))]
+    labels = {"rev_g": "pajamų augimas", "gm": "bendroji marža", "fcf_yield": "laisvasis pinigų srautas", "cash_runway_y": "pinigų atsarga",
+              "netdebt_ebitda": "grynoji skola / EBITDA", "roic": "ROIC", "rs12": "santykinė grąža 12 mėn.", "sbc_rev": "akcijų kompensacijos"}
+    missing = [labels[k] for k in important if row.get(k) is None or (isinstance(row.get(k), float) and np.isnan(row.get(k)))]
     vs = ("Modelis ją vertina AUKŠČIAU nei dydžio taisyklė" if model_pct - size_pct >= 10 else
           "Modelis ją vertina PANAŠIAI kaip dydžio taisyklė" if abs(model_pct - size_pct) < 10 else "Modelis ją vertina ŽEMIAU nei dydžio taisyklė")
     return {"positives": pos + detail, "risks": risks, "missing": missing,
