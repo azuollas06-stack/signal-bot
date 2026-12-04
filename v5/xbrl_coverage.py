@@ -102,19 +102,17 @@ def summarize(cov):
 
 
 # ---------------------------------------------------------------- dimensiniai duomenys (Financial Statement and Notes)
-FSN_URLS = ["https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/{y}_{m:02d}_notes.zip",
-            "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/{y}q{q}_notes.zip"]
+FSN_BASE = "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/"
 
 
 def fsn_candidates(today):
-    out = []
+    """Pirmiausia ketvirtiniai rinkiniai su daugiausia metinių 10-K (I ketv.), tada naujausi mėnesiniai."""
+    out = [FSN_BASE + f"{y}q1_notes.zip" for y in (2025, 2024)]
     d = dt.date(today.year, today.month, 1)
-    for k in range(2, 14):
+    for k in range(2, 10):
         m = (d.month - k - 1) % 12 + 1
         y = d.year + (d.month - k - 1) // 12
-        out.append(FSN_URLS[0].format(y=y, m=m))
-        if m in (3, 6, 9, 12):
-            out.append(FSN_URLS[1].format(y=y, q=m // 3))
+        out.append(FSN_BASE + f"{y}_{m:02d}_notes.zip")
     return out
 
 

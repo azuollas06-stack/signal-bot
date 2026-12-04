@@ -22,7 +22,8 @@ ITEM_NAMES = {
     "4.02": "Ankstesnėmis ataskaitomis negalima remtis", "5.01": "Kontrolės pasikeitimas", "5.02": "Vadovų / direktorių pokyčiai",
     "5.03": "Įstatų pakeitimai / finansinių metų pakeitimas", "5.04": "Prekybos sustabdymas pensijų planuose", "5.05": "Etikos kodekso pakeitimai",
     "5.06": "„Shell“ statuso pasikeitimas", "5.07": "Akcininkų balsavimas", "5.08": "Akcininkų kandidatai į valdybą",
-    "7.01": "Reg FD informacija", "8.01": "Kiti įvykiai", "9.01": "Finansinės ataskaitos ir priedai"}
+    "6.01": "ABS informacija", "6.02": "ABS administratoriaus pakeitimas", "6.03": "ABS kredito pagerinimo pakeitimas",
+    "6.04": "ABS mokėjimų neatlikimas", "6.05": "ABS vertybinių popierių aktas", "7.01": "Reg FD informacija", "8.01": "Kiti įvykiai", "9.01": "Finansinės ataskaitos ir priedai"}
 
 CATEGORIES = {
     "agreement": ("1.01",), "agreement_termination": ("1.02",), "mna": ("2.01", "5.01"), "earnings": ("2.02",),
