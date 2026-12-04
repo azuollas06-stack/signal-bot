@@ -138,6 +138,19 @@ class Lineage:
         return sorted(raws), sorted(missing)
 
 
+def write_csv_gz(df, path, sort_by=None):
+    """Deterministinis CSV.gz: stabilus rikiavimas ir gzip be laiko žymos – tie patys duomenys → ta pati SHA-256."""
+    import gzip
+    if sort_by:
+        df = df.sort_values(list(sort_by), kind="mergesort")
+    data = df.to_csv(index=False, lineterminator="\n").encode()
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "wb") as fh:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=fh, mtime=0) as gz:
+            gz.write(data)
+    return sha256_bytes(data)
+
+
 def encrypt_bytes(data, key_text):
     """AES-256-GCM. Raktas išvedamas iš slapto teksto (scrypt, druska įrašoma į rezultatą)."""
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM

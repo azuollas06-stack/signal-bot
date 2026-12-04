@@ -86,17 +86,17 @@ def main():
         cov = XC.scan_zip(raw.man[rid["companyfacts"]]["path"], sorted(uni), YEARS, listed, log=log)
         p_cov = os.path.join(WORK, "processed", "xbrl_coverage.csv.gz")
         os.makedirs(os.path.dirname(p_cov), exist_ok=True)
-        cov.to_csv(p_cov, index=False)
+        ST.write_csv_gz(cov, p_cov, ("cik", "year"))
         lin.record("xbrl_coverage", p_cov, [rid["companyfacts"], rid["submissions"]], "v5.xbrl_coverage.scan_zip",
-                   {"years": YEARS, "min_public_float": 30e6}, env.get("git_sha"), len(cov))
+                   {"years": YEARS, "min_public_float": 30e6, "pf_max_age_days": 600, "deterministic_v1": True}, env.get("git_sha"), len(cov))
         res["xbrl_coverage"] = XC.summarize(cov)
         eligible = cov[["cik", "year", "pf"]]
         log(f"tinkamų įmonės-metų: {len(eligible)}, įmonių {eligible.cik.nunique()}")
         # ---------------- 8-K įvykiai
         ev = E8.parse_zip(raw.man[rid["submissions"]]["path"], sorted(set(eligible.cik)), log)
         p_ev = os.path.join(WORK, "processed", "events_8k.csv.gz")
-        ev.assign(items=ev["items"].map(",".join), cats=ev.cats.map(",".join)).to_csv(p_ev, index=False)
-        ev_rec = lin.record("events_8k", p_ev, [rid["submissions"]], "v5.events_8k.parse_zip", {"forms": "8-K, 8-K/A"}, env.get("git_sha"), len(ev))
+        ST.write_csv_gz(ev.assign(items=ev["items"].map(",".join), cats=ev.cats.map(",".join)), p_ev, ("cik", "filing_date", "accession"))
+        ev_rec = lin.record("events_8k", p_ev, [rid["submissions"]], "v5.events_8k.parse_zip", {"forms": "8-K, 8-K/A", "deterministic_v1": True}, env.get("git_sha"), len(ev))
         res["events_8k"] = E8.coverage(ev, eligible)
         res["events_8k"]["rows"] = int(len(ev))
         res["events_8k"]["processed_sha256"] = ev_rec["sha256"][:16]
@@ -127,6 +127,13 @@ def main():
             if missing or not raws:
                 guard(f"kilmė iki raw: {pid}", False, {"missing": missing})
         guard("visi processed rinkiniai atsekami iki raw", True, len(lin.man))
+        # determinizmas: tos pačios įvestys + transformacija + parametrai (deterministinis rašymas) → ta pati SHA-256
+        groups = {}
+        for r in lin.man.values():
+            if (r.get("params") or {}).get("deterministic_v1"):
+                groups.setdefault((r["name"], tuple(r["inputs"]), r["transform"], json.dumps({k: v for k, v in r["params"].items()}, sort_keys=True)), set()).add(r["sha256"])
+        nondet = [k[0] for k, v in groups.items() if len(v) > 1]
+        guard("processed rinkiniai deterministiniai (tos pačios įvestys → ta pati SHA-256)", not nondet, nondet)
         man_text = open(raw.man_path).read() + open(lin.path).read()
         tok = os.getenv("EODHD_API_KEY") or ""
         guard("manifestuose nėra API raktų", (not tok or tok not in man_text) and "api_token=" not in man_text.replace("api_token=***", ""))

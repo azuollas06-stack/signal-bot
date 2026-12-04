@@ -90,13 +90,13 @@ def frame(rows):
     df = pd.DataFrame(rows, columns=["cik", "accession", "form", "filing_date", "acceptance", "report_date", "items_raw", "primary_doc"])
     if not len(df):
         return df.assign(items=[], cats=[], amendment=[])
-    df = df.drop_duplicates("accession")
+    df = df.sort_values(["accession", "form", "filing_date"], kind="mergesort").drop_duplicates("accession")
     df["filing_date"] = pd.to_datetime(df.filing_date, errors="coerce")
     df["report_date"] = pd.to_datetime(df.report_date, errors="coerce")
     df["items"] = df.items_raw.map(parse_items)
     df["cats"] = df["items"].map(categories)
     df["amendment"] = df.form.str.endswith("/A")
-    return df.dropna(subset=["filing_date"]).sort_values(["cik", "filing_date"]).reset_index(drop=True)
+    return df.dropna(subset=["filing_date"]).sort_values(["cik", "filing_date", "accession"], kind="mergesort").reset_index(drop=True)
 
 
 def features(ev, keys, window_days=365, include_amendments=False):

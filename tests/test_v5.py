@@ -226,3 +226,15 @@ def test_fsn_audit_reads_dimensions_from_dim_table(tmp_path):
     assert r["concentration_customer_dim_share"] == round(1 / 3, 4)
     assert r["concentration_nondim_share"] == round(1 / 3, 4)
     assert r["debt_maturity_share"] == round(1 / 3, 4)
+
+
+def test_processed_output_is_deterministic(tmp_path):
+    """17. Tie patys duomenys bet kokia eilučių tvarka → tas pats processed failas (SHA-256)."""
+    df = pd.DataFrame({"cik": [2, 1, 1], "year": [2015, 2016, 2015], "v": [3, 2, 1]})
+    a = tmp_path / "a.csv.gz"
+    b = tmp_path / "b.csv.gz"
+    ST.write_csv_gz(df, str(a), ("cik", "year"))
+    import time
+    time.sleep(1.1)
+    ST.write_csv_gz(df.sample(frac=1, random_state=3), str(b), ("cik", "year"))
+    assert ST.sha256_file(str(a)) == ST.sha256_file(str(b))
