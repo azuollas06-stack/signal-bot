@@ -1,0 +1,48 @@
+{
+ "generated_at": "2026-12-04T15:49:43+00:00",
+ "data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+ "config_hash": "d756a89ee3648d41",
+ "model_status": {
+  "y3x36": {
+   "auc_model": 0.6117,
+   "auc_size": 0.6233,
+   "p30_model": 0.12,
+   "p30_size": 0.0933,
+   "advantage_proven_vs": {
+    "hgb_vs_size": false,
+    "hgb_vs_momentum": false,
+    "hgb_vs_quality": false
+   },
+   "prod_proven_vs_size": false,
+   "any_model_proven_vs_size": false
+  },
+  "y5x36": {
+   "auc_model": 0.5909,
+   "auc_size": 0.7108,
+   "p30_model": 0.06,
+   "p30_size": 0.04,
+   "advantage_proven_vs": {
+    "hgb_vs_size": false,
+    "hgb_vs_momentum": false,
+    "hgb_vs_quality": false
+   },
+   "prod_proven_vs_size": false,
+   "any_model_proven_vs_size": false
+  },
+  "y10x60": {
+   "auc_model": 0.4533,
+   "auc_size": 0.683,
+   "p30_model": 0.0,
+   "p30_size": 0.0,
+   "advantage_proven_vs": {
+    "hgb_vs_size": false,
+    "hgb_vs_momentum": false,
+    "hgb_vs_quality": false
+   },
+   "prod_proven_vs_size": false,
+   "any_model_proven_vs_size": false
+  }
+ },
+ "show_probabilities": false,
+ "note": "Balas – vieta reitinge (procentilis), ne tikimybė. Pranašumas laikomas įrodytu tik pagal iš anksto užregistruotą taisyklę."
+}

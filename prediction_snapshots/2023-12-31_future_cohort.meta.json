@@ -1,0 +1,34 @@
+{
+ "snapshot_date": "2023-12-31",
+ "kind": "future_cohort",
+ "created_at": "2026-12-04T15:48:27+00:00",
+ "data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+ "code_commit": "8d7e404064a6b6f8dce45ea0b1967408e35b86f6",
+ "models": {
+  "y3x36_hgb": {
+   "model_hash": "70bb65d134a891d5",
+   "train_years": "2012–2020",
+   "n_train": 13123,
+   "train_pos": 686
+  },
+  "y3x36_logit": {
+   "model_hash": "c2a3baca718d7723",
+   "train_years": "2012–2020",
+   "n_train": 13123,
+   "train_pos": 686
+  },
+  "y5x36_hgb": {
+   "model_hash": "5ab152e273519d19",
+   "train_years": "2012–2020",
+   "n_train": 13123,
+   "train_pos": 195
+  },
+  "y10x60_hgb": {
+   "model_hash": "fe5d60df1eb915f9",
+   "train_years": "2012–2018",
+   "n_train": 9335,
+   "train_pos": 71
+  }
+ },
+ "n": 2230
+}
