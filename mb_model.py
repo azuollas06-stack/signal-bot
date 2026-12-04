@@ -46,7 +46,8 @@ def _models():
     return {
         "logit": lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.3, max_iter=2000, class_weight="balanced")),
         "gbm": lambda: HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=250,
-                                                      min_samples_leaf=60, l2_regularization=1.0, class_weight="balanced"),
+                                                      min_samples_leaf=60, l2_regularization=1.0, class_weight="balanced",
+                                                      random_state=42),   # v2: atkuriamumas (anksčiau nebuvo – rezultatai skirdavosi)
     }
 
 

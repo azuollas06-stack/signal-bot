@@ -1,0 +1,1199 @@
+[
+ {
+  "started": "2026-12-04T14:08:31+00:00",
+  "finished": "2026-12-04T14:16:57+00:00",
+  "status": "ok",
+  "error": null,
+  "config_hash": "704c070d3536354c",
+  "data_version": "e4f9cb507f54bffe-ff08c5e3",
+  "holdout_enabled": false,
+  "runtime_s": 507,
+  "env": {
+   "python": "3.12.16",
+   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+   "packages": {
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "orjson": "3.13.0",
+    "pandas": "3.1.2",
+    "requests": "2.34.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0",
+    "yfinance": "1.8.0"
+   },
+   "git_sha": "2be41ea36ad6e351aa6ac16a0219e0d0410a871b",
+   "git_branch": "investai-v2-data-validation",
+   "run_id": "47350661831"
+  },
+  "config": {
+   "seed": 42,
+   "embargo_years": 3,
+   "horizon_months": 36,
+   "target_mult": 3.0,
+   "snapshot_years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "cal_only_years": [
+    2015,
+    2016
+   ],
+   "wf_test_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "holdout_year": 2022,
+   "holdout_train_max": 2019,
+   "holdout_strict_train_max": 2016,
+   "min_mcap": 30000000.0,
+   "min_price": 1.0,
+   "features": [
+    "log_mcap",
+    "fcf_yield",
+    "bm",
+    "roa",
+    "rev_g",
+    "g0",
+    "g1",
+    "accel",
+    "gm",
+    "gm_up",
+    "rs12",
+    "ret12",
+    "dist_low",
+    "dilution",
+    "ebitda_g",
+    "asset_g",
+    "rnd_int",
+    "ps"
+   ],
+   "clip": {
+    "fcf_yield": [
+     -0.5,
+     0.5
+    ],
+    "bm": [
+     -1,
+     3
+    ],
+    "roa": [
+     -1,
+     0.5
+    ],
+    "rev_g": [
+     -0.8,
+     3
+    ],
+    "g0": [
+     -0.8,
+     3
+    ],
+    "g1": [
+     -0.8,
+     3
+    ],
+    "gm": [
+     -1,
+     1
+    ],
+    "rs12": [
+     -1,
+     3
+    ],
+    "ret12": [
+     -1,
+     4
+    ],
+    "dist_low": [
+     0,
+     5
+    ],
+    "dilution": [
+     -0.3,
+     2
+    ],
+    "ebitda_g": [
+     -3,
+     5
+    ],
+    "asset_g": [
+     -0.8,
+     3
+    ],
+    "rnd_int": [
+     0,
+     2
+    ],
+    "ps": [
+     0,
+     60
+    ]
+   },
+   "na_flags": [
+    "fcf_yield",
+    "bm",
+    "rs12",
+    "g0",
+    "rnd_int",
+    "ebitda_g"
+   ],
+   "models": {
+    "logit": {
+     "logisticregression__C": 0.3,
+     "logisticregression__class_weight": "balanced",
+     "logisticregression__dual": false,
+     "logisticregression__fit_intercept": true,
+     "logisticregression__intercept_scaling": 1,
+     "logisticregression__l1_ratio": 0.0,
+     "logisticregression__max_iter": 2000,
+     "logisticregression__n_jobs": null,
+     "logisticregression__penalty": "deprecated",
+     "logisticregression__random_state": null,
+     "logisticregression__solver": "lbfgs",
+     "logisticregression__tol": 0.0001,
+     "logisticregression__verbose": 0,
+     "logisticregression__warm_start": false,
+     "memory": null,
+     "standardscaler__copy": true,
+     "standardscaler__with_mean": true,
+     "standardscaler__with_std": true,
+     "transform_input": null,
+     "verbose": false
+    },
+    "gbm": {
+     "categorical_features": "from_dtype",
+     "class_weight": "balanced",
+     "early_stopping": "auto",
+     "interaction_cst": null,
+     "l2_regularization": 1.0,
+     "learning_rate": 0.05,
+     "loss": "log_loss",
+     "max_bins": 255,
+     "max_depth": 3,
+     "max_features": 1.0,
+     "max_iter": 250,
+     "max_leaf_nodes": 31,
+     "min_samples_leaf": 60,
+     "monotonic_cst": null,
+     "n_iter_no_change": 10,
+     "random_state": 42,
+     "scoring": "loss",
+     "tol": 1e-07,
+     "validation_fraction": 0.1,
+     "verbose": 0,
+     "warm_start": false
+    }
+   },
+   "calibration": "platt"
+  },
+  "guards": [
+   {
+    "name": "duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša)",
+    "ok": true,
+    "detail": {
+     "companyfacts": "066a1798bbe4",
+     "submissions": "d111d7c2786d",
+     "company_tickers_exchange": "d5bd684c242f",
+     "yahoo_prices": "ff08c5e35f56",
+     "prices": "ff08c5e35f56b283"
+    }
+   },
+   {
+    "name": "kainose nėra nebaigto / ateities mėnesio",
+    "ok": true,
+    "detail": {
+     "tickers_with_future_rows": [],
+     "n": 0
+    }
+   },
+   {
+    "name": "skaidymai atstatyti teisingai (AAPL/NVDA/KO 2016-12 faktinė kaina)",
+    "ok": true,
+    "detail": {
+     "AAPL": 115.82,
+     "NVDA": 106.74,
+     "KO": 41.46
+    }
+   },
+   {
+    "name": "mėnesinių kainų datų suderinimas (2016-12)",
+    "ok": true,
+    "detail": {
+     "checked": [
+      "AAPL",
+      "MSFT",
+      "KO",
+      "JPM"
+     ],
+     "mismatch": {}
+    }
+   },
+   {
+    "name": "nėra pasikartojančių įrašų (su kainomis, raktas cik+t)",
+    "ok": true,
+    "detail": {
+     "duplicates": 0
+    }
+   },
+   {
+    "name": "nėra pasikartojančių įrašų (be kainų, raktas cik+t)",
+    "ok": true,
+    "detail": {
+     "duplicates": 0
+    }
+   },
+   {
+    "name": "tikslas skaičiuojamas tik pasibaigusiems 36 mėn. langams",
+    "ok": true,
+    "detail": {
+     "rows_with_open_window": 0,
+     "cutoff": "2026-11-01"
+    }
+   },
+   {
+    "name": "nėra ateities finansinių duomenų (filed ≤ t)",
+    "ok": true,
+    "detail": {
+     "checked": 400,
+     "differences": 0
+    }
+   },
+   {
+    "name": "požymių kaina paimta ne vėliau nei t",
+    "ok": true,
+    "detail": {
+     "checked": 300,
+     "bad": 0
+    }
+   },
+   {
+    "name": "užtenka svarbių duomenų (kapitalizacija, kaina; ≥ 500 eilučių kasmet)",
+    "ok": true,
+    "detail": {
+     "rows_per_year": {
+      "2012": 1079,
+      "2013": 1189,
+      "2014": 1275,
+      "2015": 1342,
+      "2016": 1429,
+      "2017": 1457,
+      "2018": 1616,
+      "2019": 1831,
+      "2020": 2022,
+      "2021": 2279,
+      "2022": 2235
+     },
+     "missing_share": {
+      "log_mcap": 0.0,
+      "mcap": 0.0,
+      "price": 0.0
+     }
+    }
+   },
+   {
+    "name": "modelis atkuriamas (du mokymai → identiškos prognozės)",
+    "ok": true,
+    "detail": {
+     "max_abs_diff": 0.0
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2015)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012
+     ],
+     "max_train_label_end": "2015-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2016)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013
+     ],
+     "max_train_label_end": "2016-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2017)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014
+     ],
+     "max_train_label_end": "2017-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2018)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015
+     ],
+     "max_train_label_end": "2018-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2019)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ],
+     "max_train_label_end": "2019-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2020)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ],
+     "max_train_label_end": "2020-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2021)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ],
+     "max_train_label_end": "2021-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (group-purged, testas 2021)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ],
+     "max_train_label_end": "2021-12-01"
+    }
+   }
+  ],
+  "manifest": {
+   "companyfacts": {
+    "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+    "path": "v2_work/companyfacts.zip",
+    "bytes": 1429902097,
+    "sha256": "066a1798bbe4973a6b5c708b9ffd0979449eba55734c780740e6924f23217988",
+    "downloaded_at": "2026-12-04T14:08:41+00:00",
+    "last_modified": "Fri, 04 Dec 2026 04:52:07 GMT",
+    "etag": "\"19adf3a3457d28b899ba46593f973bd4-171\""
+   },
+   "submissions": {
+    "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+    "path": "v2_work/submissions.zip",
+    "bytes": 1579582423,
+    "sha256": "d111d7c2786d971201512e3fe0831529d493a21098057fa117622765452bdf44",
+    "downloaded_at": "2026-12-04T14:09:04+00:00",
+    "last_modified": "Fri, 04 Dec 2026 04:59:45 GMT",
+    "etag": "\"1d430e1646ada34405c40d378b82090d-189\""
+   },
+   "company_tickers_exchange": {
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "path": "v2_work/company_tickers_exchange.json",
+    "bytes": 519514,
+    "sha256": "d5bd684c242fa1934eb130e62a18f82082ea9ff417269a4447e46c57a38903aa",
+    "downloaded_at": "2026-12-04T14:09:04+00:00",
+    "last_modified": "Wed, 02 Dec 2026 22:07:24 GMT",
+    "etag": null
+   },
+   "yahoo_prices": {
+    "source": "yfinance monthly, auto_adjust=False, actions=True",
+    "tickers_requested": 3815,
+    "tickers_received": 3769,
+    "sha256": "ff08c5e35f56b283",
+    "downloaded_at": "2026-12-04T14:15:25+00:00",
+    "yfinance": "1.8.0"
+   }
+  },
+  "metrics_walk_forward": {
+   "gbm": {
+    "auc": 0.6179,
+    "pr_auc": 0.0816,
+    "size_neutral_auc": 0.5823,
+    "p_at_10": 0.12,
+    "p_at_30": 0.1,
+    "p_at_30_ci95": [
+     0.0615,
+     0.1584
+    ],
+    "top10pct_precision": 0.1187,
+    "base": 0.0596,
+    "n": 9197
+   },
+   "logit": {
+    "auc": 0.621,
+    "pr_auc": 0.0934,
+    "size_neutral_auc": 0.5298,
+    "p_at_10": 0.06,
+    "p_at_30": 0.12,
+    "p_at_30_ci95": [
+     0.0773,
+     0.1817
+    ],
+    "top10pct_precision": 0.1002,
+    "base": 0.0596,
+    "n": 9197
+   },
+   "size": {
+    "auc": 0.6252,
+    "pr_auc": 0.0864,
+    "size_neutral_auc": 0.4939,
+    "p_at_10": 0.04,
+    "p_at_30": 0.08,
+    "p_at_30_ci95": [
+     0.0464,
+     0.1346
+    ],
+    "top10pct_precision": 0.0948,
+    "base": 0.0596,
+    "n": 9197
+   },
+   "random": {
+    "auc": 0.4912,
+    "pr_auc": 0.0576,
+    "size_neutral_auc": 0.4967,
+    "p_at_10": 0.04,
+    "p_at_30": 0.0267,
+    "p_at_30_ci95": [
+     0.0104,
+     0.0666
+    ],
+    "top10pct_precision": 0.0501,
+    "base": 0.0596,
+    "n": 9197
+   }
+  },
+  "train_test": {
+   "2015": {
+    "train_years": "2012–2012",
+    "n_train": 1079,
+    "n_test": 1342
+   },
+   "2016": {
+    "train_years": "2012–2013",
+    "n_train": 2268,
+    "n_test": 1429
+   },
+   "2017": {
+    "train_years": "2012–2014",
+    "n_train": 3543,
+    "n_test": 1457
+   },
+   "2018": {
+    "train_years": "2012–2015",
+    "n_train": 4885,
+    "n_test": 1616
+   },
+   "2019": {
+    "train_years": "2012–2016",
+    "n_train": 6314,
+    "n_test": 1831
+   },
+   "2020": {
+    "train_years": "2012–2017",
+    "n_train": 7771,
+    "n_test": 2022
+   },
+   "2021": {
+    "train_years": "2012–2018",
+    "n_train": 9387,
+    "n_test": 2271
+   }
+  }
+ },
+ {
+  "started": "2026-12-04T14:21:02+00:00",
+  "finished": "2026-12-04T14:27:25+00:00",
+  "status": "ok",
+  "error": null,
+  "config_hash": "704c070d3536354c",
+  "data_version": "e4f9cb507f54bffe-3a6189f9",
+  "holdout_enabled": true,
+  "runtime_s": 383,
+  "env": {
+   "python": "3.12.16",
+   "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.43",
+   "packages": {
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "orjson": "3.13.0",
+    "pandas": "3.1.2",
+    "requests": "2.34.2",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.7.0",
+    "yfinance": "1.8.0"
+   },
+   "git_sha": "72d006a0f3c4459c38939f9e25dc171a32e9c67e",
+   "git_branch": "investai-v2-data-validation",
+   "run_id": "47352863373"
+  },
+  "config": {
+   "seed": 42,
+   "embargo_years": 3,
+   "horizon_months": 36,
+   "target_mult": 3.0,
+   "snapshot_years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "cal_only_years": [
+    2015,
+    2016
+   ],
+   "wf_test_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "holdout_year": 2022,
+   "holdout_train_max": 2019,
+   "holdout_strict_train_max": 2016,
+   "min_mcap": 30000000.0,
+   "min_price": 1.0,
+   "features": [
+    "log_mcap",
+    "fcf_yield",
+    "bm",
+    "roa",
+    "rev_g",
+    "g0",
+    "g1",
+    "accel",
+    "gm",
+    "gm_up",
+    "rs12",
+    "ret12",
+    "dist_low",
+    "dilution",
+    "ebitda_g",
+    "asset_g",
+    "rnd_int",
+    "ps"
+   ],
+   "clip": {
+    "fcf_yield": [
+     -0.5,
+     0.5
+    ],
+    "bm": [
+     -1,
+     3
+    ],
+    "roa": [
+     -1,
+     0.5
+    ],
+    "rev_g": [
+     -0.8,
+     3
+    ],
+    "g0": [
+     -0.8,
+     3
+    ],
+    "g1": [
+     -0.8,
+     3
+    ],
+    "gm": [
+     -1,
+     1
+    ],
+    "rs12": [
+     -1,
+     3
+    ],
+    "ret12": [
+     -1,
+     4
+    ],
+    "dist_low": [
+     0,
+     5
+    ],
+    "dilution": [
+     -0.3,
+     2
+    ],
+    "ebitda_g": [
+     -3,
+     5
+    ],
+    "asset_g": [
+     -0.8,
+     3
+    ],
+    "rnd_int": [
+     0,
+     2
+    ],
+    "ps": [
+     0,
+     60
+    ]
+   },
+   "na_flags": [
+    "fcf_yield",
+    "bm",
+    "rs12",
+    "g0",
+    "rnd_int",
+    "ebitda_g"
+   ],
+   "models": {
+    "logit": {
+     "logisticregression__C": 0.3,
+     "logisticregression__class_weight": "balanced",
+     "logisticregression__dual": false,
+     "logisticregression__fit_intercept": true,
+     "logisticregression__intercept_scaling": 1,
+     "logisticregression__l1_ratio": 0.0,
+     "logisticregression__max_iter": 2000,
+     "logisticregression__n_jobs": null,
+     "logisticregression__penalty": "deprecated",
+     "logisticregression__random_state": null,
+     "logisticregression__solver": "lbfgs",
+     "logisticregression__tol": 0.0001,
+     "logisticregression__verbose": 0,
+     "logisticregression__warm_start": false,
+     "memory": null,
+     "standardscaler__copy": true,
+     "standardscaler__with_mean": true,
+     "standardscaler__with_std": true,
+     "transform_input": null,
+     "verbose": false
+    },
+    "gbm": {
+     "categorical_features": "from_dtype",
+     "class_weight": "balanced",
+     "early_stopping": "auto",
+     "interaction_cst": null,
+     "l2_regularization": 1.0,
+     "learning_rate": 0.05,
+     "loss": "log_loss",
+     "max_bins": 255,
+     "max_depth": 3,
+     "max_features": 1.0,
+     "max_iter": 250,
+     "max_leaf_nodes": 31,
+     "min_samples_leaf": 60,
+     "monotonic_cst": null,
+     "n_iter_no_change": 10,
+     "random_state": 42,
+     "scoring": "loss",
+     "tol": 1e-07,
+     "validation_fraction": 0.1,
+     "verbose": 0,
+     "warm_start": false
+    }
+   },
+   "calibration": "platt"
+  },
+  "guards": [
+   {
+    "name": "duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša)",
+    "ok": true,
+    "detail": {
+     "companyfacts": "066a1798bbe4",
+     "submissions": "d111d7c2786d",
+     "company_tickers_exchange": "d5bd684c242f",
+     "yahoo_prices": "3a6189f955b6",
+     "prices": "3a6189f955b62ba9"
+    }
+   },
+   {
+    "name": "kainose nėra nebaigto / ateities mėnesio",
+    "ok": true,
+    "detail": {
+     "tickers_with_future_rows": [],
+     "n": 0
+    }
+   },
+   {
+    "name": "skaidymai atstatyti teisingai (AAPL/NVDA/KO 2016-12 faktinė kaina)",
+    "ok": true,
+    "detail": {
+     "AAPL": 115.82,
+     "NVDA": 106.74,
+     "KO": 41.46
+    }
+   },
+   {
+    "name": "mėnesinių kainų datų suderinimas (2016-12)",
+    "ok": true,
+    "detail": {
+     "checked": [
+      "AAPL",
+      "MSFT",
+      "KO",
+      "JPM"
+     ],
+     "mismatch": {}
+    }
+   },
+   {
+    "name": "nėra pasikartojančių įrašų (su kainomis, raktas cik+t)",
+    "ok": true,
+    "detail": {
+     "duplicates": 0
+    }
+   },
+   {
+    "name": "nėra pasikartojančių įrašų (be kainų, raktas cik+t)",
+    "ok": true,
+    "detail": {
+     "duplicates": 0
+    }
+   },
+   {
+    "name": "tikslas skaičiuojamas tik pasibaigusiems 36 mėn. langams",
+    "ok": true,
+    "detail": {
+     "rows_with_open_window": 0,
+     "cutoff": "2026-11-01"
+    }
+   },
+   {
+    "name": "nėra ateities finansinių duomenų (filed ≤ t)",
+    "ok": true,
+    "detail": {
+     "checked": 400,
+     "differences": 0
+    }
+   },
+   {
+    "name": "požymių kaina paimta ne vėliau nei t",
+    "ok": true,
+    "detail": {
+     "checked": 300,
+     "bad": 0
+    }
+   },
+   {
+    "name": "užtenka svarbių duomenų (kapitalizacija, kaina; ≥ 500 eilučių kasmet)",
+    "ok": true,
+    "detail": {
+     "rows_per_year": {
+      "2012": 1079,
+      "2013": 1189,
+      "2014": 1275,
+      "2015": 1342,
+      "2016": 1429,
+      "2017": 1457,
+      "2018": 1616,
+      "2019": 1830,
+      "2020": 2022,
+      "2021": 2279,
+      "2022": 2235
+     },
+     "missing_share": {
+      "log_mcap": 0.0,
+      "mcap": 0.0,
+      "price": 0.0
+     }
+    }
+   },
+   {
+    "name": "modelis atkuriamas (du mokymai → identiškos prognozės)",
+    "ok": true,
+    "detail": {
+     "max_abs_diff": 0.0
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2015)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012
+     ],
+     "max_train_label_end": "2015-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2016)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013
+     ],
+     "max_train_label_end": "2016-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2017)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014
+     ],
+     "max_train_label_end": "2017-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2018)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015
+     ],
+     "max_train_label_end": "2018-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2019)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ],
+     "max_train_label_end": "2019-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2020)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ],
+     "max_train_label_end": "2020-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (embargo, testas 2021)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ],
+     "max_train_label_end": "2021-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (group-purged, testas 2021)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ],
+     "max_train_label_end": "2021-12-01"
+    }
+   },
+   {
+    "name": "holdout protokolas užregistruotas Git'e prieš paleidimą",
+    "ok": true,
+    "detail": {
+     "protocol_sha": "7da7e448a76bd3f9",
+     "committed_unix": 1796394001
+    }
+   },
+   {
+    "name": "holdout konfigūracija sutampa su protokolu",
+    "ok": true,
+    "detail": {
+     "protocol": "704c070d3536354c",
+     "current": "704c070d3536354c"
+    }
+   },
+   {
+    "name": "holdout neperleidžiamas su pakeistu protokolu",
+    "ok": true,
+    "detail": {
+     "previous_runs": 0
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (holdout-primary, testas 2022)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ],
+     "max_train_label_end": "2022-12-01"
+    }
+   },
+   {
+    "name": "mokymas ir testas nepersidengia (holdout-strict, testas 2022)",
+    "ok": true,
+    "detail": {
+     "train_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ],
+     "max_train_label_end": "2019-12-01"
+    }
+   }
+  ],
+  "manifest": {
+   "companyfacts": {
+    "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+    "path": "v2_work/companyfacts.zip",
+    "bytes": 1429902097,
+    "sha256": "066a1798bbe4973a6b5c708b9ffd0979449eba55734c780740e6924f23217988",
+    "downloaded_at": "2026-12-04T14:21:09+00:00",
+    "last_modified": "Fri, 04 Dec 2026 04:52:07 GMT",
+    "etag": "\"19adf3a3457d28b899ba46593f973bd4-171\""
+   },
+   "submissions": {
+    "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
+    "path": "v2_work/submissions.zip",
+    "bytes": 1579582423,
+    "sha256": "d111d7c2786d971201512e3fe0831529d493a21098057fa117622765452bdf44",
+    "downloaded_at": "2026-12-04T14:21:26+00:00",
+    "last_modified": "Fri, 04 Dec 2026 04:59:45 GMT",
+    "etag": "\"1d430e1646ada34405c40d378b82090d-189\""
+   },
+   "company_tickers_exchange": {
+    "url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "path": "v2_work/company_tickers_exchange.json",
+    "bytes": 519514,
+    "sha256": "d5bd684c242fa1934eb130e62a18f82082ea9ff417269a4447e46c57a38903aa",
+    "downloaded_at": "2026-12-04T14:21:26+00:00",
+    "last_modified": "Wed, 02 Dec 2026 22:07:24 GMT",
+    "etag": null
+   },
+   "yahoo_prices": {
+    "source": "yfinance monthly, auto_adjust=False, actions=True",
+    "tickers_requested": 3815,
+    "tickers_received": 3767,
+    "sha256": "3a6189f955b62ba9",
+    "downloaded_at": "2026-12-04T14:26:00+00:00",
+    "yfinance": "1.8.0"
+   }
+  },
+  "metrics_walk_forward": {
+   "gbm": {
+    "auc": 0.618,
+    "pr_auc": 0.0816,
+    "size_neutral_auc": 0.5823,
+    "p_at_10": 0.12,
+    "p_at_30": 0.1,
+    "p_at_30_ci95": [
+     0.0615,
+     0.1584
+    ],
+    "top10pct_precision": 0.1187,
+    "base": 0.0596,
+    "n": 9196
+   },
+   "logit": {
+    "auc": 0.6209,
+    "pr_auc": 0.0934,
+    "size_neutral_auc": 0.5297,
+    "p_at_10": 0.06,
+    "p_at_30": 0.12,
+    "p_at_30_ci95": [
+     0.0773,
+     0.1817
+    ],
+    "top10pct_precision": 0.1002,
+    "base": 0.0596,
+    "n": 9196
+   },
+   "size": {
+    "auc": 0.6253,
+    "pr_auc": 0.0865,
+    "size_neutral_auc": 0.4939,
+    "p_at_10": 0.04,
+    "p_at_30": 0.08,
+    "p_at_30_ci95": [
+     0.0464,
+     0.1346
+    ],
+    "top10pct_precision": 0.0948,
+    "base": 0.0596,
+    "n": 9196
+   },
+   "random": {
+    "auc": 0.497,
+    "pr_auc": 0.0583,
+    "size_neutral_auc": 0.5309,
+    "p_at_10": 0.04,
+    "p_at_30": 0.0267,
+    "p_at_30_ci95": [
+     0.0104,
+     0.0666
+    ],
+    "top10pct_precision": 0.0512,
+    "base": 0.0596,
+    "n": 9196
+   }
+  },
+  "train_test": {
+   "2015": {
+    "train_years": "2012–2012",
+    "n_train": 1079,
+    "n_test": 1342
+   },
+   "2016": {
+    "train_years": "2012–2013",
+    "n_train": 2268,
+    "n_test": 1429
+   },
+   "2017": {
+    "train_years": "2012–2014",
+    "n_train": 3543,
+    "n_test": 1457
+   },
+   "2018": {
+    "train_years": "2012–2015",
+    "n_train": 4885,
+    "n_test": 1616
+   },
+   "2019": {
+    "train_years": "2012–2016",
+    "n_train": 6314,
+    "n_test": 1830
+   },
+   "2020": {
+    "train_years": "2012–2017",
+    "n_train": 7771,
+    "n_test": 2022
+   },
+   "2021": {
+    "train_years": "2012–2018",
+    "n_train": 9387,
+    "n_test": 2271
+   }
+  },
+  "holdout": {
+   "protocol_sha": "7da7e448a76bd3f9",
+   "primary": {
+    "gbm": {
+     "auc": 0.62,
+     "pr_auc": 0.1367,
+     "p_at_10": 0.3,
+     "p_at_30": 0.2,
+     "base": 0.0867,
+     "n": 2227
+    },
+    "logit": {
+     "auc": 0.6361,
+     "pr_auc": 0.1404,
+     "p_at_10": 0.3,
+     "p_at_30": 0.1333,
+     "base": 0.0867,
+     "n": 2227
+    },
+    "size": {
+     "auc": 0.5991,
+     "pr_auc": 0.1275,
+     "p_at_10": 0.2,
+     "p_at_30": 0.1333,
+     "base": 0.0867,
+     "n": 2227
+    },
+    "random": {
+     "auc": 0.4825,
+     "pr_auc": 0.0819,
+     "p_at_10": 0.1,
+     "p_at_30": 0.0333,
+     "base": 0.0867,
+     "n": 2227
+    }
+   }
+  }
+ }
+]
