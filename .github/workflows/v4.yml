@@ -48,7 +48,7 @@ jobs:
           # kiekvienas kelias atskirai – vienas trūkstamas failas neturi sustabdyti kitų įrašymo
           for p in INVESTAI_V4_EXPERIMENT_LOG.json INVESTAI_V4_*.md reports/v4_runs prediction_snapshots/v4 \
                    INVESTAI_V4_CONFIRMATORY_RESULT.json out_v4/v4_results.json; do
-            [ -e "$p" ] && git add -f "$p"
+            if [ -e "$p" ]; then git add -f "$p"; fi
           done
           git status --short
           git diff --cached --quiet && exit 0
