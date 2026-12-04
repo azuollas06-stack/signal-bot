@@ -132,14 +132,17 @@ def current(facts, prices, uni, spy, today, model=None):
         m, med, iso = model
         X, _ = MM.matrix(pd.DataFrame([MM.row_features(f) for _, _, _, f, _ in allrows]), med)
         prob = iso.predict(m.predict_proba(X)[:, 1])
-        order = sorted(range(len(allrows)), key=lambda i: -prob[i])[:40]
+        # v2: tikimybės nekalibruotos (žr. INVESTAI_V2_VALIDATION_RESULTS.md) – rodomas tik reitingo balas (procentilis 0–100)
+        raw = m.predict_proba(X)[:, 1]
+        pct_rank = pd.Series(raw).rank(pct=True).values
+        order = sorted(range(len(allrows)), key=lambda i: -raw[i])[:40]
         for i in order:
             tic, name, ex, f, px = allrows[i]
             why = MS.score_growth(f)[1] + MS.score_value(f)[1]
             why = list(dict.fromkeys(why))[:6] or ["Rodiklių derinys, kuris istoriškai dažniau pirmavo 3× kilimams"]
             hist = px["close"].iloc[-60:]
             cand["model"].append(dict(
-                ticker=tic, name=name, exchange=ex, score=int(round(prob[i] * 100)), prob=float(prob[i]), why=why,
+                ticker=tic, name=name, exchange=ex, score=int(round(pct_rank[i] * 100)), score_kind="rank_percentile", why=why,
                 mcap=f["mcap"], price=f["price"], rev=f["rev"], rev_g=f["rev_g"], q_growth=f["q_growth"], accel=f["accel"],
                 gm=f["gm"], gm_q=f["gm_q"], roa=f["roa"], fcf_yield=f["fcf_yield"], bm=f["bm"], ebitda_g=f["ebitda_g"],
                 asset_g=f["asset_g"], dilution=f["dilution"], dist_low=f["dist_low"], ret12=f["ret12"], rs12=f.get("rs12"),
@@ -191,8 +194,10 @@ def main():
         df["y3"] = (df.r3 >= 3).astype(int)
         try:
             wf = MM.walk_forward(df, "y3")
-            best = max(wf, key=lambda k: (wf[k].get("lift10") or 0)) if wf else None
-            stats["model"] = {"walk_forward": wf, "chosen": best, "base_y3": float(df.y3.mean())}
+            # v2: modelis pasirenkamas iš anksto (ne pagal testo rezultatą); šie walk-forward skaičiai be embargo – tik istorijai
+            best = "gbm" if "gbm" in wf else (next(iter(wf)) if wf else None)
+            stats["model"] = {"walk_forward": wf, "chosen": best, "base_y3": float(df.y3.mean()),
+                              "note": "Be 3 m. embargo – išpūsti. Patikimi skaičiai: validation (v2)."}
             if best:
                 model = MM.fit_final(df, best, "y3")
                 stats["model"]["importance"] = MM.importance(model[0], model[1], df, "y3")
@@ -205,8 +210,14 @@ def main():
                   f"pusė prarasta {p.get('top30', {}).get('lost_half_3y')} vs {stats['base'].get('lost_half_3y')}")
     cand = current(facts, prices, uni, spy, today, model)
     print(f"Kandidatai: vertės {len(cand['value'])}, augimo {len(cand['growth'])}, modelio {len(cand['model'])}")
+    validation = None
+    try:
+        with open("public/model_validation.json") as fh:
+            validation = json.load(fh)
+    except Exception:
+        pass
     out = clean({"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-                 "universe": len(uni), "with_data": len(prices), "candidates": cand, "stats": stats})
+                 "universe": len(uni), "with_data": len(prices), "candidates": cand, "stats": stats, "validation": validation})
     with open(os.path.join(WORK, "radar.json"), "w") as fh:
         json.dump(out, fh)
     if not a.limit:
@@ -221,7 +232,7 @@ def _lift_txt(st, key):
     b, t = (st or {}).get("base") or {}, p.get("top30") or {}
     if not b.get("x3_3y") or t.get("x3_3y") is None:
         return ""
-    return (f"Istoriškai (2012–2021) top 30 šios šakos: 3x per 3 m. – {t['x3_3y'] * 100:.1f} % "
+    return (f"Istoriškai (2012–2021, tik išlikusios įmonės) top 30 šios šakos: 3x per 3 m. – {t['x3_3y'] * 100:.1f} % "
             f"(bazė {b['x3_3y'] * 100:.1f} %, ×{t['x3_3y'] / b['x3_3y']:.1f})")
 
 
@@ -252,14 +263,20 @@ def publish(out, telegram=True):
     import telegram as T
     c, st = out["candidates"], out.get("stats")
     lines = [f"🔭 <b>Multibagger radaras</b> · peržiūrėta {out['with_data']:,} JAV įmonių".replace(",", " ")]
-    m = (st or {}).get("model") or {}
+    v = out.get("validation") or {}
     if c.get("model"):
-        wf = (m.get("walk_forward") or {}).get(m.get("chosen")) or {}
-        lines.append("\n<b>🤖 Modelis: tikimybė pakilti 3× per 3 m.</b>")
-        if wf:
-            lines.append(f"<i>Tikrinant su nematytais metais: top 10 % – {wf['top10pct'] * 100:.1f} % vs bazė {wf['base'] * 100:.1f} % (×{wf['lift10']:.1f})</i>")
+        lines.append("\n<b>🤖 Modelio reitingas (balas – vieta reitinge, ne tikimybė)</b>")
+        g, sz = v.get("gbm") or {}, v.get("size_only") or {}
+        if g.get("auc") and sz.get("auc"):
+            dec = (v.get("holdout_2022") or {}).get("decision") or {}
+            verdict = ("2022 m. kontroliniame teste pranašumas prieš dydžio taisyklę patvirtintas."
+                       if dec.get("model_adds_value_beyond_size") else "Pranašumas prieš paprastą dydžio taisyklę neįrodytas.")
+            lines.append(f"<i>Patikra su 3 m. embargo (2017–2021): AUC {g['auc']:.2f}, o vien „mažiausios įmonės“ – {sz['auc']:.2f}. ".replace("0.", "0,")
+                         + verdict + "</i>")
+        else:
+            lines.append("<i>Modelio patikimumas dar tikrinamas – tai ne prognozė.</i>")
         for a in c["model"][:5]:
-            lines.append(f"• <b>{a['ticker']}</b> {a['prob'] * 100:.0f} % · {a['mcap'] / 1e9:.2f} mlrd. $ – {html.escape(a['why'][0] if a['why'] else '')}")
+            lines.append(f"• <b>{a['ticker']}</b> balas {a['score']}/100 · {a['mcap'] / 1e9:.2f} mlrd. $ – {html.escape(a['why'][0] if a['why'] else '')}")
     for key, title in (("growth", "🚀 Hiperaugimas (Nvidia 2016 profilis)"), ("value", "💎 Vertės kompaunderiai (Yartseva profilis)")):
         lines.append(f"\n<b>{title}</b>")
         for a in c.get(key, [])[:3]:
@@ -267,7 +284,7 @@ def publish(out, telegram=True):
         lt = _lift_txt(st, key)
         if lt:
             lines.append(f"<i>{lt}</i>")
-    lines.append("\nVisi kandidatai ir analizė – svetainės Radaro skiltyje. Tai tikimybės, ne garantijos.")
+    lines.append("\nVisi kandidatai ir analizė – svetainės Radaro skiltyje. Tai reitingas, ne tikimybė ir ne garantija.")
     T.send("\n".join(lines))
 
 
