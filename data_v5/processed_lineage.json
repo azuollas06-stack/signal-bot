@@ -1,0 +1,51 @@
+{
+ "events_8k@aaa8c6ab8e80": {
+  "code_commit": "6cf80de4246efbdbf07a33e2016b497e9355feb3",
+  "created_at": "2026-12-04T21:43:11+00:00",
+  "id": "events_8k@aaa8c6ab8e80",
+  "inputs": [
+   "sec_submissions/submissions.zip@d111d7c2786d"
+  ],
+  "name": "events_8k",
+  "params": {
+   "forms": "8-K, 8-K/A"
+  },
+  "path": "work_v5/processed/events_8k.csv.gz",
+  "rows": 1251441,
+  "sha256": "aaa8c6ab8e80ca25ee061052a0fa10f57678c0a66831a494345d1fa696765d8f",
+  "transform": "v5.events_8k.parse_zip"
+ },
+ "xbrl_coverage@705f3a6567c3": {
+  "code_commit": "6cf80de4246efbdbf07a33e2016b497e9355feb3",
+  "created_at": "2026-12-04T21:42:34+00:00",
+  "id": "xbrl_coverage@705f3a6567c3",
+  "inputs": [
+   "sec_companyfacts/companyfacts.zip@066a1798bbe4",
+   "sec_submissions/submissions.zip@d111d7c2786d"
+  ],
+  "name": "xbrl_coverage",
+  "params": {
+   "min_public_float": 30000000.0,
+   "years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ]
+  },
+  "path": "work_v5/processed/xbrl_coverage.csv.gz",
+  "rows": 47430,
+  "sha256": "705f3a6567c3e52a8243ab28a8592e1069429b7ac5fe90046fc3d171fab907fc",
+  "transform": "v5.xbrl_coverage.scan_zip"
+ }
+}

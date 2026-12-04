@@ -1,0 +1,47 @@
+{
+ "sec_companyfacts/companyfacts.zip@066a1798bbe4": {
+  "bytes": 1429902097,
+  "encrypted": false,
+  "id": "sec_companyfacts/companyfacts.zip@066a1798bbe4",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "companyfacts.zip",
+  "note": null,
+  "path": "work_v5/companyfacts.zip",
+  "published_at": "Fri, 04 Dec 2026 04:52:07 GMT",
+  "retrieved_at": "2026-12-04T21:40:09+00:00",
+  "sha256": "066a1798bbe4973a6b5c708b9ffd0979449eba55734c780740e6924f23217988",
+  "source": "sec_companyfacts",
+  "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip"
+ },
+ "sec_submissions/submissions.zip@d111d7c2786d": {
+  "bytes": 1579582423,
+  "encrypted": false,
+  "id": "sec_submissions/submissions.zip@d111d7c2786d",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "submissions.zip",
+  "note": null,
+  "path": "work_v5/submissions.zip",
+  "published_at": "Fri, 04 Dec 2026 04:59:45 GMT",
+  "retrieved_at": "2026-12-04T21:40:16+00:00",
+  "sha256": "d111d7c2786d971201512e3fe0831529d493a21098057fa117622765452bdf44",
+  "source": "sec_submissions",
+  "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip"
+ },
+ "sec_tickers/company_tickers_exchange.json@a64333df6113": {
+  "bytes": 518861,
+  "encrypted": false,
+  "id": "sec_tickers/company_tickers_exchange.json@a64333df6113",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "company_tickers_exchange.json",
+  "note": null,
+  "path": "work_v5/company_tickers_exchange.json",
+  "published_at": "Fri, 04 Dec 2026 21:03:27 GMT",
+  "retrieved_at": "2026-12-04T21:40:17+00:00",
+  "sha256": "a64333df6113dceaa173695b7efae3bf1c19701838c2eb19f4e941f0789d9b5a",
+  "source": "sec_tickers",
+  "url": "https://www.sec.gov/files/company_tickers_exchange.json"
+ }
+}

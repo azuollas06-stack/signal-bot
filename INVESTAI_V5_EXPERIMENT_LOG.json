@@ -1,0 +1,21 @@
+[
+ {
+  "run_id": "47430615061",
+  "stage": 1,
+  "status": "ok",
+  "data_version": "v5s1-27989f662964bbed",
+  "code_commit": "6cf80de4246efbdbf07a33e2016b497e9355feb3",
+  "started": "2026-12-04T21:39:59+00:00",
+  "finished": "2026-12-04T21:47:07+00:00",
+  "raw_sec": {
+   "companyfacts": "066a1798bbe4973a",
+   "submissions": "d111d7c2786d9712",
+   "tickers": "a64333df6113dcea"
+  },
+  "eodhd_decision": null,
+  "eodhd_coverage": null,
+  "eodhd_calls": null,
+  "guards_failed": [],
+  "error": null
+ }
+]

@@ -1,0 +1,1162 @@
+{
+ "stage": 1,
+ "started": "2026-12-04T21:39:59+00:00",
+ "code_commit": "6cf80de4246efbdbf07a33e2016b497e9355feb3",
+ "status": "ok",
+ "guards": [
+  {
+   "name": "8-K požymiai nenaudoja vėliau pateiktų pranešimų (filing_date ≤ t)",
+   "ok": true,
+   "detail": {
+    "max_diff": 0.0,
+    "sample": 300
+   }
+  },
+  {
+   "name": "raw failai nepakeisti (SHA-256)",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "visi processed rinkiniai atsekami iki raw",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "name": "manifestuose nėra API raktų",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "licencijuoti EODHD duomenys saugomi tik užšifruoti",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "raw_sec": {
+  "companyfacts": "066a1798bbe4973a",
+  "submissions": "d111d7c2786d9712",
+  "tickers": "a64333df6113dcea"
+ },
+ "data_version": "v5s1-27989f662964bbed",
+ "xbrl_coverage": {
+  "eligible_company_years": 47430,
+  "by_year": {
+   "2012": {
+    "eligible": 3089,
+    "customer_concentration": 0.0845,
+    "debt_maturity": 0.3166,
+    "lease_maturity": 0.0,
+    "purchase_obligations": 0.0735
+   },
+   "2013": {
+    "eligible": 3081,
+    "customer_concentration": 0.1178,
+    "debt_maturity": 0.4421,
+    "lease_maturity": 0.0,
+    "purchase_obligations": 0.1113
+   },
+   "2014": {
+    "eligible": 3211,
+    "customer_concentration": 0.08,
+    "debt_maturity": 0.4444,
+    "lease_maturity": 0.0,
+    "purchase_obligations": 0.1199
+   },
+   "2015": {
+    "eligible": 3378,
+    "customer_concentration": 0.0622,
+    "debt_maturity": 0.4417,
+    "lease_maturity": 0.0,
+    "purchase_obligations": 0.1258
+   },
+   "2016": {
+    "eligible": 3370,
+    "customer_concentration": 0.0525,
+    "debt_maturity": 0.4395,
+    "lease_maturity": 0.0,
+    "purchase_obligations": 0.1273
+   },
+   "2017": {
+    "eligible": 3234,
+    "customer_concentration": 0.0467,
+    "debt_maturity": 0.4394,
+    "lease_maturity": 0.0009,
+    "purchase_obligations": 0.1299
+   },
+   "2018": {
+    "eligible": 3227,
+    "customer_concentration": 0.0477,
+    "debt_maturity": 0.4434,
+    "lease_maturity": 0.0074,
+    "purchase_obligations": 0.1326
+   },
+   "2019": {
+    "eligible": 3289,
+    "customer_concentration": 0.0453,
+    "debt_maturity": 0.4378,
+    "lease_maturity": 0.7738,
+    "purchase_obligations": 0.1374
+   },
+   "2020": {
+    "eligible": 3290,
+    "customer_concentration": 0.0438,
+    "debt_maturity": 0.4477,
+    "lease_maturity": 0.8511,
+    "purchase_obligations": 0.1413
+   },
+   "2021": {
+    "eligible": 3464,
+    "customer_concentration": 0.0393,
+    "debt_maturity": 0.4273,
+    "lease_maturity": 0.8386,
+    "purchase_obligations": 0.1377
+   },
+   "2022": {
+    "eligible": 4120,
+    "customer_concentration": 0.0165,
+    "debt_maturity": 0.3898,
+    "lease_maturity": 0.8204,
+    "purchase_obligations": 0.134
+   },
+   "2023": {
+    "eligible": 3810,
+    "customer_concentration": 0.0139,
+    "debt_maturity": 0.4008,
+    "lease_maturity": 0.8436,
+    "purchase_obligations": 0.1483
+   },
+   "2024": {
+    "eligible": 3496,
+    "customer_concentration": 0.0137,
+    "debt_maturity": 0.4236,
+    "lease_maturity": 0.8747,
+    "purchase_obligations": 0.1802
+   },
+   "2025": {
+    "eligible": 3371,
+    "customer_concentration": 0.0125,
+    "debt_maturity": 0.4301,
+    "lease_maturity": 0.8754,
+    "purchase_obligations": 0.2059
+   }
+  },
+  "by_size": {
+   "< 300 mln.": {
+    "eligible": 15824,
+    "customer_concentration": 0.0502,
+    "debt_maturity": 0.2755,
+    "lease_maturity": 0.372,
+    "purchase_obligations": 0.0801
+   },
+   "0,3–2 mlrd.": {
+    "eligible": 15801,
+    "customer_concentration": 0.0494,
+    "debt_maturity": 0.3999,
+    "lease_maturity": 0.4259,
+    "purchase_obligations": 0.1373
+   },
+   "> 2 mlrd.": {
+    "eligible": 15796,
+    "customer_concentration": 0.0403,
+    "debt_maturity": 0.5927,
+    "lease_maturity": 0.5228,
+    "purchase_obligations": 0.1932
+   }
+  },
+  "top_tags": {
+   "customer_concentration": {
+    "ConcentrationRiskPercentage1": 1475,
+    "ConcentrationRiskCreditRiskFinancialInstrumentMaximumExposure": 379,
+    "EntityWideRevenueMajorCustomerPercentage": 301,
+    "EntityWideRevenueMajorCustomerAmount": 82,
+    "ConcentrationRiskPercentage": 78
+   },
+   "debt_maturity": {
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo": 18554,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree": 18284,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths": 17687,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour": 17539,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive": 15948,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive": 13212,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalRemainderOfFiscalYear": 4276,
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextRollingTwelveMonths": 566
+   },
+   "lease_maturity": {
+    "LesseeOperatingLeaseLiabilityPaymentsDue": 20499,
+    "LesseeOperatingLeaseLiabilityPaymentsDueYearTwo": 20009,
+    "LesseeOperatingLeaseLiabilityPaymentsDueYearThree": 19676,
+    "LesseeOperatingLeaseLiabilityPaymentsDueYearFour": 19069,
+    "LesseeOperatingLeaseLiabilityPaymentsDueYearFive": 17662,
+    "LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths": 17654,
+    "LesseeOperatingLeaseLiabilityPaymentsDueAfterYearFive": 16630,
+    "LesseeOperatingLeaseLiabilityPaymentsDueNextRollingTwelveMonths": 951
+   },
+   "purchase_obligations": {
+    "PurchaseObligation": 3328,
+    "PurchaseObligationDueInNextTwelveMonths": 2326,
+    "UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount": 2138,
+    "PurchaseObligationDueInSecondYear": 1775,
+    "PurchaseObligationDueInThirdYear": 1626,
+    "UnrecordedUnconditionalPurchaseObligationBalanceOnFirstAnniversary": 1501,
+    "PurchaseObligationDueInFourthYear": 1367,
+    "UnrecordedUnconditionalPurchaseObligationBalanceOnSecondAnniversary": 1271
+   }
+  },
+  "pf_age_over_500_share": 0.8147
+ },
+ "events_8k": {
+  "per_year": {
+   "1994": {
+    "filings": 918,
+    "amendments": 91,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "1995": {
+    "filings": 1555,
+    "amendments": 194,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "1996": {
+    "filings": 2848,
+    "amendments": 352,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "1997": {
+    "filings": 4162,
+    "amendments": 485,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "1998": {
+    "filings": 5072,
+    "amendments": 552,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "1999": {
+    "filings": 5112,
+    "amendments": 532,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "2000": {
+    "filings": 5912,
+    "amendments": 517,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "2001": {
+    "filings": 7814,
+    "amendments": 520,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "2002": {
+    "filings": 11366,
+    "amendments": 573,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "2003": {
+    "filings": 20580,
+    "amendments": 697,
+    "with_items_share": 0.0,
+    "by_category": {
+     "agreement": 0,
+     "agreement_termination": 0,
+     "mna": 0,
+     "earnings": 0,
+     "debt_financing": 0,
+     "equity_issuance": 0,
+     "distress": 0,
+     "accounting_flag": 0,
+     "restatement": 0,
+     "auditor_change": 0,
+     "restructuring_impairment": 0,
+     "management_change": 0,
+     "cyber": 0,
+     "governance": 0,
+     "disclosure": 0
+    }
+   },
+   "2004": {
+    "filings": 29500,
+    "amendments": 1061,
+    "with_items_share": 0.4116,
+    "by_category": {
+     "agreement": 2725,
+     "agreement_termination": 228,
+     "mna": 427,
+     "earnings": 3034,
+     "debt_financing": 598,
+     "equity_issuance": 268,
+     "distress": 104,
+     "accounting_flag": 238,
+     "restatement": 63,
+     "auditor_change": 176,
+     "restructuring_impairment": 181,
+     "management_change": 1515,
+     "cyber": 0,
+     "governance": 403,
+     "disclosure": 4927
+    }
+   },
+   "2005": {
+    "filings": 41002,
+    "amendments": 1382,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 11353,
+     "agreement_termination": 815,
+     "mna": 1107,
+     "earnings": 11667,
+     "debt_financing": 1662,
+     "equity_issuance": 835,
+     "distress": 420,
+     "accounting_flag": 887,
+     "restatement": 366,
+     "auditor_change": 522,
+     "restructuring_impairment": 439,
+     "management_change": 4671,
+     "cyber": 0,
+     "governance": 1185,
+     "disclosure": 15285
+    }
+   },
+   "2006": {
+    "filings": 42884,
+    "amendments": 1351,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 11283,
+     "agreement_termination": 783,
+     "mna": 1107,
+     "earnings": 12178,
+     "debt_financing": 1776,
+     "equity_issuance": 955,
+     "distress": 657,
+     "accounting_flag": 812,
+     "restatement": 380,
+     "auditor_change": 436,
+     "restructuring_impairment": 377,
+     "management_change": 5392,
+     "cyber": 0,
+     "governance": 1396,
+     "disclosure": 16553
+    }
+   },
+   "2007": {
+    "filings": 44714,
+    "amendments": 1352,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 6657,
+     "agreement_termination": 559,
+     "mna": 1173,
+     "earnings": 12942,
+     "debt_financing": 1812,
+     "equity_issuance": 1001,
+     "distress": 561,
+     "accounting_flag": 674,
+     "restatement": 254,
+     "auditor_change": 423,
+     "restructuring_impairment": 411,
+     "management_change": 9151,
+     "cyber": 0,
+     "governance": 2246,
+     "disclosure": 17622
+    }
+   },
+   "2008": {
+    "filings": 44960,
+    "amendments": 1247,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 5729,
+     "agreement_termination": 525,
+     "mna": 959,
+     "earnings": 13698,
+     "debt_financing": 1598,
+     "equity_issuance": 991,
+     "distress": 529,
+     "accounting_flag": 464,
+     "restatement": 166,
+     "auditor_change": 298,
+     "restructuring_impairment": 588,
+     "management_change": 9765,
+     "cyber": 0,
+     "governance": 1997,
+     "disclosure": 17984
+    }
+   },
+   "2009": {
+    "filings": 44390,
+    "amendments": 1116,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 6151,
+     "agreement_termination": 577,
+     "mna": 724,
+     "earnings": 13714,
+     "debt_financing": 1661,
+     "equity_issuance": 1164,
+     "distress": 545,
+     "accounting_flag": 496,
+     "restatement": 125,
+     "auditor_change": 373,
+     "restructuring_impairment": 641,
+     "management_change": 8924,
+     "cyber": 0,
+     "governance": 1751,
+     "disclosure": 18572
+    }
+   },
+   "2010": {
+    "filings": 47326,
+    "amendments": 1254,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 6432,
+     "agreement_termination": 672,
+     "mna": 1063,
+     "earnings": 14129,
+     "debt_financing": 1945,
+     "equity_issuance": 1083,
+     "distress": 380,
+     "accounting_flag": 420,
+     "restatement": 102,
+     "auditor_change": 321,
+     "restructuring_impairment": 298,
+     "management_change": 8450,
+     "cyber": 0,
+     "governance": 4584,
+     "disclosure": 19640
+    }
+   },
+   "2011": {
+    "filings": 51001,
+    "amendments": 2100,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7015,
+     "agreement_termination": 803,
+     "mna": 1169,
+     "earnings": 14751,
+     "debt_financing": 2535,
+     "equity_issuance": 1073,
+     "distress": 407,
+     "accounting_flag": 395,
+     "restatement": 109,
+     "auditor_change": 288,
+     "restructuring_impairment": 294,
+     "management_change": 9111,
+     "cyber": 0,
+     "governance": 5859,
+     "disclosure": 20908
+    }
+   },
+   "2012": {
+    "filings": 53769,
+    "amendments": 1497,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7265,
+     "agreement_termination": 752,
+     "mna": 1198,
+     "earnings": 15558,
+     "debt_financing": 2605,
+     "equity_issuance": 1112,
+     "distress": 498,
+     "accounting_flag": 392,
+     "restatement": 117,
+     "auditor_change": 276,
+     "restructuring_impairment": 388,
+     "management_change": 9683,
+     "cyber": 0,
+     "governance": 5590,
+     "disclosure": 23067
+    }
+   },
+   "2013": {
+    "filings": 56483,
+    "amendments": 1590,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7911,
+     "agreement_termination": 704,
+     "mna": 1440,
+     "earnings": 16038,
+     "debt_financing": 2849,
+     "equity_issuance": 1299,
+     "distress": 726,
+     "accounting_flag": 544,
+     "restatement": 149,
+     "auditor_change": 402,
+     "restructuring_impairment": 356,
+     "management_change": 10232,
+     "cyber": 0,
+     "governance": 5983,
+     "disclosure": 24646
+    }
+   },
+   "2014": {
+    "filings": 58044,
+    "amendments": 1530,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8149,
+     "agreement_termination": 790,
+     "mna": 1528,
+     "earnings": 16606,
+     "debt_financing": 2844,
+     "equity_issuance": 1336,
+     "distress": 612,
+     "accounting_flag": 546,
+     "restatement": 92,
+     "auditor_change": 457,
+     "restructuring_impairment": 333,
+     "management_change": 10920,
+     "cyber": 0,
+     "governance": 6127,
+     "disclosure": 25198
+    }
+   },
+   "2015": {
+    "filings": 59241,
+    "amendments": 1524,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8404,
+     "agreement_termination": 838,
+     "mna": 1606,
+     "earnings": 16896,
+     "debt_financing": 3052,
+     "equity_issuance": 1441,
+     "distress": 862,
+     "accounting_flag": 482,
+     "restatement": 95,
+     "auditor_change": 389,
+     "restructuring_impairment": 373,
+     "management_change": 11110,
+     "cyber": 0,
+     "governance": 6382,
+     "disclosure": 25846
+    }
+   },
+   "2016": {
+    "filings": 57222,
+    "amendments": 1291,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8089,
+     "agreement_termination": 824,
+     "mna": 1410,
+     "earnings": 16486,
+     "debt_financing": 2933,
+     "equity_issuance": 1452,
+     "distress": 1093,
+     "accounting_flag": 450,
+     "restatement": 99,
+     "auditor_change": 353,
+     "restructuring_impairment": 340,
+     "management_change": 10677,
+     "cyber": 0,
+     "governance": 6457,
+     "disclosure": 25178
+    }
+   },
+   "2017": {
+    "filings": 57053,
+    "amendments": 1747,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8279,
+     "agreement_termination": 841,
+     "mna": 1385,
+     "earnings": 16278,
+     "debt_financing": 3086,
+     "equity_issuance": 1678,
+     "distress": 995,
+     "accounting_flag": 410,
+     "restatement": 69,
+     "auditor_change": 343,
+     "restructuring_impairment": 307,
+     "management_change": 10552,
+     "cyber": 0,
+     "governance": 6695,
+     "disclosure": 25287
+    }
+   },
+   "2018": {
+    "filings": 55453,
+    "amendments": 1306,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7760,
+     "agreement_termination": 834,
+     "mna": 1314,
+     "earnings": 16226,
+     "debt_financing": 2984,
+     "equity_issuance": 1597,
+     "distress": 886,
+     "accounting_flag": 423,
+     "restatement": 76,
+     "auditor_change": 347,
+     "restructuring_impairment": 249,
+     "management_change": 10443,
+     "cyber": 0,
+     "governance": 6116,
+     "disclosure": 24772
+    }
+   },
+   "2019": {
+    "filings": 54793,
+    "amendments": 1304,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7589,
+     "agreement_termination": 755,
+     "mna": 1222,
+     "earnings": 15979,
+     "debt_financing": 2879,
+     "equity_issuance": 1644,
+     "distress": 1136,
+     "accounting_flag": 375,
+     "restatement": 59,
+     "auditor_change": 320,
+     "restructuring_impairment": 290,
+     "management_change": 10518,
+     "cyber": 0,
+     "governance": 6222,
+     "disclosure": 24235
+    }
+   },
+   "2020": {
+    "filings": 60125,
+    "amendments": 1316,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8878,
+     "agreement_termination": 816,
+     "mna": 1014,
+     "earnings": 16542,
+     "debt_financing": 3785,
+     "equity_issuance": 1991,
+     "distress": 1108,
+     "accounting_flag": 403,
+     "restatement": 58,
+     "auditor_change": 348,
+     "restructuring_impairment": 331,
+     "management_change": 10683,
+     "cyber": 0,
+     "governance": 6758,
+     "disclosure": 29180
+    }
+   },
+   "2021": {
+    "filings": 61125,
+    "amendments": 1425,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 9249,
+     "agreement_termination": 955,
+     "mna": 1397,
+     "earnings": 17277,
+     "debt_financing": 3336,
+     "equity_issuance": 2424,
+     "distress": 852,
+     "accounting_flag": 1064,
+     "restatement": 624,
+     "auditor_change": 443,
+     "restructuring_impairment": 142,
+     "management_change": 11018,
+     "cyber": 0,
+     "governance": 6984,
+     "disclosure": 29089
+    }
+   },
+   "2022": {
+    "filings": 57230,
+    "amendments": 1372,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7367,
+     "agreement_termination": 815,
+     "mna": 1014,
+     "earnings": 17577,
+     "debt_financing": 2934,
+     "equity_issuance": 1582,
+     "distress": 1353,
+     "accounting_flag": 642,
+     "restatement": 196,
+     "auditor_change": 448,
+     "restructuring_impairment": 290,
+     "management_change": 11040,
+     "cyber": 0,
+     "governance": 7033,
+     "disclosure": 25309
+    }
+   },
+   "2023": {
+    "filings": 58880,
+    "amendments": 1371,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8045,
+     "agreement_termination": 825,
+     "mna": 934,
+     "earnings": 17010,
+     "debt_financing": 3150,
+     "equity_issuance": 1866,
+     "distress": 2227,
+     "accounting_flag": 655,
+     "restatement": 186,
+     "auditor_change": 471,
+     "restructuring_impairment": 479,
+     "management_change": 10597,
+     "cyber": 3,
+     "governance": 7612,
+     "disclosure": 26941
+    }
+   },
+   "2024": {
+    "filings": 55193,
+    "amendments": 1205,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 8093,
+     "agreement_termination": 787,
+     "mna": 905,
+     "earnings": 16301,
+     "debt_financing": 3274,
+     "equity_issuance": 2028,
+     "distress": 2183,
+     "accounting_flag": 683,
+     "restatement": 161,
+     "auditor_change": 523,
+     "restructuring_impairment": 395,
+     "management_change": 9879,
+     "cyber": 36,
+     "governance": 6756,
+     "disclosure": 25301
+    }
+   },
+   "2025": {
+    "filings": 51469,
+    "amendments": 1071,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 7555,
+     "agreement_termination": 823,
+     "mna": 933,
+     "earnings": 15383,
+     "debt_financing": 3049,
+     "equity_issuance": 1975,
+     "distress": 1413,
+     "accounting_flag": 585,
+     "restatement": 89,
+     "auditor_change": 496,
+     "restructuring_impairment": 293,
+     "management_change": 9333,
+     "cyber": 17,
+     "governance": 6244,
+     "disclosure": 24049
+    }
+   },
+   "2026": {
+    "filings": 44245,
+    "amendments": 933,
+    "with_items_share": 1.0,
+    "by_category": {
+     "agreement": 6080,
+     "agreement_termination": 713,
+     "mna": 964,
+     "earnings": 14201,
+     "debt_financing": 2459,
+     "equity_issuance": 1654,
+     "distress": 1005,
+     "accounting_flag": 296,
+     "restatement": 57,
+     "auditor_change": 241,
+     "restructuring_impairment": 219,
+     "management_change": 7917,
+     "cyber": 17,
+     "governance": 5441,
+     "disclosure": 20723
+    }
+   }
+  },
+  "eligible_coverage": {
+   "2012": {
+    "eligible": 3089,
+    "with_8k_in_year": 0.9929
+   },
+   "2013": {
+    "eligible": 3081,
+    "with_8k_in_year": 0.9919
+   },
+   "2014": {
+    "eligible": 3211,
+    "with_8k_in_year": 0.9944
+   },
+   "2015": {
+    "eligible": 3378,
+    "with_8k_in_year": 0.9944
+   },
+   "2016": {
+    "eligible": 3370,
+    "with_8k_in_year": 0.9941
+   },
+   "2017": {
+    "eligible": 3234,
+    "with_8k_in_year": 0.9935
+   },
+   "2018": {
+    "eligible": 3227,
+    "with_8k_in_year": 0.9947
+   },
+   "2019": {
+    "eligible": 3289,
+    "with_8k_in_year": 0.9933
+   },
+   "2020": {
+    "eligible": 3290,
+    "with_8k_in_year": 0.9951
+   },
+   "2021": {
+    "eligible": 3464,
+    "with_8k_in_year": 0.9934
+   },
+   "2022": {
+    "eligible": 4120,
+    "with_8k_in_year": 0.9852
+   },
+   "2023": {
+    "eligible": 3810,
+    "with_8k_in_year": 0.9948
+   },
+   "2024": {
+    "eligible": 3496,
+    "with_8k_in_year": 0.9969
+   },
+   "2025": {
+    "eligible": 3371,
+    "with_8k_in_year": 0.9902
+   }
+  },
+  "item_counts": {
+   "9.01": 902301,
+   "2.02": 340471,
+   "8.01": 278766,
+   "7.01": 253416,
+   "5.02": 211581,
+   "1.01": 176058,
+   "5.07": 75366,
+   "2.03": 58806,
+   "5.03": 40106,
+   "3.02": 32449,
+   "2.01": 24409,
+   "3.01": 17737,
+   "1.02": 17034,
+   "3.03": 14608,
+   "4.01": 8694,
+   "2.05": 6448,
+   "5.01": 5187,
+   "4.02": 3692,
+   "2.06": 2524,
+   "2.04": 2306,
+   "5.05": 1970,
+   "1.03": 1200,
+   "5.08": 1127,
+   "5.04": 1019,
+   "5.06": 845,
+   "1.04": 264,
+   "1.05": 73,
+   "6.05": 9,
+   "6.02": 6,
+   "6.03": 5,
+   "6.04": 4,
+   "6.01": 1
+  },
+  "unknown_items": [
+   "6.01",
+   "6.02",
+   "6.03",
+   "6.04",
+   "6.05"
+  ],
+  "rows": 1251441,
+  "processed_sha256": "aaa8c6ab8e80ca25",
+  "feature_example": {
+   "k8_agreement_12m": 1.397,
+   "k8_agreement_termination_12m": 0.127,
+   "k8_mna_12m": 0.187,
+   "k8_earnings_12m": 4.023,
+   "k8_debt_financing_12m": 0.657,
+   "k8_equity_issuance_12m": 0.147,
+   "k8_distress_12m": 0.107,
+   "k8_accounting_flag_12m": 0.077,
+   "k8_restatement_12m": 0.017,
+   "k8_auditor_change_12m": 0.06,
+   "k8_restructuring_impairment_12m": 0.073,
+   "k8_management_change_12m": 2.22,
+   "k8_cyber_12m": 0.0,
+   "k8_governance_12m": 1.327,
+   "k8_disclosure_12m": 5.25,
+   "k8_total_12m": 11.933,
+   "k8_items_missing_12m": 0.0,
+   "k8_days_since_agreement": 530.172,
+   "k8_days_since_agreement_termination": 1586.533,
+   "k8_days_since_mna": 1479.085,
+   "k8_days_since_earnings": 80.263,
+   "k8_days_since_debt_financing": 708.021,
+   "k8_days_since_equity_issuance": 1680.128,
+   "k8_days_since_distress": 2109.669,
+   "k8_days_since_accounting_flag": 2255.665,
+   "k8_days_since_restatement": 2754.944,
+   "k8_days_since_auditor_change": 2184.597,
+   "k8_days_since_restructuring_impairment": 2227.47,
+   "k8_days_since_management_change": 230.993,
+   "k8_days_since_cyber": NaN,
+   "k8_days_since_governance": 204.967,
+   "k8_days_since_disclosure": 170.441
+  }
+ },
+ "fsn_dimensional": {
+  "status": "nepavyko gauti nė vieno rinkinio",
+  "tried": [
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_10_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_09_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026q3_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_08_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_07_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_06_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026q2_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_05_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_04_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_03_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026q1_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_02_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2026_01_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2025_12_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2025q4_notes.zip",
+    "ok": false,
+    "bytes": 0
+   },
+   {
+    "url": "https://www.sec.gov/files/dera/data/financial-statement-and-notes-data-sets/2025_11_notes.zip",
+    "ok": false,
+    "bytes": 0
+   }
+  ]
+ },
+ "eodhd": {
+  "status": "laukiama EODHD_API_KEY (GitHub secret) – auditas nevykdytas"
+ },
+ "finished": "2026-12-04T21:47:07+00:00"
+}
