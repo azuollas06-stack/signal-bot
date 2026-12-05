@@ -1079,6 +1079,21 @@
   "source": "sec_research",
   "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
  },
+ "sec_research/mo-20251231.htm@b79a2e988521": {
+  "bytes": 3409441,
+  "encrypted": false,
+  "id": "sec_research/mo-20251231.htm@b79a2e988521",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "mo-20251231.htm",
+  "note": null,
+  "path": "work_v5/raw/sec_research/mo-20251231@b79a2e988521.htm",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T16:44:35+00:00",
+  "sha256": "b79a2e9885212ec89b8ba904a7d3d13f53a6baf13870796e2f46cd3b0fa030c5",
+  "source": "sec_research",
+  "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000017/mo-20251231.htm"
+ },
  "sec_research/mo-20251231.htm@ef73eec5ab8c": {
   "bytes": 48441,
   "encrypted": false,
