@@ -124,7 +124,15 @@ def implementation(res):
           f"## Testai", "", f"`pytest`: **{tests_line()}**", "",
           "## Apsaugos (PIT ir kt.)", "", "| Apsauga | Rezultatas | Detalės |", "|---|---|---|"]
     for g in res.get("guards") or []:
-        L.append(f"| {g['name']} | {'✅' if g['ok'] else '❌'} | {json.dumps(g.get('detail'), ensure_ascii=False)[:160] if g.get('detail') else ''} |")
+        mark = "⚠" if g["name"].startswith("RADINYS") and (g.get("detail") or {}).get("differences") else ("✅" if g["ok"] else "❌")
+        L.append(f"| {g['name']} | {mark} | {json.dumps(g.get('detail'), ensure_ascii=False)[:160] if g.get('detail') else ''} |")
+    rad = next((g for g in res.get("guards") or [] if g["name"].startswith("RADINYS")), None)
+    if rad and (rad.get("detail") or {}).get("differences"):
+        L += ["", "## Radinys: V4 požymis, kuris nėra PIT", "",
+              f"Nauja apsauga rado požymių, kurie pasikeičia pašalinus vėliau pateiktus faktus: {rad['detail']['differences']} (iš {rad['detail']['checked']} patikrintų eilučių). "
+              "`acq_int` (V4): kai įsigijimų reikšmės t metu nėra, V4 įrašo 0, jei įmonė KADA NORS (ir po t) naudojo įsigijimų žymą, kitaip – trūkstamą. "
+              "Taip į NaN / 0 skirtumą patenka ateities informacija. V5 modeliuose `acq_int` nenaudojamas. V4 kodas ir rezultatai nekeisti "
+              "(užšaldyti); poveikis V4 tikėtinai mažas (tik trūkumo / nulio skirtumas), bet V4 išvadose tai reikėtų turėti omenyje."]
     dq = res.get("data_quality") or {}
     L += ["", "## Aprėptis (trumpai)", "",
           f"- Eilučių: su kainomis **{dq.get('rows_priced')}**, be kainų **{dq.get('rows_unpriced')}** (kohortos 2012–2021, 2022 holdout neliestas).",
@@ -202,18 +210,21 @@ def targets_doc(res):
         ty = sp["test_years"]
         L.append(f"| {t} | {TG.HORIZON_YEARS[t]} | {sp['embargo_years']} | {sp['universe']} | {(str(ty[0]) + '–' + str(ty[-1])) if ty else 'nėra (negalima)'} |")
     L += ["", "## Aprėptis pagal metus", "", "Kiekvienai kohortai: tinkamos įmonės, grąžos etiketės būsenos (tik su kainomis) ir išėjimai.", "",
-          "| Metai | Tinkamų | Su kainomis | Be kainų | r2x36 complete | r2x36 exit_in_window | r2x36 price_gap | Dalis su etikete iš visų tinkamų | Be kainų: išėjo per 36 mėn. |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "| Metai | Tinkamų | Su kainomis | Be kainų | r2x36 complete | r2x36 exit_in_window | r2x36 price_gap | Dalis su etikete iš visų tinkamų | Be kainų: išėjo per 36 mėn. | Su kainomis: išėjo per 36 mėn. |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for y, v in sorted((res.get("target_coverage") or {}).items(), key=lambda kv: int(kv[0])):
         r = v.get("r2x36") or {}
         ux = v.get("unpriced_exit36") or {}
         exited = sum(n for k, n in ux.items() if k not in ("none", "n/a"))
         L.append(f"| {y} | {v['eligible_total']} | {v['priced']} | {v['unpriced']} | {r.get('complete', 0)} | {r.get('exit_in_window', 0)} | "
-                 f"{r.get('price_gap', 0)} | {pc(r.get('labeled_share_of_eligible'))} | {exited} |")
+                 f"{r.get('price_gap', 0)} | {pc(r.get('labeled_share_of_eligible'))} | {exited} | "
+                 f"{sum(n for k, n in (v.get('priced_exit36') or {}).items() if k not in ('none', 'n/a'))} |")
     L += ["", "## Ribos", "",
           "- Grąžų tikslai (r2x36, r5x60, r10x84, severe36): įmonės, išbrauktos lange, neturi kainos – etiketė NaN su būsena `exit_in_window`. "
           "Jos niekada nelaikomos nei sėkme, nei nesėkme pagrindiniuose rezultatuose. Tai reiškia išlikimo šališkumą (ypač severe36 – "
           "bankrutavusios įmonės dažniausiai neįtrauktos).",
+          "- Įmonės su kainomis, kurios SEC duomenimis išbrauktos lange, dažniausiai toliau prekiaujamos OTC tuo pačiu (to paties CIK) tickeriu – "
+          "jų grąža skaičiuojama iš tų kainų. Įsigytos ir bankrutavusios įmonės be tickerio į grąžų etiketes nepatenka.",
           "- Jautrumas: r2x36 papildomai vertinamas su dviem scenarijais įmonėms be kainų (konservatyvus: visi išėjimai = 0; "
           "optimistinis: įsigijimai ir privatizavimai = 1). Scenarijai – NE faktai.",
           "- r10x84: pilnų langų iki 2026-11 turi tik 2012–2019 kohortos; su 7 m. embargo testas neįmanomas. Etiketė saugoma, modelis netestuotas.",

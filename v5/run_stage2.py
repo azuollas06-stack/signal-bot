@@ -300,10 +300,11 @@ def main():
 
 
 def pit_all(g, D, df, dfu, n=200):
-    """Visi V3/V4 požymiai perskaičiuojami iš faktų, kuriuose palikta tik filed ≤ t – turi sutapti (su kainomis ir be)."""
-    checked = diffs = 0
-    bad = []
-    keys3 = FT3.ALL
+    """Visi V3/V4 požymiai perskaičiuojami iš faktų, kuriuose palikta tik filed ≤ t – turi sutapti (su kainomis ir be).
+    Lemianti (fatal) – tik V5 modeliuose naudojami požymiai; kiti (pvz., V4 acq_int) – užrašomi kaip radinys."""
+    model = set(F5.SETS["all"])
+    checked = 0
+    bad_model, bad_other = {}, {}
     for frame, priced in ((df, True), (dfu, False)):
         for _, r in frame.sample(min(n, len(frame)), random_state=4).iterrows():
             s = D["facts"].get(int(r.cik))
@@ -320,15 +321,16 @@ def pit_all(g, D, df, dfu, n=200):
                 continue
             ea, eb = F4.extra(s, t, r.mcap, px, r.to_dict()), F4.extra(trn, t, r.mcap, px, r.to_dict())
             checked += 1
-            for k in list(keys3) + list(ea):
-                x, y = (a.get(k), b.get(k)) if k in keys3 else (ea.get(k), eb.get(k))
+            for k in list(FT3.ALL) + list(ea):
+                x, y = (a.get(k), b.get(k)) if k in FT3.ALL else (ea.get(k), eb.get(k))
                 nx, ny = x is None or x != x, y is None or y != y
                 if nx != ny or (not nx and abs(float(x) - float(y)) > 1e-9 * max(1.0, abs(float(x)))):
-                    diffs += 1
-                    bad.append(k)
-                    break
-    g.check("visi V3/V4 požymiai nesikeičia pašalinus vėliau pateiktus faktus (su kainomis ir be)", checked >= 100 and diffs == 0,
-            {"checked": checked, "rows_with_differences": diffs, "features": sorted(set(bad))[:10]})
+                    tgt = bad_model if k in model else bad_other
+                    tgt[k] = tgt.get(k, 0) + 1
+    g.check("visi V5 modelių V3/V4 požymiai nesikeičia pašalinus vėliau pateiktus faktus (su kainomis ir be)",
+            checked >= 100 and not bad_model, {"checked": checked, "differences": bad_model})
+    g.check("RADINYS: ne modelių požymiai, kurie NĖRA PIT (į V5 modelius neįtraukti)", True,
+            {"checked": checked, "differences": bad_other}, fatal=False)
 
 
 def priced_status_probe(allu, feats):
