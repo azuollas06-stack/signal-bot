@@ -181,3 +181,8 @@ Pastebėjimai apie Haiku:
   `validate_report` – struktūra; Markdown – rodiklių lentelė.
 - Testai: 142/142 (9 nauji išvestinių rodiklių testai). Mokamų užklausų nebuvo; užšaldytos ataskaitos nekeistos.
 - JPM: 57,49 % ir 84,52 % gauti iš XBRL faktų; „84 %“ buvo apvalinimo klaida. Detalės – `INVESTAI_V5_DERIVED_METRICS.md`.
+
+## Validatorius 1.5, variklis 1.11 (v4 išvados)
+
+Neprieinamų rodiklių aiškinimai (LT/EN), kainos tikslo neigimas, klientų koncentracijos klasifikacija (vienas klientas / grupė / ne klientai /
+paneigta). SNOW 71 % (debesijos sąnaudos) ir 68 % (klientų grupė) nebėra raudonos vėliavos. Testai 154/154. Užšaldytos ataskaitos nekeistos.

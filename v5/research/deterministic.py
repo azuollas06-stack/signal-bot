@@ -356,30 +356,36 @@ def text_claims(B, reg, rd, tenk):
     if not it1a:
         B.unresolved.append({"question": "Nepavyko automatiškai atskirti 10-K 1A punkto (Risk Factors).", "section": "F"})
     allp = [("8", p) for p in it8] + [("other", p) for k, v in items.items() if k != "8" for p in v]
-    seen, found = set(), 0
+    seen, found, groups = set(), 0, 0
     for where, p in allp:
         for sent in EV.SENT_RE.split(p):
-            m = EV.CONC_RE.search(sent)
-            if not m and not (EV.NEG_CONC_RE.search(sent) and re.search(r"\d{1,3}\s?%", sent)):
+            kind, pct_ = EV.classify_concentration(sent)
+            if kind is None or kind == "not_customer":         # pvz., „debesijos infrastruktūros sąnaudos sudarė 71 %“ – ne klientai
                 continue
             key = re.sub(r"\W+", " ", sent.lower()).strip()
-            if key in seen or found >= 4:
+            if key in seen or found + groups >= 4:
                 continue
             seen.add(key)
-            found += 1
             s_ = sent.strip()[:600]
             eid = reg.add_evidence(sid, "text_excerpt", s_, locator=f"Item {where}")
             cat = "VERIFIED_FACT" if where == "8" else "MANAGEMENT_CLAIM"
-            neg = bool(EV.NEG_CONC_RE.search(sent))
-            c = B.claim("E", f"Klientų koncentracija (10-K {'finansinių ataskaitų pastabos' if where == '8' else 'tekstas'}"
-                             f"{'; atskleidžiama, kad koncentracijos virš ribos NĖRA' if neg else ''}): „{s_}“", cat, [eid], metric="customer_concentration",
-                        negated=neg or None)
-            nums = [float(x) for x in re.findall(r"(\d{1,3}(?:\.\d+)?)\s?%", sent)]
-            if not neg and nums and max(nums) >= 10:
-                B.rule("F", "customer_concentration", f"Raudona vėliava: klientas sudaro {num(max(nums), 0)} % pajamų ar gautinų sumų (pagal 10-K).", [(None, c, eid)])
+            src_ = "finansinių ataskaitų pastabos" if where == "8" else "tekstas"
+            if kind == "group":                                # klientų grupė – ne vieno kliento dalis, raudonos vėliavos nėra
+                groups += 1
+                B.claim("E", f"Klientų grupės dalis (10-K {src_}; tai NE vieno kliento dalis): „{s_}“", cat, [eid], metric="customer_group_share")
+                continue
+            found += 1
+            neg = kind == "negated"
+            c = B.claim("E", f"Klientų koncentracija (10-K {src_}{'; atskleidžiama, kad koncentracijos virš ribos NĖRA' if neg else ''}): „{s_}“",
+                        cat, [eid], metric="customer_concentration", negated=neg or None)
+            if not neg and pct_ is not None and pct_ >= 10:
+                B.rule("F", "customer_concentration", f"Raudona vėliava: vienas klientas sudaro {num(pct_, 0)} % pajamų ar gautinų sumų (pagal 10-K).",
+                       [(None, c, eid)])
     if not found:
         B.missing.append({"metric": "customer_concentration", "section": "E",
-                          "note": "10-K tekste automatiškai nerasta klientų koncentracijos sakinio – tai NEreiškia, kad koncentracijos nėra"})
+                          "note": ("10-K rasta tik klientų grupės dalis – vieno kliento koncentracija nežinoma (≠ 0), raudona vėliava negeneruojama"
+                                   if groups else
+                                   "10-K tekste automatiškai nerasta klientų koncentracijos sakinio – tai NEreiškia, kad koncentracijos nėra")})
     for where, p in allp:
         if re.search(r"substantial doubt", p, re.I) and re.search(r"going concern", p, re.I):
             eid = reg.add_evidence(sid, "text_excerpt", p[:700], locator=f"Item {where}")

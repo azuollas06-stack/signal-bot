@@ -241,7 +241,33 @@ def split_items(paras):
     return out
 
 
-NEG_CONC_RE = re.compile(r"\b(no (single |one |individual )?(customer|client|distributor)s?|none of (our|the) customers|did not have any customer|"
+NEG_CONC_RE = re.compile(r"\b(no (single |one |individual |other )?(customer|client|distributor)s?|none of (our|the) customers|did not have any customer|"
                          r"no customers? (accounted|represented))", re.I)
 SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(“\"])")
 CONC_RE = re.compile(r"(customer|customers|client|distributor)[^.]{0,200}?(accounted for|represented|comprised|constituted)[^.]{0,120}?\d{1,3}(\.\d+)?\s?%", re.I)
+
+SINGLE_CUST_RE = re.compile(r"\b(one|a single|single|largest|individual|another|any one)\s+(customer|client|distributor)s?\b|"
+                            r"(?-i:\b(Customer|Client)\s+[A-Z]\b)|\beach\b", re.I)
+NOT_CUSTOMER_RE = re.compile(r"\b(expense|expenses|cost|costs|spend|spending|infrastructure|hosting|payments?|purchases?|suppliers?|vendors?)\b", re.I)
+
+
+def classify_concentration(sent):
+    """Klientų koncentracijos sakinio rūšis: (rūšis, procentas).
+    single – aiškiai vienas klientas („one customer“, „our largest customer“, „Customer A“, „each“) → gali būti raudona vėliava;
+    group – klientų grupė („such customers“, „top 10 customers“) → ne vieno kliento dalis, vėliavos nėra;
+    not_customer – veiksnys yra sąnaudos / išlaidos (pvz., debesijos infrastruktūros sąnaudų dalis) → ne koncentracija;
+    negated – atskleidžiama, kad koncentracijos virš ribos nėra; None – ne koncentracijos sakinys.
+    Procentas – pirmasis po veiksmažodžio (dažniausiai naujausi metai), o ne didžiausias sakinyje."""
+    m = CONC_RE.search(sent)
+    if NEG_CONC_RE.search(sent) and re.search(r"\d{1,3}\s?%", sent):
+        return "negated", None
+    if not m:
+        return None, None
+    subject = sent[:m.start(2)]
+    after = re.search(r"(\d{1,3}(?:\.\d+)?)\s?%", sent[m.start(2):])
+    pct = float(after.group(1)) if after else None
+    if SINGLE_CUST_RE.search(subject):
+        return "single", pct
+    if NOT_CUSTOMER_RE.search(subject):
+        return "not_customer", pct
+    return "group", pct

@@ -133,3 +133,20 @@ Patikra be mokamų užklausų (užšaldyti atsakymai):
 - v2 (54): 0 žymėjimų (v2 rankinėje patikroje klaidų nerasta). v1 (47): 2 žymėjimai – abu žinomos v1 klaidos (PLUG).
 - v3 atsakymai su nauju validatoriumi: dauguma rodiklius cituojančių teiginių būtų atmesti, nes reikšmių tekste nėra (tai buvo v3 užklausos
   spraga; užklausa 1.3 to reikalauja aiškiai). Tikrasis efektas paaiškės tik kitame paleidime.
+
+## 10. Validatorius 1.5 / variklis 1.11 (po v4)
+
+1. **Neprieinamumo aiškinimai** atpažįstami natūralia kalba (LT ir EN): „nėra pateikti“, „negali būti apskaičiuotas“,
+   „neįmanoma apskaičiuoti“, „trūksta capex“, „neapskaičiuojamas“, „cannot be calculated“, „not reported“, „unavailable“, „missing input“ ir kt.
+   Tai tik leidžia cituoti NEPRIEINAMĄ rodiklį; jo reikšmės nėra, todėl jokio skaičiaus jis nepagrindžia (testas: „negali būti apskaičiuotas,
+   bet jis siekia -12,3 mlrd. $“ – atmetama). Prieinamo rodiklio reikšmės reikalavimas nesikeičia.
+2. **Kainos tikslo neigimas.** Kainos tikslo frazės (LT su linksniais, EN „price target“, „target price“) leidžiamos tik paneigtos toje
+   pačioje sakinio dalyje („ši interpretacija nėra kainos tikslas“, „kainos tikslas nenustatomas“, „this is not a price target“).
+   „Tai ne rekomendacija, o kainos tikslas 300 $“, „ne tik …, bet ir kainos tikslas“ – atmetama. Kitos draudžiamos frazės (strong buy,
+   rekomenduojame pirkti, tikimybė) – kaip anksčiau, be neigimo išimčių.
+3. **Klientų koncentracija** (`evidence.classify_concentration`): vieno kliento (raudona vėliava, jei ≥ 10 %), klientų grupės (`customer_group_share`,
+   be vėliavos), ne klientų (sąnaudos, infrastruktūra, tiekėjai – praleidžiama), paneigta („no other customer“ pridėta). Vėliavoje – pirmasis
+   (naujausių metų) procentas, ne didžiausias sakinyje. Jei rasta tik grupė – `customer_concentration` pažymima kaip nežinoma, vėliavos nėra.
+
+Užšaldytų v4 atsakymų pakartotinis įvertinimas: JPM 14 → 16 (abu teisingi neprieinamumo aiškinimai), SNOW 18 → 19 („nėra kainos tikslas“),
+MO be pokyčių. Likę atmetimai – dublikatai ir JPM H (cituotas rodiklis be reikšmės – taisyklė išlaikyta).

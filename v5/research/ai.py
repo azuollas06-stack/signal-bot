@@ -17,7 +17,7 @@ from . import derived as DV
 from . import schema as SC
 
 PROMPT_VERSION = "research-prompt-1.3"
-VALIDATOR_VERSION = "ai-validator-1.4"   # 1.2: prieinamumas, datos, kryptis; 1.3: DERIVED_METRIC; 1.4: reikšmė tekste, palyginimai, datos žodžiais
+VALIDATOR_VERSION = "ai-validator-1.5"   # 1.3: DERIVED_METRIC; 1.4: reikšmė tekste, palyginimai, datos žodžiais; 1.5: neprieinamumo aiškinimai, kainos tikslo neigimas
 PROVIDERS = {"none", "mock", "openai", "anthropic"}
 DEFAULT_MODEL = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "mock": "gpt-6-luna"}
 # kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
@@ -575,8 +575,16 @@ def duplicates_deterministic(text, det_texts):
     return numbers_supported(text, det_texts)
 
 
-EXPLAIN_NA_RE = re.compile(r"(neprasming|nėra prasming|neapibrėžt|neigiam\w* baz|klaidinan|neprieinam|negalima (apskaičiuoti|skaičiuoti)|"
-                           r"not meaningful|undefined|negative base)", re.I)
+# Aiškinimas, kodėl rodiklis neapskaičiuojamas / neprieinamas (LT ir EN). Tik leidžia cituoti NEPRIEINAMĄ rodiklį – jo reikšmės nėra,
+# todėl jokio skaičiaus jis nepagrindžia (skaičių patikra nesikeičia).
+EXPLAIN_NA_RE = re.compile(
+    r"(neprasming|nėra prasming|neturi prasmės|neapibrėžt|neigiam\w* baz|klaidinan|neprieinam|nepasiekiam|"
+    r"(negalima|neįmanoma|nepavyksta)\s+(jo\s+|jos\s+|šio\s+\w+\s+)?(apskaičiuoti|skaičiuoti|nustatyti|įvertinti|išvesti)|"
+    r"negali\s+būti\s+(apskaičiuot|skaičiuoj|nustatyt|įvertint)\w*|neapskaičiuo\w*|neskaičiuo\w*|"
+    r"nėra\s+(pateikt|apskaičiuot|duomenų|įvesties|žinom)\w*|nepateikt\w*|nėra\s+\w+\s+duomenų|trūksta\s+\w+|"
+    r"not\s+meaningful|undefined|negative\s+base|unavailable|not\s+available|cannot\s+be\s+(calculated|computed|determined)|"
+    r"can't\s+be\s+(calculated|computed)|could\s+not\s+be\s+(calculated|computed)|not\s+(reported|provided|disclosed)|missing\s+(input|data))",
+    re.I)
 
 
 def dm_value_in_text(text, d):
@@ -773,7 +781,7 @@ def validate_ai(raw_text, report):
         ids = [e for e in s.get("supporting_evidence_ids") or [] if e in ev]
         scen[k] = {**s, "supporting_evidence_ids": ids, "dropped_evidence_ids": [e for e in s.get("supporting_evidence_ids") or [] if e not in ev],
                    "category": "AI_HYPOTHESIS"}
-        bad = [t for t in s.get("assumptions", []) + s.get("required_developments", []) if SC.FORBIDDEN_CLAIM.search(t) or re.search(r"\d+\s?[x×]\b", t)]
+        bad = [t for t in s.get("assumptions", []) + s.get("required_developments", []) if SC.forbidden_claim(t) or re.search(r"\d+\s?[x×]\b", t)]
         if bad:
             scen[k]["rejected_text"] = bad
             for f in ("assumptions", "required_developments"):

@@ -28,6 +28,38 @@ FORBIDDEN_CONFIDENCE = re.compile(r"probab|tikimyb|\b\d+(\.\d+)?\s*[x×]\b|multi
 FORBIDDEN_CLAIM = re.compile(r"\bstrong\s+(buy|sell)\b|\b(buy|sell|hold)\s+(rating|recommendation|signal)\b|\brecommend\w*\s+(buying|selling|to\s+(buy|sell))|"
                              r"pirkti dabar|parduoti dabar|rekomenduoj\w*\s+(pirkti|parduoti)|price target|kainos tikslas|tikslinė kaina|"
                              r"\d+(\.\d+)?\s*%\s*(probability|tikimyb)", re.I)
+# Kainos tikslas – su linksniais; tikrinama su neigimu („tai nėra kainos tikslas“ / „this is not a price target“ – leidžiama).
+PRICE_TARGET_RE = re.compile(r"\bprice\s+targets?\b|\btarget\s+prices?\b|\bkainos\s+tiksl(as|o|ą|u|ai|ų|ui)?\b|\btikslin(ė|ės|ę|ei|ėje|ių)\s+kain\w*", re.I)
+OTHER_FORBIDDEN_RE = re.compile(r"\bstrong\s+(buy|sell)\b|\b(buy|sell|hold)\s+(rating|recommendation|signal)\b|\brecommend\w*\s+(buying|selling|to\s+(buy|sell))|"
+                                r"pirkti dabar|parduoti dabar|rekomenduoj\w*\s+(pirkti|parduoti)|\d+(\.\d+)?\s*%\s*(probability|tikimyb)", re.I)
+CLAUSE_BREAK = re.compile(r"[,;:.!?()–—]|\b(o|bet|tačiau|but|however|while|whereas)\b", re.I)
+NEG_BEFORE = re.compile(r"\b(nėra|ne|nebus|nebūtų|nelaikytin\w*|nelaikom\w*|nereiškia|nesudaro|neturėtų|nenustat\w*|nepateik\w*|neteik\w*|"
+                        r"jokio|jokios|jokių|be|not|no|never|isn't|aren't|doesn't|without|neither|nor)\b", re.I)
+NEG_AFTER = re.compile(r"^\s*(\w+\s+){0,2}?(nėra|nebus|nenustat\w*|nepateik\w*|neskaičiuoj\w*|nenurod\w*|neteik\w*|is\s+not|isn't|are\s+not|"
+                       r"was\s+not|will\s+not|not)\b", re.I)
+
+
+def _negated(text, m):
+    """Ar draudžiama frazė paneigta tame pačiame sakinio dalyje (prieš ar po jos). „ne tik“ / „not only“ – ne neigimas."""
+    before = text[:m.start()]
+    cut = max([x.end() for x in CLAUSE_BREAK.finditer(before)] or [0])
+    ctx = re.sub(r"\b(ne tik|not only)\b", " ", before[cut:], flags=re.I)
+    if NEG_BEFORE.search(ctx):
+        return True
+    after = text[m.end():]
+    nxt = CLAUSE_BREAK.search(after)
+    return bool(NEG_AFTER.match(after[:nxt.start()] if nxt else after))
+
+
+def forbidden_claim(text):
+    """Ar teiginyje yra rekomendacija, kainos tikslas ar grąžos tikimybė (citatos neskaičiuojamos).
+    Kainos tikslo frazė leidžiama tik tada, kai ji paneigta („ši interpretacija nėra kainos tikslas“)."""
+    t = QUOTE_RE.sub(" ", text or "")
+    if OTHER_FORBIDDEN_RE.search(t):
+        return True
+    return any(not _negated(t, m) for m in PRICE_TARGET_RE.finditer(t))
+
+
 QUOTE_RE = re.compile(r"„[^“]*“|\"[^\"]*\"")      # citatos iš šaltinių netikrinamos (tai bendrovės žodžiai, ne mūsų išvada)
 
 REQ_META = ("report_id", "schema_version", "ticker", "cik", "company_name", "research_date", "data_snapshot_version",
@@ -173,7 +205,7 @@ def claim_problems(c, ev, src, research_date):
         P.append("netinkamas skyrius")
     if not isinstance(c.get("text"), str) or len(c["text"].strip()) < 3:
         P.append("tuščias tekstas")
-    elif FORBIDDEN_CLAIM.search(QUOTE_RE.sub(" ", c["text"])):
+    elif forbidden_claim(c["text"]):
         P.append("rekomendacija / kainos tikslas / tikimybė neleidžiami")
     eids = c.get("evidence_ids") or []
     missing = [e for e in eids if e not in ev]

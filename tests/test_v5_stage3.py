@@ -75,9 +75,9 @@ HTML = """<html><body>
 </body></html>"""
 
 
-def build(research_date=RD_DATE, price=True, cf=None):
+def build(research_date=RD_DATE, price=True, cf=None, html=None):
     reg = EV.Registry(research_date)
-    paras = EV.html_to_paragraphs(HTML)
+    paras = EV.html_to_paragraphs(html or HTML)
     sub = submissions()
     tk = EV.latest(EV.filings_table(sub, research_date), ("10-K",))
     tenk = {"row": tk, "url": "https://www.sec.gov/Archives/edgar/data/1/0000251/acme-10k.htm", "paragraphs": paras, "items": EV.split_items(paras),
@@ -644,7 +644,7 @@ def test_fcf_prev_and_validator_version_recorded():
     assert any(c.get("metric") == "fcf_prev" and c["value"] == 8e6 for c in rep["claims"])
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "s", "mock", "claude-haiku-5-5",
                        AI.validate_ai(_ai_resp(rep, []), rep), {"cost_usd": 0})
-    assert full["meta"]["validator_version"] == "ai-validator-1.4" and full["meta"]["engine_version"] == "v5-research-engine-1.10"
+    assert full["meta"]["validator_version"] == "ai-validator-1.5" and full["meta"]["engine_version"] == "v5-research-engine-1.11"
 
 
 def test_split_items_takes_f_pages_when_item8_is_only_a_reference():
@@ -946,3 +946,92 @@ def test_word_dates_are_checked_as_dates():
     assert AI.numbers_supported("Bendrovė 2026 m. kovo 10, birželio 4 ir rugsėjo 23 dienomis pateikė 8-K (5.02).", ev)
     assert not AI.numbers_supported("Bendrovė 2026 m. kovo 11 d. pateikė 8-K.", ev)                       # išgalvota diena
     assert AI.numbers_supported("Pranešimas pateiktas kovo 10 d.", ev) and AI.normalize_word_dates("March 10, 2026") == "2026-03-10"
+
+
+# ---------------------------------------------------------------- validatorius 1.5 / variklis 1.11 (v4 regresijos)
+def _v4(ticker):
+    return _frozen(ticker, "v4")
+
+
+def test_v4_jpm_unavailable_explanations_now_accepted():
+    jpm = _v4("JPM_19617")
+    t1 = ("Pajamos 2025 m. padidėjo 2,8 %, tačiau grynasis pelnas sumažėjo 2,4 %, o grynoji marža sumažėjo nuo 32,9 % iki 31,3 %. "
+          "Veiklos marža ir veiklos pelnas nėra pateikti, todėl sąnaudų ar atidėjinių vaidmuo negali būti patikrintas.")
+    ids1 = ["DM-chg_pct_revenue-2024-12-31_2025-12-31", "DM-chg_pct_net_income-2024-12-31_2025-12-31", "DM-net_margin-2024-12-31",
+            "DM-net_margin-2025-12-31", "DM-operating_margin-2025-12-31"]
+    t2 = ("Akcijomis atlyginta išlaidos išaugo 3,1 %, o pajamos – 2,8 %, todėl akcijomis atlyginimo sąnaudos auga kiek greičiau nei pajamos. "
+          "Koreguotas FCF (FCF minus SBC) negali būti apskaičiuotas, nes capex nėra pateiktas.")
+    ids2 = ["DM-chg_pct_sbc-2024-12-31_2025-12-31", "DM-chg_pct_revenue-2024-12-31_2025-12-31", "DM-fcf_minus_sbc-2025-12-31"]
+    assert _one(jpm, t1, ids1)["accepted"], _one(jpm, t1, ids1)["rejected"]
+    assert _one(jpm, t2, ids2)["accepted"], _one(jpm, t2, ids2)["rejected"]
+    # JPM H (cituotas rodiklis be reikšmės) – taisyklė lieka
+    h = _one(jpm, "P/E 15,0 grindžiamas grynuoju pelnu, kuris mažėjo.", ["DM-chg_pct_net_income-2024-12-31_2025-12-31"], "H")
+    assert not h["accepted"] and "tekste nenurodyta" in h["rejected"][0]["problems"][0]
+
+
+def test_unavailable_explanation_never_supports_numbers():
+    jpm = _v4("JPM_19617")
+    na = "DM-fcf_minus_sbc-2025-12-31"
+    for t in ("Koreguotas FCF negali būti apskaičiuotas, nes capex nėra pateiktas.", "Adjusted FCF cannot be calculated because capex is not reported.",
+              "Koreguoto FCF neįmanoma apskaičiuoti – trūksta capex.", "Adjusted FCF is unavailable (missing input)."):
+        assert _one(jpm, t, [na])["accepted"], t
+    bad = _one(jpm, "Koreguotas FCF negali būti apskaičiuotas, bet jis siekia apie -12,3 mlrd. $.", [na])
+    assert not bad["accepted"]                                                       # skaičius be pagrindo – atmetamas
+    assert not _one(jpm, "Koreguotas FCF išaugo.", [na])["accepted"]                # be aiškinimo – neprieinamo cituoti negalima
+
+
+def test_price_target_negation_lt_en():
+    ok = ["Kaina tokiu atveju priklauso nuo augimo; ši interpretacija nėra kainos tikslas.", "Tai nėra kainos tikslas.",
+          "Kainos tikslas nenustatomas.", "Tikslinės kainos nepateikiame.", "Jokio kainos tikslo nėra.", "This is not a price target.",
+          "No price target is provided.", "The price target is not set.", "We do not provide a target price.",
+          "Šis vertinimas nelaikytinas kainos tikslu."]
+    bad = ["Kainos tikslas – 350 $.", "Tikslinė kaina 350 $.", "Mūsų kainos tikslas yra 350 $.", "Our price target is $350.",
+           "Target price: $350.", "Tai ne rekomendacija, o kainos tikslas 300 $.", "Ne tik augimas, bet ir kainos tikslas 300 $.",
+           "Tai nėra rekomendacija, bet kainos tikslas yra 300 $.", "Strong buy.", "This is not a strong buy.",
+           "Rekomenduojame pirkti.", "70 % tikimybė."]
+    assert [t for t in ok if SC.forbidden_claim(t)] == []
+    assert [t for t in bad if not SC.forbidden_claim(t)] == []
+    assert not SC.forbidden_claim("Bendrovė rašo: „our price target is $350“.")    # citata – bendrovės žodžiai
+
+
+def test_v4_snow_valuation_claim_with_negated_target_accepted():
+    snow = _v4("SNOW_1640147")
+    t = ("Akcijos kaina pagal 2026-11 mėn. uždarymą yra 291,21 $, o P/S rodiklis (22,1) yra aukštas, palyginti su 23,9 % FCF marža. "
+         "Kaina tokiu atveju priklauso nuo tolesnio pajamų augimo; ši interpretacija nėra kainos tikslas.")
+    out = _one(snow, t, ["DM-fcf_margin-2026-01-31"], "H")
+    assert out["accepted"], out["rejected"]
+    assert not _one(snow, "P/S (22,1) aukštas, todėl kainos tikslas – 250 $.", [], "H")["accepted"]
+
+
+def test_concentration_classification_regressions():
+    C = EV.classify_concentration
+    snow71 = ("(1) Third-party cloud infrastructure expenses incurred in connection with customers’ use of the Snowflake platform and the deployment "
+              "and maintenance of the platform on public clouds, including different regional deployments, represented approximately 71 %, 65 %, "
+              "and 67 % for the fiscal years ended January 31, 2026, 2025, and 2024, respectively.")
+    snow68 = "Such customers represented approximately 68% and 66% of our product revenue for the trailing 12 months ended January 31, 2026 and 2025, respectively."
+    mo = ("For the years ended December 31, 2025, 2024 and 2023, we had one customer that accounted for approximately 23 %, 22 % and 25 % of our "
+          "consolidated net revenues, respectively, and one customer that accounted for approximately 19 %, 20 % and 23 % of our consolidated net revenues.")
+    assert C(snow71)[0] == "not_customer" and C(snow68)[0] == "group"
+    assert C(mo) == ("single", 23.0)                                             # pirmas (naujausių metų) procentas, ne didžiausias (25)
+    assert C("No other customer accounted for more than 10% of our consolidated net revenues.")[0] == "negated"
+    assert C("No customer represented more than 10% of total net sales.")[0] == "negated"
+    assert C("Customer A accounted for 15% of revenue.")[0] == "single" and C("Our top ten customers accounted for 45% of revenue.")[0] == "group"
+    assert C("Payments to our largest supplier represented 30% of cost of revenue.")[0] is None or C(
+        "Payments to our largest supplier represented 30% of cost of revenue.")[0] != "single"
+
+
+def test_concentration_flags_only_for_single_customer_evidence():
+    snow71 = ("Third-party cloud infrastructure expenses incurred in connection with customers’ use of the platform represented approximately 71 % "
+              "for the fiscal year ended January 31, 2026.")
+    snow68 = "Such customers represented approximately 68% and 66% of our product revenue for the trailing 12 months ended January 31, 2026 and 2025."
+    rep, B, _ = build(html=HTML.replace("One customer accounted for 23% of total revenue in 2024 and another customer represented 12% of accounts receivable at year end.",
+                                        snow71 + " " + snow68))
+    flags = [c for c in rep["claims"] if c.get("rule") == "customer_concentration"]
+    assert flags == []
+    assert any(c.get("metric") == "customer_group_share" for c in rep["claims"])
+    assert not any(c.get("metric") == "customer_concentration" for c in rep["claims"])
+    miss = [m for m in rep["sections"]["E"]["missing_data"] if m["metric"] == "customer_concentration"]
+    assert miss and "grupės" in miss[0]["note"]
+    rep2, _, _ = build()                                                         # vieno kliento atvejis – vėliava lieka
+    f2 = [c for c in rep2["claims"] if c.get("rule") == "customer_concentration"]
+    assert len(f2) == 1 and "23 %" in f2[0]["text"] and "vienas klientas" in f2[0]["text"]
