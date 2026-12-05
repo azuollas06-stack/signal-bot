@@ -180,5 +180,18 @@
   "model_id": "claude-haiku-5-5",
   "prompt_version": "research-prompt-1.1",
   "confidence": "medium"
+ },
+ {
+  "path": "PLUG_1093691/2026-12-05/v1",
+  "report_id": "PLUG-1093691-2026-12-05-d5dafbf5",
+  "ticker": "PLUG",
+  "cik": 1093691,
+  "research_date": "2026-12-05",
+  "version": 1,
+  "report_sha256": "decf724e7bd9b9882fe8799f5eb1fae4ab578b79bdc932c182bd438e34eb9e49",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.1",
+  "confidence": "medium"
  }
 ]

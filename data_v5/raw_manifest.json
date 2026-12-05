@@ -959,6 +959,36 @@
   "source": "sec_research",
   "url": "https://data.sec.gov/submissions/CIK0001069183.json"
  },
+ "sec_research/CIK0001093691.json@508b8aa9d00c": {
+  "bytes": 3262195,
+  "encrypted": false,
+  "id": "sec_research/CIK0001093691.json@508b8aa9d00c",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "CIK0001093691.json",
+  "note": null,
+  "path": "work_v5/raw/sec_research/CIK0001093691@508b8aa9d00c.json",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:47:29+00:00",
+  "sha256": "508b8aa9d00cb2eaab78604364dea6e17489f522f4934e79b2c8b693404626e6",
+  "source": "sec_research",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001093691.json"
+ },
+ "sec_research/CIK0001093691.json@ed429cf14a3b": {
+  "bytes": 161267,
+  "encrypted": false,
+  "id": "sec_research/CIK0001093691.json@ed429cf14a3b",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "CIK0001093691.json",
+  "note": null,
+  "path": "work_v5/raw/sec_research/CIK0001093691@ed429cf14a3b.json",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:47:28+00:00",
+  "sha256": "ed429cf14a3beb80424cf5914d6f8f648948aa466a3307d8738c4eb6d5b3ef16",
+  "source": "sec_research",
+  "url": "https://data.sec.gov/submissions/CIK0001093691.json"
+ },
  "sec_research/CIK0001640147.json@49bfff3d3671": {
   "bytes": 158053,
   "encrypted": false,
@@ -1063,6 +1093,21 @@
   "sha256": "ef73eec5ab8c40bfe01fd35562a47961baa75993abcd3eb9fcc441990f538ff2",
   "source": "sec_research",
   "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000077/mo-20251231.htm"
+ },
+ "sec_research/plug-20251231x10k.htm@48aa9531601c": {
+  "bytes": 5126844,
+  "encrypted": false,
+  "id": "sec_research/plug-20251231x10k.htm@48aa9531601c",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "plug-20251231x10k.htm",
+  "note": null,
+  "path": "work_v5/raw/sec_research/plug-20251231x10k@48aa9531601c.htm",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:47:30+00:00",
+  "sha256": "48aa9531601c74ed5b126a5012ab9481b4b06f448cd4b68be94a57ad1e16513a",
+  "source": "sec_research",
+  "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465926022286/plug-20251231x10k.htm"
  },
  "sec_research/snow-20260131.htm@60bf73d15b9b": {
   "bytes": 3145649,
