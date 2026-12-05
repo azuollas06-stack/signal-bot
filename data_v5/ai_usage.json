@@ -62,5 +62,16 @@
   "cost_usd": 0.010156,
   "estimate_usd": 0.013647,
   "finish_reason": "end_turn"
+ },
+ {
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "month": "2026-12",
+  "at": "2026-12-05T15:42:54+00:00",
+  "prompt_tokens": 27052,
+  "completion_tokens": 17614,
+  "cost_usd": 0.011512,
+  "estimate_usd": 0.014082,
+  "finish_reason": "end_turn"
  }
 ]

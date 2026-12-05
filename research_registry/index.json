@@ -154,5 +154,18 @@
   "model_id": "claude-haiku-5-5",
   "prompt_version": "research-prompt-1.1",
   "confidence": "medium"
+ },
+ {
+  "path": "SNOW_1640147/2026-12-05/v1",
+  "report_id": "SNOW-1640147-2026-12-05-46455df0",
+  "ticker": "SNOW",
+  "cik": 1640147,
+  "research_date": "2026-12-05",
+  "version": 1,
+  "report_sha256": "03c579d3fbaf4eec86a4d1deca226ae51f2eadd2d0415eeaaa852253b706a911",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.1",
+  "confidence": "medium"
  }
 ]

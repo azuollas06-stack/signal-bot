@@ -1,0 +1,3061 @@
+{
+ "ai_dropped_unresolved": [
+  "Nėra konkurentų rinkos dalių ar kainodaros duomenų, todėl konkurencinio pranašumo patvirtinti negalima."
+ ],
+ "ai_raw_response": {
+  "chars": 14942,
+  "sha256": "a8725bf07c7a49ab09e129266f0d9c358f043ea332fa3e4a37696050efebe88c",
+  "text": "{\"section_status\":[{\"section\":\"A\",\"status\":\"supported\"},{\"section\":\"B\",\"status\":\"partial\"},{\"section\":\"C\",\"status\":\"partial\"},{\"section\":\"D\",\"status\":\"partial\"},{\"section\":\"E\",\"status\":\"supported\"},{\"section\":\"F\",\"status\":\"partial\"},{\"section\":\"G\",\"status\":\"partial\"},{\"section\":\"H\",\"status\":\"partial\"},{\"section\":\"I\",\"status\":\"insufficient_evidence\"},{\"section\":\"L\",\"status\":\"supported\"}],\"claims\":[{\"section\":\"A\",\"text\":\"Bendrovė savo modelį apibūdina kaip klientų orientuotą, konsumavimu grįstą modelį, pagrįstą AI Data Cloud platforma.\",\"category\":\"MANAGEMENT_CLAIM\",\"evidence_ids\":[\"E21ca837e64\",\"Eb65076beaf\"]},{\"section\":\"A\",\"text\":\"Konsumavimu grįstas modelis reiškia, kad pajamos tiesiogiai priklauso nuo klientų naudojimo apimčių, todėl pajamų tendencija gali greičiau reaguoti į klientų išlaidų pokyčius nei modeliai su fiksuotais mokesčiais. 10-K ištraukose nėra kiekybinių duomenų, kurie patvirtintų, kiek didelė ši jautrumo dalis yra, todėl poveikis neįvertinamas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E21ca837e64\"]},{\"section\":\"B\",\"text\":\"Bendrovė teigia, kad teisinė atitiktis per ankstesnius laikotarpius neturėjo esminio poveikio kapitalo išlaidoms, veiklos rezultatams ir konkurencinei padėčiai, tačiau nurodo, kad ateityje reguliavimas (įskaitant AI, duomenų apsaugą ir prekybos reikalavimus) gali turėti esminį poveikį.\",\"category\":\"MANAGEMENT_CLAIM\",\"evidence_ids\":[\"Ea4313e87a7\"]},{\"section\":\"B\",\"text\":\"Bendrovės teigimu, klientų AI technologijų naudojimas priklauso nuo atitikties besikeičiantiems reguliaciniams standartams, vidaus atitikties peržiūrų ir sutarčių sąlygų. Tai gali pailginti pardavimų ciklus AI funkcijoms, tačiau dokumentai nenurodo, ar tai laikina kliūtis, ar struktūrinis apribojimas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Eadb6754971\",\"Ea4313e87a7\"]},{\"section\":\"B\",\"text\":\"Bendrovė teigia, kad rinkos galimybės yra didelės, tačiau rinkos dydžio (TAM) skaičiavimo šiame pakete nėra, todėl rinkos potencialas lieka vadovybės teiginys, nepatikrintas nepriklausomai.\",\"category\":\"MANAGEMENT_CLAIM\",\"evidence_ids\":[\"Eebf2773244\"]},{\"section\":\"C\",\"text\":\"Dokumentuose nepateikiami nepriklausomi duomenys apie rinkos dalis ar kainodaros galią, todėl konkurencinis pranašumas nėra patvirtintas. 10-K vardija AWS, Azure ir GCP kaip didelius viešųjų debesijų tiekėjus, veikiančius visose rinkose, bet pranašumo įrodymo nėra.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E4aef3a9583\",\"Ea83294f969\"]},{\"section\":\"C\",\"text\":\"Bendrovė teigia, kad konkurencinė aplinka išliks intensyvi dėl naujų technologijų ir inovacijų.\",\"category\":\"MANAGEMENT_CLAIM\",\"evidence_ids\":[\"Ea83294f969\"]},{\"section\":\"C\",\"text\":\"Konkurentai (viešųjų debesijų tiekėjai) gali būti ir trečiųjų šalių infrastruktūros tiekėjai, nuo kurių priklauso bendrovės sąnaudos. Ar tai sukuria kainodaros ar priklausomybės sankirtą, šaltiniai nepatvirtina.\",\"category\":\"AI_HYPOTHESIS\",\"evidence_ids\":[\"E4aef3a9583\",\"E0bbe76e9f0\"]},{\"section\":\"D\",\"text\":\"Akcijų supirkimai per paskutinius metus buvo mažesni nei ankstesniais, o akcijų skaičius per metus vis tiek išaugo. Tai rodo, kad kapitalo grąžinimas neatsveria akcijų išleidimo. Priežastis gali būti akcijomis grįstas atlygis, tačiau 10-K ištrauka to tiesiogiai nepatvirtina, todėl ar tai laikina, ar struktūrinė, nustatyti negalima.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E7a80a931bd\",\"Ee1e3fb5904\",\"Edf9e33fcfa\",\"Eede3f8bc05\",\"E811efb2d17\"]},{\"section\":\"D\",\"text\":\"Įsigijimų išlaidos per paskutinius metus smarkiai padidėjo, tačiau šaltiniai nenurodo įsigytų įmonių, jų pajamų ar strateginės logikos, todėl įsigijimų poveikio augimui ar pelningumui įvertinti negalima.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E2890394341\",\"Ed894349510\"]},{\"section\":\"D\",\"text\":\"Per pastruosius metus 8-K pranešimuose pateikti vadovų pokyčių įrašai (punktas 5.02). Šaltiniai neatskleidžia turinio, todėl neaišku, ar tai rutininiai pokyčiai, ar reikšmingas vadovybės kaitos signalas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Eaae4b5143d\",\"Ecad07939ea\",\"E22d1f7220a\"]},{\"section\":\"E\",\"text\":\"Veiklos nuostolis išlieka neigiamas, tačiau pinigų srautas iš veiklos yra teigiamas. Galima priežastis iš šaltinių: akcijomis grįstas atlygis (nepiniginis) ir didesni nusidėvėjimas bei amortizacija. Darbo kapitalo indėlis šaltiniuose nepateikiamas, todėl šio skirtumo tiltas nėra pilnai patvirtintas. Jei FCF labiausiai priklauso nuo nepiniginių sąnaudų, tai reiškia, kad ekonominė akcininkų kaina pasireiškia per išleistas akcijas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E3a1ec3bbd8\",\"E1ab4fd4065\",\"E811efb2d17\",\"Eff741a6051\"]},{\"section\":\"E\",\"text\":\"Bruto marža išlieka aukšta, tačiau trečiųjų šalių debesijos sąnaudų dalis pagal 10-K kito: 67 %, 65 % ir 71 % per trejus metus. Šuolis paskutiniais metais gali atspindėti regioninius diegimus, kuriuos 10-K minėjo kaip vieną sąnaudų šaltinį, ir investicijas į reguliuojamus rinkos segmentus. Šaltiniai neleidžia atskirti laikino šuolio nuo struktūrinio pokyčio.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E0bbe76e9f0\",\"Edb7f09a4a0\",\"Eebf2773244\"]},{\"section\":\"E\",\"text\":\"Trumpalaikiai įsipareigojimai didėjo greičiau nei trumpalaikis turtas, o pinigų likutis per metus beveik nepakito. Likvidumo buferis santykinai siaurėja, tačiau dėl trūkstamų duomenų apie įsipareigojimų struktūrą (pvz., atidėtas pajamas) priežasčių nustatyti negalima.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E06e8db00f7\",\"Ec5d35f009f\",\"E71e44376c3\",\"Eabc808d5bb\",\"E69c88c7894\",\"Eed9fe30f7b\"]},{\"section\":\"E\",\"text\":\"Nuosavas kapitalas per metus sumažėjo labiau nei dėl vien grynojo nuostolio. Galimas paaiškinimas: nuostoliai ir supirkimai mažina kapitalą, o akcijomis grįstas atlygis jį didina. Šio ryšio visiškai nesuderina pateikti duomenys, todėl tikslus kapitalo judėjimas lieka neįvertintas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ea2df8dae8a\",\"Ed5f62d4120\",\"E3b6dc2358f\",\"E7a80a931bd\",\"E811efb2d17\"]},{\"section\":\"F\",\"text\":\"Klientų koncentracija pagal 10-K nėra vieno kliento tipo: nė vienas klientas nesudaro 10 % pajamų. 68 % ar 66 % dalis nurodoma kaip „tokie klientai“ grupė, kurios apibrėžimo ištraukoje nėra, todėl ji vertintina kaip grupinė, o ne vieno kliento rizika.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E0f9eaea169\",\"E2b0d03e286\"]},{\"section\":\"F\",\"text\":\"Platforma priklauso nuo viešosios debesijos ir interneto infrastruktūros. 10-K nurodo, kad gedimai ar trikdžiai gali paveikti platformą, o trečiųjų šalių debesijos sąnaudų dalis yra didelė, todėl operacinė ir kainodaros rizika susipina.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E14f8670dab\",\"E0bbe76e9f0\"]},{\"section\":\"F\",\"text\":\"Didelių klientų pardavimai yra sudėtingesni ir ilgesni, o bendrovė planuoja toliau investuoti į pardavimus ir rinkodarą. Tai reiškia, kad augimo vykdymas gali toliau prisidėti prie išlaidų, kol pajamų augimas nesikeičia į pelningumą.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ecf767af4ba\",\"E155e41a9a3\",\"Edb7f09a4a0\"]},{\"section\":\"F\",\"text\":\"Bendrovė nurodo, kad sėkmingas AI strategijos įgyvendinimas yra svarbus veiklos rezultatams, tačiau dokumentai nepateikia AI pajamų dalies, todėl AI indėlio į augimą negalima atskirti.\",\"category\":\"MANAGEMENT_CLAIM\",\"evidence_ids\":[\"E09a79254c1\",\"Eadb6754971\"]},{\"section\":\"G\",\"text\":\"Pajamų dinamikai įvertinti pateikiami tik dviejų finansinių metų duomenys, todėl ilgalaikės augimo tendencijos ar augimo greičio pokyčio nustatyti negalima.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E4679530385\",\"E67bf7f987e\"]},{\"section\":\"G\",\"text\":\"Bendrovė nurodo plėsianti produktų kategorijas (analitika, duomenų inžinerija, AI, programos) ir Snowpark funkcijas, tačiau naujų produktų pajamų indėlis nėra atskleistas.\",\"category\":\"MANAGEMENT_CLAIM\",\"evidence_ids\":[\"Eec8c23d16e\"]},{\"section\":\"G\",\"text\":\"Pajamų padidėjimas beveik nepagerino veiklos rezultato, o sąnaudos augo beveik kartu su pajamomis. Tai rodo menką operacinį svertą per paskutinius metus. Galimos priežastys: akcijomis grįstas atlygis ir investicijos į pardavimus bei R&D. Šaltiniai neleidžia nustatyti, ar tai laikina investicijų fazė, ar struktūrinė problema.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E3a1ec3bbd8\",\"Ee03dbe9e0f\",\"E4679530385\",\"E67bf7f987e\",\"E811efb2d17\",\"Eebf2773244\"]},{\"section\":\"H\",\"text\":\"Vertinimas remiasi viena mėnesio uždarymo kaina (2026-11) ir nėra prognozių ar konsensuso duomenų. Todėl rinkos kainos ryšio su tikėtinu augimu ar marža patvirtinti negalima. Aukštas pajamų daugiklis prieš neigiamą veiklos maržą reiškia, kad rinka prielaidžia būsimą maržos pagerėjimą, kurio šiame pakete nėra įrodyta.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Eacc594b4f7\",\"E4679530385\",\"E3a1ec3bbd8\"]},{\"section\":\"H\",\"text\":\"Jei laisvasis pinigų srautas būtų skaičiuojamas atėmus akcijomis grįstą atlygį, jis būtų neigiamas. Tai reiškia, kad teigiamas FCF labiau atspindi nepiniginį atlygį, o ne tvarų pelningumą.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E811efb2d17\",\"E1ab4fd4065\",\"E75569b276e\"]},{\"section\":\"I\",\"text\":\"Šaltiniuose nėra datuotų būsimų katalizatorių. 8-K įrašai rodo tik praeities įvykių tipus, todėl katalizatorių sąrašas negali būti sudarytas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E57af4551cf\",\"E22d1f7220a\",\"E84a9214672\"]}],\"scenarios\":[{\"name\":\"bear\",\"assumptions\":[\"Trečiųjų šalių debesijos sąnaudų dalis išlieka aukšta ir spaudžia bruto maržą\",\"Operacinis svertas lieka silpnas, sąnaudos auga kartu su pajamomis\",\"Akcijų skaičius toliau auga, o supirkimai jo neatsveria\"],\"required_developments\":[\"Pajamų augimas lėtėja arba sąnaudų augimas lieka greitesnis už pajamų augimą\",\"AI funkcijų pardavimų ciklai dėl reguliavimo ir atitikties peržiūrų ilgėja\"],\"key_risks\":[\"Platformos gedimai ar debesijos infrastruktūros sutrikimai\",\"Didelių klientų koncentracija grupiniu lygmeniu\",\"Žemas FCF, priklausantis nuo nepiniginio atlygio\"],\"supporting_evidence_ids\":[\"E0bbe76e9f0\",\"E14f8670dab\",\"Eadb6754971\",\"Edf9e33fcfa\",\"E811efb2d17\"],\"invalidated_if\":[\"Veiklos rezultatas ryškiai pagerėja, o sąnaudų augimas atsilieka nuo pajamų\",\"Bruto marža stabilizuojasi, o debesijos sąnaudų dalis grįžta į žemesnį lygį\"]},{\"name\":\"base\",\"assumptions\":[\"Pajamų augimas tęsiasi, nors ir lėčiau, dėl klientų bazės plėtros\",\"Sąnaudos auga panašiu tempu kaip pajamos, pelningumas gerėja lėtai\",\"Akcijomis grįstas atlygis išlieka didelis, dilucija tęsiasi\"],\"required_developments\":[\"Operacinių sąnaudų struktūra paaiškinama 10-K detalėse\",\"Investicijos į pardavimus ir rinkodarą duoda matuojamą grąžą\"],\"key_risks\":[\"Investicijų į infrastruktūrą (kapitalo išlaidos) augimas be aiškios grąžos\",\"Konkurencija su viešųjų debesijų tiekėjais\"],\"supporting_evidence_ids\":[\"E4679530385\",\"E67bf7f987e\",\"Edb7f09a4a0\",\"E155e41a9a3\",\"E101_placeholder_removed\"],\"invalidated_if\":[\"Pajamų augimas nukrenta žemiau tikėtino lygio be aiškios priežasties\",\"Akcijų skaičius auga toliau nepaisant supirkimų\"]},{\"name\":\"bull\",\"assumptions\":[\"AI Technology plėtra sumažina pardavimų ciklus ir didina klientų naudojimą\",\"Operacinis svertas gerėja, nes akcijomis grįstas atlygis ir sąnaudos stabilizuojasi\",\"Debesijos sąnaudų dalis grįžta į anksčiau stebėtą lygį\"],\"required_developments\":[\"Aiškiai atskleista AI pajamų dalis 10-K ar kituose šaltiniuose\",\"Akcijų skaičius stabilizuojasi\"],\"key_risks\":[\"Reguliavimo kliūtys AI funkcijoms\",\"Vadovybės kaita (8-K 5.02 įrašai)\"],\"supporting_evidence_ids\":[\"Eadb6754971\",\"Ea4313e87a7\",\"E09a79254c1\",\"E0bbe76e9f0\",\"E811efb2d17\"],\"invalidated_if\":[\"Debesijos sąnaudų dalis išlieka aukšta, o bruto marža krenta\",\"Akcijų skaičius toliau auga, o supirkimai mažėja\"]}],\"invalidation\":[{\"condition\":\"Kitame 10-K paaiškėja, kad 68 % grupė yra konkretus vienas klientas arba kad koncentracija viršija 10 % ribą, tuomet klientų rizikos vertinimas turi būti peržiūrėtas.\",\"evidence_ids\":[\"E0f9eaea169\",\"E2b0d03e286\"]},{\"condition\":\"Pateikiamas 8-K su punktais 1.03, 2.04, 3.01 arba 4.02; šiuo metu tokių įrašų paieškos rezultate nėra (severe_8k = 0), todėl ši sąlyga nėra įvykusi.\",\"evidence_ids\":[\"E57af4551cf\"]},{\"condition\":\"Jei 10-K pinigų srautų paaiškinimas parodys, kad teigiamas pinigų srautas iš esmės priklauso nuo darbo kapitalo, o ne nuo akcijomis grįsto atlygio, interpretacija apie FCF kokybę turi būti pakeista.\",\"evidence_ids\":[\"E1ab4fd4065\",\"E811efb2d17\"]},{\"condition\":\"Jei debesijos sąnaudų dalis išlieka aukštesnė nei ankstesniais metais, o bruto marža krenta, bull scenarijus nebegalioja.\",\"evidence_ids\":[\"E0bbe76e9f0\"]},{\"condition\":\"Jei akcijų skaičius toliau auga kartu su mažesniais supirkimais, teiginys apie kapitalo grąžinimą lieka nepatvirtintas.\",\"evidence_ids\":[\"Edf9e33fcfa\",\"E7a80a931bd\"]}],\"unresolved\":[\"Nėra įsipareigojimų struktūros duomenų (ilgalaikė ir trumpalaikė skola, bendra skola), todėl įsipareigojimų rizikos įvertinti negalima.\",\"Nėra įmonės vertės (EV) skaičiavimo pagrindo, nes trūksta skolos duomenų.\",\"Ką reiškia 68 % „tokie klientai“ grupė: jos apibrėžimo ištraukoje nėra.\",\"Ar 71 % debesijos sąnaudų šuolis yra laikinas, ar struktūrinis, ir kiek jį lemia regioniniai diegimai.\",\"Kokį turinį turi 2026-10-02 8-K su punktais 1.01, 2.03 ir 3.02 (reikšminga sutartis, finansinė prievolė, neregistruotas akcijų išleidimas).\",\"Kokie vadovų pokyčiai įvyko 8-K 5.02 įrašuose ir ar jie susiję su strategijos pokyčiais.\",\"Kokią dalį pajamų sudaro AI Technology funkcijos ir kaip jos auga.\",\"Kokios įsigytos įmonės buvo įsigytos per paskutinius metus ir kokį poveikį jos turi pajamoms.\",\"Nėra prognozių, konsensuso ar vadovybės finansinių tikslų, todėl vertinimo ryšio su tikėtinu augimu patvirtinti negalima.\",\"Rinkos kaina pateikta tik kaip mėnesio uždarymo kaina (2026-11), be einamosios kainos ar jos istorijos.\",\"Nėra konkurentų rinkos dalių ar kainodaros duomenų, todėl konkurencinio pranašumo patvirtinti negalima.\"],\"conflicts\":[{\"description\":\"Deterministiniai raudonos vėliavos įrašai C0063 ir C0067 vertina 71 % ir 68 % kaip vieno kliento pajamų ar gautinų sumų koncentraciją. Tačiau 71 % 10-K yra trečiųjų šalių debesijos sąnaudų dalis, o 68 % nurodoma kaip „tokie klientai“ grupė; pagal 10-K nė vienas klientas nesudaro 10 % pajamų. Šie teiginiai prieštarauja vienas kitam.\",\"evidence_ids\":[\"E0bbe76e9f0\",\"E0f9eaea169\",\"E2b0d03e286\",\"E8a3edc0ca4\"]},{\"description\":\"Bendrovė per paskutinius metus atliko akcijų supirkimus, tačiau akcijų skaičius per tą patį laikotarpį išaugo. Supirkimai nepadengia akcijų išleidimo, todėl kapitalo grąžinimo teiginys ir dilucijos realybė prieštarauja vienas kitam.\",\"evidence_ids\":[\"E7a80a931bd\",\"Edf9e33fcfa\",\"Eede3f8bc05\"]},{\"description\":\"Rizikos veiksniuose bendrovė nurodo, kad gali nepasiekti pelningumo, o pinigų srautas iš veiklos per tuos pačius metus yra teigiamas. Šie signalai nėra suderinti šaltiniuose, todėl pelningumo kokybės vertinimas lieka neaiškus.\",\"evidence_ids\":[\"E9fc2eaf366\",\"E1ab4fd4065\",\"E3a1ec3bbd8\"]}]}"
+ },
+ "ai_rejected_claims": [
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "E4aef3a9583",
+    "Ea83294f969"
+   ],
+   "origin": "ai",
+   "problems": [
+    "prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra"
+   ],
+   "section": "C",
+   "text": "Dokumentuose nepateikiami nepriklausomi duomenys apie rinkos dalis ar kainodaros galią, todėl konkurencinis pranašumas nėra patvirtintas. 10-K vardija AWS, Azure ir GCP kaip didelius viešųjų debesijų tiekėjus, veikiančius visose rinkose, bet pranašumo įrodymo nėra."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "E3a1ec3bbd8",
+    "E1ab4fd4065",
+    "E811efb2d17",
+    "Eff741a6051"
+   ],
+   "origin": "ai",
+   "problems": [
+    "prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra"
+   ],
+   "section": "E",
+   "text": "Veiklos nuostolis išlieka neigiamas, tačiau pinigų srautas iš veiklos yra teigiamas. Galima priežastis iš šaltinių: akcijomis grįstas atlygis (nepiniginis) ir didesni nusidėvėjimas bei amortizacija. Darbo kapitalo indėlis šaltiniuose nepateikiamas, todėl šio skirtumo tiltas nėra pilnai patvirtintas. Jei FCF labiausiai priklauso nuo nepiniginių sąnaudų, tai reiškia, kad ekonominė akcininkų kaina pasireiškia per išleistas akcijas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "Eacc594b4f7",
+    "E4679530385",
+    "E3a1ec3bbd8"
+   ],
+   "origin": "ai",
+   "problems": [
+    "prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra"
+   ],
+   "section": "H",
+   "text": "Vertinimas remiasi viena mėnesio uždarymo kaina (2026-11) ir nėra prognozių ar konsensuso duomenų. Todėl rinkos kainos ryšio su tikėtinu augimu ar marža patvirtinti negalima. Aukštas pajamų daugiklis prieš neigiamą veiklos maržą reiškia, kad rinka prielaidžia būsimą maržos pagerėjimą, kurio šiame pakete nėra įrodyta."
+  }
+ ],
+ "claims": [
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0001",
+   "evidence_ids": [
+    "E4679530385"
+   ],
+   "metric": "revenue",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Pajamos (FY iki 2026-01-31): 4,68 mlrd. $ (XBRL `RevenueFromContractWithCustomerExcludingAssessedTax`).",
+   "value": 4683946000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0002",
+   "evidence_ids": [
+    "E67bf7f987e"
+   ],
+   "metric": "revenue_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Pajamos (FY iki 2025-01-31): 3,63 mlrd. $ (XBRL `RevenueFromContractWithCustomerExcludingAssessedTax`).",
+   "value": 3626396000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0003",
+   "evidence_ids": [
+    "Ea6d69d0e1f"
+   ],
+   "metric": "gross_profit",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Bendrasis pelnas (FY iki 2026-01-31): 3,15 mlrd. $ (XBRL `GrossProfit`).",
+   "value": 3146141000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0004",
+   "evidence_ids": [
+    "E35279165f1"
+   ],
+   "metric": "gross_profit_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Bendrasis pelnas (FY iki 2025-01-31): 2,41 mlrd. $ (XBRL `GrossProfit`).",
+   "value": 2411723000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0005",
+   "evidence_ids": [
+    "Ede4d7eb05a"
+   ],
+   "metric": "cogs",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Pardavimų savikaina (FY iki 2026-01-31): 1,54 mlrd. $ (XBRL `CostOfGoodsAndServicesSold`).",
+   "value": 1537805000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0006",
+   "evidence_ids": [
+    "Edbe0ef8e04"
+   ],
+   "metric": "cogs_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Pardavimų savikaina (FY iki 2025-01-31): 1,21 mlrd. $ (XBRL `CostOfGoodsAndServicesSold`).",
+   "value": 1214673000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0007",
+   "evidence_ids": [
+    "E3a1ec3bbd8"
+   ],
+   "metric": "operating_income",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Veiklos pelnas (FY iki 2026-01-31): -1,44 mlrd. $ (XBRL `OperatingIncomeLoss`).",
+   "value": -1435165000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0008",
+   "evidence_ids": [
+    "Ee03dbe9e0f"
+   ],
+   "metric": "operating_income_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Veiklos pelnas (FY iki 2025-01-31): -1,46 mlrd. $ (XBRL `OperatingIncomeLoss`).",
+   "value": -1456010000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0009",
+   "evidence_ids": [
+    "E3b6dc2358f"
+   ],
+   "metric": "net_income",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Grynasis pelnas (FY iki 2026-01-31): -1,33 mlrd. $ (XBRL `NetIncomeLoss`).",
+   "value": -1331616000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0010",
+   "evidence_ids": [
+    "Eafd817078a"
+   ],
+   "metric": "net_income_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Grynasis pelnas (FY iki 2025-01-31): -1,29 mlrd. $ (XBRL `NetIncomeLoss`).",
+   "value": -1285640000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0011",
+   "evidence_ids": [
+    "E1ab4fd4065"
+   ],
+   "metric": "cfo",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Pinigų srautai iš veiklos (FY iki 2026-01-31): 1,22 mlrd. $ (XBRL `NetCashProvidedByUsedInOperatingActivities`).",
+   "value": 1221942000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0012",
+   "evidence_ids": [
+    "E7d66f90747"
+   ],
+   "metric": "cfo_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Pinigų srautai iš veiklos (FY iki 2025-01-31): 959,8 mln. $ (XBRL `NetCashProvidedByUsedInOperatingActivities`).",
+   "value": 959764000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0013",
+   "evidence_ids": [
+    "E75569b276e"
+   ],
+   "metric": "capex",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Kapitalo investicijos (FY iki 2026-01-31): 101,6 mln. $ (XBRL `PaymentsToAcquirePropertyPlantAndEquipment`).",
+   "value": 101628000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0014",
+   "evidence_ids": [
+    "E90becc0f67"
+   ],
+   "metric": "capex_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Kapitalo investicijos (FY iki 2025-01-31): 46,3 mln. $ (XBRL `PaymentsToAcquirePropertyPlantAndEquipment`).",
+   "value": 46279000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0015",
+   "evidence_ids": [
+    "E811efb2d17"
+   ],
+   "metric": "sbc",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Akcijomis atlyginta (FY iki 2026-01-31): 1,60 mlrd. $ (XBRL `ShareBasedCompensation`).",
+   "value": 1599547000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0016",
+   "evidence_ids": [
+    "E5880610054"
+   ],
+   "metric": "sbc_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Akcijomis atlyginta (FY iki 2025-01-31): 1,48 mlrd. $ (XBRL `ShareBasedCompensation`).",
+   "value": 1479314000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0017",
+   "evidence_ids": [
+    "Eff741a6051"
+   ],
+   "metric": "da",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Nusidėvėjimas ir amortizacija (FY iki 2026-01-31): 220,4 mln. $ (XBRL `DepreciationDepletionAndAmortization`).",
+   "value": 220443000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0018",
+   "evidence_ids": [
+    "E7ce62c98da"
+   ],
+   "metric": "da_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Nusidėvėjimas ir amortizacija (FY iki 2025-01-31): 182,5 mln. $ (XBRL `DepreciationDepletionAndAmortization`).",
+   "value": 182508000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0019",
+   "evidence_ids": [
+    "E69c88c7894"
+   ],
+   "metric": "cash",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Pinigai (2026-01-31): 2,83 mlrd. $ (XBRL `CashAndCashEquivalentsAtCarryingValue`).",
+   "value": 2828163000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0020",
+   "evidence_ids": [
+    "Eed9fe30f7b"
+   ],
+   "metric": "cash_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Pinigai (2025-01-31): 2,63 mlrd. $ (XBRL `CashAndCashEquivalentsAtCarryingValue`).",
+   "value": 2628798000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0021",
+   "evidence_ids": [
+    "Eabc808d5bb"
+   ],
+   "metric": "assets_cur",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Trumpalaikis turtas (2026-01-31): 5,74 mlrd. $ (XBRL `AssetsCurrent`).",
+   "value": 5742612000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0022",
+   "evidence_ids": [
+    "E71e44376c3"
+   ],
+   "metric": "assets_cur_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Trumpalaikis turtas (2025-01-31): 5,87 mlrd. $ (XBRL `AssetsCurrent`).",
+   "value": 5869372000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0023",
+   "evidence_ids": [
+    "Ec5d35f009f"
+   ],
+   "metric": "liab_cur",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Trumpalaikiai įsipareigojimai (2026-01-31): 4,42 mlrd. $ (XBRL `LiabilitiesCurrent`).",
+   "value": 4421691000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0024",
+   "evidence_ids": [
+    "E06e8db00f7"
+   ],
+   "metric": "liab_cur_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Trumpalaikiai įsipareigojimai (2025-01-31): 3,30 mlrd. $ (XBRL `LiabilitiesCurrent`).",
+   "value": 3301183000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0025",
+   "evidence_ids": [
+    "Ed5f62d4120"
+   ],
+   "metric": "equity",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "E",
+   "text": "Nuosavas kapitalas (2026-01-31): 1,92 mlrd. $ (XBRL `StockholdersEquity`).",
+   "value": 1924102000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0026",
+   "evidence_ids": [
+    "Ea2df8dae8a"
+   ],
+   "metric": "equity_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "E",
+   "text": "Nuosavas kapitalas (2025-01-31): 3,00 mlrd. $ (XBRL `StockholdersEquity`).",
+   "value": 2999929000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0027",
+   "evidence_ids": [
+    "E7a80a931bd"
+   ],
+   "metric": "buybacks",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "D",
+   "text": "Akcijų supirkimas (FY iki 2026-01-31): 873,5 mln. $ (XBRL `PaymentsForRepurchaseOfCommonStock`).",
+   "value": 873537000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0028",
+   "evidence_ids": [
+    "Ee1e3fb5904"
+   ],
+   "metric": "buybacks_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "D",
+   "text": "Akcijų supirkimas (FY iki 2025-01-31): 1,93 mlrd. $ (XBRL `PaymentsForRepurchaseOfCommonStock`).",
+   "value": 1932333000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0029",
+   "evidence_ids": [
+    "E2890394341"
+   ],
+   "metric": "acquisitions",
+   "origin": "deterministic",
+   "period": "2026-01-31",
+   "section": "D",
+   "text": "Įsigijimai (FY iki 2026-01-31): 178,8 mln. $ (XBRL `PaymentsToAcquireBusinessesNetOfCashAcquired`).",
+   "value": 178850000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0030",
+   "evidence_ids": [
+    "Ed894349510"
+   ],
+   "metric": "acquisitions_prev",
+   "origin": "deterministic",
+   "period": "2025-01-31",
+   "section": "D",
+   "text": "Įsigijimai (FY iki 2025-01-31): 30,3 mln. $ (XBRL `PaymentsToAcquireBusinessesNetOfCashAcquired`).",
+   "value": 30305000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0031",
+   "derivation": {
+    "inputs": [
+     "C0001",
+     "C0002"
+    ]
+   },
+   "evidence_ids": [
+    "E4679530385",
+    "E67bf7f987e"
+   ],
+   "metric": "revenue_growth",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Pajamų pokytis per metus: 29,2 % (3,63 mlrd. $ → 4,68 mlrd. $).",
+   "value": 0.29162562500068945
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0032",
+   "derivation": {
+    "inputs": [
+     "C0003",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E4679530385",
+    "Ea6d69d0e1f"
+   ],
+   "metric": "gross_margin",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Bendroji marža: 67,2 %.",
+   "value": 0.6716860100436683
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0033",
+   "derivation": {
+    "inputs": [
+     "C0007",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E3a1ec3bbd8",
+    "E4679530385"
+   ],
+   "metric": "operating_margin",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Veiklos marža: -30,6 %.",
+   "value": -0.3064008423666712
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0034",
+   "evidence_ids": [
+    "E3a1ec3bbd8"
+   ],
+   "origin": "deterministic",
+   "rule": "operating_loss",
+   "rule_text": "Veiklos nuostolis paskutiniais metais",
+   "section": "F",
+   "text": "Raudona vėliava: veiklos nuostolis (-30,6 % pajamų)."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0035",
+   "derivation": {
+    "inputs": [
+     "C0015",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E4679530385",
+    "E811efb2d17"
+   ],
+   "metric": "sbc_to_revenue",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Akcijomis atlyginta sudaro 34,1 % pajamų.",
+   "value": 0.3414956107521308
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0036",
+   "evidence_ids": [
+    "E4679530385",
+    "E811efb2d17"
+   ],
+   "origin": "deterministic",
+   "rule": "sbc_high",
+   "rule_text": "Akcijomis atlyginta > 15 % pajamų",
+   "section": "F",
+   "text": "Raudona vėliava: akcijomis atlyginta 34,1 % pajamų (> 15 %)."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0037",
+   "derivation": {
+    "inputs": [
+     "C0011",
+     "C0013"
+    ]
+   },
+   "evidence_ids": [
+    "E1ab4fd4065",
+    "E75569b276e"
+   ],
+   "metric": "fcf",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Laisvasis pinigų srautas (CFO − capex): 1,12 mlrd. $.",
+   "value": 1120314000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0038",
+   "derivation": {
+    "inputs": [
+     "C0011",
+     "C0013",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E1ab4fd4065",
+    "E4679530385",
+    "E75569b276e"
+   ],
+   "metric": "fcf_margin",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "FCF marža: 23,9 %.",
+   "value": 0.2391816643488204
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0039",
+   "derivation": {
+    "inputs": [
+     "C0021",
+     "C0023"
+    ]
+   },
+   "evidence_ids": [
+    "Eabc808d5bb",
+    "Ec5d35f009f"
+   ],
+   "metric": "current_ratio",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Einamojo likvidumo koeficientas: 1,30.",
+   "value": 1.2987366145666894
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0040",
+   "evidence_ids": [
+    "Edf9e33fcfa"
+   ],
+   "metric": "shares",
+   "origin": "deterministic",
+   "period": "2026-11-20",
+   "section": "E",
+   "text": "Apyvartinių akcijų: 356 200 000 (būklė 2026-11-20).",
+   "value": 356200000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0041",
+   "derivation": {
+    "inputs": [
+     "C0040"
+    ]
+   },
+   "evidence_ids": [
+    "Edf9e33fcfa",
+    "Eede3f8bc05"
+   ],
+   "metric": "dilution_1y",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Akcijų skaičiaus pokytis per ~1 m.: 4,1 % (2025-11-21 → 2026-11-20).",
+   "value": 0.040911747516072516
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0042",
+   "evidence_ids": [
+    "Eb65076beaf"
+   ],
+   "origin": "deterministic",
+   "section": "A",
+   "text": "Bendrovė (10-K) savo veiklą apibūdina taip: „We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses. By offering rich primitives for data and applications, we believe that we can create a data connected world where organizations have seamless access to explore, share, and unlock the value of da…“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0043",
+   "evidence_ids": [
+    "E21ca837e64"
+   ],
+   "origin": "deterministic",
+   "section": "A",
+   "text": "Bendrovė (10-K) savo veiklą apibūdina taip: „Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer-centric, consumption-based business model.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0044",
+   "evidence_ids": [
+    "E7a57382e81"
+   ],
+   "origin": "deterministic",
+   "section": "A",
+   "text": "Bendrovė (10-K) savo veiklą apibūdina taip: „Snowflake solves the decades-old problem of data silos and data governance. Leveraging the elasticity and performance of the public cloud, our platform enables customers to unify and query data to support a wide variety of use cases. It also provides frictionless and governed data access so users can securely share data inside and outside of their organizations, generally without copying or moving the underlying data…“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0045",
+   "evidence_ids": [
+    "Ea83294f969"
+   ],
+   "origin": "deterministic",
+   "section": "C",
+   "text": "Bendrovė (10-K) apie konkurenciją: „The markets we serve are highly competitive and rapidly evolving. With the introduction of new technologies and innovations, we expect the competitive environment to remain intense. Our competition includes the following:“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0046",
+   "evidence_ids": [
+    "E4aef3a9583"
+   ],
+   "origin": "deterministic",
+   "section": "C",
+   "text": "Bendrovė (10-K) apie konkurenciją: „• large, well-established, public cloud providers that generally compete in all of our markets, including Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP);“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0047",
+   "evidence_ids": [
+    "Ea4313e87a7"
+   ],
+   "origin": "deterministic",
+   "section": "B",
+   "text": "Bendrovė (10-K) apie reguliavimą: „Our business activities are subject to various federal, state, local, and foreign laws, rules, and regulations. Compliance with these laws, rules, and regulations has not had a material effect on our capital expenditures, results of operations, and competitive position as compared to prior periods. Nevertheless, compliance with existing or future governmental regulations, including, but not limited to, those related …“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0048",
+   "evidence_ids": [
+    "Eadb6754971"
+   ],
+   "origin": "deterministic",
+   "section": "B",
+   "text": "Bendrovės teiginys apie rinką (nepatikrintas nepriklausomai; TAM nėra skaičiuojamas): „Our future success depends in large part on the market adoption of our platform, including new product functionality, such as Snowpark and our AI and machine learning technology (collectively, AI Technology). While we see growing demand for our platform, particularly from large enterprises, many of these organizations have invested substantial technical, financial, and personnel resources in their existing database p…“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0049",
+   "evidence_ids": [
+    "Eebf2773244"
+   ],
+   "origin": "deterministic",
+   "section": "B",
+   "text": "Bendrovės teiginys apie rinką (nepatikrintas nepriklausomai; TAM nėra skaičiuojamas): „We are focused on our long-term revenue potential, and believe our market opportunity is large. We will continue to invest significantly in research and development to improve our platform, including in the areas of data science and AI Technology. In addition, we are focused on expanding our business both domestically and internationally. As part of these efforts, we are investing in meeting the needs of organization…“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0050",
+   "evidence_ids": [
+    "Eec8c23d16e"
+   ],
+   "origin": "deterministic",
+   "section": "G",
+   "text": "Vadovybės ateities planai (prognozinis teiginys, nepatvirtintas): „Our platform supports a wide range of product categories that enable our customers’ most important business objectives, including analytics, data engineering, AI, and applications and collaboration. We are committed to expanding our platform’s product features and use cases and supporting developers in building their applications and businesses. Many of our product features help power multiple product categories. In …“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0051",
+   "evidence_ids": [
+    "Edb7f09a4a0"
+   ],
+   "origin": "deterministic",
+   "section": "G",
+   "text": "Vadovybės ateities planai (prognozinis teiginys, nepatvirtintas): „• Drive growth by acquiring new customers. We believe that nearly all organizations will eventually embrace a cloud strategy, and that the opportunity to continue growing our customer base, particularly with larger organizations and organizations with vast amounts of data, is substantial. To drive new customer growth, we intend to continue investing in sales and marketing, with a focus on replacing legacy solutions a…“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0052",
+   "evidence_ids": [
+    "Ed769de4eea"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „We may not have visibility into our future financial position and results of operations.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0053",
+   "evidence_ids": [
+    "E9fc2eaf366"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „We have a history of operating losses and may not achieve or sustain profitability in the future.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0054",
+   "evidence_ids": [
+    "E99a26be6f9"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „The markets in which we operate are highly competitive, and if we do not compete effectively, our business, financial condition, and results of operations could be harmed.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0055",
+   "evidence_ids": [
+    "Ece780414ea"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „If we fail to innovate in response to changing customer needs, new technologies, or other market requirements, our business, financial condition, and results of operations could be harmed.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0056",
+   "evidence_ids": [
+    "E09a79254c1"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „If we are not successful in executing an effective AI strategy, our business, financial condition, and results of operations could be harmed.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0057",
+   "evidence_ids": [
+    "E68310e5136"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „Any litigation against us could be costly and time-consuming to defend.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0058",
+   "evidence_ids": [
+    "E14f8670dab"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „We or our third-party service providers could suffer disruptions, outages, defects, and other performance and quality problems with our platform or with the public cloud and internet infrastructure on which it relies.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0059",
+   "evidence_ids": [
+    "E93b18d8aef"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „We expect fluctuations in our financial results, making it difficult to project future results, and if we fail to meet the expectations of securities analysts or investors with respect to our results of operations, our stock price could decline.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0060",
+   "evidence_ids": [
+    "E155e41a9a3"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „Failure to effectively develop and expand our sales and marketing capabilities could harm our ability to increase our customer base and achieve broader market acceptance of our products and platform.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0061",
+   "evidence_ids": [
+    "Ecf767af4ba"
+   ],
+   "origin": "deterministic",
+   "section": "F",
+   "text": "Bendrovės nurodyta rizika (10-K 1A): „Sales efforts to large customers involve risks that may not be present or that are present to a lesser extent with respect to sales to smaller organizations.“"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0062",
+   "evidence_ids": [
+    "E0bbe76e9f0"
+   ],
+   "metric": "customer_concentration",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Klientų koncentracija (10-K finansinių ataskaitų pastabos): „(1) Third-party cloud infrastructure expenses incurred in connection with customers’ use of the Snowflake platform and the deployment and maintenance of the platform on public clouds, including different regional deployments, represented approximately 71 %, 65 %, and 67 % for the fiscal years ended January 31, 2026, 2025, and 2024, respectively.“"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0063",
+   "evidence_ids": [
+    "E0bbe76e9f0"
+   ],
+   "origin": "deterministic",
+   "rule": "customer_concentration",
+   "rule_text": "10-K mini klientą (-us), sudarantį ≥ 10 % pajamų ar gautinų sumų",
+   "section": "F",
+   "text": "Raudona vėliava: klientas sudaro 71 % pajamų ar gautinų sumų (pagal 10-K)."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0064",
+   "evidence_ids": [
+    "E8a3edc0ca4"
+   ],
+   "metric": "customer_concentration",
+   "negated": true,
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Klientų koncentracija (10-K finansinių ataskaitų pastabos; atskleidžiama, kad koncentracijos virš ribos NĖRA): „As of January 31, 2026 and 2025, there were no customers that represented 10% or more of the Company’s accounts receivable, net balance.“"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0065",
+   "evidence_ids": [
+    "E2b0d03e286"
+   ],
+   "metric": "customer_concentration",
+   "negated": true,
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Klientų koncentracija (10-K finansinių ataskaitų pastabos; atskleidžiama, kad koncentracijos virš ribos NĖRA): „Additionally, there were no customers that represented 10% or more of the Company’s revenue for each of the fiscal years ended January 31, 2026, 2025, and 2024.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0066",
+   "evidence_ids": [
+    "E0f9eaea169"
+   ],
+   "metric": "customer_concentration",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Klientų koncentracija (10-K tekstas): „Such customers represented approximately 68% and 66% of our product revenue for the trailing 12 months ended January 31, 2026 and 2025, respectively.“"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0067",
+   "evidence_ids": [
+    "E0f9eaea169"
+   ],
+   "origin": "deterministic",
+   "rule": "customer_concentration",
+   "rule_text": "10-K mini klientą (-us), sudarantį ≥ 10 % pajamų ar gautinų sumų",
+   "section": "F",
+   "text": "Raudona vėliava: klientas sudaro 68 % pajamų ar gautinų sumų (pagal 10-K)."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0068",
+   "evidence_ids": [
+    "E22d1f7220a"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-12-02",
+   "section": "I",
+   "text": "2026-12-02 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai, 7.01 – FD informacija. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0069",
+   "evidence_ids": [
+    "E9baf193ed6"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-10-02",
+   "section": "F",
+   "text": "2026-10-02 pateiktas 8-K su punktais: 1.01 – reikšminga sutartis, 3.02 – neregistruotas akcijų išleidimas, 8.01 – kiti įvykiai. (Punktas rodo tik įvykio tipą, ne turinį.)"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0070",
+   "evidence_ids": [
+    "Ecad07939ea"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-07-16",
+   "section": "D",
+   "text": "2026-07-16 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai. (Punktas rodo tik įvykio tipą, ne turinį.)"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0071",
+   "evidence_ids": [
+    "E84a9214672"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-03-31",
+   "section": "I",
+   "text": "2026-03-31 pateiktas 8-K su punktais: 7.01 – FD informacija. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0072",
+   "evidence_ids": [
+    "Eaae4b5143d"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-02-02",
+   "section": "D",
+   "text": "2026-02-02 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai. (Punktas rodo tik įvykio tipą, ne turinį.)"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0073",
+   "evidence_ids": [
+    "Eacc594b4f7"
+   ],
+   "metric": "price",
+   "origin": "deterministic",
+   "period": "2026-11",
+   "section": "H",
+   "text": "Akcijos kaina (2026-11 mėn. uždarymas, Yahoo Finance): 291,21 $.",
+   "value": 291.21
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0074",
+   "derivation": {
+    "inputs": [
+     "C0073",
+     "C0040"
+    ]
+   },
+   "evidence_ids": [
+    "Eacc594b4f7",
+    "Edf9e33fcfa"
+   ],
+   "metric": "market_cap",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "Rinkos kapitalizacija (kaina × akcijos): 103,73 mlrd. $.",
+   "value": 103729002000.0
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0075",
+   "derivation": {
+    "inputs": [
+     "C0074",
+     "C0001",
+     "C0040"
+    ]
+   },
+   "evidence_ids": [
+    "E4679530385",
+    "Eacc594b4f7",
+    "Edf9e33fcfa"
+   ],
+   "metric": "ps",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "P/S: 22,1.",
+   "value": 22.14564429222711
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0076",
+   "evidence_ids": [
+    "E3b6dc2358f"
+   ],
+   "origin": "deterministic",
+   "section": "H",
+   "text": "P/E neprasmingas: paskutinių metų grynasis rezultatas neigiamas."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0077",
+   "derivation": {
+    "inputs": [
+     "C0037",
+     "C0074"
+    ]
+   },
+   "evidence_ids": [
+    "E1ab4fd4065",
+    "E75569b276e",
+    "Eacc594b4f7",
+    "Edf9e33fcfa"
+   ],
+   "metric": "fcf_yield",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "FCF pajamingumas (FCF / kapitalizacija): 1,1 %.",
+   "value": 0.010800393124383863
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0078",
+   "evidence_ids": [
+    "Eacc594b4f7"
+   ],
+   "origin": "deterministic",
+   "section": "H",
+   "text": "Konkreti akcijos vertė (kaina) nesudaroma: nėra skaidrios metodikos ir palyginamų įmonių duomenų šiame etape. Puiki įmonė gali būti bloga investicija, jei vertinimas per didelis."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0079",
+   "evidence_ids": [
+    "E4679530385",
+    "E67bf7f987e"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:revenue_growth",
+   "section": "K",
+   "text": "Kitų finansinių metų pajamų pokytis < 19,2 % (dabar 29,2 %) – augimo prielaida paneigta."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0080",
+   "evidence_ids": [
+    "E3a1ec3bbd8",
+    "E4679530385"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:operating_margin",
+   "section": "K",
+   "text": "Veiklos marža sumažėja daugiau nei 5 p. p. nuo -30,6 % – pelningumo prielaida paneigta."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0081",
+   "evidence_ids": [
+    "E1ab4fd4065",
+    "E75569b276e"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:fcf",
+   "section": "K",
+   "text": "FCF tampa neigiamas du metus iš eilės."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0082",
+   "evidence_ids": [
+    "Edf9e33fcfa",
+    "Eede3f8bc05"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:dilution",
+   "section": "K",
+   "text": "Akcijų skaičius per metus išauga > 5 % (dabar 4,1 %)."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0083",
+   "evidence_ids": [
+    "E57af4551cf"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:severe_8k",
+   "section": "K",
+   "text": "Pateikiamas 8-K su punktu 1.03, 2.04, 3.01 arba 4.02 (bankrotas, įsipareigojimų pagreitinimas, biržos reikalavimų neatitikimas, ankstesnių ataskaitų nepatikimumas)."
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0084",
+   "evidence_ids": [
+    "E21ca837e64",
+    "Eb65076beaf"
+   ],
+   "origin": "ai",
+   "section": "A",
+   "text": "Bendrovė savo modelį apibūdina kaip klientų orientuotą, konsumavimu grįstą modelį, pagrįstą AI Data Cloud platforma."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0085",
+   "evidence_ids": [
+    "E21ca837e64"
+   ],
+   "origin": "ai",
+   "section": "A",
+   "text": "Konsumavimu grįstas modelis reiškia, kad pajamos tiesiogiai priklauso nuo klientų naudojimo apimčių, todėl pajamų tendencija gali greičiau reaguoti į klientų išlaidų pokyčius nei modeliai su fiksuotais mokesčiais. 10-K ištraukose nėra kiekybinių duomenų, kurie patvirtintų, kiek didelė ši jautrumo dalis yra, todėl poveikis neįvertinamas."
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0086",
+   "evidence_ids": [
+    "Ea4313e87a7"
+   ],
+   "origin": "ai",
+   "section": "B",
+   "text": "Bendrovė teigia, kad teisinė atitiktis per ankstesnius laikotarpius neturėjo esminio poveikio kapitalo išlaidoms, veiklos rezultatams ir konkurencinei padėčiai, tačiau nurodo, kad ateityje reguliavimas (įskaitant AI, duomenų apsaugą ir prekybos reikalavimus) gali turėti esminį poveikį."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0087",
+   "evidence_ids": [
+    "Eadb6754971",
+    "Ea4313e87a7"
+   ],
+   "origin": "ai",
+   "section": "B",
+   "text": "Bendrovės teigimu, klientų AI technologijų naudojimas priklauso nuo atitikties besikeičiantiems reguliaciniams standartams, vidaus atitikties peržiūrų ir sutarčių sąlygų. Tai gali pailginti pardavimų ciklus AI funkcijoms, tačiau dokumentai nenurodo, ar tai laikina kliūtis, ar struktūrinis apribojimas."
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0088",
+   "evidence_ids": [
+    "Eebf2773244"
+   ],
+   "origin": "ai",
+   "section": "B",
+   "text": "Bendrovė teigia, kad rinkos galimybės yra didelės, tačiau rinkos dydžio (TAM) skaičiavimo šiame pakete nėra, todėl rinkos potencialas lieka vadovybės teiginys, nepatikrintas nepriklausomai."
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0089",
+   "evidence_ids": [
+    "Ea83294f969"
+   ],
+   "origin": "ai",
+   "section": "C",
+   "text": "Bendrovė teigia, kad konkurencinė aplinka išliks intensyvi dėl naujų technologijų ir inovacijų."
+  },
+  {
+   "category": "AI_HYPOTHESIS",
+   "claim_id": "C0090",
+   "evidence_ids": [
+    "E4aef3a9583",
+    "E0bbe76e9f0"
+   ],
+   "origin": "ai",
+   "section": "C",
+   "text": "Konkurentai (viešųjų debesijų tiekėjai) gali būti ir trečiųjų šalių infrastruktūros tiekėjai, nuo kurių priklauso bendrovės sąnaudos. Ar tai sukuria kainodaros ar priklausomybės sankirtą, šaltiniai nepatvirtina."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0091",
+   "evidence_ids": [
+    "E7a80a931bd",
+    "Ee1e3fb5904",
+    "Edf9e33fcfa",
+    "Eede3f8bc05",
+    "E811efb2d17"
+   ],
+   "origin": "ai",
+   "section": "D",
+   "text": "Akcijų supirkimai per paskutinius metus buvo mažesni nei ankstesniais, o akcijų skaičius per metus vis tiek išaugo. Tai rodo, kad kapitalo grąžinimas neatsveria akcijų išleidimo. Priežastis gali būti akcijomis grįstas atlygis, tačiau 10-K ištrauka to tiesiogiai nepatvirtina, todėl ar tai laikina, ar struktūrinė, nustatyti negalima."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0092",
+   "evidence_ids": [
+    "E2890394341",
+    "Ed894349510"
+   ],
+   "origin": "ai",
+   "section": "D",
+   "text": "Įsigijimų išlaidos per paskutinius metus smarkiai padidėjo, tačiau šaltiniai nenurodo įsigytų įmonių, jų pajamų ar strateginės logikos, todėl įsigijimų poveikio augimui ar pelningumui įvertinti negalima."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0093",
+   "evidence_ids": [
+    "Eaae4b5143d",
+    "Ecad07939ea",
+    "E22d1f7220a"
+   ],
+   "origin": "ai",
+   "section": "D",
+   "text": "Per pastruosius metus 8-K pranešimuose pateikti vadovų pokyčių įrašai (punktas 5.02). Šaltiniai neatskleidžia turinio, todėl neaišku, ar tai rutininiai pokyčiai, ar reikšmingas vadovybės kaitos signalas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0094",
+   "evidence_ids": [
+    "E0bbe76e9f0",
+    "Edb7f09a4a0",
+    "Eebf2773244"
+   ],
+   "origin": "ai",
+   "section": "E",
+   "text": "Bruto marža išlieka aukšta, tačiau trečiųjų šalių debesijos sąnaudų dalis pagal 10-K kito: 67 %, 65 % ir 71 % per trejus metus. Šuolis paskutiniais metais gali atspindėti regioninius diegimus, kuriuos 10-K minėjo kaip vieną sąnaudų šaltinį, ir investicijas į reguliuojamus rinkos segmentus. Šaltiniai neleidžia atskirti laikino šuolio nuo struktūrinio pokyčio."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0095",
+   "evidence_ids": [
+    "E06e8db00f7",
+    "Ec5d35f009f",
+    "E71e44376c3",
+    "Eabc808d5bb",
+    "E69c88c7894",
+    "Eed9fe30f7b"
+   ],
+   "origin": "ai",
+   "section": "E",
+   "text": "Trumpalaikiai įsipareigojimai didėjo greičiau nei trumpalaikis turtas, o pinigų likutis per metus beveik nepakito. Likvidumo buferis santykinai siaurėja, tačiau dėl trūkstamų duomenų apie įsipareigojimų struktūrą (pvz., atidėtas pajamas) priežasčių nustatyti negalima."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0096",
+   "evidence_ids": [
+    "Ea2df8dae8a",
+    "Ed5f62d4120",
+    "E3b6dc2358f",
+    "E7a80a931bd",
+    "E811efb2d17"
+   ],
+   "origin": "ai",
+   "section": "E",
+   "text": "Nuosavas kapitalas per metus sumažėjo labiau nei dėl vien grynojo nuostolio. Galimas paaiškinimas: nuostoliai ir supirkimai mažina kapitalą, o akcijomis grįstas atlygis jį didina. Šio ryšio visiškai nesuderina pateikti duomenys, todėl tikslus kapitalo judėjimas lieka neįvertintas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0097",
+   "evidence_ids": [
+    "E0f9eaea169",
+    "E2b0d03e286"
+   ],
+   "origin": "ai",
+   "section": "F",
+   "text": "Klientų koncentracija pagal 10-K nėra vieno kliento tipo: nė vienas klientas nesudaro 10 % pajamų. 68 % ar 66 % dalis nurodoma kaip „tokie klientai“ grupė, kurios apibrėžimo ištraukoje nėra, todėl ji vertintina kaip grupinė, o ne vieno kliento rizika."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0098",
+   "evidence_ids": [
+    "E14f8670dab",
+    "E0bbe76e9f0"
+   ],
+   "origin": "ai",
+   "section": "F",
+   "text": "Platforma priklauso nuo viešosios debesijos ir interneto infrastruktūros. 10-K nurodo, kad gedimai ar trikdžiai gali paveikti platformą, o trečiųjų šalių debesijos sąnaudų dalis yra didelė, todėl operacinė ir kainodaros rizika susipina."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0099",
+   "evidence_ids": [
+    "Ecf767af4ba",
+    "E155e41a9a3",
+    "Edb7f09a4a0"
+   ],
+   "origin": "ai",
+   "section": "F",
+   "text": "Didelių klientų pardavimai yra sudėtingesni ir ilgesni, o bendrovė planuoja toliau investuoti į pardavimus ir rinkodarą. Tai reiškia, kad augimo vykdymas gali toliau prisidėti prie išlaidų, kol pajamų augimas nesikeičia į pelningumą."
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0100",
+   "evidence_ids": [
+    "E09a79254c1",
+    "Eadb6754971"
+   ],
+   "origin": "ai",
+   "section": "F",
+   "text": "Bendrovė nurodo, kad sėkmingas AI strategijos įgyvendinimas yra svarbus veiklos rezultatams, tačiau dokumentai nepateikia AI pajamų dalies, todėl AI indėlio į augimą negalima atskirti."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0101",
+   "evidence_ids": [
+    "E4679530385",
+    "E67bf7f987e"
+   ],
+   "origin": "ai",
+   "section": "G",
+   "text": "Pajamų dinamikai įvertinti pateikiami tik dviejų finansinių metų duomenys, todėl ilgalaikės augimo tendencijos ar augimo greičio pokyčio nustatyti negalima."
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0102",
+   "evidence_ids": [
+    "Eec8c23d16e"
+   ],
+   "origin": "ai",
+   "section": "G",
+   "text": "Bendrovė nurodo plėsianti produktų kategorijas (analitika, duomenų inžinerija, AI, programos) ir Snowpark funkcijas, tačiau naujų produktų pajamų indėlis nėra atskleistas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0103",
+   "evidence_ids": [
+    "E3a1ec3bbd8",
+    "Ee03dbe9e0f",
+    "E4679530385",
+    "E67bf7f987e",
+    "E811efb2d17",
+    "Eebf2773244"
+   ],
+   "origin": "ai",
+   "section": "G",
+   "text": "Pajamų padidėjimas beveik nepagerino veiklos rezultato, o sąnaudos augo beveik kartu su pajamomis. Tai rodo menką operacinį svertą per paskutinius metus. Galimos priežastys: akcijomis grįstas atlygis ir investicijos į pardavimus bei R&D. Šaltiniai neleidžia nustatyti, ar tai laikina investicijų fazė, ar struktūrinė problema."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0104",
+   "evidence_ids": [
+    "E811efb2d17",
+    "E1ab4fd4065",
+    "E75569b276e"
+   ],
+   "origin": "ai",
+   "section": "H",
+   "text": "Jei laisvasis pinigų srautas būtų skaičiuojamas atėmus akcijomis grįstą atlygį, jis būtų neigiamas. Tai reiškia, kad teigiamas FCF labiau atspindi nepiniginį atlygį, o ne tvarų pelningumą."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0105",
+   "evidence_ids": [
+    "E57af4551cf",
+    "E22d1f7220a",
+    "E84a9214672"
+   ],
+   "origin": "ai",
+   "section": "I",
+   "text": "Šaltiniuose nėra datuotų būsimų katalizatorių. 8-K įrašai rodo tik praeities įvykių tipus, todėl katalizatorių sąrašas negali būti sudarytas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0106",
+   "evidence_ids": [
+    "E0f9eaea169",
+    "E2b0d03e286"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Kitame 10-K paaiškėja, kad 68 % grupė yra konkretus vienas klientas arba kad koncentracija viršija 10 % ribą, tuomet klientų rizikos vertinimas turi būti peržiūrėtas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0107",
+   "evidence_ids": [
+    "E57af4551cf"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Pateikiamas 8-K su punktais 1.03, 2.04, 3.01 arba 4.02; šiuo metu tokių įrašų paieškos rezultate nėra (severe_8k = 0), todėl ši sąlyga nėra įvykusi."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0108",
+   "evidence_ids": [
+    "E1ab4fd4065",
+    "E811efb2d17"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Jei 10-K pinigų srautų paaiškinimas parodys, kad teigiamas pinigų srautas iš esmės priklauso nuo darbo kapitalo, o ne nuo akcijomis grįsto atlygio, interpretacija apie FCF kokybę turi būti pakeista."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0109",
+   "evidence_ids": [
+    "E0bbe76e9f0"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Jei debesijos sąnaudų dalis išlieka aukštesnė nei ankstesniais metais, o bruto marža krenta, bull scenarijus nebegalioja."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0110",
+   "evidence_ids": [
+    "Edf9e33fcfa",
+    "E7a80a931bd"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Jei akcijų skaičius toliau auga kartu su mažesniais supirkimais, teiginys apie kapitalo grąžinimą lieka nepatvirtintas."
+  }
+ ],
+ "confidence": {
+  "basis": [
+   "„high“ reikalauja ≥ 8 pagrįstų skyrių ir nė vieno be įrodymų (dabar pagrįstų 5, be įrodymų 0)",
+   "naujausias 10-K pateiktas prieš 260 d.",
+   "skyriai: 5 pagrįsti, 7 iš dalies, 0 negeneruoti, 0 be pakankamų įrodymų"
+  ],
+  "counts": {
+   "claims_by_category": {
+    "AI_HYPOTHESIS": 1,
+    "ANALYST_INTERPRETATION": 31,
+    "MANAGEMENT_CLAIM": 27,
+    "VERIFIED_FACT": 51
+   },
+   "latest_10k_age_days": 260,
+   "section_status": {
+    "A": "partial",
+    "B": "partial",
+    "C": "partial",
+    "D": "supported",
+    "E": "supported",
+    "F": "supported",
+    "G": "partial",
+    "H": "supported",
+    "I": "partial",
+    "J": "partial",
+    "K": "partial",
+    "L": "supported"
+   },
+   "sources_by_tier": {
+    "1": 11,
+    "6": 1
+   },
+   "uncertain_date_sources": 0
+  },
+  "interpretation": "Aprašo tik įrodymų kiekį, šviežumą ir patikimumą. Tai nėra jokios investicijos sėkmės ar akcijos kilimo įvertis.",
+  "level": "medium",
+  "not_a_return_probability": true
+ },
+ "conflicts": [
+  {
+   "claim_ids": [
+    "C0062",
+    "C0063",
+    "C0064",
+    "C0065"
+   ],
+   "conflict_id": "KA01",
+   "description": "Deterministiniai raudonos vėliavos įrašai C0063 ir C0067 vertina 71 % ir 68 % kaip vieno kliento pajamų ar gautinų sumų koncentraciją. Tačiau 71 % 10-K yra trečiųjų šalių debesijos sąnaudų dalis, o 68 % nurodoma kaip „tokie klientai“ grupė; pagal 10-K nė vienas klientas nesudaro 10 % pajamų. Šie teiginiai prieštarauja vienas kitam.",
+   "resolution": "neišspręsta (AI pažymėta)"
+  },
+  {
+   "claim_ids": [
+    "C0027",
+    "C0040",
+    "C0041",
+    "C0074"
+   ],
+   "conflict_id": "KA02",
+   "description": "Bendrovė per paskutinius metus atliko akcijų supirkimus, tačiau akcijų skaičius per tą patį laikotarpį išaugo. Supirkimai nepadengia akcijų išleidimo, todėl kapitalo grąžinimo teiginys ir dilucijos realybė prieštarauja vienas kitam.",
+   "resolution": "neišspręsta (AI pažymėta)"
+  },
+  {
+   "claim_ids": [
+    "C0007",
+    "C0011",
+    "C0033",
+    "C0034"
+   ],
+   "conflict_id": "KA03",
+   "description": "Rizikos veiksniuose bendrovė nurodo, kad gali nepasiekti pelningumo, o pinigų srautas iš veiklos per tuos pačius metus yra teigiamas. Šie signalai nėra suderinti šaltiniuose, todėl pelningumo kokybės vertinimas lieka neaiškus.",
+   "resolution": "neišspręsta (AI pažymėta)"
+  }
+ ],
+ "evaluation_schedule": [
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2027-03-05",
+   "months": 3,
+   "status": "pending"
+  },
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2027-06-05",
+   "months": 6,
+   "status": "pending"
+  },
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2027-12-05",
+   "months": 12,
+   "status": "pending"
+  },
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2028-12-05",
+   "months": 24,
+   "status": "pending"
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "E06e8db00f7",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 3301183000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "06e8db00f7f6ca5f5a87adaf145b54a8d7a3e3baf80489e0f7c74403eb8e5fb2",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E09a79254c1",
+   "excerpt_or_data": "If we are not successful in executing an effective AI strategy, our business, financial condition, and results of operations could be harmed.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 35",
+   "sha256": "09a79254c18fa09f4f7dd543322bce67c295ab685c4b8de3b094da078666fcbe",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E0bbe76e9f0",
+   "excerpt_or_data": "(1) Third-party cloud infrastructure expenses incurred in connection with customers’ use of the Snowflake platform and the deployment and maintenance of the platform on public clouds, including different regional deployments, represented approximately 71 %, 65 %, and 67 % for the fiscal years ended January 31, 2026, 2025, and 2024, respectively.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "0bbe76e9f0d158a88484cee9bc8e6672a0cfdddbd98edef911b865bbcfee56c1",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E0f9eaea169",
+   "excerpt_or_data": "Such customers represented approximately 68% and 66% of our product revenue for the trailing 12 months ended January 31, 2026 and 2025, respectively.",
+   "kind": "text_excerpt",
+   "locator": "Item other",
+   "sha256": "0f9eaea169f02ed8dd8b5d1522f5fbe0f9ef316b4c323fead6874dde5e32d817",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E14f8670dab",
+   "excerpt_or_data": "We or our third-party service providers could suffer disruptions, outages, defects, and other performance and quality problems with our platform or with the public cloud and internet infrastructure on which it relies.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 57",
+   "sha256": "14f8670dab1b5c18849508658be22aba69dbf16b588d846d933a74b21c95d3f1",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E155e41a9a3",
+   "excerpt_or_data": "Failure to effectively develop and expand our sales and marketing capabilities could harm our ability to increase our customer base and achieve broader market acceptance of our products and platform.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 105",
+   "sha256": "155e41a9a383ab95d6ec8af0c5f04dcd1ec2f6b7553c0dd975ebd42b184f3dfb",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E1ab4fd4065",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 1221942000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "1ab4fd4065c253ab9f485ea463e70bfd581ea14f66ab00787d7e9e84ab8d1aac",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E21ca837e64",
+   "excerpt_or_data": "Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer-centric, consumption-based business model.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 2",
+   "sha256": "21ca837e646a2947b350347b9622a77f4762e0cb71518ef77aff54c4978564fe",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E22d1f7220a",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-076732",
+    "filing_date": "2026-12-02",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "22d1f7220a08cba0def0dfe4e4ab9db8490962a687bc6055fe2a319944ed427a",
+   "source_id": "Sc0a6194927"
+  },
+  {
+   "evidence_id": "E2890394341",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 178850000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "2890394341347a0d845ebebdb33879b4e54a97c08a472847b7e7fd30ed8898fb",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E2b0d03e286",
+   "excerpt_or_data": "Additionally, there were no customers that represented 10% or more of the Company’s revenue for each of the fiscal years ended January 31, 2026, 2025, and 2024.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "2b0d03e28648b4f735dfea2d1c27242d0b22c9031dc1f4a2ad7a156352416cd2",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E35279165f1",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 2411723000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "35279165f1322e85a8aa9be75d743a0e510a9449287b1355a77a736016016fbf",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E3a1ec3bbd8",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": -1435165000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "3a1ec3bbd8e078ef71a1d77d8b657a477e5032e7d4afc8ee0a5e20eda67584e1",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E3b6dc2358f",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": -1331616000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "3b6dc2358f3ad5325daa3a9e42377eefa2c95fcc3cdd745b1b5ae345ac105aa9",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E4679530385",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 4683946000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "4679530385567be6331995704d1b396d850f2d5a9666e7e51f28955bb5539308",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E4aef3a9583",
+   "excerpt_or_data": "• large, well-established, public cloud providers that generally compete in all of our markets, including Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP);",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 134",
+   "sha256": "4aef3a95831992754fce2834c3d3460186059244bff4e265b362e2ef0d3505ee",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E57af4551cf",
+   "excerpt_or_data": {
+    "filings": 290,
+    "latest_filing": "2026-12-04",
+    "severe_8k": 0,
+    "window": [
+     "2025-12-05",
+     "2026-12-05"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "57af4551cf1262b43601448555d30a33e2be61da0df49a67a677b895df5eb092",
+   "source_id": "Sd6ce947369"
+  },
+  {
+   "evidence_id": "E5880610054",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "ShareBasedCompensation",
+    "unit": "USD",
+    "value": 1479314000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/ShareBasedCompensation",
+   "sha256": "58806100541d91c848d98096a991ed42e850f5b2249881b24df94c2de47602b4",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E67bf7f987e",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 3626396000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "67bf7f987ec5726f51df9c35cfdedd24bebea3245011d1282d16788ce50ab080",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E68310e5136",
+   "excerpt_or_data": "Any litigation against us could be costly and time-consuming to defend.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 55",
+   "sha256": "68310e5136862597e0a5c8cd71f23fa9dbeaed68f1b293511e4502946d0000c8",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E69c88c7894",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 2828163000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "69c88c7894d4fed84cf2df674c4078c10034b3609355f5a3f572ad4dbc58cffe",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E71e44376c3",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 5869372000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "71e44376c3f6849efba58bb53a2e84b66ae78ea9f65d652b6d3113faf639c317",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E75569b276e",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 101628000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "75569b276ebfeb049a754ce597953fc2c3cd462d921c5f40391e20e7ad1ae571",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E7a57382e81",
+   "excerpt_or_data": "Snowflake solves the decades-old problem of data silos and data governance. Leveraging the elasticity and performance of the public cloud, our platform enables customers to unify and query data to support a wide variety of use cases. It also provides frictionless and governed data access so users can securely share data inside and outside of their organizations, generally without copying or moving the underlying data. As a result, customers can blend existing data with new data for broader context, augment data science efforts, and create new monetization streams. Delivered as a service, our platform requires near-zero infrastructure maintenance, enabling customers to focus on deriving value",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 3",
+   "sha256": "7a57382e81b2074927b306db79b86c3f727af7e909f2d52b7c799298c7205e75",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E7a80a931bd",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 873537000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "7a80a931bdd6fd2b9af01dadeedf64a1c8b8cf6ddeb79f2070ca559d01c96783",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E7ce62c98da",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 182508000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "7ce62c98da676168f881d0c556e530fcb8e41bad304f5f0fad29efb078fe809f",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E7d66f90747",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 959764000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "7d66f907478fa98046ddb2cb9dc9d09479e773bdacbcfabc319730e7e34221bc",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E811efb2d17",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "ShareBasedCompensation",
+    "unit": "USD",
+    "value": 1599547000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/ShareBasedCompensation",
+   "sha256": "811efb2d171b5ec4ac46ac70899f938df3675e00afda31aec3666729866b3108",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E84a9214672",
+   "excerpt_or_data": {
+    "accession": "0001640147-26-000013",
+    "filing_date": "2026-03-31",
+    "form": "8-K",
+    "items": [
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "84a92146726d325a98d2f742d37af34091052a253c8a039ce8a5c99a9e368a60",
+   "source_id": "Saac522f500"
+  },
+  {
+   "evidence_id": "E8a3edc0ca4",
+   "excerpt_or_data": "As of January 31, 2026 and 2025, there were no customers that represented 10% or more of the Company’s accounts receivable, net balance.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "8a3edc0ca4228e48dde99d05c65d5307c4902982920234cd5f9e66c8003cd385",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E90becc0f67",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 46279000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "90becc0f6767738cba8a593e39cca21d060ed95898c8ea62160fd8c8f57f30ef",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E93b18d8aef",
+   "excerpt_or_data": "We expect fluctuations in our financial results, making it difficult to project future results, and if we fail to meet the expectations of securities analysts or investors with respect to our results of operations, our stock price could decline.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 63",
+   "sha256": "93b18d8aef85628caa1d82b646aa73649dc85caa2182da60c61db4d466ea015f",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E99a26be6f9",
+   "excerpt_or_data": "The markets in which we operate are highly competitive, and if we do not compete effectively, our business, financial condition, and results of operations could be harmed.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 14",
+   "sha256": "99a26be6f932394c26a1a5877a178b415d99031a32e72ae74f45af7297a83625",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E9baf193ed6",
+   "excerpt_or_data": {
+    "accession": "0001640147-26-000043",
+    "filing_date": "2026-10-02",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "2.03",
+     "3.02",
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "9baf193ed6017a6ed881f1686e20f8bd76765f4aa9b3a5b7cf003a69abddfd34",
+   "source_id": "S44cd11b34a"
+  },
+  {
+   "evidence_id": "E9fc2eaf366",
+   "excerpt_or_data": "We have a history of operating losses and may not achieve or sustain profitability in the future.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 12",
+   "sha256": "9fc2eaf3661be3f887e03c23cf4084f2573ad0f207be858a22be90b41791b6c4",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ea2df8dae8a",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": 2999929000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "a2df8dae8a60ae13e766f60a7ae769f234bd8c0cff74fec09759bc07b27d82aa",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Ea4313e87a7",
+   "excerpt_or_data": "Our business activities are subject to various federal, state, local, and foreign laws, rules, and regulations. Compliance with these laws, rules, and regulations has not had a material effect on our capital expenditures, results of operations, and competitive position as compared to prior periods. Nevertheless, compliance with existing or future governmental regulations, including, but not limited to, those related to global trade, business acquisitions, consumer and data protection, AI, government contracts, environmental or related requirements or disclosures, and taxes, could have a material impact on our business in future periods. For more information on the potential impacts of govern",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 190",
+   "sha256": "a4313e87a760e25a71fb849200c234c9f35894a8d66eaad3f1c4e8dcd703b8eb",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ea6d69d0e1f",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 3146141000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "a6d69d0e1f1bfb5a9ecf16be63f0bb0013802b2278e204edd6ffb1eddb44c3d9",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Ea83294f969",
+   "excerpt_or_data": "The markets we serve are highly competitive and rapidly evolving. With the introduction of new technologies and innovations, we expect the competitive environment to remain intense. Our competition includes the following:",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 133",
+   "sha256": "a83294f9690ecaacf3a2efde2010890772cdc772e161ccde44178921483da155",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eaae4b5143d",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-004606",
+    "filing_date": "2026-02-02",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "aae4b5143d1ae768ae8698c426414f79fb29fb47cf7bb865e262ca42c853c353",
+   "source_id": "Sb76aa6837b"
+  },
+  {
+   "evidence_id": "Eabc808d5bb",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 5742612000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "abc808d5bb36a476da96cb1d88a7a2292210bf2147e3cb4cbf9f7aab94ef782f",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Eacc594b4f7",
+   "excerpt_or_data": {
+    "close": 291.21,
+    "month": "2026-11",
+    "ticker": "SNOW"
+   },
+   "kind": "market_price",
+   "locator": null,
+   "sha256": "acc594b4f776ed2cbecac8f958250ded455a6e8def47f0e8756e877754e988c1",
+   "source_id": "Saa3253b8c3"
+  },
+  {
+   "evidence_id": "Eadb6754971",
+   "excerpt_or_data": "Our future success depends in large part on the market adoption of our platform, including new product functionality, such as Snowpark and our AI and machine learning technology (collectively, AI Technology). While we see growing demand for our platform, particularly from large enterprises, many of these organizations have invested substantial technical, financial, and personnel resources in their existing database products or big data offerings. In addition, customers’ use of our AI Technology is often dependent on their ability to meet evolving regulatory standards, successfully complete internal compliance reviews, and enter into mutually acceptable contractual terms. While this makes it ",
+   "kind": "text_excerpt",
+   "locator": "Item 1 / Item 7",
+   "sha256": "adb67549715e929024db096bd81371c7a419f9468e2a8bdab1d74e8d24891b6a",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eafd817078a",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": -1285640000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "afd817078a7c9db34509ed87bb1eba4a3bdce1247d405cb6eb6d8b9c972a6923",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Eb65076beaf",
+   "excerpt_or_data": "We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses. By offering rich primitives for data and applications, we believe that we can create a data connected world where organizations have seamless access to explore, share, and unlock the value of data. Our vision is a world where data and AI turn possibilities into reality. To realize this vision, we deliver the AI Data Cloud, a network where Snowflake customers, partners, developers, data providers, and data consumers can break down data silos and derive value from a growi",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 1",
+   "sha256": "b65076beaf55e0aea89d4e3f45feef2e06627e5e970b352f08128b914e70894d",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ec5d35f009f",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 4421691000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "c5d35f009f72401651fde845d2577447a8cfa20d1c77885a3ae6589a3d54b6fe",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Ecad07939ea",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-048373",
+    "filing_date": "2026-07-16",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "cad07939ea6249d2eef02624fb4e6a8a17937485e019e6b7595b0914504f1e16",
+   "source_id": "S89ba2a0f4b"
+  },
+  {
+   "evidence_id": "Ece780414ea",
+   "excerpt_or_data": "If we fail to innovate in response to changing customer needs, new technologies, or other market requirements, our business, financial condition, and results of operations could be harmed.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 29",
+   "sha256": "ce780414ea0a0a1cf8481e9d6dfedd9cae751a34147750c78215f3a3ddbb6222",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ecf767af4ba",
+   "excerpt_or_data": "Sales efforts to large customers involve risks that may not be present or that are present to a lesser extent with respect to sales to smaller organizations.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 107",
+   "sha256": "cf767af4ba7b42458ac9619d3afcaf2d37a9b55c8dd789cf574c0481be754519",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ed5f62d4120",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": 1924102000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "d5f62d4120f869a6051a73d81065611b3c16ef2d703239526a317c0e38c2e616",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Ed769de4eea",
+   "excerpt_or_data": "We may not have visibility into our future financial position and results of operations.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 10",
+   "sha256": "d769de4eea570de2c6437bb5a5b4706cd91f7eb07f457084a95cf1ea242346c4",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ed894349510",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 30305000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "d89434951071d1f3b0655449074d269264cd2ac5114a5d8982e5d4c096542b2d",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Edb7f09a4a0",
+   "excerpt_or_data": "• Drive growth by acquiring new customers. We believe that nearly all organizations will eventually embrace a cloud strategy, and that the opportunity to continue growing our customer base, particularly with larger organizations and organizations with vast amounts of data, is substantial. To drive new customer growth, we intend to continue investing in sales and marketing, with a focus on replacing legacy solutions and big data offerings and providing industry-specific services. We are also investing heavily to meet the heightened needs of our customers in regulated markets, such as the public sector, financial services, and countries with data localization requirements.",
+   "kind": "text_excerpt",
+   "locator": "Item 7, pastraipa 37",
+   "sha256": "db7f09a4a09164d0e47aa41f72d70aab1f5c2cb4f250fb332546727efc3872b9",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Edbe0ef8e04",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 1214673000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "dbe0ef8e04a88ba85778d319ed4d5e8e3099de46e32044c64fec983401528576",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Ede4d7eb05a",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 1537805000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "de4d7eb05ad1c094d73d2c4b6210203c182e6458e26be038058b1f0a53378e9b",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Edf9e33fcfa",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000051",
+    "end": "2026-11-20",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 356200000
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "df9e33fcfa2f917e7dd8fd210d1496145d78d9922163416ecea1a4ef76aff457",
+   "source_id": "S5825ba93ce"
+  },
+  {
+   "evidence_id": "Ee03dbe9e0f",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": -1456010000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "e03dbe9e0fde53d895c4e9161663fc98d0706a50b041b6573a6b468608207d62",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Ee1e3fb5904",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 1932333000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "e1e3fb59047de16f9af8269157cdaf809d3fe42755fdb31c7c6ac04ff87ac672",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Eebf2773244",
+   "excerpt_or_data": "We are focused on our long-term revenue potential, and believe our market opportunity is large. We will continue to invest significantly in research and development to improve our platform, including in the areas of data science and AI Technology. In addition, we are focused on expanding our business both domestically and internationally. As part of these efforts, we are investing in meeting the needs of organizations in geographies and government and regulated industries that have heightened requirements, including with respect to data localization, privacy, and security. We intend to continue to invest heavily to grow our business to take advantage of our expansive market opportunity, whil",
+   "kind": "text_excerpt",
+   "locator": "Item 1 / Item 7",
+   "sha256": "ebf27732441a3ddd71f7ec7e021ca8e3bd399417506d83d8d272a550503caf50",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eec8c23d16e",
+   "excerpt_or_data": "Our platform supports a wide range of product categories that enable our customers’ most important business objectives, including analytics, data engineering, AI, and applications and collaboration. We are committed to expanding our platform’s product features and use cases and supporting developers in building their applications and businesses. Many of our product features help power multiple product categories. In 2021, we launched Snowpark for Java and Scala to allow developers to build in the language of their choice, and in 2022 we added support for Python. Snowpark brings the power of Python and Java to our platform and complements many use cases for our customers across several produc",
+   "kind": "text_excerpt",
+   "locator": "Item 7, pastraipa 5",
+   "sha256": "ec8c23d16e258652b09a47c596238feb1229bee8afe103e4d4257e361330cdc7",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eed9fe30f7b",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 2628798000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "ed9fe30f7be3caaac6553913d29d6b38f91a0f8c8ee26f31e786c92a3daa0b5e",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Eede3f8bc05",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000211",
+    "end": "2025-11-21",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 342200000
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "ede3f8bc05eecff471f8a64a87ef795410dae551ac9f19c0a5135ab531c7ea20",
+   "source_id": "S0b3a447ad5"
+  },
+  {
+   "evidence_id": "Eff741a6051",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 220443000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "ff741a60515ab49bc02223badfaebe904c668b567c13adbc75e01b702477aade",
+   "source_id": "S6bb361343c"
+  }
+ ],
+ "meta": {
+  "ai_provider": "anthropic",
+  "ai_usage": {
+   "at": "2026-12-05T15:42:54+00:00",
+   "completion_tokens": 17614,
+   "cost_usd": 0.011512,
+   "estimate_usd": 0.014082,
+   "finish_reason": "end_turn",
+   "model": "claude-haiku-5-5",
+   "month": "2026-12",
+   "prompt_tokens": 27052,
+   "provider": "anthropic"
+  },
+  "cik": 1640147,
+  "company_name": "Snowflake Inc.",
+  "data_snapshot_version": "snap-70fe50880535ff99",
+  "engine_version": "v5-research-engine-1.8",
+  "generated_at": "2026-12-05T15:42:54+00:00",
+  "historical_ai_contamination_risk": false,
+  "historical_mode": false,
+  "label": "AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.",
+  "model_id": "claude-haiku-5-5",
+  "prompt_hash": "9ef9d18039495b19",
+  "prompt_version": "research-prompt-1.1",
+  "raw_ids": [
+   "sec_research/CIK0001640147.json@49bfff3d3671",
+   "sec_research/CIK0001640147.json@788edbbbd8ba"
+  ],
+  "rejected_future_sources": [],
+  "report_id": "SNOW-1640147-2026-12-05-46455df0",
+  "research_date": "2026-12-05",
+  "schema_version": "v5-research-1.0",
+  "ticker": "SNOW",
+  "web_search": false
+ },
+ "sections": {
+  "A": {
+   "claim_ids": [
+    "C0042",
+    "C0043",
+    "C0044",
+    "C0084",
+    "C0085"
+   ],
+   "status": "partial",
+   "title": "Verslo modelis"
+  },
+  "B": {
+   "claim_ids": [
+    "C0047",
+    "C0048",
+    "C0049",
+    "C0086",
+    "C0087",
+    "C0088"
+   ],
+   "status": "partial",
+   "title": "Pramonė ir rinka"
+  },
+  "C": {
+   "claim_ids": [
+    "C0045",
+    "C0046",
+    "C0089",
+    "C0090"
+   ],
+   "status": "partial",
+   "title": "Konkurencinė padėtis"
+  },
+  "D": {
+   "claim_ids": [
+    "C0027",
+    "C0028",
+    "C0029",
+    "C0030",
+    "C0070",
+    "C0072",
+    "C0091",
+    "C0092",
+    "C0093"
+   ],
+   "status": "supported",
+   "title": "Vadovybė ir kapitalo paskirstymas"
+  },
+  "E": {
+   "claim_ids": [
+    "C0001",
+    "C0002",
+    "C0003",
+    "C0004",
+    "C0005",
+    "C0006",
+    "C0007",
+    "C0008",
+    "C0009",
+    "C0010",
+    "C0011",
+    "C0012",
+    "C0013",
+    "C0014",
+    "C0015",
+    "C0016",
+    "C0017",
+    "C0018",
+    "C0019",
+    "C0020",
+    "C0021",
+    "C0022",
+    "C0023",
+    "C0024",
+    "C0025",
+    "C0026",
+    "C0031",
+    "C0032",
+    "C0033",
+    "C0035",
+    "C0037",
+    "C0038",
+    "C0039",
+    "C0040",
+    "C0041",
+    "C0062",
+    "C0064",
+    "C0065",
+    "C0066",
+    "C0094",
+    "C0095",
+    "C0096"
+   ],
+   "missing_data": [
+    {
+     "metric": "lt_debt",
+     "note": "XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+     "section": "E"
+    },
+    {
+     "metric": "cur_debt",
+     "note": "XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+     "section": "E"
+    },
+    {
+     "metric": "dividends",
+     "note": "XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+     "section": "D"
+    },
+    {
+     "metric": "total_debt",
+     "note": "skolos žymų nėra – skola nežinoma (≠ 0); gali būti, kad skolos nėra, bet tai nepatvirtinta",
+     "section": "E"
+    },
+    {
+     "metric": "ev",
+     "note": "grynoji skola nežinoma – EV nėra skaičiuojama",
+     "section": "H"
+    }
+   ],
+   "status": "supported",
+   "title": "Pajamų ir finansų kokybė"
+  },
+  "F": {
+   "claim_ids": [
+    "C0034",
+    "C0036",
+    "C0052",
+    "C0053",
+    "C0054",
+    "C0055",
+    "C0056",
+    "C0057",
+    "C0058",
+    "C0059",
+    "C0060",
+    "C0061",
+    "C0063",
+    "C0067",
+    "C0069",
+    "C0097",
+    "C0098",
+    "C0099",
+    "C0100"
+   ],
+   "status": "supported",
+   "title": "Rizikos ir raudonos vėliavos"
+  },
+  "G": {
+   "claim_ids": [
+    "C0050",
+    "C0051",
+    "C0101",
+    "C0102",
+    "C0103"
+   ],
+   "status": "partial",
+   "title": "Augimo galimybės"
+  },
+  "H": {
+   "claim_ids": [
+    "C0073",
+    "C0074",
+    "C0075",
+    "C0076",
+    "C0077",
+    "C0078",
+    "C0104"
+   ],
+   "status": "supported",
+   "title": "Vertinimo kontekstas"
+  },
+  "I": {
+   "claim_ids": [
+    "C0068",
+    "C0071",
+    "C0105"
+   ],
+   "status": "partial",
+   "title": "Katalizatoriai"
+  },
+  "J": {
+   "claim_ids": [],
+   "scenarios": {
+    "base": {
+     "assumptions": [
+      "Pajamų augimas tęsiasi, nors ir lėčiau, dėl klientų bazės plėtros",
+      "Sąnaudos auga panašiu tempu kaip pajamos, pelningumas gerėja lėtai",
+      "Akcijomis grįstas atlygis išlieka didelis, dilucija tęsiasi"
+     ],
+     "category": "AI_HYPOTHESIS",
+     "dropped_evidence_ids": [
+      "E101_placeholder_removed"
+     ],
+     "invalidated_if": [
+      "Pajamų augimas nukrenta žemiau tikėtino lygio be aiškios priežasties",
+      "Akcijų skaičius auga toliau nepaisant supirkimų"
+     ],
+     "key_risks": [
+      "Investicijų į infrastruktūrą (kapitalo išlaidos) augimas be aiškios grąžos",
+      "Konkurencija su viešųjų debesijų tiekėjais"
+     ],
+     "required_developments": [
+      "Operacinių sąnaudų struktūra paaiškinama 10-K detalėse",
+      "Investicijos į pardavimus ir rinkodarą duoda matuojamą grąžą"
+     ],
+     "supporting_evidence_ids": [
+      "E4679530385",
+      "E67bf7f987e",
+      "Edb7f09a4a0",
+      "E155e41a9a3"
+     ]
+    },
+    "bear": {
+     "assumptions": [
+      "Trečiųjų šalių debesijos sąnaudų dalis išlieka aukšta ir spaudžia bruto maržą",
+      "Operacinis svertas lieka silpnas, sąnaudos auga kartu su pajamomis",
+      "Akcijų skaičius toliau auga, o supirkimai jo neatsveria"
+     ],
+     "category": "AI_HYPOTHESIS",
+     "dropped_evidence_ids": [],
+     "invalidated_if": [
+      "Veiklos rezultatas ryškiai pagerėja, o sąnaudų augimas atsilieka nuo pajamų",
+      "Bruto marža stabilizuojasi, o debesijos sąnaudų dalis grįžta į žemesnį lygį"
+     ],
+     "key_risks": [
+      "Platformos gedimai ar debesijos infrastruktūros sutrikimai",
+      "Didelių klientų koncentracija grupiniu lygmeniu",
+      "Žemas FCF, priklausantis nuo nepiniginio atlygio"
+     ],
+     "required_developments": [
+      "Pajamų augimas lėtėja arba sąnaudų augimas lieka greitesnis už pajamų augimą",
+      "AI funkcijų pardavimų ciklai dėl reguliavimo ir atitikties peržiūrų ilgėja"
+     ],
+     "supporting_evidence_ids": [
+      "E0bbe76e9f0",
+      "E14f8670dab",
+      "Eadb6754971",
+      "Edf9e33fcfa",
+      "E811efb2d17"
+     ]
+    },
+    "bull": {
+     "assumptions": [
+      "AI Technology plėtra sumažina pardavimų ciklus ir didina klientų naudojimą",
+      "Operacinis svertas gerėja, nes akcijomis grįstas atlygis ir sąnaudos stabilizuojasi",
+      "Debesijos sąnaudų dalis grįžta į anksčiau stebėtą lygį"
+     ],
+     "category": "AI_HYPOTHESIS",
+     "dropped_evidence_ids": [],
+     "invalidated_if": [
+      "Debesijos sąnaudų dalis išlieka aukšta, o bruto marža krenta",
+      "Akcijų skaičius toliau auga, o supirkimai mažėja"
+     ],
+     "key_risks": [
+      "Reguliavimo kliūtys AI funkcijoms",
+      "Vadovybės kaita (8-K 5.02 įrašai)"
+     ],
+     "required_developments": [
+      "Aiškiai atskleista AI pajamų dalis 10-K ar kituose šaltiniuose",
+      "Akcijų skaičius stabilizuojasi"
+     ],
+     "supporting_evidence_ids": [
+      "Eadb6754971",
+      "Ea4313e87a7",
+      "E09a79254c1",
+      "E0bbe76e9f0",
+      "E811efb2d17"
+     ]
+    }
+   },
+   "status": "partial",
+   "title": "Bear / base / bull scenarijai"
+  },
+  "K": {
+   "claim_ids": [
+    "C0079",
+    "C0080",
+    "C0081",
+    "C0082",
+    "C0083",
+    "C0106",
+    "C0107",
+    "C0108",
+    "C0109",
+    "C0110"
+   ],
+   "status": "partial",
+   "title": "Tezės paneigimas"
+  },
+  "L": {
+   "claim_ids": [],
+   "status": "supported",
+   "title": "Neatsakyti klausimai"
+  }
+ },
+ "sources": [
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0001640147-25-000211)",
+   "period_covered": "2025-11-21",
+   "publication_date": "2025-12-05",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "ddbe623db48dcde38f0571a63deb88537a9662a6b723b421336938642dd5704a",
+   "source_id": "S0b3a447ad5",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-25-000211"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001640147-26-000043)",
+   "period_covered": "2026-09-28",
+   "publication_date": "2026-10-02",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "0f15b2b2401b63edd29959bfe58ddeca26c31f6df58b8bb04499455a6932cd42",
+   "source_id": "S44cd11b34a",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000043/snow-20260928.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0001640147-26-000051)",
+   "period_covered": "2026-11-20",
+   "publication_date": "2026-12-04",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "ed181859c4b31dbe5f8d93d10fa395d9e594f03afd3a8efa36617ec65d2a1e52",
+   "source_id": "S5825ba93ce",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-26-000051"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001640147-26-000008)",
+   "period_covered": "2025-02-01–2026-01-31",
+   "publication_date": "2026-03-20",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "37289ac008553fec7172a1c2067328728d85c2365eae7c449ac319a9d8da8964",
+   "source_id": "S6bb361343c",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-26-000008"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001640147-25-000052)",
+   "period_covered": "2024-02-01–2025-01-31",
+   "publication_date": "2025-03-21",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "d307a3943f86a42d59939742fb350b110430f5b53839651687dcbd1af4ff0756",
+   "source_id": "S789ea8dda7",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-25-000052"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-048373)",
+   "period_covered": "2026-07-15",
+   "publication_date": "2026-07-16",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "c4460f197c429100c94b5ab130ba4cbf8920ae3b8a206375a5b1723c182e9cbc",
+   "source_id": "S89ba2a0f4b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026048373/snow-20260715.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "Yahoo Finance mėnesio uždarymo kaina",
+   "period_covered": "2026-11",
+   "publication_date": "2026-11-30",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "dd84d6b2646a1212b21bf6d52cf2fee79820ceadcef4988101b04199c0439b81",
+   "source_id": "Saa3253b8c3",
+   "source_type": "market_data",
+   "tier": 6,
+   "url_or_identifier": "Yahoo Finance:SNOW:2026-11"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001640147-26-000013)",
+   "period_covered": "2026-03-31",
+   "publication_date": "2026-03-31",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "7e8d1c15e879ab3f17511abcdb32ca4449a1a3a47727238676697c39d5b9fc4d",
+   "source_id": "Saac522f500",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000013/snow-20260331.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-004606)",
+   "period_covered": "2026-01-28",
+   "publication_date": "2026-02-02",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "a7d0e9afa6e52f5fe39abd23e5657d7e64e81edf3865170130467f8805a8d856",
+   "source_id": "Sb76aa6837b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026004606/snow-20260128.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-076732)",
+   "period_covered": "2026-11-27",
+   "publication_date": "2026-12-02",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "058b7c32e44275ca4ed6518a2dd2df7a029dfed675c7785416bb7609db949b27",
+   "source_id": "Sc0a6194927",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/snow-20261127.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 10-K (0001640147-26-000008), periodas 2026-01-31",
+   "period_covered": "2026-01-31",
+   "publication_date": "2026-03-20",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "60bf73d15b9ba8e553a492490db46aa6d17000d82cbb9bfd2d12f7a7e874e44f",
+   "source_id": "Sc1237353f2",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC EDGAR pateikimų sąrašas (submissions), atfiltruotas iki tyrimo datos",
+   "period_covered": "2025-12-05–2026-12-05",
+   "publication_date": "2026-12-04",
+   "retrieved_at": "2026-12-05T15:41:22+00:00",
+   "sha256": "15817888781b826482222e00f2117b3acb13d6880e5776ea9e60e770907209ae",
+   "source_id": "Sd6ce947369",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://data.sec.gov/submissions/CIK0001640147.json#iki=2026-12-05"
+  }
+ ],
+ "stage2_features": {
+  "as_of": "2026-12-05",
+  "note": "Apskaičiuota 2 etapo kodu (PIT). 2 etapo modeliai neišsaugoti, todėl jų balai NEGENERUOJAMI; 2 etapo validacija: žlugimo / bankroto / kokybės modeliai lenkė paprastas taisykles, grąžos modeliai – ne.",
+  "status": "ok",
+  "values": {
+   "cash_conv": null,
+   "cash_runway_y": 10.0,
+   "cfo_pos_share": 1.0,
+   "debt_due12_to_cash": null,
+   "dilution": 0.0409,
+   "fcf_margin": null,
+   "g0": 0.4308,
+   "gm": 0.6655,
+   "gm_stab": 0.0059,
+   "int_cov": -120.7761,
+   "lease_to_assets": 0.0371,
+   "netdebt_ebitda": null,
+   "ni_g": null,
+   "op_consistency": 0.0,
+   "rev_cagr3": 0.3148,
+   "rev_g": 0.358,
+   "roa": -0.0824,
+   "roic": null,
+   "sbc_rev": 0.2801
+  }
+ },
+ "unresolved_questions": [
+  {
+   "question": "Pajamų segmentai, klientų tipai ir geografinis pasiskirstymas (reikia dimensinių XBRL duomenų arba AI ištraukos iš 10-K pastabų).",
+   "section": "A"
+  },
+  {
+   "question": "Kokia pajamų dalis pasikartojanti (prenumeratos, sutartys) ir kokia – vienkartinė?",
+   "section": "A"
+  },
+  {
+   "question": "Nepriklausomi rinkos dydžio (TAM / SAM) įverčiai – šiame etape nenaudojami jokie išoriniai šaltiniai.",
+   "section": "B"
+  },
+  {
+   "question": "Pagrindiniai konkurentai ir jų rodikliai (palyginamų įmonių duomenys nesurinkti).",
+   "section": "C"
+  },
+  {
+   "question": "Ar konkurenciniai pranašumai (perjungimo kaštai, tinklo efektai, prekės ženklas) patvirtinti duomenimis?",
+   "section": "C"
+  },
+  {
+   "question": "Vadovų patirtis, atlygis ir vidinių asmenų nuosavybė (DEF 14A ir Form 4 duomenys nesurinkti).",
+   "section": "D"
+  },
+  {
+   "question": "Būsimų įvykių datos (rezultatų paskelbimas, produktų paleidimai, reguliavimo sprendimai) – patvirtintų datų nėra.",
+   "section": "I"
+  },
+  {
+   "question": "Trūksta duomenų: lt_debt – XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+   "section": "E"
+  },
+  {
+   "question": "Trūksta duomenų: cur_debt – XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+   "section": "E"
+  },
+  {
+   "question": "Trūksta duomenų: dividends – XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+   "section": "D"
+  },
+  {
+   "question": "Trūksta duomenų: total_debt – skolos žymų nėra – skola nežinoma (≠ 0); gali būti, kad skolos nėra, bet tai nepatvirtinta",
+   "section": "E"
+  },
+  {
+   "question": "Trūksta duomenų: ev – grynoji skola nežinoma – EV nėra skaičiuojama",
+   "section": "H"
+  },
+  {
+   "origin": "ai",
+   "question": "Nėra įsipareigojimų struktūros duomenų (ilgalaikė ir trumpalaikė skola, bendra skola), todėl įsipareigojimų rizikos įvertinti negalima.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Nėra įmonės vertės (EV) skaičiavimo pagrindo, nes trūksta skolos duomenų.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Ką reiškia 68 % „tokie klientai“ grupė: jos apibrėžimo ištraukoje nėra.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Ar 71 % debesijos sąnaudų šuolis yra laikinas, ar struktūrinis, ir kiek jį lemia regioniniai diegimai.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Kokį turinį turi 2026-10-02 8-K su punktais 1.01, 2.03 ir 3.02 (reikšminga sutartis, finansinė prievolė, neregistruotas akcijų išleidimas).",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Kokie vadovų pokyčiai įvyko 8-K 5.02 įrašuose ir ar jie susiję su strategijos pokyčiais.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Kokią dalį pajamų sudaro AI Technology funkcijos ir kaip jos auga.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Kokios įsigytos įmonės buvo įsigytos per paskutinius metus ir kokį poveikį jos turi pajamoms.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Nėra prognozių, konsensuso ar vadovybės finansinių tikslų, todėl vertinimo ryšio su tikėtinu augimu patvirtinti negalima.",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Rinkos kaina pateikta tik kaip mėnesio uždarymo kaina (2026-11), be einamosios kainos ar jos istorijos.",
+   "section": "L"
+  }
+ ]
+}
