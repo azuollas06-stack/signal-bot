@@ -115,5 +115,18 @@
   "model_id": "gpt-6-luna",
   "prompt_version": "research-prompt-1.0",
   "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2026-12-05/v7",
+  "report_id": "AXON-1069183-2026-12-05-5933db3a",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2026-12-05",
+  "version": 7,
+  "report_sha256": "e957be02c2d5dfd05a337f604716200eb671a70856970496563a50c878b5f8e6",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.0",
+  "confidence": "medium"
  }
 ]
