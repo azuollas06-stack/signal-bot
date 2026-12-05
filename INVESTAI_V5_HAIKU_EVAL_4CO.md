@@ -123,3 +123,37 @@ Visi 7 punktai įgyvendinti, testai 130/130. Užšaldytos ataskaitos nekeistos; 
 **Workflow:** kiekvienas paleidimas ima naujausią šakos būseną; vieno tickerio klaida nestabdo kitų; rezultatai visada įkeliami
 kaip atsarginė kopija (30 d.). GitHub eilėje laiko tik vieną laukiantį paleidimą, todėl kelias bendroves reikia leisti vienu
 paleidimu (tickeriai per kablelį).
+
+## 9. Pakartotinis paleidimas (v2: variklis 1.9, validatorius 1.2)
+
+Ataskaitos užšaldytos: `research_registry/<TICKER>/2026-12-05/v2`. Vienas paleidimas visoms 4 bendrovėms – be konfliktų.
+
+| | Įvestis | Išvestis | Kaina | Priimta (v1) | Atmesta (v1) |
+|---|---|---|---|---|---|
+| MO | 29 002 | 17 106 | $0,0115 | 20 (8) | 1 (6) |
+| SNOW | 27 212 | 17 326 | $0,0114 | 20 (22) | 1 (3) |
+| JPM | 20 478 | 17 223 | $0,0107 | 11 (12) | 4 (2) |
+| PLUG | 25 843 | 15 275 | $0,0102 | 20 (17) | 4 (1) |
+| **Iš viso** | | | **$0,0437** | 71 (59) | 10 (12) |
+
+Visa AI išlaidų suma iki šiol ≈ $0,12.
+
+**MO ir PLUG su tikru 10-K tekstu** – A, B, C skyriai dabar turiningi (MO: produktų kategorijos, FDA reguliavimas, du klientai 23 % ir 19 %
+pajamų; PLUG: vertikali integracija, platus konkurentų ratas, vandenilio tiekimo rizika).
+
+**Atmetimai (10):** 5 pagrįsti (2 dublikatai, išgalvota diena „2026-11-30“, supainiotos 8-K datos, neegzistuojantis įrodymo ID);
+3 – teisingi išvestiniai skaičiai (JPM išmokos 34→48 mlrd. ir 57 %→84 % pelno, JPM grynoji marža 32,9 %→31,3 %, SNOW CFO ir veiklos
+rezultato tilto likutis ≈ 0,8 mlrd.), atmesti pagal taisyklę; 2 – klaidingi „duomenų nėra“ („P/E nėra prasmingas“,
+„nėra interpretuojamas“) – **pataisyta** po paleidimo.
+
+**Faktinės klaidos (rankinė patikra, 71 teiginys): skaičių ar krypties klaidų nerasta** (v1 – 4). Likę silpnumai – logika ir kalba:
+PLUG E „pagerėjo, nors savikaina sumažėjo“ (turėtų būti „nes“), PLUG E apie SBC ir pinigų deginimą – painus samprotavimas,
+PLUG G „veiklos sverto nematyti“ (veiklos nuostolis sumažėjo 0,55 mlrd. – diskutuotina), SNOW H „kaina atrodo aukšta“ be palyginimo,
+SNOW C – gramatiškai sugadintas sakinys.
+
+**JPM** – šiame paleidime 10-K tekstas dar buvo silpnas (JPM kiekviename puslapyje kartoja „Part I“ antraštę, kuri nutraukdavo punktą).
+Pataisyta po paleidimo: dabar Item 1 – 39 tūkst. simb., Item 1A – 112 tūkst. simb. (patikrinta `diag10k`).
+
+**Kitas siūlomas žingsnis:** leisti AI naudoti tik iš anksto apibrėžtus, variklio apskaičiuotus išvestinius skaičius (pokyčiai %,
+maržos, išmokos / pelnas, išmokos / FCF, CFO ir veiklos rezultato skirtumas, FCF − SBC). Taip nebūtų atmetama teisinga analizė,
+o atsitiktinis skaičius nepraeitų (sąrašas baigtinis, ne bet kokios kombinacijos).
