@@ -1,0 +1,342 @@
+"""V5 3 etapo testai: tyrimo variklio schema, įrodymai, PIT, konfliktai, registras, AI atsakymo tikrinimas, pasitikėjimas."""
+import copy
+import json
+import os
+import sys
+
+import pytest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from v5.research import ai as AI  # noqa: E402
+from v5.research import deterministic as DT  # noqa: E402
+from v5.research import evidence as EV  # noqa: E402
+from v5.research import registry as RG  # noqa: E402
+from v5.research import render as RD  # noqa: E402
+from v5.research import report as RP  # noqa: E402
+from v5.research import schema as SC  # noqa: E402
+
+RD_DATE = "2025-06-30"
+
+
+def fy(tag_vals, form="10-K"):
+    """{year: value} → companyfacts įrašai (metiniai, pateikti kitų metų vasarį)."""
+    return [{"start": f"{y}-01-01", "end": f"{y}-12-31", "val": v, "filed": f"{y + 1}-02-20", "form": form, "accn": f"0000-{y}-{n}", "fy": y, "fp": "FY"}
+            for n, (y, v) in enumerate(sorted(tag_vals.items()))]
+
+
+def inst(tag_vals):
+    return [{"end": f"{y}-12-31", "val": v, "filed": f"{y + 1}-02-20", "form": "10-K", "accn": f"0000-{y}-i"} for y, v in sorted(tag_vals.items())]
+
+
+def company_facts(include_debt=True, future=True):
+    yrs = [2022, 2023, 2024] + ([2025] if future else [])
+    g = {"Revenues": {"units": {"USD": fy({y: 100e6 * 1.2 ** (y - 2022) for y in yrs})}},
+         "GrossProfit": {"units": {"USD": fy({y: 60e6 * 1.2 ** (y - 2022) for y in yrs})}},
+         "OperatingIncomeLoss": {"units": {"USD": fy({y: 10e6 for y in yrs})}},
+         "NetIncomeLoss": {"units": {"USD": fy({y: 8e6 for y in yrs})}},
+         "NetCashProvidedByUsedInOperatingActivities": {"units": {"USD": fy({y: 12e6 for y in yrs})}},
+         "PaymentsToAcquirePropertyPlantAndEquipment": {"units": {"USD": fy({y: 4e6 for y in yrs})}},
+         "ShareBasedCompensation": {"units": {"USD": fy({y: 5e6 for y in yrs})}},
+         "DepreciationDepletionAndAmortization": {"units": {"USD": fy({y: 3e6 for y in yrs})}},
+         "CashAndCashEquivalentsAtCarryingValue": {"units": {"USD": inst({y: 50e6 for y in yrs})}},
+         "AssetsCurrent": {"units": {"USD": inst({y: 80e6 for y in yrs})}},
+         "LiabilitiesCurrent": {"units": {"USD": inst({y: 40e6 for y in yrs})}}}
+    if include_debt:
+        g["LongTermDebtNoncurrent"] = {"units": {"USD": inst({y: 30e6 for y in yrs})}}
+    dei = {"EntityCommonStockSharesOutstanding": {"units": {"shares": [
+        {"end": f"{y + 1}-02-01", "val": 1e7 * (1.02 ** (y - 2022)), "filed": f"{y + 1}-02-20", "form": "10-K", "accn": f"0000-{y}-s"} for y in yrs]}}}
+    return {"facts": {"us-gaap": g, "dei": dei}}
+
+
+def submissions():
+    forms = [("10-K", "2025-02-20", "2024-12-31", "0000-25-1", "acme-10k.htm", ""),
+             ("8-K", "2025-03-10", "2025-03-09", "0000-25-2", "a.htm", "1.01,9.01"),
+             ("8-K", "2025-05-01", "2025-04-30", "0000-25-3", "b.htm", "2.02,9.01"),
+             ("8-K", "2025-09-01", "2025-08-30", "0000-25-4", "c.htm", "1.03"),            # po tyrimo datos
+             ("10-K", "2026-02-20", "2025-12-31", "0000-26-1", "acme-10k-2025.htm", "")]
+    keys = ("form", "filingDate", "reportDate", "accessionNumber", "primaryDocument", "items")
+    return {"name": "Acme Corp", "filings": {"recent": {k: [f[i] for f in forms] for i, k in enumerate(keys)}}}
+
+
+HTML = """<html><body>
+<p>Item 1. Business</p><p>Item 1A. Risk Factors</p><p>Item 7. Management's Discussion</p><p>Item 8. Financial Statements</p>
+<p>Item 1. Business</p>
+<p>Acme Corp designs and sells industrial sensors and related subscription software to manufacturers in North America and Europe, generating revenue from hardware sales and recurring software fees under multi-year contracts.</p>
+<p>We face intense competition from larger companies with greater resources, and our competitors may introduce lower-priced sensors that could reduce our market share and margins over time significantly.</p>
+<p>Our products are subject to regulation by safety agencies, and changes in regulation could require costly product redesigns, certifications and delays in shipping our products to our customers.</p>
+<p>Item 1A. Risk Factors</p>
+<p>We depend on a small number of customers, and the loss of any of them could adversely affect our revenue.</p>
+<p>Our growth may slow if manufacturers delay capital spending, which could adversely affect our results.</p>
+<p>Item 7. Management's Discussion</p>
+<p>We expect to launch a new sensor platform in 2026 and plan to expand into Asian markets, which we believe represents a large market opportunity worth billions of dollars for industrial sensing and analytics software over the next decade.</p>
+<p>Item 8. Financial Statements</p>
+<p>Concentration of credit risk. One customer accounted for 23% of total revenue in 2024 and another customer represented 12% of accounts receivable at year end.</p>
+</body></html>"""
+
+
+def build(research_date=RD_DATE, price=True, cf=None):
+    reg = EV.Registry(research_date)
+    paras = EV.html_to_paragraphs(HTML)
+    sub = submissions()
+    tk = EV.latest(EV.filings_table(sub, research_date), ("10-K",))
+    tenk = {"row": tk, "url": "https://www.sec.gov/Archives/edgar/data/1/0000251/acme-10k.htm", "paragraphs": paras, "items": EV.split_items(paras),
+            "sha256": "ab" * 32, "retrieved_at": "2026-12-05T10:00:00+00:00"} if tk else None
+    px = {"ticker": "ACME", "month": "2025-05", "month_end": "2025-05-31", "close": 40.0, "source": "Yahoo Finance",
+          "retrieved_at": "2026-12-05T10:00:00+00:00"} if price else None
+    B = DT.build(reg, research_date, {"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, sub, cf or company_facts(), tenk, px)
+    rep = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, research_date, reg, B, "snap-test")
+    return rep, B, reg
+
+
+# ---------------------------------------------------------------- 1. kiekvienas faktinis teiginys turi šaltinį
+def test_every_factual_claim_has_source():
+    rep, _, _ = build()
+    assert SC.validate_report(rep) == []
+    ev = {e["evidence_id"]: e for e in rep["evidence"]}
+    src = {s["source_id"]: s for s in rep["sources"]}
+    facts = [c for c in rep["claims"] if c["category"] != "AI_HYPOTHESIS"]
+    assert len(facts) > 20
+    for c in facts:
+        assert c["evidence_ids"], c
+        for e in c["evidence_ids"]:
+            s = src[ev[e]["source_id"]]
+            assert s["url_or_identifier"] and s["retrieved_at"] and s["sha256"] and ev[e]["sha256"]
+
+
+# ---------------------------------------------------------------- 2. trūkstami šaltiniai saugiai
+def test_missing_sources_rejected():
+    rep, _, _ = build()
+    bad = copy.deepcopy(rep)
+    bad["claims"][0]["evidence_ids"] = ["E_neegzistuoja"]
+    assert any("nėra įrodymų" in e for e in SC.validate_report(bad))
+    bad2 = copy.deepcopy(rep)
+    c = next(c for c in bad2["claims"] if c["category"] == "VERIFIED_FACT")
+    c["evidence_ids"] = []
+    assert any("privalo turėti bent vieną įrodymą" in e for e in SC.validate_report(bad2))
+    bad3 = copy.deepcopy(rep)
+    bad3["evidence"][0]["source_id"] = "S_nera"
+    assert any("nėra šaltinio" in e for e in SC.validate_report(bad3))
+
+
+# ---------------------------------------------------------------- 3. publikavimo datos tikrinamos
+def test_publication_dates_validated():
+    rep, _, _ = build()
+    bad = copy.deepcopy(rep)
+    bad["sources"][0]["publication_date"] = "2025/01/01"
+    assert any("neteisinga publikavimo data" in e for e in SC.validate_report(bad))
+    bad["sources"][0]["date_status"] = "maybe"
+    assert any("date_status" in e for e in SC.validate_report(bad))
+    reg = EV.Registry("2025-06-30")
+    sid = reg.add_source("independent_industry", "Straipsnis be datos", "https://example.org/x", None)
+    assert reg.sources[sid]["date_status"] == "uncertain"
+    eid = reg.add_evidence(sid, "text_excerpt", "Kažkas apie rinką 2026 m.")
+    c = {"claim_id": "X", "section": "I", "text": "Katalizatorius be datos", "category": "ANALYST_INTERPRETATION", "evidence_ids": [eid], "origin": "t"}
+    assert any("data nežinoma" in p for p in SC.claim_problems(c, reg.evidence, reg.sources, "2025-06-30"))
+
+
+# ---------------------------------------------------------------- 4. ateities informacija nepatenka į istorinę kopiją
+def test_future_information_cannot_enter_historical_snapshot():
+    rep, B, reg = build("2025-06-30")
+    pubs = [s["publication_date"] for s in rep["sources"] if s["publication_date"]]
+    assert max(pubs) <= "2025-06-30"
+    vals = {c.get("metric"): c.get("value") for c in rep["claims"] if c.get("metric")}
+    assert vals["revenue"] == pytest.approx(100e6 * 1.2 ** 2)          # FY2024, ne FY2025 (pateikta 2026-02)
+    assert not any("1.03" in c["text"] for c in rep["claims"] if c.get("metric") == "8k_event")   # 2025-09 8-K nepatenka
+    assert not any("acme-10k-2025" in s["url_or_identifier"] for s in rep["sources"])
+    assert reg.add_source("sec_filing", "Vėlesnis 10-K", "u", "2026-02-20") is None and reg.rejected
+    bad = copy.deepcopy(rep)
+    bad["sources"][0]["publication_date"] = "2026-01-01"
+    assert any("po tyrimo datos" in e for e in SC.validate_report(bad))
+
+
+# ---------------------------------------------------------------- 5. konfliktuojantys šaltiniai išsaugomi
+def test_conflicting_sources_preserved():
+    cf = company_facts()
+    cf["facts"]["us-gaap"]["RevenueFromContractWithCustomerExcludingAssessedTax"] = {"units": {"USD": fy({2024: 130e6})}}
+    rep, _, _ = build(cf=cf)
+    assert rep["conflicts"], "konfliktas turi būti užfiksuotas"
+    k = rep["conflicts"][0]
+    vals = sorted(c["value"] for c in rep["claims"] if c["claim_id"] in k["claim_ids"])
+    assert vals == pytest.approx([130e6, 144e6]) and "abu teiginiai išsaugoti" in k["description"]
+    assert SC.validate_report(rep) == []
+
+
+# ---------------------------------------------------------------- 6. kategorijos tik keturios
+def test_claim_categories_valid():
+    rep, _, _ = build()
+    assert {c["category"] for c in rep["claims"]} <= set(SC.CATEGORIES)
+    bad = copy.deepcopy(rep)
+    bad["claims"][0]["category"] = "FACT"
+    assert any("netinkama kategorija" in e for e in SC.validate_report(bad))
+
+
+# ---------------------------------------------------------------- 7. neteisingas JSON atmetamas
+def test_invalid_json_rejected():
+    with pytest.raises(SC.SchemaError):
+        SC.parse_report("{neteisingas json")
+    with pytest.raises(SC.SchemaError):
+        SC.parse_report(json.dumps({"meta": {}}))
+    with pytest.raises(ValueError):
+        AI.validate_ai("ne json", build()[0])
+
+
+# ---------------------------------------------------------------- 8. privalomi laukai
+def test_required_schema_fields_present():
+    rep, _, _ = build()
+    for k in SC.REQ_META:
+        assert k in rep["meta"]
+    assert set(rep["sections"]) == set(SC.SECTIONS)
+    for k in ("meta", "claims", "sources"):
+        bad = copy.deepcopy(rep)
+        del bad[k]
+        assert SC.validate_report(bad)
+    bad = copy.deepcopy(rep)
+    del bad["meta"]["model_id"]
+    assert any("model_id" in e for e in SC.validate_report(bad))
+    assert len(rep["evaluation_schedule"]) == 4 and [h["months"] for h in rep["evaluation_schedule"]] == [3, 6, 12, 24]
+
+
+# ---------------------------------------------------------------- 9. registras – niekada neperrašoma
+def test_reports_cannot_be_silently_overwritten(tmp_path):
+    rep, _, _ = build()
+    md = RD.render(rep)
+    d1, m1 = RG.freeze(rep, md, root=str(tmp_path))
+    d2, m2 = RG.freeze(rep, md, root=str(tmp_path))
+    assert d1 != d2 and d1.endswith("v1") and d2.endswith("v2") and m2["previous_versions"] == ["v1"]
+    with pytest.raises(FileExistsError):
+        RG._write_once(os.path.join(d1, "report.json"), b"{}")
+    assert RG.verify(d1) == []
+    idx = json.load(open(tmp_path / "index.json"))
+    assert [x["version"] for x in idx] == [1, 2]
+    os.chmod(os.path.join(d1, "report.md"), 0o644)
+    open(os.path.join(d1, "report.md"), "a").write("pakeista")
+    assert RG.verify(d1) == ["report.md"]
+
+
+def test_evaluation_only_after_due_and_write_once(tmp_path):
+    rep, _, _ = build()
+    d, _ = RG.freeze(rep, RD.render(rep), root=str(tmp_path))
+    f = {"claims_correct": None, "risks_materialized": [], "growth_assumptions_supported": None, "thesis_still_valid": None, "missed_developments": []}
+    with pytest.raises(ValueError):
+        RG.create_evaluation(d, 3, "2025-07-01", f, "test")
+    rec = RG.create_evaluation(d, 3, "2025-10-01", f, "test")
+    assert rec["report_sha256"] and "automatiškai nekeičiami" in rec["policy"]
+    with pytest.raises(FileExistsError):
+        RG.create_evaluation(d, 3, "2025-10-02", f, "test")
+
+
+# ---------------------------------------------------------------- 10. pasitikėjimas ≠ grąžos tikimybė
+def test_research_confidence_is_not_return_probability():
+    rep, _, _ = build()
+    c = rep["confidence"]
+    assert c["not_a_return_probability"] is True and c["level"] in ("high", "medium", "low", "insufficient")
+    assert c["level"] != "high"                                       # scenarijai negeneruoti → ne aukščiau „medium“
+    for k in ("probability", "score", "multibagger_probability", "price_target"):
+        assert k not in rep and k not in rep["meta"]
+    bad = copy.deepcopy(rep)
+    bad["confidence"]["basis"].append("2x return probability 35 %")
+    assert any("negali minėti grąžos" in e for e in SC.validate_report(bad))
+    bad2 = copy.deepcopy(rep)
+    bad2["probability"] = 0.4
+    assert any("draudžiamas laukas" in e for e in SC.validate_report(bad2))
+
+
+# ---------------------------------------------------------------- 11. trūkstami finansiniai duomenys ≠ 0
+def test_missing_financial_data_not_zero():
+    rep, B, _ = build(cf=company_facts(include_debt=False))
+    metrics = {c.get("metric") for c in rep["claims"]}
+    assert "total_debt" not in metrics and "net_debt" not in metrics and "ev" not in metrics
+    miss = {m["metric"] for m in rep["sections"]["E"]["missing_data"]}
+    assert {"total_debt", "lt_debt", "cur_debt"} <= miss
+    assert not any(c.get("value") == 0 for c in rep["claims"] if c.get("metric") in ("total_debt", "net_debt", "buybacks", "dividends"))
+    assert any("ev" == m["metric"] for m in rep["sections"]["E"]["missing_data"])
+
+
+# ---------------------------------------------------------------- 12. AI hipotezė nepakeliama į faktą be įrodymų
+def _ai_resp(rep, claims):
+    secs = {k: {"status": "partial", "claims": []} for k in AI.AI_SECTIONS}
+    for sec, c in claims:
+        secs[sec]["claims"].append(c)
+    sc = {"assumptions": ["Pajamos auga"], "required_developments": [], "key_risks": [], "supporting_evidence_ids": [], "invalidated_if": []}
+    return json.dumps({"sections": secs, "scenarios": {"bear": sc, "base": sc, "bull": dict(sc, assumptions=["Akcija pakils 5x"])},
+                       "invalidation": [], "unresolved": ["Ar konkurentai mažina kainas?"], "conflicts": []})
+
+
+def test_ai_hypothesis_cannot_be_promoted_without_evidence():
+    rep, _, _ = build()
+    rev = next(c for c in rep["claims"] if c.get("metric") == "revenue")
+    e = rev["evidence_ids"][0]
+    txt = _ai_resp(rep, [("A", {"text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}),
+                         ("A", {"text": "Pajamos siekė 999 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}),
+                         ("G", {"text": "Bendrovė gali tapti rinkos lydere.", "category": "VERIFIED_FACT", "evidence_ids": []}),
+                         ("G", {"text": "Bendrovė gali tapti rinkos lydere.", "category": "AI_HYPOTHESIS", "evidence_ids": []}),
+                         ("C", {"text": "Rekomenduojame strong buy.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]})])
+    out = AI.validate_ai(txt, rep)
+    acc = {c["text"]: c["category"] for c in out["accepted"]}
+    assert acc.get("Pajamos siekė 144 mln. $.") == "VERIFIED_FACT"
+    assert acc.get("Bendrovė gali tapti rinkos lydere.") == "AI_HYPOTHESIS"
+    rej = [c["text"] for c in out["rejected"]]
+    assert "Pajamos siekė 999 mln. $." in rej and "Rekomenduojame strong buy." in rej
+    assert any(c["text"] == "Bendrovė gali tapti rinkos lydere." and c["category"] == "VERIFIED_FACT" for c in out["rejected"])
+    assert out["scenarios"]["bull"]["assumptions"] == [] and out["scenarios"]["bull"]["category"] == "AI_HYPOTHESIS"
+    hyp = {"claim_id": "H1", "section": "G", "text": "Rinka sieks 999 mln. $.", "category": "AI_HYPOTHESIS", "evidence_ids": [], "origin": "ai"}
+    with pytest.raises(ValueError):
+        AI.reclassify(hyp, "VERIFIED_FACT", [], rep)
+    with pytest.raises(ValueError):
+        AI.reclassify(hyp, "VERIFIED_FACT", [e], rep)                 # skaičiaus nėra įrodyme
+    ok = AI.reclassify(dict(hyp, text="Pajamos siekė 144 mln. $."), "VERIFIED_FACT", [e], rep)
+    assert ok["reclassified_from"] == "AI_HYPOTHESIS"
+
+
+def test_ai_merge_and_mock_provider_end_to_end(tmp_path):
+    rep, B, reg = build()
+    txt, usage = AI.call("mock", "gpt-6-luna", AI.evidence_pack(rep), mock_response=_ai_resp(rep, [
+        ("A", {"text": "Bendrovė parduoda jutiklius ir programinę įrangą.", "category": "MANAGEMENT_CLAIM",
+               "evidence_ids": [next(c for c in rep["claims"] if c["section"] == "A")["evidence_ids"][0]]})]))
+    res = AI.validate_ai(txt, rep)
+    full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "snap-test", "mock", "gpt-6-luna", res, usage)
+    assert SC.validate_report(full) == []
+    assert full["sections"]["J"]["status"] == "partial" and full["meta"]["prompt_version"] == AI.PROMPT_VERSION
+    assert full["meta"]["historical_ai_contamination_risk"] is True            # 2025-06-30 < modelio žinių riba
+    assert any(c["origin"] == "ai" for c in full["claims"])
+    d, _ = RG.freeze(full, RD.render(full), root=str(tmp_path))
+    assert "AI HIPOTEZĖ" in open(os.path.join(d, "report.md")).read()
+
+
+def test_ai_budget_caps(monkeypatch, tmp_path):
+    monkeypatch.setattr(AI, "LEDGER", str(tmp_path / "u.json"))
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
+        AI.call("openai", "gpt-6-luna", "x")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-not-real")
+    with pytest.raises(RuntimeError, match="limitas"):
+        AI.call("openai", "gpt-6-luna", "x" * 10_000_000, max_usd=0.01)
+    AI.record_usage({"month": __import__("datetime").date.today().strftime("%Y-%m"), "cost_usd": 9.999})
+    with pytest.raises(RuntimeError, match="mėnesio"):
+        AI.call("openai", "gpt-6-luna", "x" * 100_000, max_usd=1.0)
+    with pytest.raises(RuntimeError, match="nežinoma modelio"):
+        AI.call("openai", "nezinomas-modelis", "x")
+
+
+def test_text_extraction_and_red_flags():
+    rep, _, _ = build()
+    cats = {(c["section"], c["category"]) for c in rep["claims"]}
+    assert ("A", "MANAGEMENT_CLAIM") in cats and ("C", "MANAGEMENT_CLAIM") in cats and ("F", "MANAGEMENT_CLAIM") in cats
+    conc = [c for c in rep["claims"] if c.get("metric") == "customer_concentration"]
+    assert conc and conc[0]["category"] == "VERIFIED_FACT"              # 8 punktas (finansinių ataskaitų pastabos)
+    assert any(c.get("rule") == "customer_concentration" for c in rep["claims"])
+    assert any(c["section"] == "B" and "TAM nėra skaičiuojamas" in c["text"] for c in rep["claims"])
+    k = [c for c in rep["claims"] if c["section"] == "K"]
+    assert len(k) >= 4 and all(c["evidence_ids"] for c in k)
+    assert any(c.get("metric") == "ps" for c in rep["claims"]) and any("Konkreti akcijos vertė (kaina) nesudaroma" in c["text"] for c in rep["claims"])
+    md = RD.render(rep)
+    assert "NE patikrinta investavimo rekomendacija" in md and "Kokia nauja informacija paneigtų" in md
+
+
+def test_deterministic_report_is_reproducible():
+    a, _, _ = build()
+    b, _, _ = build()
+    strip = lambda r: json.dumps({k: v for k, v in r.items() if k not in ("meta", "confidence")} | {"c": r["confidence"]["level"]}, sort_keys=True, default=str)
+    s = lambda r: strip({**r, "sources": [{k: v for k, v in x.items() if k != "retrieved_at"} for x in r["sources"]]})
+    assert s(a) == s(b)

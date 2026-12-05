@@ -1,0 +1,75 @@
+name: InvestAI v5 stage 3 (AI tyrimų variklis)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Jokio Telegram, jokios svetainės, jokio main.
+# provider=none – be AI (tik SEC ir rinkos duomenys). provider=openai – tik jei nustatytas OPENAI_API_KEY ir neviršytas biudžetas.
+on:
+  push:                       # tik kai keičiamas pats workflow (kad GitHub jį užregistruotų)
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v5_stage3.yml"]
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: "Tickeriai, atskirti kableliais"
+        default: "AXON"
+      dates:
+        description: "Tyrimo datos (YYYY-MM-DD), atskirtos kableliais; tuščia = šiandien"
+        default: ""
+      provider:
+        description: "none | openai"
+        default: "none"
+      max_usd:
+        description: "Vieno AI kvietimo limitas, USD"
+        default: "0.25"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: Automatiniai testai (V2–V5)
+        run: |
+          mkdir -p out_v5
+          python -m pytest -q tests/ 2>&1 | tee out_v5/pytest_stage3.txt
+      - name: Tyrimai
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TICKERS: ${{ github.event.inputs.tickers }}
+          DATES: ${{ github.event.inputs.dates }}
+          PROVIDER: ${{ github.event.inputs.provider }}
+          MAX_USD: ${{ github.event.inputs.max_usd }}
+        run: |
+          set -e
+          if [ "$PROVIDER" = "openai" ] && [ -z "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY nenustatytas – AI žingsnis negalimas"; exit 1; fi
+          IFS=',' read -ra T <<< "$TICKERS"
+          IFS=',' read -ra D <<< "${DATES:-$(date -u +%F)}"
+          for t in "${T[@]}"; do for d in "${D[@]}"; do
+            python -m v5.research.run --ticker "$(echo $t | xargs)" --date "$(echo $d | xargs)" --provider "$PROVIDER" --max-usd "$MAX_USD"
+          done; done
+      - name: Įrašyti registrą (tik V5 šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          for p in research_registry data_v5/ai_usage.json data_v5/raw_manifest.json out_v5/pytest_stage3.txt; do
+            if [ -e "$p" ]; then git add -f "$p"; fi
+          done
+          git status --short
+          git diff --cached --quiet && exit 0
+          git commit -m "v5: 3 etapo tyrimai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

@@ -1,0 +1,173 @@
+"""Šaltinių ir įrodymų registras + SEC gavimas (tik vienos įmonės failai, ne visi rinkiniai).
+
+Šaltinis – dokumentas su publikavimo data (SEC: pateikimo data), gavimo laiku ir SHA-256.
+Įrodymas – konkreti ištrauka (tekstas) arba duomenų nuoroda (XBRL faktas su accession), su savo SHA-256.
+PIT: viskas, kas publikuota po tyrimo datos, atmetama jau čia; nežinoma data → „uncertain“.
+"""
+import datetime as dt
+import hashlib
+import json
+import re
+
+from . import schema as SC
+
+SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SEC_FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+SEC_ARCHIVE = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/{doc}"
+
+
+def sha(x):
+    b = x if isinstance(x, bytes) else json.dumps(x, sort_keys=True, ensure_ascii=False, default=str).encode() if not isinstance(x, str) else x.encode()
+    return hashlib.sha256(b).hexdigest()
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+class Registry:
+    """Šaltiniai + įrodymai vienai ataskaitai. Po tyrimo datos publikuoti šaltiniai neįtraukiami (grąžinama None)."""
+
+    def __init__(self, research_date):
+        self.rd = research_date
+        self.sources, self.evidence, self.rejected = {}, {}, []
+
+    def add_source(self, source_type, name, ident, publication_date, period=None, retrieved_at=None, content_sha=None, extra=None):
+        if source_type not in SC.SOURCE_TIERS:
+            raise ValueError(f"nežinomas šaltinio tipas {source_type}")
+        known = isinstance(publication_date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", publication_date or "") is not None
+        if known and publication_date > self.rd:
+            self.rejected.append({"name": name, "identifier": ident, "publication_date": publication_date, "reason": "publikuota po tyrimo datos"})
+            return None
+        sid = "S" + sha(f"{source_type}|{ident}")[:10]
+        if sid not in self.sources:
+            self.sources[sid] = {"source_id": sid, "source_type": source_type, "tier": SC.SOURCE_TIERS[source_type], "name": name,
+                                 "url_or_identifier": ident, "publication_date": publication_date if known else None,
+                                 "date_status": "known" if known else "uncertain", "period_covered": period,
+                                 "retrieved_at": retrieved_at or now(), "sha256": content_sha or sha(ident), **(extra or {})}
+        return sid
+
+    def add_evidence(self, source_id, kind, excerpt_or_data, locator=None):
+        if source_id is None or source_id not in self.sources:
+            return None
+        h = sha({"s": source_id, "d": excerpt_or_data})
+        eid = "E" + h[:10]
+        if eid not in self.evidence:
+            self.evidence[eid] = {"evidence_id": eid, "source_id": source_id, "kind": kind, "excerpt_or_data": excerpt_or_data,
+                                  "locator": locator, "sha256": h}
+        return eid
+
+
+# ------------------------------------------------------------------ SEC gavimas (tik Actions; sandbox SEC nepasiekia)
+def fetch(url, user_agent, raw=None, source="sec_research"):
+    import requests
+    r = requests.get(url, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip, deflate"}, timeout=120)
+    r.raise_for_status()
+    data = r.content
+    rec = raw.put_bytes(source, url.rsplit("/", 1)[-1], data, url=url, license="SEC EDGAR – vieši duomenys") if raw else None
+    return data, {"sha256": hashlib.sha256(data).hexdigest(), "retrieved_at": now(), "raw_id": rec["id"] if rec else None}
+
+
+def filings_table(sub_json, research_date):
+    """Visi pateikimai iš submissions JSON (recent + papildomi puslapiai jei pateikti) iki tyrimo datos."""
+    rec = (sub_json.get("filings") or {}).get("recent") or {}
+    n = len(rec.get("form") or [])
+    rows = []
+    for i in range(n):
+        g = lambda k: (rec.get(k) or [None] * n)[i]
+        if (g("filingDate") or "9999") > research_date:
+            continue
+        rows.append({"form": g("form"), "filing_date": g("filingDate"), "report_date": g("reportDate"), "accession": g("accessionNumber"),
+                     "primary_doc": g("primaryDocument"), "items": g("items") or "", "acceptance": g("acceptanceDateTime")})
+    return rows
+
+
+def latest(rows, forms):
+    c = [r for r in rows if r["form"] in forms]
+    return max(c, key=lambda r: (r["filing_date"], r["accession"])) if c else None
+
+
+# ------------------------------------------------------------------ XBRL faktai (PIT, su accession)
+ANNUAL_FORMS = ("10-K", "10-K/A", "10-KT", "20-F", "40-F")
+
+
+def xbrl_facts(cf, tags, research_date, unit="USD", duration=True, annual=True):
+    """Naujausias metinis (≈ 1 m. trukmės) faktas, pateiktas ≤ tyrimo datos; tam pačiam laikotarpiui – ANKSČIAUSIAI pateikta
+    versija (kaip V3). Grąžina (dabartinis, ankstesnių metų) arba (None, None)."""
+    g = (cf.get("facts") or {}).get("us-gaap") or {}
+    best = {}
+    for prio, tag in enumerate(tags):
+        for f in ((g.get(tag) or {}).get("units") or {}).get(unit) or []:
+            if f.get("filed", "9999") > research_date or "end" not in f:
+                continue
+            if annual and f.get("form") not in ANNUAL_FORMS:
+                continue
+            if duration:
+                if "start" not in f:
+                    continue
+                days = (dt.date.fromisoformat(f["end"]) - dt.date.fromisoformat(f["start"])).days
+                if annual and not 350 <= days <= 380:
+                    continue
+            key = f["end"]
+            cur = best.get(key)
+            cand = (f["filed"], prio)
+            if cur is None or cand < (cur["filed"], cur["_prio"]):
+                best[key] = {**f, "tag": tag, "_prio": prio}
+    if not best:
+        return None, None
+    ends = sorted(best)
+    cur = best[ends[-1]]
+    prev = None
+    for e in reversed(ends[:-1]):
+        if 340 <= (dt.date.fromisoformat(cur["end"]) - dt.date.fromisoformat(e)).days <= 390:
+            prev = best[e]
+            break
+    return cur, prev
+
+
+def dei_fact(cf, tag, research_date, unit="shares"):
+    d = ((cf.get("facts") or {}).get("dei") or {}).get(tag) or {}
+    rows = [f for f in (d.get("units") or {}).get(unit) or [] if f.get("filed", "9999") <= research_date and "end" in f]
+    return max(rows, key=lambda f: (f["end"], f["filed"])) if rows else None
+
+
+# ------------------------------------------------------------------ 10-K tekstas
+ITEM_RE = re.compile(r"^\s*item\s+(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9|10|11|12|13|14|15)\s*[\.:\-–—]?\s*(.{0,80})$", re.I)
+
+
+def html_to_paragraphs(html):
+    """HTML → pastraipų sąrašas (tekstas be žymių). lxml, jei yra; kitaip – paprastas valymas."""
+    try:
+        import lxml.html
+        doc = lxml.html.fromstring(html)
+        for bad in doc.xpath("//script|//style|//ix:header|//*[local-name()='header']"):
+            bad.drop_tree()
+        blocks = doc.xpath("//p|//div[not(descendant::div) and not(descendant::p)]|//li|//td[not(descendant::p) and not(descendant::div)]|//h1|//h2|//h3|//h4")
+        paras = [" ".join(b.text_content().split()) for b in blocks]
+    except Exception:
+        txt = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html.decode("utf-8", "ignore") if isinstance(html, bytes) else html, flags=re.S | re.I)
+        txt = re.sub(r"<br\s*/?>|</p>|</div>|</tr>|</li>", "\n", txt, flags=re.I)
+        txt = re.sub(r"<[^>]+>", " ", txt)
+        import html as H
+        paras = [" ".join(H.unescape(x).split()) for x in txt.split("\n")]
+    out = []
+    for p in paras:
+        if len(p) < 2 or (out and out[-1] == p):          # tik iš eilės pasikartojančios (įdėtos žymės)
+            continue
+        out.append(p)
+    return out
+
+
+def split_items(paras):
+    """{item: [pastraipos]} – kiekvienam punktui imamas pasikartojimas su ilgiausiu tekstu (ne turinys)."""
+    heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 120 and ITEM_RE.match(p)]
+    spans = {}
+    for k, (i, item) in enumerate(heads):
+        j = heads[k + 1][0] if k + 1 < len(heads) else len(paras)
+        size = sum(len(p) for p in paras[i + 1:j])
+        if size > spans.get(item, (0, 0, -1))[2]:
+            spans[item] = (i + 1, j, size)
+    return {item: paras[a:b] for item, (a, b, _) in spans.items()}
+
+
+CONC_RE = re.compile(r"(customer|customers|client|distributor)[^.]{0,200}?(accounted for|represented|comprised|constituted)[^.]{0,120}?\d{1,3}(\.\d+)?\s?%", re.I)

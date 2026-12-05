@@ -1,0 +1,236 @@
+"""AI žingsnis: interpretacija TIK iš pateiktų įrodymų, su griežtu atsakymo tikrinimu ir biudžeto apskaita.
+
+- AI gauna įrodymų paketą (ID + ištrauka / duomenys + šaltinio data) ir deterministinius teiginius.
+- Kiekvienas AI teiginys privalo nurodyti įrodymų ID; tikrinimas (schema.claim_problems + skaičių patikra) atmeta netinkamus.
+- VERIFIED_FACT iš AI priimamas tik jei visi jame esantys skaičiai randami nurodytuose įrodymuose; kitaip atmetamas
+  (AI hipotezė niekada nepakeliama į faktą be įrodymų).
+- Paieška internete išjungta (v1: tik SEC). Istorinei datai prieš modelio žinių ribą – žymima užteršimo rizika.
+- Biudžetas: mėnesio limitas (USD) ir vieno kvietimo limitas; išlaidos įrašomos į žurnalą. Raktai niekada nespausdinami.
+"""
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+
+from . import schema as SC
+
+PROMPT_VERSION = "research-prompt-1.0"
+PROVIDERS = {"none", "mock", "openai"}
+# kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
+PRICES = {"gpt-6-luna": (0.10, 0.50)}
+MODEL_KNOWLEDGE_CUTOFF = {"gpt-6-luna": "2026-05-18"}     # trečiųjų šalių šaltinis – laikoma apytiksle
+MONTHLY_CAP_USD = float(os.getenv("V5_AI_MONTHLY_CAP_USD", "10"))
+LEDGER = os.getenv("V5_AI_LEDGER", "data_v5/ai_usage.json")
+
+SYSTEM = """You are a cautious equity research analyst. Write in Lithuanian.
+RULES (mandatory):
+1. Use ONLY the evidence items provided (IDs like E1234abcd). Do not use memory or outside knowledge as evidence.
+2. Every claim must list evidence_ids that directly support it. If you cannot support a statement, either omit it or label it AI_HYPOTHESIS.
+3. Categories: VERIFIED_FACT (directly stated in SEC data/filings; every number must appear in the cited evidence),
+   MANAGEMENT_CLAIM (statement by the company, not independently verified), ANALYST_INTERPRETATION (your reasoning from cited evidence),
+   AI_HYPOTHESIS (unverified possibility). Never present a hypothesis as fact.
+4. No buy/sell recommendations, no price targets, no return percentages, no probabilities of returns.
+5. Prefer "insufficient evidence" over unsupported conclusions. Do not invent TAM, competitors' numbers, dates or management biographies.
+6. If evidence items conflict, report the conflict and keep both sides.
+7. Scenarios are qualitative: assumptions, required developments, key risks, supporting evidence_ids, what would invalidate them."""
+
+AI_SECTIONS = ("A", "B", "C", "D", "F", "G", "I", "L")
+
+
+def output_schema():
+    S = lambda props, req=None: {"type": "object", "additionalProperties": False, "required": req or list(props), "properties": props}
+    st = {"type": "string"}
+    arr = lambda x: {"type": "array", "items": x}
+    claim = S({"text": st, "category": {"type": "string", "enum": list(SC.CATEGORIES)}, "evidence_ids": arr(st)})
+    sec = S({"status": {"type": "string", "enum": ["supported", "partial", "insufficient_evidence"]}, "claims": arr(claim)})
+    scen = S({"assumptions": arr(st), "required_developments": arr(st), "key_risks": arr(st), "supporting_evidence_ids": arr(st), "invalidated_if": arr(st)})
+    return S({"sections": S({k: sec for k in AI_SECTIONS}), "scenarios": S({"bear": scen, "base": scen, "bull": scen}),
+              "invalidation": arr(S({"condition": st, "evidence_ids": arr(st)})), "unresolved": arr(st),
+              "conflicts": arr(S({"description": st, "evidence_ids": arr(st)}))})
+
+
+def evidence_pack(report, max_chars=180_000):
+    """Įrodymų paketas AI: ištraukos sutrumpintos, eilės tvarka stabili (determinuota)."""
+    src = {s["source_id"]: s for s in report["sources"]}
+    items = []
+    for e in sorted(report["evidence"], key=lambda e: e["evidence_id"]):
+        s = src[e["source_id"]]
+        d = e["excerpt_or_data"]
+        items.append({"id": e["evidence_id"], "source": s["name"], "source_type": s["source_type"], "published": s["publication_date"],
+                      "locator": e.get("locator"), "content": d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)})
+    claims = [{"id": c["claim_id"], "section": c["section"], "category": c["category"], "text": c["text"], "evidence_ids": c["evidence_ids"]}
+              for c in report["claims"]]
+    pack = {"company": {k: report["meta"][k] for k in ("ticker", "cik", "company_name", "research_date")}, "evidence": items, "deterministic_claims": claims}
+    txt = json.dumps(pack, ensure_ascii=False)
+    while len(txt) > max_chars and items:
+        items.pop()                                     # paskutiniai (ID tvarka) – deterministiškai
+        txt = json.dumps(pack, ensure_ascii=False)
+    return txt
+
+
+def prompt_hash():
+    return hashlib.sha256((PROMPT_VERSION + SYSTEM + json.dumps(output_schema(), sort_keys=True)).encode()).hexdigest()[:16]
+
+
+# ------------------------------------------------------------------ biudžetas
+def _ledger():
+    try:
+        return json.load(open(LEDGER))
+    except (FileNotFoundError, ValueError):
+        return []
+
+
+def month_spend(month):
+    return sum(x.get("cost_usd", 0) for x in _ledger() if x.get("month") == month)
+
+
+def estimate_cost(model, prompt_chars, max_output_tokens):
+    pin, pout = PRICES.get(model, (None, None))
+    if pin is None:
+        return None
+    return prompt_chars / 3.5 / 1e6 * pin + max_output_tokens / 1e6 * pout
+
+
+def record_usage(entry):
+    L = _ledger()
+    L.append(entry)
+    os.makedirs(os.path.dirname(LEDGER) or ".", exist_ok=True)
+    with open(LEDGER, "w") as fh:
+        json.dump(L, fh, ensure_ascii=False, indent=1)
+
+
+# ------------------------------------------------------------------ tiekėjai
+def call(provider, model, pack, max_usd=0.25, max_output_tokens=12000, mock_response=None):
+    """Grąžina (atsakymo tekstas, naudojimo įrašas). provider: mock (testams) | openai."""
+    if provider == "mock":
+        return mock_response, {"provider": "mock", "model": model, "cost_usd": 0.0}
+    if provider != "openai":
+        raise ValueError(f"nežinomas tiekėjas {provider}")
+    key = os.getenv("OPENAI_API_KEY")
+    if not key:
+        raise RuntimeError("OPENAI_API_KEY nenustatytas – AI žingsnis negalimas (raktas niekada nespausdinamas)")
+    est = estimate_cost(model, len(SYSTEM) + len(pack), max_output_tokens)
+    month = dt.date.today().strftime("%Y-%m")
+    if est is None:
+        raise RuntimeError(f"nežinoma modelio {model} kaina – kvietimas neleidžiamas")
+    if est > max_usd:
+        raise RuntimeError(f"įvertis {est:.4f} $ > vieno kvietimo limitas {max_usd} $")
+    if month_spend(month) + est > MONTHLY_CAP_USD:
+        raise RuntimeError(f"mėnesio AI biudžetas ({MONTHLY_CAP_USD} $) būtų viršytas")
+    import requests
+    body = {"model": model, "reasoning_effort": "medium", "max_completion_tokens": max_output_tokens,
+            "response_format": {"type": "json_schema", "json_schema": {"name": "research", "strict": True, "schema": output_schema()}},
+            "messages": [{"role": "developer", "content": SYSTEM}, {"role": "user", "content": pack}]}
+    r = requests.post("https://api.openai.com/v1/chat/completions", timeout=600, json=body,
+                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    if not r.ok:
+        raise RuntimeError(f"OpenAI {r.status_code}: {r.text[:200]}")
+    j = r.json()
+    u = j.get("usage") or {}
+    pin, pout = PRICES[model]
+    cost = u.get("prompt_tokens", 0) / 1e6 * pin + u.get("completion_tokens", 0) / 1e6 * pout
+    usage = {"provider": "openai", "model": j.get("model", model), "month": month, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+             "prompt_tokens": u.get("prompt_tokens"), "completion_tokens": u.get("completion_tokens"), "cost_usd": round(cost, 6), "estimate_usd": round(est, 6)}
+    record_usage(usage)
+    return j["choices"][0]["message"]["content"], usage
+
+
+# ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas
+NUM_RE = re.compile(r"(?<![\w.])([-−]?\d[\d\s ,.]*\d|[-−]?\d)\s*(%|proc|mlrd|mln|tūkst|billion|million|thousand|bn\b|m\b|k\b)?", re.I)
+SCALE = {"mlrd": 1e9, "billion": 1e9, "bn": 1e9, "mln": 1e6, "million": 1e6, "m": 1e6, "tūkst": 1e3, "thousand": 1e3, "k": 1e3}
+
+
+def _numbers(s):
+    """(reikšmė, ar procentas) su masteliu pagal žodį po skaičiaus (mln., billion, % ...)."""
+    out = []
+    for m in NUM_RE.finditer(s or ""):
+        t = m.group(1).replace("−", "-").replace(" ", "").replace("\u00a0", "")
+        if t.count(",") == 1 and "." not in t and len(t.split(",")[1]) != 3:
+            t = t.replace(",", ".")                      # lietuviškas dešimtainis kablelis
+        t = t.replace(",", "")
+        try:
+            v = float(t)
+        except ValueError:
+            continue
+        u = (m.group(2) or "").lower().rstrip(".")
+        if u in ("%", "proc"):
+            out.append((v / 100, True))
+        else:
+            out.append((v * SCALE.get(u, 1), False))
+    return out
+
+
+def numbers_supported(text, evidence_texts):
+    """Kiekvienas teiginio skaičius (išskyrus metus ir mažus sveikus skaičius ≤ 10) turi atitikti įrodymų skaičių
+    (leidžiamas apvalinimas iki 1 %; procentai lyginami ir su dalimis, pvz. 23 % = 0,23)."""
+    have = [abs(v) for t in evidence_texts for v, _ in _numbers(t)]
+    for v, is_pct in _numbers(text):
+        ax = abs(v)
+        if not is_pct and (ax <= 10 and float(ax).is_integer() or (1900 <= ax <= 2100 and float(ax).is_integer())):
+            continue
+        cands = [ax] + ([ax * 100] if is_pct else [])
+        if not any(abs(h - c) <= 0.01 * max(c, 1e-12) + 1e-12 for h in have for c in cands):
+            return False
+    return True
+
+
+def validate_ai(raw_text, report):
+    """AI atsakymas → (priimti teiginiai, atmesti teiginiai su priežastimis, scenarijai, paneigimas, klausimai, konfliktai).
+    Neteisingas JSON → ValueError."""
+    try:
+        out = json.loads(raw_text)
+    except (TypeError, ValueError) as e:
+        raise ValueError(f"AI atsakymas – neteisingas JSON: {e}") from None
+    if not isinstance(out, dict) or "sections" not in out:
+        raise ValueError("AI atsakymas neatitinka schemos (nėra sections)")
+    ev = {e["evidence_id"]: e for e in report["evidence"]}
+    src = {s["source_id"]: s for s in report["sources"]}
+    rd = report["meta"]["research_date"]
+    acc, rej = [], []
+    statuses = {}
+    for sec, body in (out.get("sections") or {}).items():
+        if sec not in AI_SECTIONS:
+            rej.append({"section": sec, "reason": "skyrius neleidžiamas AI"})
+            continue
+        statuses[sec] = body.get("status")
+        for c in body.get("claims") or []:
+            cl = {"section": sec, "text": c.get("text", ""), "category": c.get("category"), "evidence_ids": list(c.get("evidence_ids") or []), "origin": "ai"}
+            prob = SC.claim_problems(cl, ev, src, rd)
+            if not prob and cl["category"] == "VERIFIED_FACT":
+                texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
+                         for e in cl["evidence_ids"]]
+                if not numbers_supported(cl["text"], texts):
+                    prob.append("VERIFIED_FACT skaičiai nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
+            (rej if prob else acc).append({**cl, "problems": prob} if prob else cl)
+    scen = {}
+    for k, s in (out.get("scenarios") or {}).items():
+        ids = [e for e in s.get("supporting_evidence_ids") or [] if e in ev]
+        scen[k] = {**s, "supporting_evidence_ids": ids, "dropped_evidence_ids": [e for e in s.get("supporting_evidence_ids") or [] if e not in ev],
+                   "category": "AI_HYPOTHESIS"}
+        bad = [t for t in s.get("assumptions", []) + s.get("required_developments", []) if SC.FORBIDDEN_CLAIM.search(t) or re.search(r"\d+\s?[x×]\b", t)]
+        if bad:
+            scen[k]["rejected_text"] = bad
+            for f in ("assumptions", "required_developments"):
+                scen[k][f] = [t for t in s.get(f, []) if t not in bad]
+    inval = [{"condition": x.get("condition", ""), "evidence_ids": [e for e in x.get("evidence_ids") or [] if e in ev]} for x in out.get("invalidation") or []]
+    confl = [{"description": x.get("description", ""), "evidence_ids": [e for e in x.get("evidence_ids") or [] if e in ev]} for x in out.get("conflicts") or []]
+    return {"accepted": acc, "rejected": rej, "section_status": statuses, "scenarios": scen, "invalidation": inval,
+            "unresolved": [q for q in out.get("unresolved") or [] if isinstance(q, str)], "conflicts": confl}
+
+
+def reclassify(claim, new_category, evidence_ids, report):
+    """Vienintelis būdas pakeisti kategoriją. AI_HYPOTHESIS / ANALYST_INTERPRETATION → VERIFIED_FACT leidžiama TIK su
+    pirminiais įrodymais, kuriuose yra visi teiginio skaičiai. Grąžina naują teiginį arba kelia ValueError."""
+    ev = {e["evidence_id"]: e for e in report["evidence"]}
+    src = {s["source_id"]: s for s in report["sources"]}
+    c = {**claim, "category": new_category, "evidence_ids": list(evidence_ids)}
+    p = SC.claim_problems(c, ev, src, report["meta"]["research_date"])
+    if new_category == "VERIFIED_FACT" and not p:
+        texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"]) for e in evidence_ids]
+        if not numbers_supported(c["text"], texts):
+            p.append("skaičiai nerasti įrodymuose")
+    if p:
+        raise ValueError("perklasifikuoti negalima: " + "; ".join(p))
+    c["reclassified_from"] = claim["category"]
+    return c

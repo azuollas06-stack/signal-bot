@@ -35,3 +35,4 @@ out_v5/*
 !v5/eodhd_stitch_rule.json
 !out_v5/stage2_results.json
 !out_v5/pytest.txt
+!out_v5/pytest_stage3.txt
