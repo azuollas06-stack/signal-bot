@@ -60,7 +60,9 @@ def f13_doc(res):
           f"- Susietų įmonių: {f['companies_mapped']}; su keliais CUSIP6: {f['companies_multi_cusip6']} (imama didžiausia turėtojų reikšmė – be dvigubo skaičiavimo).", "",
           "Patikros pavyzdžiai (tikėtini CUSIP6 – iš viešų šaltinių, pipeline'e nepatvirtinti):", "", "| Tickeris | CIK | Susieti CUSIP6 | Tikėtinas | 13F pavadinimai |", "|---|---|---|---|---|"]
     for tk, s in f["spot_check"].items():
-        L.append(f"| {tk} | {s['cik']} | {', '.join(s['mapped_cusip6']) or '–'} | {s['expected_cusip6_unverified']} | {'; '.join(s['names'])} |")
+        L.append(f"| {tk} | {s['cik']} | {', '.join(s['mapped_cusip6']) or '–'} | {s['expected_cusip6_unverified']} "
+                 f"({(s.get('expected_status') or ['', '–'])[1]}{', ' + ('susietas' if (s.get('expected_status') or [None])[0] == s['cik'] else 'NE šiai įmonei') if s.get('expected_status') else ''}) | "
+                 f"{'; '.join(f'{n.strip()} ({c})' for n, c in (s.get('expected_top_names') or [])[:3]) or '; '.join(s['names'])} |")
     L += ["", "## Aprėptis V5 visatoje (2013–2021 metų pabaigos)", "",
           f"- Būsenos (eilutės): {f['status_rows']}.", f"- Pagal kainų buvimą: {f['status_by_priced']}.",
           f"- 0 turėtojų (susieta, niekas neturi): {f['zero_holders_rows']}; trūksta: {f['missing_rows']}.",
@@ -229,17 +231,150 @@ def parser_doc(pa):
     return "\n".join(L)
 
 
-def write_all(out_dir="out_v5", root="."):
+def write_all(out_dir="out_v5", root=".", tests_line="", changed=()):
     res = json.load(open(os.path.join(out_dir, "stage4_results.json")))
     files = {"INVESTAI_V5_STAGE4_13F_VALIDATION.md": f13_doc(res), "INVESTAI_V5_STAGE4_QUARTERLY_FEATURES.md": quarterly_doc(res),
              "INVESTAI_V5_STAGE4_SURVIVAL_RECALCULATION.md": survival_doc(res)}
     pp = os.path.join(out_dir, "stage4_parser_audit.json")
-    if os.path.exists(pp):
-        files["INVESTAI_V5_STAGE4_10K_PARSER_AUDIT.md"] = parser_doc(json.load(open(pp)))
+    pa = json.load(open(pp)) if os.path.exists(pp) else None
+    if pa:
+        files["INVESTAI_V5_STAGE4_10K_PARSER_AUDIT.md"] = parser_doc(pa)
+    reg = json.load(open(os.path.join(os.path.dirname(__file__), "data_sources.json")))
+    files["INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md"] = prep_doc(res, reg, pa, tests_line, changed)
     for name, text in files.items():
         open(os.path.join(root, name), "w").write(text + "\n")
     return list(files)
 
 
+def registry_table(reg):
+    L = ["| ID | Teikėjas / rinkinys | Kategorija | Komercinis naudojimas | Rodymo teisės | Išvestiniai rezultatai | Patvirtinimas | Apribojimai |",
+         "|---|---|---|---|---|---|---|---|"]
+    for s in reg["sources"]:
+        L.append(f"| `{s['id']}` | {s['provider']} – {s['dataset']} | {s['category']} | {s['commercial_use']} | {s['display_rights']} | "
+                 f"{s['derivative_outputs']} | {s['approval_status']} | {'; '.join(s.get('restrictions') or [])} |")
+    return L
+
+
+def prep_doc(res, reg, pa, tests_line, changed):
+    from . import fin_class as FC
+    from . import strategies as ST
+    fc, el = res.get("fin_class", {}), res.get("eligibility", {})
+    L = ["# InvestAI V5 – 4.3 etapas: patvirtintas duomenų paruošimas (ataskaita)", "", head(res), "",
+         "> Šis etapas – tik duomenų paruošimas. Nėra reitingų, rekomendacijų, signalų, naujų AI tyrimų ar produkcinių pakeitimų. "
+         "Tinkamumo būsenos (ELIGIBLE ir kt.) reiškia tik „patenka į tyrimo visatą“, ne pirkimo ar pardavimo signalą.", "",
+         "## 1. Įgyvendinti sprendimai", "",
+         "| Sprendimas | Įgyvendinimas |", "|---|---|",
+         "| D1 – jokių mokamų duomenų | Nepirkta; jokių mokamų API užklausų; EODHD Personal nenaudojamas jokiems rezultatams; architektūra – per šaltinių registrą (`v5/data_sources.json`), kad būsimas komercinis teikėjas būtų pridėtas kaip naujas šaltinis. |",
+         "| D2 – būsimas komercinis SaaS | Šaltinių registras su licencijavimo laukais; Yahoo / yfinance – tik vidiniams tyrimams (REQUIRES_REVIEW), ne komerciniams ar viešiems rezultatams; `public_output_allowed()` grąžina „ne“, kol teisės nepatvirtintos. Esamos produkcinės integracijos nekeistos. |",
+         "| D3 – 13F kaip eksperimentinis dėmesio proxy | `v5/f13.py`, `v5/run_13f.py`; pateikimo datos, ≥ 45 d. vėlavimas, 0 ≠ trūksta, kilmė, nuotėkio testai; tik aprašomasis, ne atrankos kriterijus. Žr. `INVESTAI_V5_STAGE4_13F_VALIDATION.md`. |",
+         "| D4 – tinkamumo ribos | `v5/strategies.py` (atskirai kiekvienai strategijai, su data ir priežastimi), `v5/eligibility.py`; tik PIT kapitalizacija ir likvidumas; neoptimizuota. |",
+         "| D5 – bankai ir draudikai neįtraukiami | `v5/fin_class.py` (SIC); duomenys saugomi; nesuderinami bendrieji rodikliai blokuojami (`derived.py`); paruošta būsimam Financial Institutions keliui. |", "",
+         "## 2. Pakeisti failai (V5 šaka)", ""] + [f"- `{c}`" for c in changed] + ["",
+         "Nekeista: `main`, produkcinės darbo eigos (`bot.yml` ir kt.), Telegram botas, svetainė, užšaldyti V1–V4 rezultatai ir `research_registry/` ataskaitos.", "",
+         "## 3. Duomenų šaltinių registras (licencijavimas)", "",
+         f"Registras: `v5/data_sources.json` (versija {reg.get('version')}). Kategorijos: {', '.join(reg.get('categories', []))}. Neaiškios teisės – REQUIRES_REVIEW.", ""]
+    L += registry_table(reg)
+    L += ["", "SEC prieiga (`v5/sec_client.py`): deklaruotas User-Agent (be jo klientas nesukuriamas), ≤ 8 užklausos/s (SEC riba – 10), talpykla, "
+          "pakartojimai su eksponentine pauze (1, 2, 4 … ≤ 60 s) esant 429 / 5xx / ryšio klaidoms.", "",
+          "## 4. Finansų institucijų klasifikacija (R5)", "",
+          f"- Bankai (SIC): {', '.join(f'{a}–{b}' if a != b else str(a) for a, b in FC.BANK_RANGES)}.",
+          f"- Draudikai (SIC): {', '.join(map(str, sorted(FC.INSURER)))}.",
+          f"- Neįtraukiami į keturias strategijas: {', '.join(FC.EXCLUDED_FROM_STRATEGIES)}; kiti finansų sektoriaus (`other_financial`) – įtraukiami.",
+          f"- Bankams ir draudikams neskaičiuojama: {', '.join(FC.INCOMPATIBLE_METRICS)}.", "",
+          "| Klasė | Eilučių | Įmonių |", "|---|---|---|"]
+    for k, v in (fc.get("rows_by_class") or {}).items():
+        L.append(f"| {k} | {v} | {(fc.get('companies_by_class') or {}).get(k)} |")
+    L += ["", "Dviprasmiški SIC kodai (eilutės):", "", "| SIC | Aprašas | Sprendimas | Eilučių |", "|---|---|---|---|"]
+    for sic, n in (fc.get("ambiguous_sic_rows") or {}).items():
+        dec = "draudikas (neįtraukiama)" if int(sic) in FC.INSURER else "other_financial (įtraukiama)"
+        L.append(f"| {sic} | {FC.AMBIGUOUS.get(int(sic), '')} | {dec} | {n} |")
+    L += ["", f"Be SIC: {fc.get('missing_sic_rows')} eilučių (klasė `unknown`: nelaikoma banku ar draudiku, tinkamumas vertinamas pagal kapitalizaciją ir "
+          "likvidumą, klasė pažymima peržiūrai). Bankai / draudikai pagal kainų buvimą: "
+          f"{fc.get('bank_insurer_by_priced')}.", "", "| Metai | Bankai | Draudikai | Kiti finansų | Ne finansų |", "|---|---|---|---|---|"]
+    for y, c in sorted((fc.get("by_year") or {}).items()):
+        L.append(f"| {y} | {c.get('bank', 0)} | {c.get('insurer', 0)} | {c.get('other_financial', 0)} | {c.get('non_financial', 0)} |")
+    L += ["", "Pavyzdžiai: " + "; ".join(f"{k}: " + ", ".join(f"{e[1]} ({e[3]})" for e in v[:6]) for k, v in (fc.get("examples") or {}).items()), "",
+          "Ribiniai atvejai ir apribojimai:", "",
+          "- SIC – dabartinis (SEC submissions), ne istorinis; įmonės, pakeitusios veiklą, gali būti priskirtos pagal naują SIC.",
+          "- 6324 (sveikatos planai, pvz., HUM) priskirti draudikams – neįtraukiami, nors dalis bendrųjų rodiklių jiems tinka; peržiūrėti.",
+          "- Vartojimo kreditų, kortelių, hipotekos bendrovės (6141, 6153, 6159, 6162 ir pan.) bei brokeriai (6211) – `other_financial`, įtraukiami; jų marža ir FCF interpretuojami atsargiai.",
+          "- REIT (6798) įtraukiami; FFO nėra – bendrieji rodikliai tinka tik iš dalies.",
+          "- Bankų eilučių 2012–2017 m. gerokai mažiau nei nuo 2018 m.: tikėtina priežastis – universalios pajamų žymos (Revenues) bankų XBRL pradėtos naudoti vėliau, o visata reikalauja pajamų. Nepatikrinta.", "",
+          "Būsimas Financial Institutions kelias (neįgyvendinta): CET1, Tier 1, NPL, atidėjiniai, NIM, ROTCE, draudikų mokumas (RBC / Solvency). "
+          "Šie rodikliai daugiausia nėra SEC companyfacts (reguliavimo ataskaitos – FFIEC, NAIC), todėl reikės atskiro šaltinio ir licencijos peržiūros.", "",
+          "## 5. Tinkamumas pagal strategiją (D4)", "",
+          "Taisyklės: bankai / draudikai → INELIGIBLE (fin_institution); žinomas neatitikimas nugali trūkstamus duomenis; trūksta PIT kapitalizacijos ar "
+          "likvidumo → INSUFFICIENT_EVIDENCE; įmonėms be kainų kapitalizacija nežinoma (public float nenaudojamas). Likvidumas – vidutinė dienos apyvarta $ (PIT). "
+          "Ribos parinktos 2026-12-05 savininko sprendimu (D4), neoptimizuotos pagal istorinius rezultatus.", "",
+          "| Strategija | Kapitalizacija | Apyvarta / d. | Perbalansavimas | ELIGIBLE | INELIGIBLE | INSUFFICIENT_EVIDENCE | Priežastys |", "|---|---|---|---|---|---|---|---|"]
+    for s in ST.STRATEGIES:
+        e = el.get(s.key) or {}
+        t, st = e.get("thresholds") or {}, e.get("status_total") or {}
+        rng = (f"{t.get('mcap_min', 0) / 1e6:.0f} mln. $ – {t['mcap_max'] / 1e9:.0f} mlrd. $" if t.get("mcap_max")
+               else f"≥ {t.get('mcap_min', 0) / 1e6:.0f} mln. $")
+        L.append(f"| {s.name} | {rng} | {t.get('adv_min', 0) / 1e3:.0f} tūkst. $ | {t.get('rebalancing')} | "
+                 f"{st.get('ELIGIBLE', 0)} | {st.get('INELIGIBLE', 0)} | {st.get('INSUFFICIENT_EVIDENCE', 0)} | {e.get('reasons_total')} |")
+    mc = el.get("missing_coverage") or {}
+    L += ["", f"PIT kapitalizacija žinoma {pct(mc.get('mcap_pit_available'))} eilučių, apyvarta – {pct(mc.get('adv_pit_available'))} (visa visata su įmonėmis be kainų); "
+          f"tarp įmonių su kainomis apyvarta žinoma {pct(mc.get('priced_rows_with_adv'))}.", "",
+          "Pagal metus (ELIGIBLE / INELIGIBLE / INSUFFICIENT_EVIDENCE):", "", "| Metai | " + " | ".join(s.name for s in ST.STRATEGIES) + " |",
+          "|---|" + "---|" * len(ST.STRATEGIES)]
+    for y in res.get("years", []):
+        cells = []
+        for s in ST.STRATEGIES:
+            b = ((el.get(s.key) or {}).get("by_year") or {}).get(str(y)) or {}
+            cells.append(f"{b.get('ELIGIBLE', 0)} / {b.get('INELIGIBLE', 0)} / {b.get('INSUFFICIENT_EVIDENCE', 0)}")
+        L.append(f"| {y} | " + " | ".join(cells) + " |")
+    L += ["", "Būsenos NO ACTION, „Rejected by risk filters“ ir „Accepted for further research“ apibrėžtos (`v5/strategies.py` STATUSES), bet šiame etape "
+          "nepriskiriamos – rizikos filtrai ir atranka dar neįgyvendinti. NO ACTION visada leistinas rezultatas; bendro reitingo tarp strategijų nėra.", "",
+          "## 6. R3 rodikliai (išvestiniai, `v5/research/derived.py`)", "",
+          "Kiekvienas rodiklis turi ID, formulę, įvestis su įrodymų ID, laikotarpius, valiutą ir vienetus, skaičiavimo datą, būseną ir žinomus apribojimus. "
+          "Trūkstama įvestis niekada nelaikoma 0 – rodiklis pažymimas `unavailable` su priežastimi.", "",
+          "| Rodiklis | Formulė | Rūšis | Apribojimai |", "|---|---|---|---|",
+          "| `roic_proxy` | veiklos pelnas / vid.(IC_t, IC_t−1); IC = nuosavas kapitalas + ilgalaikė skola + trumpalaikė skola − pinigai | santykis | Prieš mokesčius; reikia abiejų balanso datų; IC ≤ 0 – neskaičiuojama; bankams / draudikams netaikoma. |",
+          "| `chg_pp_<marža>` | marža[t] − marža[t−1] | p. p. | Tik palyginami metiniai laikotarpiai (330–400 d.). |",
+          "| `cash_conversion` | CFO / grynasis pelnas | kartai | Neprasminga, kai grynasis pelnas ≤ 0. |",
+          "| `fcf_conversion` | (CFO − capex) / grynasis pelnas | kartai | Neprasminga, kai grynasis pelnas ≤ 0. |",
+          "| `capex_to_cfo` | capex / CFO | santykis | Neprasminga, kai CFO ≤ 0. |",
+          "| `sbc_to_revenue` | SBC / pajamos | santykis | SBC atskleidimas skiriasi. |",
+          "| `capital_deployed_to_cfo` | (capex + įsigijimai + supirkimai + dividendai) / CFO | santykis | Reikia visų dalių; įsigijimai akcijomis neįtraukti. |",
+          "| `fcf`, `fcf_margin`, `fcf_minus_sbc`, `shareholder_returns`, `returns_to_*` | žr. `INVESTAI_V5_DERIVED_METRICS.md` | | |", "",
+          "Ketvirtinė pajamų akceleracija, maržų pokyčiai p. p. per metus ir TTM FCF – `INVESTAI_V5_STAGE4_QUARTERLY_FEATURES.md`.", "",
+          "## 7. Duomenų aprėptis (santrauka)", ""]
+    u = res.get("universe") or {}
+    q = res.get("quarterly") or {}
+    f = res.get("f13") or {}
+    s = res.get("survival") or {}
+    L += [f"- Visata 2012–2021: {u.get('rows')} įmonės-metų eilučių ({u.get('companies')} įmonių); su kainomis {u.get('priced')}, be kainų {u.get('unpriced')}.",
+          f"- Ketvirtiniai požymiai: q_rev {pct((q.get('coverage_all') or {}).get('q_rev'))}, q_rev_accel_pp {pct((q.get('coverage_all') or {}).get('q_rev_accel_pp'))}, "
+          f"q_gm {pct((q.get('coverage_all') or {}).get('q_gm'))}, ttm_fcf {pct((q.get('coverage_all') or {}).get('ttm_fcf'))}; PIT perskaičiavimo skirtumų {q.get('pit_diffs')}.",
+          f"- 13F (2013–2021): būsenos {f.get('status_rows')}; 0 turėtojų {f.get('zero_holders_rows')}, trūksta {f.get('missing_rows')}.",
+          f"- Financial Survival: eilučių su etikete {((s.get('labels') or {}).get('rows_with_label'))}.",
+          f"- 10-K patikra: {pa.get('n_documents') if pa else '–'} dokumentų." if pa else "- 10-K patikra: nėra.", "",
+          "## 8. Apsaugos ir testai", ""]
+    for gd in res.get("guards") or []:
+        L.append(f"- {'✅' if gd['ok'] else '❌'} {gd['name']}")
+    L += ["", f"Automatiniai testai: {tests_line}.", "",
+          "## 9. Neišspręsti licencijavimo klausimai", "",
+          "- SEC duomenys: viešieji, bet komercinio rodymo ir išvestinių rezultatų teisės pažymėtos REQUIRES_REVIEW (reikia teisininko patvirtinimo prieš SaaS).",
+          "- Yahoo / yfinance: kainos naudojamos tik vidiniams tyrimams (grąžų etiketės, kapitalizacija, likvidumas); komerciniam ar viešam naudojimui nepatvirtinta – reikės komercinio kainų teikėjo.",
+          "- EODHD Personal: nenaudojamas jokiems rezultatams.",
+          "- Sharadar / Nasdaq Data Link: nepirkta; licencijos sąlygos neperžiūrėtos (UNCERTAIN).",
+          "- Institucinių turėtojų rodiklis (13F): pagrįstas SEC duomenimis, bet CUSIP identifikatoriai priklauso CUSIP Global Services – CUSIP naudojimo SaaS produkte teisės REQUIRES_REVIEW.",
+          "- Kainomis pagrįstos istorinės grąžų analizės lieka tiriamosios (D1).", "",
+          "## 10. Likęs darbas (laukia peržiūros)", "",
+          "- 10-K skaidytuvas: filing-agent specifinis formatavimas (žr. patikros ataskaitą) – pataisyti ir pakartoti patikrą.",
+          "- 13F: geresnis CUSIP–CIK susiejimas (pvz., iš 10-K viršelio ar licencijuoto šaltinio), įtartinų > 150 % atvejų peržiūra.",
+          "- Bankų / draudikų kelias: reguliavimo duomenų šaltiniai ir licencijos.",
+          "- Komercinis kainų teikėjas: teisių peržiūra prieš bet kokius viešus rezultatus.",
+          "- Strategijų rizikos filtrai ir „Accepted for further research“ – tik pagal iš anksto registruotą vertinimo planą, po peržiūros.",
+          "- 60 mėn. strategijos – ir perspektyvinis vertinimas; 2022 kohorta – tik antrinė.", ""]
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
-    print(write_all())
+    import subprocess
+    import sys
+    tl = sys.argv[1] if len(sys.argv) > 1 else ""
+    ch = subprocess.run(["git", "diff", "--name-only", "7f00fff..HEAD"], capture_output=True, text=True).stdout.split()
+    print(write_all(tests_line=tl, changed=[c for c in ch if not c.startswith("research_registry/")]))

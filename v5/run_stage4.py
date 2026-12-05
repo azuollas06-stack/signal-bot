@@ -218,7 +218,9 @@ def main():
         known = {"AAPL": "037833", "MSFT": "594918", "JPM": "46625H", "MO": "02209S", "PLUG": "72919P", "AXON": "05464C"}
         tick_cik = {t: c for c, t in D["tick_of"].items() if t}
         spot = {tk: {"cik": tick_cik.get(tk), "mapped_cusip6": sorted(cusips_of.get(tick_cik.get(tk), [])), "expected_cusip6_unverified": c6,
-                     "names": sorted(cn.get(c6, []))[:3]} for tk, c6 in known.items()}
+                     "names": sorted(cn.get(c6, []))[:3], "expected_status": list(mp.get(c6) or [None, "not_in_13f_names"]),
+                     "expected_top_names": sorted((cn.get(c6) or {}).items(), key=lambda kv: -kv[1])[:5],
+                     "expected_total_count": int(sum((cn.get(c6) or {}).values()))} for tk, c6 in known.items()}
         agg = lambda s: [int(s.notna().sum()), r4(s.median()), r4((s == 0).mean())]
         okp = ok[ok.priced == 1]
         szq = okp.groupby("szq").inst_holders.agg(agg).to_dict() if "szq" in ok else {}      # tik su kainomis: be kainų dydis = public float

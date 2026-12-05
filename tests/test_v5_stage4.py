@@ -291,6 +291,10 @@ def test_13f_zero_vs_missing_and_mapping():
     mp2 = F.build_mapping({"29250X": {"ENBRIDGE ENERGY PARTNERS": 400, "APPLE INC": 3}, "037833": {"APPLE INC": 900, "APPLE COMPUTER INC": 50}},
                           {320193: ["Apple Inc.", "APPLE COMPUTER INC"]})
     assert mp2["29250X"] == (None, "minority") and mp2["037833"] == (320193, "exact")
+    # tikrame CUSIP pasitaikantis kitos visatos įmonės pavadinimas (klaida) nepadaro jo dviprasmišku
+    mp3 = F.build_mapping({"037833": {"APPLE INC": 900, "APPLE HOSPITALITY REIT INC": 2}},
+                          {320193: ["Apple Inc."], 1418121: ["Apple Hospitality REIT, Inc."]})
+    assert mp3["037833"] == (320193, "exact")
 
 
 def _tsv(cols, rows):

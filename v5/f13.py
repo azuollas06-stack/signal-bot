@@ -191,8 +191,10 @@ def build_mapping(cusip_names, cik_names, dominance=DOMINANCE):
     """cusip_names: {cusip6: {pavadinimas: pasikartojimų skaičius}} (arba aibė – tada po 1);
     cik_names: {cik: [dabartinis + buvę pavadinimai]}.
     → {cusip6: (cik arba None, būsena)} būsenos: exact / core / ambiguous / minority / none. Tik vienareikšmiai atitikmenys.
-    „minority“: pavadinimas atitinka vieną įmonę, bet sudaro < dominance šio CUSIP6 įrašų (dažniausiai – valdytojų įvesta klaida
-    svetimame CUSIP) – nesusiejama."""
+    Kiekvienam CIK sumuojami jį atitinkančių pavadinimų pasikartojimai; susiejama, jei vienas CIK turi ≥ dominance visų įrašų ir
+    joks kitas – ne. „minority“: atitinkantys pavadinimai sudaro < dominance (dažniausiai – valdytojų įvesta klaida svetimame CUSIP);
+    „ambiguous“: tas pats pavadinimas kelioms įmonėms arba kelios reikšmingos įmonės. Atsitiktiniai klaidingi pavadinimai
+    (pvz., kitos įmonės vardas keliuose įrašuose) susiejimo nesugadina."""
     idx_exact, idx_core = defaultdict(set), defaultdict(set)
     for cik, ns in cik_names.items():
         for n in ns:
@@ -204,25 +206,25 @@ def build_mapping(cusip_names, cik_names, dominance=DOMINANCE):
     for c6, ns in cusip_names.items():
         cnt = dict(ns) if isinstance(ns, dict) else {n: 1 for n in ns}
         total = sum(cnt.values()) or 1
-        hits = {}
+        hits, exact_ciks = defaultdict(int), set()
         for n, k in cnt.items():
-            for cik in idx_exact.get(norm(n), ()):
-                hits.setdefault(cik, [0, "exact"])[0] += k
-        kind = "exact"
-        if not hits:
-            kind = "core"
-            for n, k in cnt.items():
-                c = core(n)
-                if len(c) >= 4:
-                    for cik in idx_core.get(c, ()):
-                        hits.setdefault(cik, [0, "core"])[0] += k
+            ex = idx_exact.get(norm(n), set())
+            c = core(n)
+            co = ex or (idx_core.get(c, set()) if len(c) >= 4 else set())
+            for cik in co:
+                hits[cik] += k
+            exact_ciks |= ex
         if not hits:
             out[c6] = (None, "none")
-        elif len(hits) > 1:
-            out[c6] = (None, "ambiguous")
+            continue
+        top = sorted(hits.items(), key=lambda kv: -kv[1])
+        cik, k = top[0]
+        if k / total < dominance:
+            out[c6] = (None, "ambiguous" if len(top) > 1 and top[1][1] / total >= 0.2 else "minority")
+        elif len(top) > 1 and top[1][1] / total >= dominance:
+            out[c6] = (None, "ambiguous")          # tas pats pavadinimas – kelios įmonės
         else:
-            cik, (k, _) = next(iter(hits.items()))
-            out[c6] = (cik, kind) if k / total >= dominance else (None, "minority")
+            out[c6] = (cik, "exact" if cik in exact_ciks else "core")
     return out
 
 
