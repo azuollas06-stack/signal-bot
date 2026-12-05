@@ -143,8 +143,8 @@ def call(provider, model, pack, max_usd=0.25, max_output_tokens=25000, mock_resp
 
 
 # ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas
-NUM_RE = re.compile(r"(?<![\w.])([-−]?\d[\d\s ,.]*\d|[-−]?\d)\s*(%|proc|mlrd|mln|tūkst|billion|million|thousand|bn\b|m\b|k\b)?", re.I)
-SCALE = {"mlrd": 1e9, "billion": 1e9, "bn": 1e9, "mln": 1e6, "million": 1e6, "m": 1e6, "tūkst": 1e3, "thousand": 1e3, "k": 1e3}
+NUM_RE = re.compile(r"(?<![\w.])([-−]?\d[\d\s ,.]*\d|[-−]?\d)\s*(%|proc|mlrd|mln|tūkst|billion|million|thousand|bn\b)?", re.I)
+SCALE = {"mlrd": 1e9, "billion": 1e9, "bn": 1e9, "mln": 1e6, "million": 1e6, "tūkst": 1e3, "thousand": 1e3}   # be „m“: lietuviškai „2025 m.“ – metai
 
 
 def _readings(t):
@@ -208,6 +208,7 @@ def validate_ai(raw_text, report):
     rd = report["meta"]["research_date"]
     acc, rej = [], []
     statuses = {}
+    det_texts = [c["text"] for c in report["claims"] if c.get("origin") == "deterministic"]
     for sec, body in (out.get("sections") or {}).items():
         if sec not in AI_SECTIONS:
             rej.append({"section": sec, "reason": "skyrius neleidžiamas AI"})
@@ -216,11 +217,12 @@ def validate_ai(raw_text, report):
         for c in body.get("claims") or []:
             cl = {"section": sec, "text": c.get("text", ""), "category": c.get("category"), "evidence_ids": list(c.get("evidence_ids") or []), "origin": "ai"}
             prob = SC.claim_problems(cl, ev, src, rd)
-            if not prob and cl["category"] == "VERIFIED_FACT":
-                texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
-                         for e in cl["evidence_ids"]]
-                if not numbers_supported(cl["text"], texts):
-                    prob.append("VERIFIED_FACT skaičiai nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
+            texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
+                     for e in cl["evidence_ids"] if e in ev]
+            if not prob and cl["category"] == "VERIFIED_FACT" and not numbers_supported(cl["text"], texts):
+                prob.append("VERIFIED_FACT skaičiai nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
+            elif not prob and cl["category"] in ("MANAGEMENT_CLAIM", "ANALYST_INTERPRETATION") and not numbers_supported(cl["text"], texts + det_texts):
+                prob.append("skaičiai nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
             (rej if prob else acc).append({**cl, "problems": prob} if prob else cl)
     scen = {}
     for k, s in (out.get("scenarios") or {}).items():

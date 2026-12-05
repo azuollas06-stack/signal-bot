@@ -27,7 +27,9 @@ Todėl B (TAM), C (konkurentų rodikliai), D (vadovų patirtis) ir I (būsimų �
 | v1 | 2026-12-05 | 1.0 | 69 / 17 / 13 / 0 | 23 | 69 | 1 | medium |
 | v2 | 2026-12-05 | 1.1 | 68 / 20 / 12 / 0 | 21 | 71 | 2 | medium |
 | v3 | 2026-12-05 | 1.2 | 68 / 18 / 12 / 0 | 21 | 68 | 2 | medium |
-| **v4** | **2026-12-05** | **1.3** | **68 / 16 / 12 / 0** | **21** | **67** | **2** | **medium** |
+| v4 | 2026-12-05 | 1.3 | 68 / 16 / 12 / 0 | 21 | 67 | 2 | medium |
+| v5 (AI) | 2026-12-05 | 1.3 | 69 / 24 / 19 / 0 | 21 | 67 | 2 | high (sena taisyklė) |
+| **v6 (AI)** | **2026-12-05** | **1.4** | **70 / 25 / 27 / 0** | **21** | **67** | **2** | **medium** |
 | v1 | 2023-06-30 | 1.0 | 53 / 17 / 8 / 0 | 16 | 59 | 5 | medium |
 | v2 | 2023-06-30 | 1.1 | 52 / 20 / 6 / 0 | 14 | 61 | 6 | medium |
 | **v3** | **2023-06-30** | **1.2** | **52 / 18 / 6 / 0** | **14** | **59** | **6** | **medium** |
@@ -60,4 +62,8 @@ Istorinė ataskaita (2023-06-30):
 3. **Metiniai, ne TTM duomenys.** E ir H skyriuose naudojami paskutinių finansinių metų (10-K) duomenys, todėl rodikliai iki 11 mėn. senesni už tyrimo datą. 2 etapo požymiuose (TTM) augimas kitoks: 33,6 % TTM, 33,5 % FY.
 4. **Segmentų ir geografijos nėra.** companyfacts neturi dimensinių faktų; FS&Notes dabartiniam laikotarpiui nesiųsta (visas rinkinys – keli GB; taisyklė „nesiųsti viso rinkinio be reikalo“).
 5. **Kopijos versija.** Submissions JSON keičiasi kasdien, todėl tos pačios dienos pakartotiniai paleidimai turi skirtingą kopijos maišą.
-6. **AI dalis neišbandyta su tikru modeliu.** Patikrinta tik su bandomuoju tiekėju. Tikro modelio išvesties kokybė (kiek teiginių bus atmesta) nežinoma.
+6. **AI dalis su tikru modeliu (v6):**
+   - 26 teiginiai priimti, 7 atmesti;
+   - atmesti teiginiai – teisingi, bet su apskaičiuotais, suapvalintais skaičiais arba datomis (per griežta, bet saugu);
+   - AI interpretacijos remiasi tik pateiktomis ištraukomis, todėl jų gylį riboja ištraukų atranka;
+   - AI pats nurodė trūkstamą informaciją (2026 m. rezultatai, 8-K turinys, vadovų atlygis, palyginamos įmonės).

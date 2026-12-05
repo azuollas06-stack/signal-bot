@@ -1,6 +1,6 @@
 # InvestAI V5 – 3 etapas: testų ataskaita
 
-**Rezultatas: 109 passed, 0 failed.** Vietinis paleidimas 2026-12-05. Tas pats rinkinys paleistas GitHub Actions prieš kiekvieną tyrimą (`out_v5/pytest_stage3.txt`).
+**Rezultatas: 113 passed, 0 failed.** Vietinis paleidimas 2026-12-05. Tas pats rinkinys paleistas GitHub Actions prieš kiekvieną tyrimą (`out_v5/pytest_stage3.txt`).
 
 | Rinkinys | Testų | Pakeista 3 etape? |
 |---|---|---|
@@ -9,7 +9,7 @@
 | `tests/test_v4.py` | 17 | ne |
 | `tests/test_v5.py` (1 etapas) | 20 | ne |
 | `tests/test_v5_stage2.py` (2 etapas) | 21 | ne |
-| `tests/test_v5_stage3.py` (3 etapas) | 21 | naujas |
+| `tests/test_v5_stage3.py` (3 etapas) | 25 | naujas |
 
 `git diff 3606247..HEAD` patvirtina, kad 3 etapas nekeitė V2–V4 kodo, 1–2 etapų testų, 2 etapo modelių, tikslų, požymių ir rezultatų, Telegram workflow ir svetainės failų.
 
@@ -42,6 +42,10 @@
 | `test_derived_metrics_carry_all_input_evidence` | EV/Sales remiasi ir kaina; įrodymų ID nesikartoja |
 | `test_recommendation_filter_ignores_company_quotes_but_blocks_ours` | bendrovės citata „we sell“ leidžiama; „Strong buy“, „Tikslinė kaina“, „Buy rating“, „40 % tikimybė“ atmetami |
 | `test_deterministic_report_is_reproducible` | tie patys duomenys → ta pati ataskaita |
+| `test_number_check_handles_lithuanian_decimal_comma` | „646,875 mln.“ = 646 875 000; neteisingas skaičius atmetamas (klaida rasta per tikrą AI paleidimą) |
+| `test_high_confidence_requires_broad_supported_evidence` | „high“ negalimas, kai skyriai tik „iš dalies“ |
+| `test_ai_interpretation_numbers_must_exist_in_evidence_or_deterministic_claims` | AI interpretacija su išgalvotu skaičiumi (45 %) atmetama |
+| `test_year_abbreviation_is_not_millions` | „2025 m.“ nėra 2025 mln. |
 
 ## Klaidos, rastos peržiūrint tikrą ataskaitą (AXON), ir pataisos
 
@@ -56,3 +60,7 @@ Pirmoji tikra ataskaita (`v1`, variklis 1.0) peržiūrėta ranka. Rastos 7 klaid
 7. Ištraukos parinktos netiksliai: ATM finansavimas pateko į „rinką“, apskaitos politika – į „augimą“. Dabar G skyriaus būsena – „nepakanka įrodymų“, užuot rodžius netinkamą tekstą.
 
 Ankstesnės versijos (`v1`–`v3`) liko registre nepakeistos. Tai ir yra registro tikslas: niekas neperrašoma.
+
+## Tikras AI paleidimas
+
+Dvi AXON ataskaitos su `gpt-6-luna` (v5, v6) prėjo schemą. Nė vienas neteisingas skaičius nebuvo priimtas kaip faktas. Rastos ir pataisytos 4 problemos: lietuviško dešimtainio kablelio skaitymas, per švelni „high“ taisyklė, netikrinami skaičiai interpretacijose ir „m.“ (metai) skaitymas kaip milijonai.

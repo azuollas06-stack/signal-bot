@@ -399,3 +399,18 @@ def test_high_confidence_requires_broad_supported_evidence():
         r["sections"][k]["status"] = "partial"
     r["sections"]["J"]["status"] = "partial"
     assert RP.confidence(r)["level"] != "high"
+
+
+def test_ai_interpretation_numbers_must_exist_in_evidence_or_deterministic_claims():
+    rep, _, _ = build()
+    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    txt = _ai_resp(rep, [("F", {"text": "Pajamų augimas 20,0 % rodo paklausą.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]}),
+                         ("F", {"text": "Pajamų augimas 45 % rodo paklausą.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]})])
+    out = AI.validate_ai(txt, rep)
+    assert [c["text"] for c in out["accepted"]] == ["Pajamų augimas 20,0 % rodo paklausą."]
+    assert out["rejected"][0]["text"] == "Pajamų augimas 45 % rodo paklausą."
+
+
+def test_year_abbreviation_is_not_millions():
+    ev = ['{"value": 3710000000.0}']
+    assert AI.numbers_supported("2025 m. pabaigoje trumpalaikis turtas buvo 3,71 mlrd. USD.", ev)

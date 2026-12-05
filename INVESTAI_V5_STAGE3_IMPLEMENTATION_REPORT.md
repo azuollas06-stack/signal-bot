@@ -1,14 +1,40 @@
 # InvestAI V5 – 3 etapas: AI tyrimų variklio įgyvendinimas
 
-**Būsena: PARTIALLY COMPLETE (iš dalies užbaigta).** Visas variklis veikia be AI:
+**Būsena: COMPLETE (minimali apimtis).** Variklis veikia nuo pradžios iki galo, įskaitant tikrą AI žingsnį (`gpt-6-luna`, 2026-12-05, du kvietimai, iš viso 0,0093 $):
 - įrodymai su datomis ir maišomis;
 - schema ir tikrinimas;
 - deterministiniai teiginiai;
+- AI interpretacija su griežtu tikrinimu;
 - užšaldytas registras su versijomis;
-- vertinimo grafikas;
-- pavyzdinės ataskaitos.
+- vertinimo grafikas.
 
-AI dalis (scenarijai, interpretacijos) yra parašyta ir patikrinta tik su bandomuoju tiekėju. Su tikru modeliu nepaleista: nėra prieigos be produkcijos pakeitimo arba be naujo rakto, tam reikia tavo sprendimo.
+Ko trūksta (aprašyta žemiau): nepriklausomų šaltinių (pramonės, naujienų), todėl B, C ir I skyriai lieka „iš dalies“.
+
+## Tikras AI paleidimas (AXON, 2026-12-05)
+
+| | v5 (variklis 1.3) | v6 (variklis 1.4) |
+|---|---|---|
+| Žetonai (įvestis / išvestis) | 19 760 / 4 414 | 19 760 / 6 261 |
+| Kaina | 0,0042 $ | 0,0051 $ |
+| AI teiginiai priimti / atmesti | 16 / 5 | 26 / 7 |
+| Priimti pagal kategoriją | – | 2 faktai, 9 vadovybės teiginiai, 15 interpretacijų |
+| Pasitikėjimas | high (pagal 1.3 taisyklę) | medium (pagal griežtesnę 1.4 taisyklę) |
+
+Ką parodė peržiūra:
+- **Nė vienas neteisingas faktas nebuvo priimtas.** Visi atmesti AI „faktai“ buvo teisingi teiginiai, kurių skaičiai buvo apskaičiuoti (33,5 %, 59,7 %), suapvalinti arba buvo datos. Jų nėra cituotuose žaliaviniuose įrodymuose, todėl tikrinimas juos atmetė. Tai sąmoningai griežta: geriau atmesti tikrą teiginį nei priimti neparemtą. Tie patys skaičiai ataskaitoje jau yra kaip deterministiniai faktai.
+- **v5 rasta mano klaida:** skaičius „646,875 mln.“ (lietuviškas dešimtainis kablelis) buvo perskaitytas kaip 646 875 mln. ir teisingas faktas atmestas. Pataisyta 1.4 versijoje, pridėtas testas.
+- **Pasitikėjimas v5 buvo „high“, nors G skyriuje įrodymų nebuvo, o B ir C – tik iš dalies.** Tai per daug. Nuo 1.4 „high“ reikalauja ≥ 8 pagrįstų skyrių ir nė vieno be įrodymų. Taisyklė pakeista PO pirmo AI paleidimo, todėl tai pažymiu. v5 liko registre nepakeista.
+- Scenarijai (bear / base / bull) kokybiniai, be procentų ir tikimybių, visi pažymėti kaip `AI_HYPOTHESIS`, su įrodymų nuorodomis.
+- AI paneigimo sąlygos daugiausia pakartoja deterministines (augimas < 23,5 %, marža −5 p. p., FCF, skola, praskiedimas, rimti 8-K).
+- **Peržiūrėjus v6 rastos dar dvi tikrinimo spragos, pataisytos variklyje 1.5:**
+  1. AI interpretacijų ir vadovybės teiginių skaičiai nebuvo tikrinami. Dabar jie turi būti įrodymuose arba deterministiniuose teiginiuose.
+  2. „2025 m.“ buvo skaitoma kaip „2025 mln.“. Dėl to keli teisingi teiginiai buvo atmesti.
+
+  Pakartotinai patikrinus tuos pačius v5 / v6 AI atsakymus 1.5 versija (be naujo mokamo kvietimo):
+  - v6 – 22 priimti, 5 atmesti;
+  - v5 – 16 priimtų, 2 atmesti.
+
+  Visi atmesti – „faktai“ su apskaičiuotais skaičiais (33,5 %, 59,7 %, P/S, sumos). Užšaldytos v5 / v6 nekeistos.
 
 ## Kas veikia
 
@@ -31,11 +57,7 @@ AI dalis (scenarijai, interpretacijos) yra parašyta ir patikrinta tik su bandom
 
 ## Kas neveikia arba nedaryta
 
-1. **Tikras AI kvietimas.** Kad AI žingsnis veiktų, reikia vieno iš dviejų:
-   - (A) pridėti `OPENAI_API_KEY` į signal-bot paslaptis;
-   - (B) leisti naują Worker maršrutą (produkcijos pakeitimas).
-
-   Iki tol J skyrius „negeneruota“, o pasitikėjimas ne aukštesnis už „medium“.
+1. **AI tikrinimas griežtas skaičiams.** AI „faktai“ su apskaičiuotais skaičiais atmetami (pagal 1.5 – 5 iš 27 v6). Saugu, bet dalis naudingų teiginių prarandama. Skaičių tikrinimas mechaninis: jis tikrina, ar skaičius yra įrodyme, bet ne ar teiginio prasmė teisinga.
 2. **Nepriklausomi šaltiniai** (pramonė, naujienos, stenogramos), **TAM**, **konkurentų rodikliai**, **vadovų biografijos ir vidinių asmenų nuosavybė**, **būsimų katalizatorių datos** – nesurinkta. Ataskaitose pažymėta kaip neatsakyti klausimai.
 3. **2 etapo modelių balai.** 2 etapo modeliai neišsaugoti, o perkvalifikuoti juos draudžiama. Todėl pateikiami tik 2 etapo požymiai tyrimo datai.
 4. **Segmentai ir geografija** – nėra (reikia dimensinių XBRL arba AI ištraukos).
@@ -50,9 +72,9 @@ Sąmoningai nedaryta pagal taisykles:
 
 Nauji:
 - `v5/research/__init__.py`, `schema.py`, `evidence.py`, `deterministic.py`, `ai.py`, `report.py`, `registry.py`, `render.py`, `run.py`;
-- `tests/test_v5_stage3.py` (21 testas);
+- `tests/test_v5_stage3.py` (25 testai);
 - `.github/workflows/v5_stage3.yml` (tik rankinis, tik V5 šaka);
-- `research_registry/` (7 užšaldytos AXON versijos + `index.json`);
+- `research_registry/` (9 užšaldytos AXON versijos, iš jų 2 su AI, + `index.json`);
 - šie 5 dokumentai.
 
 Pakeisti:
@@ -63,13 +85,13 @@ V2–V4, 1–2 etapų kodas, testai ir rezultatai nepakeisti (`git diff` – arc
 
 ## Testai
 
-**109 passed, 0 failed** (V2 15, V3 15, V4 17, V5-1 20, V5-2 21, V5-3 21). Ankstesni testai nesusilpninti. Žr. `INVESTAI_V5_STAGE3_TEST_REPORT.md`.
+**113 passed, 0 failed** (V2 15, V3 15, V4 17, V5-1 20, V5-2 21, V5-3 25). Ankstesni testai nesusilpninti. Žr. `INVESTAI_V5_STAGE3_TEST_REPORT.md`.
 
 ## Kainos (API)
 
 | | Kaina |
 |---|---|
-| Šiame etape faktinės AI išlaidos | **0 $** (nė vieno mokamo kvietimo) |
+| Šiame etape faktinės AI išlaidos | **0,0093 $** (2 kvietimai, `data_v5/ai_usage.json`) |
 | 1 ataskaita su `gpt-6-luna` (įvertis) | ~0,01–0,02 $ |
 | 25 ataskaitos per mėnesį (įvertis) | < 0,50 $ |
 
@@ -77,7 +99,7 @@ V2–V4, 1–2 etapų kodas, testai ir rezultatai nepakeisti (`git diff` – arc
 
 ## Pavyzdinė ataskaita
 
-`research_registry/AXON_1069183/2026-12-05/v4/report.md` – Axon Enterprise, tyrimo data 2026-12-05. Pažymėta: „AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija“. Istorinis PIT pavyzdys – `research_registry/AXON_1069183/2023-06-30/v3/report.md`.
+`research_registry/AXON_1069183/2026-12-05/v6/report.md` – Axon Enterprise, tyrimo data 2026-12-05, su AI (`gpt-6-luna`). Variantas be AI – `v4`. Pažymėta: „AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija“. Istorinis PIT pavyzdys – `research_registry/AXON_1069183/2023-06-30/v3/report.md`.
 
 AXON pasirinkta todėl, kad yra daug viešos SEC informacijos ir ją lengva patikrinti. Tai ne rekomendacija ir ne atranka.
 
@@ -101,6 +123,6 @@ Raudonos vėliavos (pagal iš anksto nustatytas taisykles): veiklos nuostolis, a
 
 ## Rekomenduojami tolesni žingsniai (reikia tavo patvirtinimo)
 
-1. Nuspręsti dėl AI prieigos (A arba B).
-2. Paleisti 1 ataskaitą su AI (~0,02 $) ir peržiūrėti, kiek AI teiginių atmesta ir kodėl.
-3. Tik tada – 15–25 įmonės (sprendimas Nr. 3) ir 3 mėn. vertinimas (pirmas terminas 2027-03-05).
+1. Peržiūrėti AXON v6 ataskaitą ir nuspręsti, ar tikrinimo griežtumas tinkamas.
+2. 15–25 įmonių bandomasis rinkinys (~0,10–0,15 $) ir pirmas 3 mėn. vertinimas (2027-03-05).
+3. Nepriklausomi šaltiniai (paieška internete su datų tikrinimu) – tik po atskiro sprendimo, nes čia didžiausia pasenusios ar netikslios informacijos rizika.
