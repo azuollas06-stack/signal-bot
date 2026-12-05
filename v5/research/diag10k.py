@@ -33,7 +33,7 @@ def main(argv=None):
     for i, h in heads:
         m = EV.ITEM_RE.match(paras[i]).group(1).lower()
         if m in ("1", "1a", "7"):
-            nxt = next((x for x in range(i + 1, len(paras)) if len(paras[x]) < 200 and (EV.ITEM_RE.match(paras[x]) or EV.STOP_RE.match(paras[x])
+            nxt = next((x for x in range(i + 1, len(paras)) if len(paras[x]) < 200 and (EV.ITEM_RE.match(paras[x]) or EV._stops(paras[x], m)
                         or (m != "8" and EV.AUDIT_RE.match(paras[x])))), len(paras))
             print(f"    antraštė {i} {h!r} → riba {nxt} {paras[nxt][:60]!r}" if nxt < len(paras) else f"    antraštė {i} {h!r} → iki galo",
                   sum(len(q) for q in paras[i + 1:nxt]))

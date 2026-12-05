@@ -663,3 +663,10 @@ def test_split_items_titled_crossref_does_not_hide_real_text():
     paras = ["Item 1A. Risk Factors", "See the Risk Factors section on pages 9-33. " * 3, "Item 1B. Unresolved Staff Comments", "None.",
              "Item 1A", long, "Item 2. Properties", "We lease offices. " * 20]
     assert EV.split_items(paras)["1a"][0] == long
+
+
+def test_running_part_header_does_not_cut_item_text():
+    paras = ["Item 1A. Risk Factors.", "Risk one could hurt us. " * 20, "Part I", "Risk two could hurt us. " * 20, "Part II",
+             "Item 5. Market", "Stock trades on NYSE. " * 10]
+    it = EV.split_items(paras)
+    assert any(p.startswith("Risk two") for p in it["1a"]) and not any("NYSE" in p for p in it["1a"])

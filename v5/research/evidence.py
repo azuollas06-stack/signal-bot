@@ -181,6 +181,20 @@ STOP_RE = re.compile(r"^\s*(signatures?|exhibit\s+index|power\s+of\s+attorney|kn
 AUDIT_RE = re.compile(r"^\s*report\s+of\s+independent\s+registered\s+public\s+accounting\s+firm", re.I)
 
 
+PART_OF = {**{k: "i" for k in ("1", "1a", "1b", "1c", "2", "3", "4")}, **{k: "ii" for k in ("5", "6", "7", "7a", "8", "9", "9a", "9b")},
+           **{k: "iii" for k in ("10", "11", "12", "13", "14")}, **{k: "iv" for k in ("15",)}}
+PART_RE = re.compile(r"^\s*part\s+(i|ii|iii|iv)\b", re.I)
+
+
+def _stops(p, item):
+    """Ar pastraipa baigia punkto tekstą. „Part I“ puslapio antraštė (JPM kartoja kiekviename puslapyje) to paties punkto
+    dalies tekstą nenutraukia – nutraukia tik kitos dalies antraštė."""
+    m = PART_RE.match(p)
+    if m:
+        return len(p) < 40 and m.group(1).lower() != PART_OF.get(item)
+    return bool(STOP_RE.match(p))
+
+
 def _item_title(paras, i):
     m = ITEM_RE.match(paras[i])
     t = (m.group(2) or "").strip()
@@ -199,7 +213,7 @@ def split_items(paras):
         j = heads[k + 1][0] if k + 1 < len(heads) else len(paras)
         for x in range(i + 1, j):
             p = paras[x]
-            if len(p) < 200 and (STOP_RE.match(p) or (item != "8" and AUDIT_RE.match(p))):
+            if len(p) < 200 and (_stops(p, item) or (item != "8" and AUDIT_RE.match(p))):
                 j = x
                 break
         size = sum(len(p) for p in paras[i + 1:j])
@@ -218,7 +232,7 @@ def split_items(paras):
         best = (0, 0, 0)
         for a, p in enumerate(paras):
             if len(p) < 200 and AUDIT_RE.match(p):
-                b = next((x for x in range(a + 1, len(paras)) if x in head_idx or (len(paras[x]) < 200 and STOP_RE.match(paras[x]))), len(paras))
+                b = next((x for x in range(a + 1, len(paras)) if x in head_idx or (len(paras[x]) < 200 and _stops(paras[x], "8"))), len(paras))
                 size = sum(len(q) for q in paras[a:b])
                 if size > best[2]:
                     best = (a, b, size)
