@@ -113,6 +113,27 @@ Kodas veikia taip (viskas tame pačiame rankiniame workflow):
 - Tie patys slenksčiai (90 / 80 %).
 - Kaina: ~3 tūkst. užklausų, ~1 val.
 
+### Tickerių sujungimas (paleidimas 47475147145) – galutinis EODHD sprendimas
+
+- Taisyklė `v5/eodhd_stitch_rule.json` įrašyta į Git (`163a87f`) prieš paleidimą.
+- Iš 1 312 dviprasmiškų CIK sujungta **114**. Kodėl kiti nesujungti:
+  - **1 159 – kelių simbolių kainų istorijos persidengia.** Tai ne tickerio pakeitimas, o keli tuo pačiu metu prekiauti simboliai (akcijų klasės, OTC dublikatai ir pan.). Juos atskirti reikėtų kito identifikatoriaus (pvz., CUSIP).
+  - kainos šuolis – 18, tarpas – 10, kita – 11.
+- **Galutinė aprėptis: 59,3 %** (įmonės-metai: 63,6 %). Pagal išėjimo tipą:
+  - įsigytos – 73,6 %;
+  - privatizuotos – 71,5 %;
+  - kitaip išbrauktos – 32,9 %;
+  - **bankrutavusios – 22,4 %**.
+- **Sprendimas: sustoti galutinai** (< 80 %; taisyklė nekeičiama antrą kartą). Pilnas rinkinys neatsisiųstas. Panaudota 6 474 užklausos.
+- **Svarbi išvada:**
+  - Dalinis EODHD rinkinys išlikimo šališkumo nesumažintų. Jis jį net padidintų: įtrauktų ~74 % įsigytų įmonių (dažnai geras rezultatas akcininkams) ir tik ~22 % bankrutavusių. Todėl jo nerekomenduoju naudoti grąžos testams.
+  - Žlugimo įvykiai V5 ir toliau bus vertinami pagal SEC išėjimo tipus. Jie neturi išlikimo šališkumo, nes nepriklauso nuo kainų.
+- **Veiksmas tau:** atšaukti EODHD prenumeratą (jei dar neatšaukta).
+- **Alternatyvos** (sprendžia savininkas):
+  1. Tęsti be išbrauktų įmonių kainų (rekomenduoju): grąžos testai su aiškiu šališkumo žymėjimu ir scenarijais, žlugimas – pagal SEC.
+  2. Sharadar (Nasdaq Data Link) – teigia, kad duomenys be išlikimo šališkumo; kaina viršija 20 € biudžetą. Prieš perkant reikėtų patikrinti identifikatorius ir aprėptį tuo pačiu auditu.
+  3. Naudoti 2 264 patvirtintas įmones tik kaip jautrumo analizę (ne pagrindiniams rezultatams), aiškiai rodant išėjimo tipų pasiskirstymą. Tam reikėtų atskiro tavo leidimo, nes tai nukrypimas nuo 80 % taisyklės.
+
 ### PR sujungimas – patikra prieš sujungimą (2026-12-05)
 
 | PR | Konfliktai | CI šakoje | Pastabos |
@@ -135,7 +156,7 @@ Kodas veikia taip (viskas tame pačiame rankiniame workflow):
 
 ### Neišspręsta
 
-- EODHD: aprėptis 56,3 % – sustota; laukia sprendimo dėl alternatyvos. Visi 5 PR sujungti 2026-12-05; `main` patikrintas – 47 testai praeina, svetainė išdiegta (Vercel ir GitHub Pages sėkmingi).
+- EODHD: po sujungimo aprėptis 59,3 % – sustota galutinai; laukia sprendimo dėl alternatyvos. Visi 5 PR sujungti 2026-12-05; `main` patikrintas – 47 testai praeina, svetainė išdiegta (Vercel ir GitHub Pages sėkmingi).
 - FS&Notes istorinė integracija (koncentracija pagal klientą) – 2 etape.
 - 8-K turinio (teksto) analizė – 3 etape, tik atrinktoms įmonėms.
 - Analitikų aprėpties istorijos nėra (mokama). „Mažai sekama“ bus tik apytikslis rodiklis.
@@ -147,4 +168,4 @@ python -m pytest -q tests/test_v2.py tests/test_v3.py tests/test_v4.py tests/tes
 python -m v5.run_stage1                    # SEC_USER_AGENT; EODHD_API_KEY ir DATA_KEY – pasirinktinai
 EODHD_DOWNLOAD=1 python -m v5.run_stage1   # tik jei aprėptis ≥ 90 %
 ```
-Paleidimai: 47430615061, 47432324152, 47434348023, 47436556185 (žurnalas – `INVESTAI_V5_EXPERIMENT_LOG.json`). Paskutinis – su deterministiniu rašymu ir 6 apsaugomis, visos ✅.
+Paleidimai: 47430615061, 47432324152, 47434348023, 47436556185, 47441578516 (klaida santraukoje), 47446468130 (EODHD 56,3 %), 47475147145 (su sujungimu, 59,3 %) (žurnalas – `INVESTAI_V5_EXPERIMENT_LOG.json`). Paskutinis – su deterministiniu rašymu ir 6 apsaugomis, visos ✅.
