@@ -1,0 +1,28 @@
+[
+ {
+  "path": "AXON_1069183/2026-12-05/v1",
+  "report_id": "AXON-1069183-2026-12-05-b0822070",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2026-12-05",
+  "version": 1,
+  "report_sha256": "f7948143211f9dcabebde25230a1eb27c511e8c0a0b40859da15f23533de12ea",
+  "ai_provider": "none",
+  "model_id": null,
+  "prompt_version": null,
+  "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2023-06-30/v1",
+  "report_id": "AXON-1069183-2023-06-30-2ce37f07",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2023-06-30",
+  "version": 1,
+  "report_sha256": "0065dabe525a56c5ce1e6b6a2f89d4402090aa4bc420c8b89b0fae843efa628f",
+  "ai_provider": "none",
+  "model_id": null,
+  "prompt_version": null,
+  "confidence": "medium"
+ }
+]

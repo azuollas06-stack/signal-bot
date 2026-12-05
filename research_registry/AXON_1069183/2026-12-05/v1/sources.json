@@ -1,0 +1,1338 @@
+{
+ "evidence": [
+  {
+   "evidence_id": "E012c27a61c",
+   "excerpt_or_data": "Our business depends on the reputation of the Axon brand. If we are unable to maintain the position of the Axon brand, our business may be adversely affected by diminishing the appeal of the brand to our customer base, resulting in lower sales and earnings.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 83",
+   "sha256": "012c27a61c5622ddfbb16285b0c68146dba1484976be66fa59e717baef7cc580",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E024bf9464e",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": 2327665000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "024bf9464e7fe95c9b7024beba9b7c524b62f7277214db43796356e35e70bdc0",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "E06f4f5e762",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-008101",
+    "filing_date": "2026-02-13",
+    "form": "8-K",
+    "items": [
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "06f4f5e762c23409c3e7f836557345bc6926d3518dea8d1b31a7b57eb1640e42",
+   "source_id": "S42c46678f3"
+  },
+  {
+   "evidence_id": "E0e68dc1ef6",
+   "excerpt_or_data": "A decrease in the selling prices of or demand for these products, or failure to maintain broad market acceptance, could significantly harm our competitive position, and adversely affect our business operating results and financial condition.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 72",
+   "sha256": "0e68dc1ef6d85f6d5ebed585122fd101aacf9c0a2cc88436eea7d35bd30ec26a",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E0ed5f266bd",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 2779536000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "0ed5f266bdd178f7454fddd861d506c725719e122d5560b0096975d7684f634b",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "E10faccc0eb",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "ShareBasedCompensation",
+    "unit": "USD",
+    "value": 382604000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/ShareBasedCompensation",
+   "sha256": "10faccc0eb8cf49aac8db3e45b08317bf3eb08c104c4e17e48de9075d1f6fb6c",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "E113e99b390",
+   "excerpt_or_data": "ty of our revenues are generated via direct sales, we also leverage distribution partners and third party resellers. No customer represented more than 10% of total net sales for the years ended December 31, 2025, 2024 or 2023. As we d",
+   "kind": "text_excerpt",
+   "locator": "Item other",
+   "sha256": "113e99b3903f3db4eb6381b93b5051aa67c799397b71a1df29124f9872c6d2d6",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E1515e689d7",
+   "excerpt_or_data": "We continuously assess whether and where to seek formal protection for particular technologies based on such factors as the significance to our operations and our competitors’ operations in particular regions, our strategies in different countries, and the degree to which intellectual property laws exist and are meaningfully enforced in different jurisdictions. We have the exclusive rights to many Internet domain names, primarily including “Axon.com,” “Evidence.com,” “TASER.com,” and “911.com.”",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 36",
+   "sha256": "1515e689d78b29df86da903f8815888c6970faed23240242e8a87db330aa6f50",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E15d8508f43",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 2082526000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "15d8508f43d52038475b497fa1fae081bb658c36e6f080643181b18730140b07",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "E1a93081c00",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-016872",
+    "filing_date": "2026-03-11",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "1a93081c0020ed3ab9bfc9a983be20b7629990531f99cc416dde5c77a34baee3",
+   "source_id": "S6c11d4278c"
+  },
+  {
+   "evidence_id": "E1fbca8285e",
+   "excerpt_or_data": "Significant acquisitions typically result in the recognition of goodwill and other intangible assets. If the acquired business does not perform as expected, we may be required to record non-cash impairment charges, which could materially affect our operating results and financial condition.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 115",
+   "sha256": "1fbca8285e62a53d921560a791e4c3d01ce94bd16a3dfb883441be4892f94ed7",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E20691ff744",
+   "excerpt_or_data": "Axon Enterprise, Inc. (“Axon,” the “Company,” “we” or “us”) is a technology company that provides integrated hardware and software solutions. Founder-led since 1993, Axon began with a mission to protect life and has grown into a global technology company serving a range of customers. Our products and services allow customers across the public and private sector to capture and use critical data to support fully-connected operational workflows. Our trusted network seamlessly integrates software and hardware with a range of connected devices, including TASER energy devices, cameras and sensors, drones and robotics, cloud-based evidence management, records management, real-time operations softwa",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 2",
+   "sha256": "20691ff7449d09afecc9d8658454584a65797e262818438d91e77e15beab20ca",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E20f3714f99",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 1201147000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "20f3714f999817ea192cb26e6f1ff26196a32cb2d897babf7446751c2cef2aad",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "E26ad1cdb5b",
+   "excerpt_or_data": "If we are unable to design, introduce, sell and deploy new products or new product features successfully, our business and financial results could be adversely affected.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 73",
+   "sha256": "26ad1cdb5baaba5a55bbbaa82d354627a39f24bed89fe7174078cfc1d7437777",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E2c597d6c28",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 136258000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "2c597d6c289c109ac2a3b6f116f17596760681c49c623c368c0ae30fca9cba36",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "E372623a2aa",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-005206",
+    "filing_date": "2026-02-04",
+    "form": "8-K/A",
+    "items": [
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "372623a2aae076c17dc90da35dd10eb852d497a6ae78a66dff4829915dda9229",
+   "source_id": "Sd065966080"
+  },
+  {
+   "evidence_id": "E372a27149e",
+   "excerpt_or_data": {
+    "accn": "0001628280-25-049143",
+    "end": "2025-10-31",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 78910466
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "372a27149ef961ce564be88dc6daed5702970a9a0e195bb41751e79cd681e28c",
+   "source_id": "S598e7aad77"
+  },
+  {
+   "evidence_id": "E38b7ee30dd",
+   "excerpt_or_data": "Axon is a diversified technology company with employees distributed across multiple geographies. Alongside our primary corporate headquarters in Scottsdale, Arizona, we have hubs in many major cities across the United States and ongoing international expansion across Europe, Asia, and the Americas, as we continue to drive our mission globally.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 4",
+   "sha256": "38b7ee30dda61db38c0f534e3f6ccc892a9f696277c5cea8b4021fbe2c13d1a5",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E3b87198376",
+   "excerpt_or_data": "We substantially depend on sales of our CEDs, and if these products do not continue to be widely accepted, our growth prospects, operating results and financial condition will be diminished.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 62",
+   "sha256": "3b8719837689a542472997efa4900f1ac3fc12ba78d8c7730dbb67041947a29e",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E423059e7bc",
+   "excerpt_or_data": {
+    "accession": "0001628280-25-057967",
+    "filing_date": "2025-12-18",
+    "form": "8-K",
+    "items": [
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "423059e7bc4108c308b0563d7224feca07cb9c4e9ccbfd700cb183049c13c0f1",
+   "source_id": "S2ef9fb1c15"
+  },
+  {
+   "evidence_id": "E4570db28a2",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-075976",
+    "filing_date": "2026-11-25",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "4570db28a2d1e4255abb85ee82c29e7d3cbfe665fd95a74ae957d37a2d8286bd",
+   "source_id": "S5837a3ccff"
+  },
+  {
+   "evidence_id": "E499eaa8d25",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000075",
+    "end": "2024-12-31",
+    "filed": "2025-05-07",
+    "form": "10-K/A",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LongTermDebtCurrent",
+    "unit": "USD",
+    "value": 680289000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtCurrent",
+   "sha256": "499eaa8d25cf78459a06784adffacb54f8b942486bb20b9b67555f5ad7ba0895",
+   "source_id": "S2024f9612c"
+  },
+  {
+   "evidence_id": "E4e48517224",
+   "excerpt_or_data": "Negative publicity could adversely impact sales, which could cause our revenues or operating results to decline.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 82",
+   "sha256": "4e485172246b2b2c32b0eca8cbf7b9bb3e64ce7f001c486bd6832891e2acce40",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E559b48835d",
+   "excerpt_or_data": "We substantially depend on continued acceptance of our products and services by law enforcement agencies worldwide, and any reduction in demand could materially adversely affect our business .",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 60",
+   "sha256": "559b48835d5eeae7b7c17c4208bd8e6fe0238624b533000a7dab952f70d43bb3",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E6a9b561efe",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": 377034000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "6a9b561efe5bfef19241816eb858fbd7fc449c375f04ea37633ca71c1ceda801",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "E730ab6ed13",
+   "excerpt_or_data": "We face risks associated with rapid technological change and new competing products.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 80",
+   "sha256": "730ab6ed1358bd08b65a4227acd9d0d85e8cb8b1fb7df9ae6d096dfc25fa0647",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E74bb4e5dfb",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-071242",
+    "end": "2026-10-30",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 81432712
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "74bb4e5dfb42717362b69a6b962d2c1f772563341900fcc828538b4fdf4b748b",
+   "source_id": "S53f56e9b8f"
+  },
+  {
+   "evidence_id": "E81bef5f6e9",
+   "excerpt_or_data": {
+    "accession": "0001628280-25-057640",
+    "filing_date": "2025-12-17",
+    "form": "8-K/A",
+    "items": [
+     "3.02",
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "81bef5f6e90184d481393995084a7ba078e3308986b5c7bd426d6fec9d7c68ea",
+   "source_id": "S7ab5de0a2d"
+  },
+  {
+   "evidence_id": "E8222810414",
+   "excerpt_or_data": {
+    "filings": 157,
+    "latest_filing": "2026-12-04",
+    "severe_8k": 0,
+    "window": [
+     "2025-12-05",
+     "2026-12-05"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "8222810414ed72bc9fab5b518b1d5102f41582c27c70a6b6abda8cbec9da8c53",
+   "source_id": "S0e11eac6d2"
+  },
+  {
+   "evidence_id": "E8b622222bc",
+   "excerpt_or_data": "Sensors — Connected Cameras and Digital Evidence Management Software: The body camera and in-car video/automatic license plate readers industry is highly competitive. Our competition includes 10-8 Video Systems, 365Labs, Applied Concepts, Axis Communications, Coreforce, Digital Ally, Duress, Genetec, Getac, HALOS Body Cameras, Hikvision, Hytera, Insight LPR, IONODES, i-PRO, Kustom Signals, LensLock, Motorola Solutions, Tait Communications, Oracle, PatrolEyes, Pinnacle Response, Pro-Vision, Recoda, Reveal Media, Safe Fleet, Versaterm, Wireless CCTV, Wolfcom Enterprises, Wrap Technologies and Zepcam.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 39",
+   "sha256": "8b622222bc3e1c84698b85f887a8dbf61884922b82d306c4c50dce0ec25aca0d",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E8f1d816923",
+   "excerpt_or_data": {
+    "close": 366.46,
+    "month": "2026-11",
+    "ticker": "AXON"
+   },
+   "kind": "market_price",
+   "locator": null,
+   "sha256": "8f1d8169232d15bbd58aa2a6f91eca250c647e3537a7210ae05e733c6697e002",
+   "source_id": "Sab9d251082"
+  },
+  {
+   "evidence_id": "E8f3aad1ec1",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "ShareBasedCompensation",
+    "unit": "USD",
+    "value": 634231000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/ShareBasedCompensation",
+   "sha256": "8f3aad1ec1ee4000a67db3c425c0982a82f9892755dcc8b1d1349ac993a2e7a7",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "E8ffe1d0ad0",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 1658125000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "8ffe1d0ad063a0dfc3b519280ed1f877940bf42da5ee09103d0c705396dc9380",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "E9156e418cd",
+   "excerpt_or_data": "Our integrated technology platform of hardware and software solutions advances our mission to (i) make the bullet obsolete, (ii) reduce social conflict, and (iii) enable a fair and effective justice system. Our products and technology solutions address complex, high-stakes challenges, and our mission attracts top talent. We aim to invent and deliver technology solutions that progressively make the right things easier and the wrong things harder every day.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 3",
+   "sha256": "9156e418cdb8b572b907222af239329663e7570d9279ff550004416fe46cfd26",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "E9b09ef85b5",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 48425000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "9b09ef85b55a0f1b7dbe4b6cdfa723c3a19c6bc115e817c99d4ebbf48c99118e",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "E9d1fd2f6d7",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 78785000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "9d1fd2f6d7766b3f965f9db98fd61b32a7208f703db00e5960b4230b3d0b1fd9",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "E9d9af6133f",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 646875000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "9d9af6133fcc31ff3d30157d75232d7fab67ea612c7ec75db0a923196b8fd3a6",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ea26aafb33f",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 3713052000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "a26aafb33fda25e3294a5b9c530260a4e899b8b7001047536a5e0c6e5aa4f5c0",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ea686556144",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 211339000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "a68655614461f0a9e08147f22cf01b128f6b24cf472b47c527eab52a11662fcc",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ea7c7c4320f",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": 3242658000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "a7c7c4320f7825bf69ee0d186fa1a31f7e9cdba14d1e5897b4207e7bf09a4b35",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Eabd3ec8083",
+   "excerpt_or_data": {
+    "accession": "0001193125-26-395997",
+    "filing_date": "2026-09-21",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "2.03",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "abd3ec808381f3b11c76728ceab2189076a28d80838112dde4fbaa11dca56461",
+   "source_id": "Sb716fbcf34"
+  },
+  {
+   "evidence_id": "Ead71aca2f2",
+   "excerpt_or_data": {
+    "accession": "0001193125-26-391320",
+    "filing_date": "2026-09-15",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "2.03",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "ad71aca2f20277c7bc77aa76896db2396694916764ee1230cd9706b7c6eafeed",
+   "source_id": "S127598ad66"
+  },
+  {
+   "evidence_id": "Eb316bc3ed8",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LongTermDebtCurrent",
+    "unit": "USD",
+    "value": 80552000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtCurrent",
+   "sha256": "b316bc3ed8644df3faeffac1090e3b6ea1d323e0515931d05855e4803970ea78",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Eb7ac3e12dd",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-071150",
+    "filing_date": "2026-11-05",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "3.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "b7ac3e12dd8a4738d608161d125ff698c968223751fa14114c94727df75c67ac",
+   "source_id": "S04c01d426b"
+  },
+  {
+   "evidence_id": "Eba768af2b6",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": 124656000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "ba768af2b6036d454cb15812fe0b336e6cda7b4279a94cbb237d733e54aeb588",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ebe435e0757",
+   "excerpt_or_data": "Acquisitions of, or investments in, other products, technologies or businesses could disrupt our business, dilute shareholder value, or adversely affect our operating results.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 88",
+   "sha256": "be435e07578881c74a646b6f0bee7f318c707a54a0573e10d5760fcc5ef816d1",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "Ebf7ed02d35",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-074663",
+    "filing_date": "2026-11-18",
+    "form": "8-K",
+    "items": [
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "bf7ed02d35703f4588bc1f5d3105ff114dabbcd00bdc1477f6355235c536f2e3",
+   "source_id": "S0b41fb7e31"
+  },
+  {
+   "evidence_id": "Ebfd97e2824",
+   "excerpt_or_data": {
+    "accn": "0001069183-18-000020",
+    "end": "2017-12-31",
+    "filed": "2018-03-01",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2017,
+    "start": "2017-01-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "bfd97e28249465058da3009231b7bdf5ebbe2c97a4b537ba09237e1f928e802e",
+   "source_id": "S2e15894b9c"
+  },
+  {
+   "evidence_id": "Ec0de2d1eb8",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 1241380000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "c0de2d1eb8aaf1641e4b2fdac8fda3bda1be2f32fb0ef770c085f9c668c5c19f",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Ec15220826c",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 841146000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "c15220826ca7df7bf94d500129646ac0c983729347671f08ca475579727c1f5b",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Ec49c766eb2",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 1470147000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "c49c766eb23ea1d8130f5ce904330414b5152f43a1031f5d16f37f9bf3991606",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ec535445181",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-047888",
+    "filing_date": "2026-07-10",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "c535445181e4dc762a900ad5cb23a0b66e91ad371a37a7fee4fcfeae3084645c",
+   "source_id": "S349ed576af"
+  },
+  {
+   "evidence_id": "Ec7a89932b0",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LongTermDebtNoncurrent",
+    "unit": "USD",
+    "value": 1730170000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtNoncurrent",
+   "sha256": "c7a89932b0c296441f762dad362b95038705b34eb1e56aa0d067f91c237f9593",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ec81d134054",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 621817000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "c81d1340544406af5f9e7346bdbd6ae1a71f8cc2db08fb13ef793675f6fd8b56",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Ec95adac0bd",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": -62076000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "c95adac0bd51f505df7f3632ba256766d61a86f8b0ff20d031e146289187b4d8",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ecb71a590f4",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 997586000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "cb71a590f41ef327ba25023bff997dfebb9927341061a13b3c8c669dfe880fd7",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Ece1c441426",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 83161000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "ce1c4414268720a6116a8d54d83fe5cac8e359890b5290ba22e6895cdf98de30",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Ed34ec5d523",
+   "excerpt_or_data": {
+    "accn": "0001069183-19-000023",
+    "end": "2018-12-31",
+    "filed": "2019-02-27",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2018,
+    "start": "2018-01-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "d34ec5d523289b4b42e1343a663558910f77640c614b390c6ca0588159359a0b",
+   "source_id": "S6236ae3782"
+  },
+  {
+   "evidence_id": "Ed886929812",
+   "excerpt_or_data": {
+    "accession": "0001628280-25-056229",
+    "filing_date": "2025-12-10",
+    "form": "8-K",
+    "items": [
+     "3.02",
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "d8869298121d8560b16554f8db1eaf5dee0cf84e3a00de20e9444813903a290a",
+   "source_id": "Sf0ed58c91c"
+  },
+  {
+   "evidence_id": "Ed8bf0ee460",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-024720",
+    "filing_date": "2026-04-10",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "d8bf0ee460281cef83d15200e37929391d380e88fb95b40521e57dbe32efd2f8",
+   "source_id": "Sd3790ab5bc"
+  },
+  {
+   "evidence_id": "Ee23a02e3df",
+   "excerpt_or_data": "We cannot assure you that new products or product features will achieve market acceptance. If we fail to develop new products or new product features on a timely basis that achieve market acceptance, our business, financial results and competitive position could be adversely affected.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 79",
+   "sha256": "e23a02e3dfb685912b0fa80c326901432c4274dc6faf8fcd4d0c6e5cc81b6238",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "Ee2dd953cca",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 2297481000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "e2dd953cca913999eb1a5d26572529f3722fe9357321f9678d94f8ac8a2a0592",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Ee4766eba73",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000075",
+    "end": "2024-12-31",
+    "filed": "2025-05-07",
+    "form": "10-K/A",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LongTermDebtNoncurrent",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtNoncurrent",
+   "sha256": "e4766eba731a8d3788af6a1147b1c0fbb111670947f545b136c2167efd3d1d2e",
+   "source_id": "S2024f9612c"
+  },
+  {
+   "evidence_id": "Ee7cc29a45f",
+   "excerpt_or_data": "We purchase many components and raw materials used in manufacturing our products from numerous suppliers in various countries. Although we currently obtain certain components from single source suppliers, we own substantially all injection-molded component tooling, designs and test fixtures used in production for all custom components. We continuously monitor our supply chain, identify alternate shipping and logistic sources, and work with foreign regulators so our suppliers can provide high quality parts. Supply chain disruptions are an ongoing occurrence and our continuous monitoring allows us to minimize their impact. For more information on the risks associated with manufacturing and sup",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 33",
+   "sha256": "e7cc29a45ff0a53ddf5b3937480267603cb6dfd38429172a0478e79ff5e70b9d",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "Eeaec7c99f2",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 454844000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "eaec7c99f21ad90e8269611f21d43c8349a11a1cf27d3ba42b659cb5db07e20e",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Eeced511840",
+   "excerpt_or_data": "No customer represented more than 10% of total net sales for the years ended December 31, 2025, 2024 or 2023. At Dece",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "eced511840c8ded489202ff0139edc9ede5171fdefefd92025251cd88b8ebdf5",
+   "source_id": "Sc09e61eb3f"
+  },
+  {
+   "evidence_id": "Eed064be965",
+   "excerpt_or_data": {
+    "accn": "0001628280-26-011360",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 1121411000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "ed064be965608c4d2e75be2c67120bebd73c7e3ea722c7613dfd84d66a670d58",
+   "source_id": "S233f6fb079"
+  },
+  {
+   "evidence_id": "Eefefee42da",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 408312000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "efefee42dabf470d5773bf21e19456c0a61435df43131184814f7b29c52b1ee0",
+   "source_id": "Sd3a7275345"
+  },
+  {
+   "evidence_id": "Ef2b245813d",
+   "excerpt_or_data": {
+    "accn": "0001069183-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-28",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": 58540000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "f2b245813dbb57dd2cdc28ac4c163cd868223c89ddf2c813d91006bcf04c5342",
+   "source_id": "Sd3a7275345"
+  }
+ ],
+ "sources": [
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-071150)",
+   "period_covered": "2026-11-05",
+   "publication_date": "2026-11-05",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "0efc02e93114d0dc8e01ee2d5477f1262bab4b776d2b6c1c0468c8b5fe2a207f",
+   "source_id": "S04c01d426b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026071150/axon-20261105.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-074663)",
+   "period_covered": "2026-11-13",
+   "publication_date": "2026-11-18",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "cca186c17f11bae00a32a29598f0a78e04228ff1817a110434f662bf83a41bb9",
+   "source_id": "S0b41fb7e31",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026074663/axon-20261113.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC EDGAR pateikimų sąrašas (submissions), atfiltruotas iki tyrimo datos",
+   "period_covered": "2025-12-05–2026-12-05",
+   "publication_date": "2026-12-04",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "5cce03c8c3f0b62be8ffc19ebee2bf445f7b93187410ffb3c06f344eaeea2c43",
+   "source_id": "S0e11eac6d2",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://data.sec.gov/submissions/CIK0001069183.json#iki=2026-12-05"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001193125-26-391320)",
+   "period_covered": "2026-09-15",
+   "publication_date": "2026-09-15",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "9dea2eed392893ff70675b5595c898df2365ec2560de46703e6bb87f4bde512d",
+   "source_id": "S127598ad66",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000119312526391320/d17675d8k.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K/A 0001069183-25-000075)",
+   "period_covered": "2024-12-31",
+   "publication_date": "2025-05-07",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "5c98fb523eb6e95fca85b6eb3112e35129e8ce427774e164ef96be83ab13817c",
+   "source_id": "S2024f9612c",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001069183-25-000075"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001628280-26-011360)",
+   "period_covered": "2025-01-01–2025-12-31",
+   "publication_date": "2026-02-25",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "707b0f1266ddcd314bd9cae50f6d9b53a4b3dff4b253d48d62de1085b6ab8d15",
+   "source_id": "S233f6fb079",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001628280-26-011360"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001069183-18-000020)",
+   "period_covered": "2017-01-01–2017-12-31",
+   "publication_date": "2018-03-01",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "6f73f9b55261aa8c60bc6c8af1eb02c9b118b28453be81c85abd3af7a262dcd7",
+   "source_id": "S2e15894b9c",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001069183-18-000020"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-25-057967)",
+   "period_covered": "2025-12-18",
+   "publication_date": "2025-12-18",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "d871ae0dcc2040a94fd9e9be1c83b933e0ebffdb3efe89f3e6f0a2cb49fdce1c",
+   "source_id": "S2ef9fb1c15",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828025057967/axon-20251218.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-047888)",
+   "period_covered": "2026-07-08",
+   "publication_date": "2026-07-10",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "b1da37909388e7e8e0808a1750c8f689dfa191e96c3185385847cabfe99d4208",
+   "source_id": "S349ed576af",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026047888/axon-20260708.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-008101)",
+   "period_covered": "2026-02-10",
+   "publication_date": "2026-02-13",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "b8457fc608cecff4313f269bd3fbbd53de0dc38c018e19f940e7036d05b23135",
+   "source_id": "S42c46678f3",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026008101/axon-20260210.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0001628280-26-071242)",
+   "period_covered": "2026-10-30",
+   "publication_date": "2026-11-06",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "cc39b5dfd9f50cec5605980a1cbc16165c64afa7ab3cfc8dbef6d6c9ec31e2d3",
+   "source_id": "S53f56e9b8f",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001628280-26-071242"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-075976)",
+   "period_covered": "2026-11-19",
+   "publication_date": "2026-11-25",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "0cf51af84ac94723a3a06a3d4fdc9473220d9d97568eb61bcdfcfc93b618b2b3",
+   "source_id": "S5837a3ccff",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026075976/axon-20261119.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0001628280-25-049143)",
+   "period_covered": "2025-10-31",
+   "publication_date": "2025-11-05",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "ab2c056dc844f2870390f5958f95760c17072495e690a0e65c3e8ae465d6e42c",
+   "source_id": "S598e7aad77",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001628280-25-049143"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001069183-19-000023)",
+   "period_covered": "2018-01-01–2018-12-31",
+   "publication_date": "2019-02-27",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "7fdde0c29c3fe6140493de3a407917f9763a49c9891cab5f11edcffa4b70fd80",
+   "source_id": "S6236ae3782",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001069183-19-000023"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-016872)",
+   "period_covered": "2026-03-05",
+   "publication_date": "2026-03-11",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "81e26505a2c71483489a7ca0166ebebea7e0383dcebc5895361d09ca753c649c",
+   "source_id": "S6c11d4278c",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026016872/axon-20260305.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K/A (0001628280-25-057640)",
+   "period_covered": "2025-12-09",
+   "publication_date": "2025-12-17",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "9f50d276587924344272c8c3702709d349746b579f9be790662d7182e485254e",
+   "source_id": "S7ab5de0a2d",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828025057640/axon-20251209.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "Yahoo Finance mėnesio uždarymo kaina",
+   "period_covered": "2026-11",
+   "publication_date": "2026-11-30",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "7419e57975a6bc19598fd5075742cee748e01f1288f02af1666e237978d2fc29",
+   "source_id": "Sab9d251082",
+   "source_type": "market_data",
+   "tier": 6,
+   "url_or_identifier": "Yahoo Finance:AXON:2026-11"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001193125-26-395997)",
+   "period_covered": "2026-09-15",
+   "publication_date": "2026-09-21",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "715e48ef249f5fb0b8b9c6278406a71bd47dfd74c2675ba37d6f58ec07572193",
+   "source_id": "Sb716fbcf34",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000119312526395997/d476163d8k.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 10-K (0001628280-26-011360), periodas 2025-12-31",
+   "period_covered": "2025-12-31",
+   "publication_date": "2026-02-25",
+   "retrieved_at": "2026-12-05T12:55:50+00:00",
+   "sha256": "13d59debc839e95ac0b731abb97ce40b03ed4099ef901aebe60f91e07ce6b1c4",
+   "source_id": "Sc09e61eb3f",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K/A (0001628280-26-005206)",
+   "period_covered": "2025-12-18",
+   "publication_date": "2026-02-04",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "51314053ac2de8b4f0a90712b56c26eb0b1e356df27577e716263c19eabf1b53",
+   "source_id": "Sd065966080",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026005206/axon-20251218.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-024720)",
+   "period_covered": "2026-04-06",
+   "publication_date": "2026-04-10",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "7b31e05027b53c1cbc7153a2f4262d432227ddafeed3065c7f49f14cd3d0e941",
+   "source_id": "Sd3790ab5bc",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026024720/axon-20260406.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001069183-25-000019)",
+   "period_covered": "2024-01-01–2024-12-31",
+   "publication_date": "2025-02-28",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "84e6d10ff5ed6aaa049efe10d51d0a2f80153db12d07893d8800500502d1c0b3",
+   "source_id": "Sd3a7275345",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001069183-25-000019"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-25-056229)",
+   "period_covered": "2025-12-09",
+   "publication_date": "2025-12-10",
+   "retrieved_at": "2026-12-05T12:55:51+00:00",
+   "sha256": "2e899582a27badb98dd2be10aac492c3ea4a1c1a9745ecf25b130213c32e8a07",
+   "source_id": "Sf0ed58c91c",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1069183/000162828025056229/axon-20251209.htm"
+  }
+ ]
+}

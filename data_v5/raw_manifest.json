@@ -899,6 +899,21 @@
   "source": "sec_research",
   "url": "https://data.sec.gov/submissions/CIK0001069183.json"
  },
+ "sec_research/axon-20221231x10k.htm@69f4f5d912e6": {
+  "bytes": 4369836,
+  "encrypted": false,
+  "id": "sec_research/axon-20221231x10k.htm@69f4f5d912e6",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "axon-20221231x10k.htm",
+  "note": null,
+  "path": "work_v5/raw/sec_research/axon-20221231x10k@69f4f5d912e6.htm",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T12:55:52+00:00",
+  "sha256": "69f4f5d912e6e8b6c20db39dfb4b86d23b0b736c5565305da6a1967c4350f07f",
+  "source": "sec_research",
+  "url": "https://www.sec.gov/Archives/edgar/data/1069183/000155837023002413/axon-20221231x10k.htm"
+ },
  "sec_research/axon-20251231.htm@13d59debc839": {
   "bytes": 2670026,
   "encrypted": false,
