@@ -2692,5 +2692,16 @@
   "status": "ok",
   "error": null,
   "finished": "2026-12-05T10:56:52+00:00"
+ },
+ {
+  "run_id": "47512400991",
+  "started": "2026-12-05T11:19:24+00:00",
+  "data_version": "v5s2-v4-d01cd16b41ff42ff-4df91c5d",
+  "code_commit": "0cffac991bbbf1c99fc67a8f62447d23933a2be2",
+  "experiments": [],
+  "stage": 2,
+  "status": "error",
+  "error": "GuardError: APSAUGOS TESTAS NEPAVYKO: visi V3/V4 požymiai nesikeičia pašalinus vėliau pateiktus faktus (su kainomis ir be) – {'checked': 400, 'rows_with_differences': 52, 'features': ['acq_int']}",
+  "finished": "2026-12-05T11:30:21+00:00"
  }
 ]
