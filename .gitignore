@@ -33,3 +33,5 @@ out_v5/*
 !data_v5/*.json
 !INVESTAI_V5_EXPERIMENT_LOG.json
 !v5/eodhd_stitch_rule.json
+!out_v5/stage2_results.json
+!out_v5/pytest.txt

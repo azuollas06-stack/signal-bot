@@ -1,0 +1,91 @@
+name: InvestAI v5 stage 2 (kiekybinis variklis)
+
+# Tik rankinis paleidimas. Jokio Telegram, jokios svetainės, jokio main. Nauji mokami duomenys nesiunčiami.
+on:
+  push:                       # tik kai keičiamas pats workflow (kad GitHub jį užregistruotų)
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v5_stage2.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  fsn:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: SEC FS&Notes ${{ matrix.year }} → koncentracija
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.fsn_concentration --year ${{ matrix.year }} --out work_fsn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fsn-${{ matrix.year }}
+          path: |
+            work_fsn/fsn_conc_*.csv.gz
+            work_fsn/fsn_conc_*.json
+          retention-days: 30
+
+  stage2:
+    needs: fsn
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fsn-*
+          path: work_fsn
+          merge-multiple: true
+      - name: Automatiniai testai (V2–V5)
+        run: |
+          mkdir -p out_v5
+          python -m pytest -q tests/ 2>&1 | tee out_v5/pytest.txt
+      - name: V5 2 etapas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.run_stage2
+      - name: Įrašyti ataskaitas ir manifestus (tik V5 šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          for p in data_v5 INVESTAI_V5_STAGE2_IMPLEMENTATION_REPORT.md INVESTAI_V5_STAGE2_DATA_QUALITY.md INVESTAI_V5_FEATURE_DICTIONARY.md \
+                   INVESTAI_V5_TARGETS.md INVESTAI_V5_MODEL_VALIDATION.md INVESTAI_V5_EXPERIMENT_LOG.json out_v5/stage2_results.json out_v5/pytest.txt; do
+            if [ -e "$p" ]; then git add -f "$p"; fi
+          done
+          git status --short
+          git diff --cached --quiet && exit 0
+          git commit -m "v5: 2 etapo rezultatai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-stage2-processed
+          path: |
+            work_v5/processed/*.csv.gz
+            out_v5/
+          retention-days: 90

@@ -96,11 +96,17 @@ class RawStore:
         sha = sha256_file(path)
         return self._rec(source, os.path.basename(path), sha, os.path.getsize(path), path, meta)
 
+    def add_record(self, r):
+        """Raw failas, atsisiųstas ir apdorotas kitame darbe (pvz., FS&Notes matrix job) ir po apdorojimo ištrintas:
+        įrašomas tik jo SHA-256, dydis, URL ir laikas – kilmės grandinei."""
+        return self._rec(r["source"], r["name"], r["sha256"], r["bytes"], None,
+                         {**r, "note": r.get("note") or "apdorotas atskirame darbe; raw failas neišsaugotas (vieši SEC duomenys, galima atsisiųsti iš naujo)"})
+
     def verify(self):
         """Visiems lokaliai esantiems raw failams perskaičiuoja SHA-256. Grąžina neatitikimus."""
         bad = []
         for rid, r in self.man.items():
-            if os.path.exists(r["path"]) and sha256_file(r["path"]) != r["sha256"]:
+            if r.get("path") and os.path.exists(r["path"]) and sha256_file(r["path"]) != r["sha256"]:
                 bad.append(rid)
         return bad
 
