@@ -1,0 +1,16 @@
+{
+ "title": "EODHD dviprasmiškų CIK atitikmenų sujungimo taisyklė",
+ "registered_at": "2026-12-05",
+ "approved_by_owner": "2026-12-05 (pasirinkta „Sujungti tickerius“)",
+ "registered_before": "Bet kokio dviprasmiškų kandidatų kainų atsisiuntimo. Žinoma tik: 1 312 dviprasmiškų CIK, bendra aprėptis 56,3 %, bankrutavusių 17,9 %.",
+ "rule": {
+  "1_window": "Svarbus langas: nuo (pirmų tinkamų metų − 1) gruodžio 1 d. iki SEC išbraukimo datos + 62 d. Kandidatai, kurių kainų šiame lange nėra, ignoruojami (jie negali paveikti mūsų duomenų).",
+  "2_chain": "Likę kandidatai rikiuojami pagal pirmą kainos datą. Gretimi kandidatai turi NEPERSIDENGTI daugiau nei 31 d. ir tarpas tarp jų ≤ 62 d. Kitaip – lieka dviprasmiška.",
+  "3_continuity": "Perjungimo taške: pirmoji naujo simbolio kaina / paskutinė seno simbolio kaina turi būti intervale [0,5; 2,0]. Kitaip – lieka dviprasmiška (apsauga nuo nesusijusių vertybinių popierių).",
+  "4_coverage": "Sujungta istorija turi turėti kainą kiekvienų tinkamų metų pabaigoje (≤ 40 d. iki gruodžio 31 d.) ir siekti SEC išbraukimą (± 62 d.) – ta pati patikra kaip ir patvirtintiems.",
+  "5_status": "Įvykdžius 1–4 – „confirmed_cik_stitched“ ir skaičiuojama į aprėptį kartu su „confirmed_cik“. Pavadinimų atitikmenys ir toliau neskaičiuojami."
+ },
+ "thresholds": "Nepakeisti: ≥ 90 % tęsti, 80–90 % atskira analizė, < 80 % sustoti.",
+ "additional_reporting": "Aprėptis atskirai pagal išėjimo tipą; bankrutavusių aprėptis rodoma atskirai ir aptariama, net jei bendra aprėptis viršija slenkstį.",
+ "no_further_changes": "Po šio paleidimo taisyklė nekeičiama ir antrą kartą nederinama. Jei aprėptis < 80 %, sustojama galutinai ir siūlomos kitos alternatyvos."
+}

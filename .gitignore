@@ -32,3 +32,4 @@ out_v5/*
 !out_v5/stage1_results.json
 !data_v5/*.json
 !INVESTAI_V5_EXPERIMENT_LOG.json
+!v5/eodhd_stitch_rule.json
