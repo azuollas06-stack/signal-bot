@@ -106,3 +106,10 @@ Vertinimas `evaluation_<3|6|12|24>m.json`:
 - `sections`: A, B, C, D, F, G, I, L; kiekviename `status` ir `claims` (`text`, `category`, `evidence_ids`);
 - `scenarios`: `bear` / `base` / `bull` (`assumptions`, `required_developments`, `key_risks`, `supporting_evidence_ids`, `invalidated_if`) – visada `AI_HYPOTHESIS`; „Nx“ ir tikimybių tekstai išmetami;
 - `invalidation`, `unresolved`, `conflicts`.
+
+## Išvestiniai rodikliai (`derived_metrics[]`, nuo variklio 1.10; neprivalomas)
+
+Laukai: `metric_id`, `type` (`DERIVED_METRIC`), `name`, `formula`, `kind`, `inputs[]`, `input_evidence_ids`, `periods`, `currency`,
+`scale`, `value`, `display`, `status` (`ok` / `unavailable`), `reason`, `as_of`, (`sign_change`). AI teiginys gali turėti
+`derived_metric_ids[]`; tokiu atveju kategorija negali būti `VERIFIED_FACT`. AI atsakymo schema (abi formos) papildyta privalomu
+lauku `derived_metric_ids` (gali būti tuščias). Validavimo taisyklės – `INVESTAI_V5_DERIVED_METRICS.md`, 6 skyrius.

@@ -13,10 +13,11 @@ import json
 import os
 import re
 
+from . import derived as DV
 from . import schema as SC
 
-PROMPT_VERSION = "research-prompt-1.1"
-VALIDATOR_VERSION = "ai-validator-1.2"   # 1.2: sakinio lygio prieinamumas, datos, intervalai, krypties patikra
+PROMPT_VERSION = "research-prompt-1.2"
+VALIDATOR_VERSION = "ai-validator-1.3"   # 1.2: prieinamumas, datos, intervalai, kryptis; 1.3: išvestiniai rodikliai (DERIVED_METRIC)
 PROVIDERS = {"none", "mock", "openai", "anthropic"}
 DEFAULT_MODEL = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "mock": "gpt-6-luna"}
 # kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
@@ -36,6 +37,8 @@ INPUT
 - "deterministic_claims": facts and metrics the engine ALREADY computed (financials, growth, margins, FCF, debt, dilution, valuation
   multiples, red-flag rules, invalidation rules). They are already in the report.
 - "available_data": what data exists in this package (e.g. market price and valuation multiples, 10-K sections, XBRL years).
+- "derived_metrics": DERIVED_METRIC values the engine calculated from the XBRL facts (period changes, margins, shareholder
+  returns vs net income and FCF, FCF minus SBC). Each has an id (DM-...), formula, periods, value or status "unavailable" + reason.
 
 RULES (mandatory)
 1. Use ONLY the provided evidence. No memory or outside knowledge as evidence. Never invent numbers, dates, competitors,
@@ -61,7 +64,12 @@ RULES (mandatory)
 8. No buy/sell recommendations, no price targets, no return percentages, no probabilities of returns.
 9. Prefer "insufficient evidence" over unsupported conclusions. If evidence items conflict, report the conflict and keep both sides.
 10. Scenarios (bear/base/bull) are qualitative AI_HYPOTHESIS: assumptions, required developments, key risks,
-    supporting evidence_ids, what would invalidate them. No return figures."""
+    supporting evidence_ids, what would invalidate them. No return figures.
+11. CALCULATIONS: never compute ratios, percentage changes, sums or differences yourself. If you need one, use a
+    "derived_metrics" item: put its id in derived_metric_ids, write its value as given (you may round it correctly), use
+    category ANALYST_INTERPRETATION (a derived metric is a calculation, not a reported SEC fact) and still cite evidence_ids.
+    If a derived metric is "unavailable", do not compute a substitute - say it is not meaningful and why (e.g. negative base).
+    Leave derived_metric_ids empty when you use no derived metric."""
 
 AI_SECTIONS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "L")   # 1.1: + E (finansų kokybė) ir H (vertinimas)
 
@@ -70,7 +78,7 @@ def output_schema():
     S = lambda props, req=None: {"type": "object", "additionalProperties": False, "required": req or list(props), "properties": props}
     st = {"type": "string"}
     arr = lambda x: {"type": "array", "items": x}
-    claim = S({"text": st, "category": {"type": "string", "enum": list(SC.CATEGORIES)}, "evidence_ids": arr(st)})
+    claim = S({"text": st, "category": {"type": "string", "enum": list(SC.CATEGORIES)}, "evidence_ids": arr(st), "derived_metric_ids": arr(st)})
     sec = S({"status": {"type": "string", "enum": ["supported", "partial", "insufficient_evidence"]}, "claims": arr(claim)})
     scen = S({"assumptions": arr(st), "required_developments": arr(st), "key_risks": arr(st), "supporting_evidence_ids": arr(st), "invalidated_if": arr(st)})
     return S({"sections": S({k: sec for k in AI_SECTIONS}), "scenarios": S({"bear": scen, "base": scen, "bull": scen}),
@@ -86,7 +94,8 @@ def output_schema_flat():
     arr = lambda x: {"type": "array", "items": x}
     sec = {"type": "string", "enum": list(AI_SECTIONS)}
     return S({"section_status": arr(S({"section": sec, "status": {"type": "string", "enum": ["supported", "partial", "insufficient_evidence"]}})),
-              "claims": arr(S({"section": sec, "text": st, "category": {"type": "string", "enum": list(SC.CATEGORIES)}, "evidence_ids": arr(st)})),
+              "claims": arr(S({"section": sec, "text": st, "category": {"type": "string", "enum": list(SC.CATEGORIES)}, "evidence_ids": arr(st),
+                               "derived_metric_ids": arr(st)})),
               "scenarios": arr(S({"name": {"type": "string", "enum": ["bear", "base", "bull"]}, "assumptions": arr(st), "required_developments": arr(st),
                                   "key_risks": arr(st), "supporting_evidence_ids": arr(st), "invalidated_if": arr(st)})),
               "invalidation": arr(S({"condition": st, "evidence_ids": arr(st)})), "unresolved": arr(st),
@@ -104,7 +113,7 @@ def flat_to_nested(text):
     for c in o.get("claims") or []:
         if isinstance(c, dict):
             secs.setdefault(c.get("section"), {"status": "partial", "claims": []})["claims"].append(
-                {k: c.get(k) for k in ("text", "category", "evidence_ids")})
+                {k: c.get(k) for k in ("text", "category", "evidence_ids", "derived_metric_ids")})
     scen = {x.get("name"): {k: v for k, v in x.items() if k != "name"} for x in o.get("scenarios") or [] if isinstance(x, dict)}
     return json.dumps({"sections": secs, "scenarios": scen, "invalidation": o.get("invalidation") or [], "unresolved": o.get("unresolved") or [],
                        "conflicts": o.get("conflicts") or []}, ensure_ascii=False)
@@ -155,7 +164,7 @@ def evidence_pack(report, max_chars=180_000):
     claims = [{"id": c["claim_id"], "section": c["section"], "category": c["category"], "text": c["text"], "evidence_ids": c["evidence_ids"]}
               for c in report["claims"]]
     pack = {"company": {k: report["meta"][k] for k in ("ticker", "cik", "company_name", "research_date")},
-            "available_data": available_data(report), "evidence": items, "deterministic_claims": claims}
+            "available_data": available_data(report), "derived_metrics": DV.pack(report), "evidence": items, "deterministic_claims": claims}
     txt = json.dumps(pack, ensure_ascii=False)
     while len(txt) > max_chars and items:
         items.pop()                                     # paskutiniai (ID tvarka) – deterministiškai
@@ -283,48 +292,60 @@ RANGE_GAP = re.compile(r"^\s*(iki|–|—|-|ir|bei|and|to|→)?\s*$", re.I)
 SCALE = {"mlrd": 1e9, "billion": 1e9, "bn": 1e9, "mln": 1e6, "million": 1e6, "tūkst": 1e3, "thousand": 1e3}   # be „m“: lietuviškai „2025 m.“ – metai
 
 
-def _readings(t):
-    """Galimi skaičiaus perskaitymai: „646,875“ gali būti 646 875 (tūkstančių skirtukas) arba 646,875 (dešimtainis kablelis)."""
-    t = t.replace("−", "-").replace(" ", "").replace("\u00a0", "")
+def _readings_ex(t):
+    """Galimi skaičiaus perskaitymai su parašytų dešimtainių skaitmenų skaičiumi: „646,875“ gali būti 646 875 (tūkstančių
+    skirtukas, 0 skaitmenų) arba 646,875 (dešimtainis kablelis, 3 skaitmenys)."""
+    t = t.replace("−", "-").replace(" ", "").replace("\u00a0", "").replace("\u202f", "")
     outs = set()
     if t.count(",") == 1 and "." not in t:
-        outs.add(t.replace(",", "."))                    # lietuviškas dešimtainis kablelis
+        outs.add((t.replace(",", "."), len(t.split(",")[1])))      # lietuviškas dešimtainis kablelis
         if len(t.split(",")[1]) == 3:
-            outs.add(t.replace(",", ""))                 # arba tūkstančių skirtukas
+            outs.add((t.replace(",", ""), 0))                       # arba tūkstančių skirtukas
     else:
-        outs.add(t.replace(",", ""))
+        x = t.replace(",", "")
+        outs.add((x, len(x.split(".")[1]) if x.count(".") == 1 else 0))
     vals = []
-    for x in outs:
+    for x, d in sorted(outs):
         try:
-            vals.append(float(x))
+            vals.append((float(x), d))
         except ValueError:
             pass
     return vals
 
 
-def _numbers(s):
-    """[(perskaitymų sąrašas, ar procentas)] su masteliu pagal žodį po skaičiaus (mln., billion, % ...).
-    ISO datos neskaitomos kaip skaičiai (jos tikrinamos atskirai). Intervale „nuo 469,32 iki 343,34 mlrd.“ mastelis
-    taikomas ir pirmam skaičiui (kaip papildomas perskaitymas)."""
+def _readings(t):
+    return [v for v, _ in _readings_ex(t)]
+
+
+def _numbers_tol(s):
+    """[(perskaitymai, ar procentas, apvalinimo tolerancijos)]. Tolerancija – pusė paskutinio parašyto skaitmens vieneto
+    (su masteliu): „84,5 %“ → ±0,05 p. p., „48 mlrd.“ → ±0,5 mlrd. ISO datos neskaitomos kaip skaičiai. Intervale
+    „nuo 469,32 iki 343,34 mlrd.“ mastelis taikomas ir pirmam skaičiui (kaip papildomas perskaitymas)."""
     s = DATE_RE.sub(" ", s or "")
     ms = list(NUM_RE.finditer(s))
     out = []
     for k, m in enumerate(ms):
-        vals = _readings(m.group(1))
-        if not vals:
+        rs = _readings_ex(m.group(1))
+        if not rs:
             continue
+        vals, tols = [v for v, _ in rs], [0.5 * 10 ** -d for _, d in rs]
         u = (m.group(2) or "").lower().rstrip(".")
         if not u and k + 1 < len(ms) and ms[k + 1].group(2) and RANGE_GAP.match(s[m.end():ms[k + 1].start()]):
             nu = ms[k + 1].group(2).lower().rstrip(".")
             if nu in ("%", "proc"):
-                out.append(([v / 100 for v in vals], True))
+                out.append(([v / 100 for v in vals], True, [t / 100 for t in tols]))
                 continue
-            vals = vals + [v * SCALE.get(nu, 1) for v in vals]
+            vals, tols = vals + [v * SCALE.get(nu, 1) for v in vals], tols + [t * SCALE.get(nu, 1) for t in tols]
         if u in ("%", "proc"):
-            out.append(([v / 100 for v in vals], True))
+            out.append(([v / 100 for v in vals], True, [t / 100 for t in tols]))
         else:
-            out.append(([v * SCALE.get(u, 1) for v in vals], False))
+            out.append(([v * SCALE.get(u, 1) for v in vals], False, [t * SCALE.get(u, 1) for t in tols]))
     return out
+
+
+def _numbers(s):
+    """[(perskaitymų sąrašas, ar procentas)] su masteliu pagal žodį po skaičiaus (mln., billion, % ...)."""
+    return [(v, p) for v, p, _ in _numbers_tol(s)]
 
 
 def dates_supported(text, evidence_texts, allowed=()):
@@ -336,20 +357,26 @@ def dates_supported(text, evidence_texts, allowed=()):
     return all(d in have for d in DATE_RE.findall(text or ""))
 
 
-def numbers_supported(text, evidence_texts, allowed_dates=()):
+def numbers_supported(text, evidence_texts, allowed_dates=(), dm_values=()):
     """Kiekvienas teiginio skaičius (išskyrus metus ir mažus sveikus skaičius ≤ 10) turi atitikti įrodymų skaičių
-    (leidžiamas apvalinimas iki 1 %; procentai lyginami ir su dalimis, pvz. 23 % = 0,23). ISO datos – turi būti įrodymuose."""
+    (leidžiamas apvalinimas iki 1 %; procentai lyginami ir su dalimis, pvz. 23 % = 0,23) ARBA – jei teiginys cituoja
+    išvestinius rodiklius – vieno iš jų reikšmę apvalinimo tikslumu (pusė paskutinio parašyto skaitmens).
+    ISO datos – turi būti įrodymuose."""
     if not dates_supported(text, evidence_texts, allowed_dates):
         return False
     text = DURATION_RE.sub(" ", text or "")              # „per 12 mėnesių“, „3 metų“ – laikotarpio aprašas, ne duomuo
     have = [abs(v) for t in evidence_texts for vs, _ in _numbers(t) for v in vs]
-    for vs, is_pct in _numbers(text):
+    dms = [abs(d) for d in dm_values if d is not None]
+    for vs, is_pct, tols in _numbers_tol(text):
         if not is_pct and any(float(v).is_integer() and (abs(v) <= 10 or 1900 <= abs(v) <= 2100) for v in vs):
             continue
         cands = [abs(v) for v in vs] + ([abs(v) * 100 for v in vs] if is_pct else [])
         # sveikas skaičius < 1000 (pvz., dokumentų skaičius) – leidžiama tik apvalinimo paklaida 0,5, ne 1 %
-        if not any(abs(h - c) <= (0.5 if float(c).is_integer() and c < 1000 else 0.01 * max(c, 1e-12) + 1e-12) for h in have for c in cands):
-            return False
+        if any(abs(h - c) <= (0.5 if float(c).is_integer() and c < 1000 else 0.01 * max(c, 1e-12) + 1e-12) for h in have for c in cands):
+            continue
+        if any(abs(abs(v) - d) <= t + 1e-12 for v, t in zip(vs, tols) for d in dms):
+            continue
+        return False
     return True
 
 
@@ -494,6 +521,25 @@ def duplicates_deterministic(text, det_texts):
     return numbers_supported(text, det_texts)
 
 
+def derived_problems(dmids, category, dms, dm_bad, ev):
+    """Išvestinių rodiklių citavimo taisyklės: ID turi egzistuoti, būti prieinamas, pakartojamas, jo įvesčių įrodymai – ataskaitoje;
+    išvestinis rodiklis nėra SEC faktas, todėl VERIFIED_FACT jo cituoti negali."""
+    P = []
+    for x in dmids:
+        d = dms.get(x)
+        if d is None:
+            P.append(f"nežinomas išvestinis rodiklis {x}")
+        elif d.get("status") != "ok":
+            P.append(f"išvestinis rodiklis {x} neprieinamas: {d.get('reason')}")
+        elif x in dm_bad:
+            P.append(f"išvestinis rodiklis {x} nepakartojamas: {dm_bad[x]}")
+        elif [e for e in d.get("input_evidence_ids") or [] if e not in ev]:
+            P.append(f"išvestinio rodiklio {x} įvesčių įrodymų nėra")
+    if dmids and category == "VERIFIED_FACT":
+        P.append("išvestinis rodiklis nėra tiesioginis SEC faktas – turi būti ANALYST_INTERPRETATION")
+    return P
+
+
 def validate_ai(raw_text, report):
     """AI atsakymas → (priimti teiginiai, atmesti teiginiai su priežastimis, scenarijai, paneigimas, klausimai, konfliktai).
     Neteisingas JSON → ValueError."""
@@ -516,6 +562,8 @@ def validate_ai(raw_text, report):
     det_texts = [c["text"] for c in report["claims"] if c.get("origin") == "deterministic"]
     avail = available_data(report)
     rd_dates = (rd, rd[:7])
+    dms = {d["metric_id"]: d for d in report.get("derived_metrics") or []}
+    dm_bad = DV.verify(report)                           # pakartotinis skaičiavimas – nesutampantys rodikliai nenaudojami
     for sec, body in _d(out.get("sections")).items():
         body = _d(body)
         if sec not in AI_SECTIONS:
@@ -527,19 +575,28 @@ def validate_ai(raw_text, report):
                 rej.append({"section": sec, "text": str(c)[:200], "category": None, "evidence_ids": [], "origin": "ai", "problems": ["netinkamas teiginio formatas"]})
                 continue
             cl = {"section": sec, "text": c.get("text", ""), "category": c.get("category"), "evidence_ids": list(c.get("evidence_ids") or []), "origin": "ai"}
+            dmids = [str(x) for x in _l(c.get("derived_metric_ids"))]
             prob = SC.claim_problems(cl, ev, src, rd)
+            prob += derived_problems(dmids, cl["category"], dms, dm_bad, ev)
+            dm_vals = [dms[x]["value"] for x in dmids if x in dms and not derived_problems([x], "ANALYST_INTERPRETATION", dms, dm_bad, ev)]
             texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
                      for e in cl["evidence_ids"] if e in ev]
             if not prob and cl["category"] == "VERIFIED_FACT" and not numbers_supported(cl["text"], texts, rd_dates):
                 prob.append("VERIFIED_FACT skaičiai ar datos nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
-            elif not prob and cl["category"] in ("MANAGEMENT_CLAIM", "ANALYST_INTERPRETATION") and not numbers_supported(cl["text"], texts + det_texts, rd_dates):
-                prob.append("skaičiai ar datos nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
+            elif not prob and cl["category"] in ("MANAGEMENT_CLAIM", "ANALYST_INTERPRETATION") and not numbers_supported(cl["text"], texts + det_texts, rd_dates,
+                                                                                                                    dm_vals):
+                prob.append("skaičiai ar datos nerasti nei įrodymuose, nei deterministiniuose teiginiuose, nei cituotuose išvestiniuose rodikliuose"
+                            if dmids else "skaičiai ar datos nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
             if not prob and cl["category"] in ("VERIFIED_FACT", "ANALYST_INTERPRETATION"):
                 prob += direction_conflicts(cl["text"], report)
             if not prob and cl["category"] == "VERIFIED_FACT" and duplicates_deterministic(cl["text"], det_texts):
                 prob.append("dublikatas: tik pakartoja deterministinius rodiklius (nepridedama analitinės vertės)")
             if not prob and contradicts_availability(cl["text"], avail):
                 prob.append("prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra")
+            if dmids:
+                cl["derived_metric_ids"] = dmids
+                if not prob:                                   # kilmė: išvestinio rodiklio įvesčių įrodymai pridedami prie teiginio
+                    cl["evidence_ids"] = list(dict.fromkeys(cl["evidence_ids"] + [e for x in dmids for e in dms[x]["input_evidence_ids"]]))
             (rej if prob else acc).append({**cl, "problems": prob} if prob else cl)
     scen = {}
     for k, s in _d(out.get("scenarios")).items():

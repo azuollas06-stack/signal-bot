@@ -143,3 +143,19 @@ Kiekvienam požymiui: apibrėžimas, formulė, šaltinis, prieinamumo (PIT) tais
 | `k8_agreement_abnormal` | Sutarčių (1.01) dažnis prieš savo istoriją | n(12 mėn.) / (n(ankstesni 36 mėn.)/3 + 1) | EDGAR | EDGAR 8-K: tik pranešimai su pateikimo data ≤ t (ne įvykio data) | 0 – tikras nulis |
 | `k8_any_3y` | Ar buvo bent vienas 8-K per 3 m. | 1/0 | EDGAR | EDGAR 8-K: tik pranešimai su pateikimo data ≤ t (ne įvykio data) | – |
 | `k8_total_365d` | Visi 8-K per 365 d. | skaičius | EDGAR | EDGAR 8-K: tik pranešimai su pateikimo data ≤ t (ne įvykio data) | 0 – tikras nulis |
+
+## Išvestiniai tyrimo rodikliai (3 etapas, DERIVED_METRIC)
+
+Ne modelio požymiai, o tyrimo ataskaitos apskaičiuoti rodikliai, kuriuos AI gali cituoti. Pilnas žodynas, formulės ir ribiniai
+atvejai – `INVESTAI_V5_DERIVED_METRICS.md`.
+
+| Rodiklis | Formulė | Neprieinamas, kai |
+|---|---|---|
+| `fcf` | cfo − capex | trūksta įvesties, skirtingi laikotarpiai, ne USD |
+| `shareholder_returns` | dividends + buybacks | trūksta bent vienos dalies (ne 0) |
+| `fcf_minus_sbc` | fcf − sbc (analitinis, ne ataskaitinis FCF) | trūksta sbc ar FCF |
+| `gross_margin`, `operating_margin`, `net_margin`, `fcf_margin` | x / revenue | pajamos ≤ 0 |
+| `returns_to_net_income` | (dividends + buybacks) / net_income | pelnas ≤ 0 |
+| `returns_to_fcf` | (dividends + buybacks) / fcf | FCF ≤ 0 |
+| `chg_abs_<m>` | m[t] − m[t−1] | laikotarpiai nepalyginami |
+| `chg_pct_<m>` | (m[t] − m[t−1]) / m[t−1] | bazė 0, neigiama bazė, ženklo pokytis |

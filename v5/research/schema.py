@@ -60,6 +60,9 @@ def _date(s):
     return isinstance(s, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", s) is not None
 
 
+REQ_DERIVED = ("metric_id", "type", "name", "formula", "inputs", "input_evidence_ids", "periods", "value", "status", "reason", "as_of")
+
+
 def validate_report(r):
     """Grąžina klaidų sąrašą (tuščias – ataskaita tinkama)."""
     E = []
@@ -117,6 +120,27 @@ def validate_report(r):
             E.append(f"claim {c['claim_id']}: pasikartojantis ID")
         ids.add(c["claim_id"])
         E += [f"claim {c['claim_id']}: {x}" for x in claim_problems(c, ev, src, rd)]
+    dms = {}
+    for d in r.get("derived_metrics") or []:                 # neprivalomas laukas (senesnės ataskaitos jo neturi)
+        miss = [k for k in REQ_DERIVED if k not in d]
+        if miss:
+            E.append(f"derived {d.get('metric_id')}: trūksta {miss}")
+            continue
+        if d["type"] != "DERIVED_METRIC" or d["status"] not in ("ok", "unavailable"):
+            E.append(f"derived {d['metric_id']}: netinkamas tipas ar būsena")
+        if d["status"] == "ok" and d["value"] is None:
+            E.append(f"derived {d['metric_id']}: ok be reikšmės")
+        if d["status"] == "unavailable" and (d["value"] is not None or not d["reason"]):
+            E.append(f"derived {d['metric_id']}: neprieinamas turi turėti priežastį ir neturėti reikšmės")
+        if [e for e in d["input_evidence_ids"] if e not in ev]:
+            E.append(f"derived {d['metric_id']}: nėra įvesties įrodymų")
+        dms[d["metric_id"]] = d
+    for c in r["claims"]:
+        for x in c.get("derived_metric_ids") or []:
+            if x not in dms or dms[x]["status"] != "ok":
+                E.append(f"claim {c.get('claim_id')}: cituoja neegzistuojantį ar neprieinamą išvestinį rodiklį {x}")
+        if c.get("derived_metric_ids") and c.get("category") == "VERIFIED_FACT":
+            E.append(f"claim {c.get('claim_id')}: išvestinis rodiklis negali būti VERIFIED_FACT")
     for cf in r["conflicts"]:
         for cid in cf.get("claim_ids", []):
             if cid not in ids:

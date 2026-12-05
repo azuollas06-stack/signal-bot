@@ -4,9 +4,10 @@ import hashlib
 import json
 
 from . import ai as AI
+from . import derived as DV
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.9"
+ENGINE_VERSION = "v5-research-engine-1.10"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -123,6 +124,7 @@ def assemble(company, research_date, reg, B, snapshot, provider="none", model_id
            "unresolved_questions": unresolved, "ai_rejected_claims": (ai_result or {}).get("rejected", []),
            "ai_dropped_unresolved": (ai_result or {}).get("dropped_unresolved", []),
            "evaluation_schedule": schedule(research_date)}
+    rep["derived_metrics"] = DV.compute(rep)        # tik iš deterministinių XBRL teiginių – AI teiginiai įtakos neturi
     rep["confidence"] = confidence(rep)
     return rep
 

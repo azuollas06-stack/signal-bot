@@ -30,6 +30,8 @@ def render(r):
             refs.append(f"{e} · {s['name']} · {s['publication_date'] or 'data nežinoma'}")
         tag = CAT[c["category"]]
         extra = f" _(taisyklė: {c['rule_text']})_" if c.get("rule_text") else ""
+        if c.get("derived_metric_ids"):
+            extra += f" _(išvestiniai rodikliai: {', '.join(c['derived_metric_ids'])})_"
         return f"- **[{c['claim_id']} · {tag}]** {c['text']}{extra}" + (f"  \n  <sub>Įrodymai: {'; '.join(refs)}</sub>" if refs else "")
 
     for k, title in SC.SECTIONS.items():
@@ -56,6 +58,16 @@ def render(r):
             L.append(claim_line(cl[cid]))
         if k == "E" and s.get("missing_data"):
             L += ["", "Trūkstami duomenys (nelaikomi nuliu):"] + [f"- {x['metric']}: {x['note']}" for x in s["missing_data"]]
+        L.append("")
+    dms = r.get("derived_metrics") or []
+    if dms:
+        ok = [d for d in dms if d["status"] == "ok"]
+        L += ["## Išvestiniai rodikliai (DERIVED_METRIC – apskaičiuota iš XBRL faktų, ne SEC faktas)", "",
+              "| ID | Rodiklis | Formulė | Reikšmė |", "|---|---|---|---|"]
+        L += [f"| `{d['metric_id']}` | {d['name']} | `{d['formula']}` | {d['display']} |" for d in ok]
+        na = [d for d in dms if d["status"] != "ok"]
+        if na:
+            L += ["", f"Neprieinami ({len(na)}; pakaitalai neskaičiuojami):"] + [f"- `{d['metric_id']}`: {d['reason']}" for d in na]
         L.append("")
     if r["conflicts"]:
         L += ["## Šaltinių konfliktai (abu teiginiai išsaugoti)", ""]

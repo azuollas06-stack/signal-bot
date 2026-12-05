@@ -488,7 +488,7 @@ def test_flat_schema_roundtrip_gives_same_validation():
 
 # ---------------------------------------------------------------- užklausa 1.1 (Claude vertinimo išvados)
 def test_prompt_v11_contains_required_rules():
-    assert AI.PROMPT_VERSION == "research-prompt-1.1"
+    assert AI.PROMPT_VERSION == "research-prompt-1.2"
     for must in ("DO NOT DUPLICATE deterministic_claims", "SECTION MAP", "Do not leave G empty", "DATA AVAILABILITY",
                  "temporary or structural", "Never invent numbers", "No buy/sell", "Quality over quantity", "Competitive advantages"):
         assert must in AI.SYSTEM, must
@@ -554,7 +554,7 @@ def test_prompt_change_recorded_in_report_meta():
     rep, B, reg = build()
     res = AI.validate_ai(_ai_resp(rep, []), rep)
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "snap-test", "mock", "claude-haiku-5-5", res, {"cost_usd": 0})
-    assert full["meta"]["prompt_version"] == "research-prompt-1.1" and full["meta"]["prompt_hash"] == AI.prompt_hash()
+    assert full["meta"]["prompt_version"] == "research-prompt-1.2" and full["meta"]["prompt_hash"] == AI.prompt_hash()
     assert "ai_dropped_unresolved" in full and SC.validate_report(full) == []
 
 
@@ -644,7 +644,7 @@ def test_fcf_prev_and_validator_version_recorded():
     assert any(c.get("metric") == "fcf_prev" and c["value"] == 8e6 for c in rep["claims"])
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "s", "mock", "claude-haiku-5-5",
                        AI.validate_ai(_ai_resp(rep, []), rep), {"cost_usd": 0})
-    assert full["meta"]["validator_version"] == "ai-validator-1.2" and full["meta"]["engine_version"] == "v5-research-engine-1.9"
+    assert full["meta"]["validator_version"] == "ai-validator-1.3" and full["meta"]["engine_version"] == "v5-research-engine-1.10"
 
 
 def test_split_items_takes_f_pages_when_item8_is_only_a_reference():
@@ -670,3 +670,199 @@ def test_running_part_header_does_not_cut_item_text():
              "Item 5. Market", "Stock trades on NYSE. " * 10]
     it = EV.split_items(paras)
     assert any(p.startswith("Risk two") for p in it["1a"]) and not any("NYSE" in p for p in it["1a"])
+
+
+# ---------------------------------------------------------------- išvestiniai rodikliai (DERIVED_METRIC)
+from v5.research import derived as DV  # noqa: E402
+
+FY = {"cur": ("2025-01-01", "2025-12-31"), "prev": ("2024-01-01", "2024-12-31")}
+
+
+def synth(vals, unit="USD", periods=None, rd="2026-06-30"):
+    """Minimali ataskaita išvestiniams rodikliams: vals = {metrika: (dabartinė, ankstesnė)}; None – reikšmės nėra."""
+    periods = periods or {}
+    claims, evidence, n = [], [], 0
+    for m, pair in vals.items():
+        for slot, v in zip(("cur", "prev"), pair):
+            if v is None:
+                continue
+            n += 1
+            st, en = periods.get((m, slot), FY[slot])
+            if m in DV.INSTANT:
+                st = None
+            u = unit.get(m, "USD") if isinstance(unit, dict) else unit
+            eid = f"E{n:04d}"
+            evidence.append({"evidence_id": eid, "source_id": "S1", "kind": "xbrl_fact",
+                             "excerpt_or_data": {"tag": m, "value": v, "unit": u, "start": st, "end": en}})
+            claims.append({"claim_id": f"C{n:04d}", "section": "E", "text": f"{m} {v}", "category": "VERIFIED_FACT", "evidence_ids": [eid],
+                           "origin": "deterministic", "metric": m if slot == "cur" else m + "_prev", "period": en, "value": v})
+    r = {"meta": {"research_date": rd}, "claims": claims, "evidence": evidence}
+    r["derived_metrics"] = DV.compute(r)
+    return r
+
+
+def dm(r, key, end="2025-12-31"):
+    return next(d for d in r["derived_metrics"] if d["metric_id"] == f"DM-{key}-{end}")
+
+
+CHG = "2024-12-31_2025-12-31"
+BASE = {"revenue": (200.0, 100.0), "gross_profit": (80.0, 50.0), "operating_income": (20.0, 10.0), "net_income": (10.0, 8.0),
+        "cfo": (30.0, 20.0), "capex": (5.0, 4.0), "sbc": (8.0, 6.0), "dividends": (4.0, 3.0), "buybacks": (6.0, 2.0)}
+
+
+def test_derived_every_formula():
+    r = synth(BASE)
+    assert dm(r, "fcf")["value"] == 25 and dm(r, "fcf", "2024-12-31")["value"] == 16
+    assert dm(r, "shareholder_returns")["value"] == 10 and dm(r, "fcf_minus_sbc")["value"] == 17
+    assert dm(r, "gross_margin")["value"] == 0.4 and dm(r, "operating_margin")["value"] == 0.1
+    assert dm(r, "net_margin")["value"] == 0.05 and dm(r, "fcf_margin")["value"] == 0.125
+    assert dm(r, "returns_to_net_income")["value"] == 1.0 and dm(r, "returns_to_fcf")["value"] == 0.4
+    assert dm(r, "returns_to_net_income", "2024-12-31")["value"] == 5 / 8
+    ch = next(d for d in r["derived_metrics"] if d["metric_id"] == f"DM-chg_pct_revenue-{CHG}")
+    ab = next(d for d in r["derived_metrics"] if d["metric_id"] == f"DM-chg_abs_revenue-{CHG}")
+    assert ch["value"] == 1.0 and ab["value"] == 100 and ch["periods"]["from"]["end"] == "2024-12-31" and ch["periods"]["to"]["end"] == "2025-12-31"
+    assert next(d for d in r["derived_metrics"] if d["metric_id"] == f"DM-chg_pct_fcf-{CHG}")["value"] == 25 / 16 - 1
+    d = dm(r, "returns_to_net_income")                     # kilmė
+    assert d["type"] == "DERIVED_METRIC" and d["formula"] and d["as_of"] == "2026-06-30" and d["status"] == "ok"
+    assert {i["metric"] for i in d["inputs"]} == {"shareholder_returns", "net_income"} and len(d["input_evidence_ids"]) == 3
+    assert dm(r, "fcf")["currency"] == "USD" and dm(r, "fcf")["scale"] == 1 and "FCF − akcijomis" in dm(r, "fcf_minus_sbc")["name"]
+    assert DV.compute(r) == r["derived_metrics"] and DV.verify(r) == {}          # deterministiška ir pakartojama
+
+
+def test_derived_missing_inputs_never_zero():
+    r = synth({**BASE, "buybacks": (None, None)})
+    assert dm(r, "shareholder_returns")["status"] == "unavailable" and "buybacks" in dm(r, "shareholder_returns")["reason"]
+    assert dm(r, "returns_to_net_income")["value"] is None and dm(r, "returns_to_fcf")["status"] == "unavailable"
+    r = synth({**BASE, "sbc": (None, 6.0)})
+    assert dm(r, "fcf_minus_sbc")["status"] == "unavailable" and dm(r, "fcf_minus_sbc", "2024-12-31")["value"] == 10
+
+
+def test_derived_zero_and_negative_denominators_and_negative_fcf():
+    r = synth({**BASE, "revenue": (0.0, 100.0), "net_income": (-10.0, 0.0), "cfo": (3.0, 20.0)})
+    assert dm(r, "gross_margin")["status"] == "unavailable" and "lygus 0" in dm(r, "gross_margin")["reason"]
+    assert "neigiamas" in dm(r, "returns_to_net_income")["reason"]
+    assert "lygus 0" in dm(r, "returns_to_net_income", "2024-12-31")["reason"]
+    assert dm(r, "fcf")["value"] == -2 and "neigiamas" in dm(r, "returns_to_fcf")["reason"]
+    pct = next(d for d in r["derived_metrics"] if d["metric_id"] == f"DM-chg_pct_net_income-{CHG}")
+    assert pct["status"] == "unavailable" and "lygi 0" in pct["reason"]
+
+
+def test_derived_sign_changes_and_negative_base():
+    r = synth({**BASE, "net_income": (10.0, -5.0), "operating_income": (-3.0, 4.0), "cfo": (-10.0, -20.0)})
+    g = lambda k: next(d for d in r["derived_metrics"] if d["metric_id"] == f"DM-{k}-{CHG}")
+    assert g("chg_abs_net_income")["value"] == 15 and g("chg_abs_net_income")["sign_change"] == "negative_to_positive"
+    assert g("chg_pct_net_income")["status"] == "unavailable" and "neigiama → teigiama" in g("chg_pct_net_income")["reason"]
+    assert g("chg_abs_operating_income")["sign_change"] == "positive_to_negative" and g("chg_pct_operating_income")["value"] is None
+    assert g("chg_abs_cfo")["value"] == 10 and "neigiama bazė" in g("chg_pct_cfo")["reason"]
+
+
+def test_derived_currency_unit_and_period_mismatches():
+    r = synth(BASE, unit={"revenue": "EUR"})
+    assert "valiutos" in dm(r, "gross_margin")["reason"] and "valiutos" in next(
+        d for d in r["derived_metrics"] if d["metric_id"] == f"DM-chg_pct_revenue-{CHG}")["reason"]
+    r = synth(BASE, unit={"buybacks": "shares"})
+    assert "valiutos / vieneto" in dm(r, "shareholder_returns")["reason"]
+    r = synth(BASE, periods={("gross_profit", "cur"): ("2024-10-01", "2025-09-30")})
+    assert any("skirtingi" in (d["reason"] or "") for d in r["derived_metrics"] if d["metric_id"].startswith("DM-gross_margin"))
+    r = synth(BASE, periods={("revenue", "cur"): ("2025-10-01", "2025-12-31")})          # ketvirtis, ne metai
+    assert "ne metinis" in dm(r, "gross_margin")["reason"]
+    r = synth(BASE, periods={("revenue", "prev"): ("2022-01-01", "2022-12-31")})          # ne gretimi metai
+    assert "nepalyginami" in next(d for d in r["derived_metrics"] if d["metric_id"].startswith("DM-chg_pct_revenue"))["reason"]
+
+
+def _dm_report():
+    rep, _, _ = build(price=False)
+    return rep, next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+
+
+def test_ai_claims_with_derived_metrics_validated():
+    rep, e = _dm_report()
+    gm = next(d for d in rep["derived_metrics"] if d["metric_id"].startswith("DM-chg_pct_revenue"))
+    assert gm["display"] == "20,0 %"
+    mk = lambda text, ids, cat="ANALYST_INTERPRETATION": ("G", {"text": text, "category": cat, "evidence_ids": [e], "derived_metric_ids": ids})
+    out = AI.validate_ai(_ai_resp(rep, [
+        mk("Pajamos augo 20,0 %, todėl augimas spartus, bet vienų metų duomenų nepakanka tvarumui.", [gm["metric_id"]]),
+        mk("Pajamos augo 20 %.", [gm["metric_id"]]),
+        mk("Pajamos augo 25 %.", [gm["metric_id"]]),                                              # neteisinga reikšmė
+        mk("Pajamos augo 20,0 %.", ["DM-neegzistuoja"]),                                          # nežinomas ID
+        mk("Pajamos augo 20,0 %.", [gm["metric_id"]], "VERIFIED_FACT"),                           # ne SEC faktas
+        mk("Pajamos padidėjo 24,0 mln. $.", []),                                                  # be ID – tokio skaičiaus nėra įrodymuose
+    ]), rep)
+    acc = [c["text"] for c in out["accepted"]]
+    assert acc == ["Pajamos augo 20,0 %, todėl augimas spartus, bet vienų metų duomenų nepakanka tvarumui.", "Pajamos augo 20 %."]
+    a0 = out["accepted"][0]
+    assert a0["derived_metric_ids"] == [gm["metric_id"]] and set(gm["input_evidence_ids"]) <= set(a0["evidence_ids"])
+    probs = {c["text"] + str(c.get("derived_metric_ids")): " ".join(c["problems"]) for c in out["rejected"]}
+    assert any("25 %" in k and "cituotuose išvestiniuose" in v for k, v in probs.items())
+    assert any("nežinomas išvestinis rodiklis" in v for v in probs.values())
+    assert any("nėra tiesioginis SEC faktas" in v for v in probs.values())
+    assert any(k.startswith("Pajamos padidėjo 24,0") for k in probs)
+    ab = next(d for d in rep["derived_metrics"] if d["metric_id"].startswith("DM-chg_abs_revenue"))
+    assert AI.validate_ai(_ai_resp(rep, [mk("Pajamos padidėjo 24,0 mln. $.", [ab["metric_id"]])]), rep)["accepted"]
+
+
+def test_derived_rounding_tolerance():
+    d = [0.574800]                                         # 57,48 %
+    assert AI.numbers_supported("apie 57 %", [], dm_values=d) and AI.numbers_supported("57,5 %", [], dm_values=d)
+    assert AI.numbers_supported("57,48 %", [], dm_values=d)
+    assert not AI.numbers_supported("58 %", [], dm_values=d) and not AI.numbers_supported("57,4 %", [], dm_values=d)
+    assert AI.numbers_supported("apie 34 mlrd. $", [], dm_values=[33.61e9]) and not AI.numbers_supported("33,5 mlrd. $", [], dm_values=[33.61e9])
+
+
+def test_unavailable_tampered_and_invalid_evidence_derived_metrics_rejected():
+    rep, e = _dm_report()
+    na = next(d for d in rep["derived_metrics"] if d["status"] == "unavailable")
+    r2 = copy.deepcopy(rep)
+    t = next(d for d in r2["derived_metrics"] if d["metric_id"].startswith("DM-chg_pct_revenue"))
+    t["value"], t["display"] = 0.5, "50,0 %"                                                      # suklastota reikšmė
+    out = AI.validate_ai(_ai_resp(r2, [("G", {"text": "Pajamos augo 50,0 %.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e],
+                                              "derived_metric_ids": [t["metric_id"]]}),
+                                       ("E", {"text": "Rodiklis neprasmingas.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e],
+                                              "derived_metric_ids": [na["metric_id"]]})]), r2)
+    ps = " ".join(p for c in out["rejected"] for p in c["problems"])
+    assert not out["accepted"] and "nepakartojamas" in ps and "neprieinamas" in ps
+    r3 = copy.deepcopy(rep)
+    r3["derived_metrics"][0]["input_evidence_ids"] = ["Eneegzistuoja"]
+    assert DV.verify(r3) and any("nėra įvesties įrodymų" in x for x in SC.validate_report(r3))
+
+
+def test_derived_metrics_in_pack_report_and_render():
+    rep, B, reg = build()
+    pack = json.loads(AI.evidence_pack(rep))
+    assert pack["derived_metrics"] and all(set(x) >= {"id", "formula", "value", "periods", "status"} for x in pack["derived_metrics"])
+    assert "derived_metric_ids" in json.dumps(AI.output_schema_flat()) and "11. CALCULATIONS" in AI.SYSTEM
+    assert SC.validate_report(rep) == [] and "DERIVED_METRIC" in RD.render(rep)
+    old = copy.deepcopy(rep)
+    del old["derived_metrics"]
+    assert SC.validate_report(old) == []                   # senos (užšaldytos) ataskaitos be šio lauko lieka tinkamos
+
+
+def test_jpm_shareholder_returns_from_frozen_source_data():
+    """JPM: „išmokos išaugo nuo 57 % iki 84 % grynojo pelno“ – perskaičiuojama iš užšaldytų XBRL faktų (be AI, be tinklo)."""
+    path = os.path.join(os.path.dirname(__file__), "..", "research_registry", "JPM_19617", "2026-12-05", "v2", "report.json")
+    if not os.path.exists(path):
+        pytest.skip("JPM užšaldyta ataskaita nerasta")
+    r = json.load(open(path))
+    base = copy.deepcopy(r)
+    base["claims"] = [c for c in r["claims"] if c.get("origin") == "deterministic"]
+    base["derived_metrics"] = DV.compute(base)
+    ev = {x["evidence_id"]: x["excerpt_or_data"] for x in base["evidence"]}
+    fact = lambda tag, end: next(v["value"] for v in ev.values() if isinstance(v, dict) and v.get("tag") == tag and v.get("end") == end)
+    for end in ("2024-12-31", "2025-12-31"):
+        d = next(x for x in base["derived_metrics"] if x["metric_id"] == f"DM-returns_to_net_income-{end}")
+        expect = (fact("PaymentsOfDividends", end) + fact("PaymentsForRepurchaseOfCommonStock", end)) / fact("NetIncomeLoss", end)
+        assert d["status"] == "ok" and abs(d["value"] - expect) < 1e-12
+        sr = next(x for x in base["derived_metrics"] if x["metric_id"] == f"DM-shareholder_returns-{end}")
+        assert {i["metric"] for i in sr["inputs"]} == {"dividends", "buybacks"} and {i["end"] for i in sr["inputs"]} == {end}
+        assert {i["end"] for i in d["inputs"]} == {end} and {i["start"] for i in d["inputs"]} == {end[:4] + "-01-01"}
+    ids = ["DM-shareholder_returns-2024-12-31", "DM-shareholder_returns-2025-12-31", "DM-returns_to_net_income-2024-12-31",
+           "DM-returns_to_net_income-2025-12-31"]
+    e = next(c for c in base["claims"] if c.get("metric") == "net_income")["evidence_ids"][0]
+    mk = lambda t: ("D", {"text": t, "category": "ANALYST_INTERPRETATION", "evidence_ids": [e], "derived_metric_ids": ids})
+    out = AI.validate_ai(_ai_resp(base, [
+        mk("Kapitalo grąžinimas akcininkams išaugo nuo maždaug 34 mlrd. $ iki maždaug 48 mlrd. $. Tai sudarė apie 57 % grynojo pelno "
+           "2024 m. ir apie 84 % 2025 m."),
+        mk("Kapitalo grąžinimas akcininkams išaugo nuo maždaug 34 mlrd. $ iki maždaug 48 mlrd. $. Tai sudarė apie 57 % grynojo pelno "
+           "2024 m. ir apie 84,5 % 2025 m.")]), base)
+    assert len(out["accepted"]) == 1 and out["accepted"][0]["text"].endswith("apie 84,5 % 2025 m.")       # 84,52 % apvalinama į 85 %, ne 84 %
+    assert "cituotuose išvestiniuose" in out["rejected"][0]["problems"][0]

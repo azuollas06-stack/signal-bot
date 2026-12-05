@@ -170,3 +170,14 @@ Pastebėjimai apie Haiku:
 - Validatorius griežtesnis: AI VERIFIED_FACT, kuris tik pakartoja deterministinius skaičius → atmetamas („dublikatas“); teiginys ar neišspręstas klausimas, kad duomenų nėra, kai jie pakete yra → atmetamas / išmetamas (`ai_dropped_unresolved`).
 - Patikra be mokamų užklausų: senasis AXON v8 Haiku atsakymas pervertintas nauju validatoriumi – 11 dublikatų ir 1 klaidingas „vertinimo duomenų nėra“ būtų atmesti. Užšaldyta v8 ataskaita nekeista.
 - Testai: 122/122 (6 nauji).
+
+## Išvestiniai rodikliai (DERIVED_METRIC) – variklis 1.10, užklausa 1.2, validatorius 1.3
+
+- Naujas modulis `v5/research/derived.py`: baigtinis rodiklių sąrašas (FCF, grąžinta akcininkams, FCF − SBC, 4 maržos, grąžinta / pelnas,
+  grąžinta / FCF, absoliutūs ir procentiniai metiniai pokyčiai 21 metrikai), kiekvienas su formule, įvestimis, įrodymais, laikotarpiais,
+  būsena ir priežastimi. Ribiniai atvejai – `unavailable` su priežastimi.
+- Integracija: `report.assemble` → `derived_metrics[]`; AI įrodymų paketas → `derived_metrics`; AI schema → `derived_metric_ids`;
+  užklausa – 11 taisyklė (pačiam neskaičiuoti); validatorius – ID, būsena, pakartojamumas, įrodymai, ne VERIFIED_FACT, reikšmė apvalinimo tikslumu;
+  `validate_report` – struktūra; Markdown – rodiklių lentelė.
+- Testai: 142/142 (9 nauji išvestinių rodiklių testai). Mokamų užklausų nebuvo; užšaldytos ataskaitos nekeistos.
+- JPM: 57,49 % ir 84,52 % gauti iš XBRL faktų; „84 %“ buvo apvalinimo klaida. Detalės – `INVESTAI_V5_DERIVED_METRICS.md`.
