@@ -16,8 +16,8 @@ import re
 from . import derived as DV
 from . import schema as SC
 
-PROMPT_VERSION = "research-prompt-1.2"
-VALIDATOR_VERSION = "ai-validator-1.3"   # 1.2: prieinamumas, datos, intervalai, kryptis; 1.3: išvestiniai rodikliai (DERIVED_METRIC)
+PROMPT_VERSION = "research-prompt-1.3"
+VALIDATOR_VERSION = "ai-validator-1.4"   # 1.2: prieinamumas, datos, kryptis; 1.3: DERIVED_METRIC; 1.4: reikšmė tekste, palyginimai, datos žodžiais
 PROVIDERS = {"none", "mock", "openai", "anthropic"}
 DEFAULT_MODEL = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "mock": "gpt-6-luna"}
 # kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
@@ -66,9 +66,13 @@ RULES (mandatory)
 10. Scenarios (bear/base/bull) are qualitative AI_HYPOTHESIS: assumptions, required developments, key risks,
     supporting evidence_ids, what would invalidate them. No return figures.
 11. CALCULATIONS: never compute ratios, percentage changes, sums or differences yourself. If you need one, use a
-    "derived_metrics" item: put its id in derived_metric_ids, write its value as given (you may round it correctly), use
-    category ANALYST_INTERPRETATION (a derived metric is a calculation, not a reported SEC fact) and still cite evidence_ids.
-    If a derived metric is "unavailable", do not compute a substitute - say it is not meaningful and why (e.g. negative base).
+    "derived_metrics" item: put its id in derived_metric_ids AND write its value in the text (as given in "value", or correctly
+    rounded, e.g. "84,5 %" or "apie 85 %", never "84 %" for 84,52 %). Every cited derived metric must have its value in the text;
+    cite only metrics your sentence actually uses. Use category ANALYST_INTERPRETATION (a derived metric is a calculation, not a
+    reported SEC fact) and still cite evidence_ids. Comparisons ("exceeded", "more than", "faster than", "grew", "fell") must
+    agree with the cited values: e.g. a ratio of 84,5 % of net income did NOT exceed net income.
+    If a derived metric is "unavailable", do not compute a substitute: you may cite its id only to explain why it is not
+    meaningful (e.g. negative base), without stating any value for it.
     Leave derived_metric_ids empty when you use no derived metric."""
 
 AI_SECTIONS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "L")   # 1.1: + E (finansų kokybė) ir H (vertinimas)
@@ -348,13 +352,52 @@ def _numbers(s):
     return [(v, p) for v, p, _ in _numbers_tol(s)]
 
 
+MONTHS = {"sausio": 1, "vasario": 2, "kovo": 3, "balandžio": 4, "gegužės": 5, "birželio": 6, "liepos": 7, "rugpjūčio": 8, "rugsėjo": 9,
+          "spalio": 10, "lapkričio": 11, "gruodžio": 12, "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+          "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12}
+WORD_DATE_RE = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{1,2})(?:\s*d\.)?(?!\d)(?:,?\s+((?:19|20)\d{2})\b)?", re.I)
+PART_DATE_RE = re.compile(r"--(\d{2})-(\d{2})")
+YEAR_ANY = re.compile(r"\b((?:19|20)\d{2})\b")
+
+
+def normalize_word_dates(text):
+    """„2026 m. kovo 10“, „kovo 10, birželio 4 ir rugsėjo 23 dienomis“, „March 10, 2026“ → ISO datos (2026-03-10), kad būtų tikrinamos
+    kaip datos, o ne kaip skaičiai. Metai – po datos (angl.) arba artimiausi prieš ją tame pačiame sakinyje; nežinomi – „--03-10“."""
+    out, last = [], 0
+    for sent_start, sent in _sentences(text or ""):
+        for m in WORD_DATE_RE.finditer(sent):
+            mon, day = MONTHS[m.group(1).lower()], int(m.group(2))
+            if not 1 <= day <= 31:
+                continue
+            yr = m.group(3)
+            if not yr:
+                prev = YEAR_ANY.findall(sent[:m.start()])
+                yr = prev[-1] if prev else None
+            iso = f"{yr}-{mon:02d}-{day:02d}" if yr else f"--{mon:02d}-{day:02d}"
+            a, b = sent_start + m.start(), sent_start + m.end()
+            out.append(text[last:a] + iso)
+            last = b
+    out.append((text or "")[last:])
+    return "".join(out)
+
+
+def _sentences(text):
+    pos = 0
+    for part in re.split(r"(?<=[.!?])\s+(?=[A-ZĄČĘĖĮŠŲŪŽ])", text):
+        i = text.find(part, pos)
+        yield i, part
+        pos = i + len(part)
+
+
 def dates_supported(text, evidence_texts, allowed=()):
-    """Kiekviena ISO data teiginyje (2025-12-11 arba 2026-11) turi būti įrodymuose arba tarp leidžiamų (tyrimo data)."""
+    """Kiekviena data teiginyje (ISO 2025-12-11 / 2026-11 arba žodžiais „kovo 10“) turi būti įrodymuose arba tarp leidžiamų (tyrimo data)."""
+    text = normalize_word_dates(text or "")
     have = set(allowed)
     for t in evidence_texts:
         have.update(DATE_RE.findall(t or ""))
     have.update({d[:7] for d in list(have)})
-    return all(d in have for d in DATE_RE.findall(text or ""))
+    md = {d[5:10] for d in have if len(d) == 10}
+    return all(d in have for d in DATE_RE.findall(text)) and all(f"{a}-{b}" in md for a, b in PART_DATE_RE.findall(text))
 
 
 def numbers_supported(text, evidence_texts, allowed_dates=(), dm_values=()):
@@ -364,7 +407,8 @@ def numbers_supported(text, evidence_texts, allowed_dates=(), dm_values=()):
     ISO datos – turi būti įrodymuose."""
     if not dates_supported(text, evidence_texts, allowed_dates):
         return False
-    text = DURATION_RE.sub(" ", text or "")              # „per 12 mėnesių“, „3 metų“ – laikotarpio aprašas, ne duomuo
+    text = PART_DATE_RE.sub(" ", normalize_word_dates(text or ""))   # datos jau patikrintos – dienos nebeskaitomos kaip skaičiai
+    text = DURATION_RE.sub(" ", text)              # „per 12 mėnesių“, „3 metų“ – laikotarpio aprašas, ne duomuo
     have = [abs(v) for t in evidence_texts for vs, _ in _numbers(t) for v in vs]
     dms = [abs(d) for d in dm_values if d is not None]
     for vs, is_pct, tols in _numbers_tol(text):
@@ -449,7 +493,9 @@ DIR_METRICS = [
     (r"nuosavas kapitalas", "equity", 1), (r"pinigų likutis|\bpinigai\b", "cash", 1), (r"ilgalaikė skola", "lt_debt", 1),
     (r"trumpalaikė skola", "cur_debt", 1), (r"trumpalaikis turtas", "assets_cur", 1), (r"trumpalaikiai įsipareigojimai", "liab_cur", 1),
     (r"(akcijų )?supirkimai", "buybacks", 1), (r"(išmokėti )?dividendai", "dividends", 1), (r"įsigijimų išlaidos|\bįsigijimai", "acquisitions", 1),
-    (r"akcijomis (grįstas|grindžiamas) atlygis", "sbc", 1), (r"\bpajamos\b", "revenue", 1)]
+    (r"akcijomis (grįstas|grindžiamas) atlygis", "sbc", 1), (r"\bpajamos\b", "revenue", 1),
+    (r"(bendroji|bruto) marža", "gross_margin", 1), (r"veiklos marža", "operating_margin", 1), (r"grynoji marža", "net_margin", 1),
+    (r"fcf marža", "fcf_margin", 1), (r"koreguotas fcf", "fcf_minus_sbc", 1), (r"akcininkams grąžint\w* (sumos|lėšos)", "shareholder_returns", 1)]
 GENITIVE = [(r"pajamų", "revenue"), (r"(bendrojo|bruto) pelno", "gross_profit"), (r"veiklos pelno", "operating_income"),
             (r"grynojo pelno", "net_income"), (r"laisvojo pinigų srauto", "fcf")]
 NO_QUALITY = {"cogs", "lt_debt", "cur_debt", "liab_cur", "capex", "da", "sbc", "buybacks", "dividends", "acquisitions"}
@@ -459,8 +505,16 @@ CLAUSE_SPLIT = re.compile(r"[,;:!?()]|\.(?=\s+[A-ZĄČĘĖĮŠŲŪŽ]|\s*$)|\s(?
 YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
 
 
+DM_DIR_KEYS = ("fcf", "shareholder_returns", "fcf_minus_sbc", "gross_margin", "operating_margin", "net_margin", "fcf_margin")
+
+
 def _det_values(report):
     v = {c["metric"]: c.get("value") for c in report["claims"] if c.get("origin") == "deterministic" and c.get("metric") and c.get("value") is not None}
+    for key in DM_DIR_KEYS:                            # du laikotarpiai iš išvestinių rodiklių (jei yra) – pakeičia vieno laikotarpio senąsias reikšmes
+        ds = sorted((d for d in report.get("derived_metrics") or [] if d["metric_id"].startswith(f"DM-{key}-") and d["status"] == "ok"),
+                    key=lambda d: d["metric_id"])
+        if len(ds) >= 2:
+            v[key], v[key + "_prev"] = ds[-1]["value"], ds[-2]["value"]
     yrs = {str(c.get("period") or "")[:4] for c in report["claims"] if c.get("origin") == "deterministic" and c.get("metric") in ("revenue", "revenue_prev")}
     return v, yrs
 
@@ -521,23 +575,136 @@ def duplicates_deterministic(text, det_texts):
     return numbers_supported(text, det_texts)
 
 
-def derived_problems(dmids, category, dms, dm_bad, ev):
-    """Išvestinių rodiklių citavimo taisyklės: ID turi egzistuoti, būti prieinamas, pakartojamas, jo įvesčių įrodymai – ataskaitoje;
-    išvestinis rodiklis nėra SEC faktas, todėl VERIFIED_FACT jo cituoti negali."""
+EXPLAIN_NA_RE = re.compile(r"(neprasming|nėra prasming|neapibrėžt|neigiam\w* baz|klaidinan|neprieinam|negalima (apskaičiuoti|skaičiuoti)|"
+                           r"not meaningful|undefined|negative base)", re.I)
+
+
+def dm_value_in_text(text, d):
+    """Ar išvestinio rodiklio reikšmė parašyta tekste (apvalinimo tikslumu; ženklas gali būti išreikštas žodžiu „sumažėjo“)."""
+    t = PART_DATE_RE.sub(" ", normalize_word_dates(text or ""))
+    pct = d.get("kind") in ("ratio", "pct_change")
+    v = abs(d["value"])
+    for vs, is_pct, tols in _numbers_tol(t):
+        if is_pct != pct:
+            continue
+        if any(abs(abs(x) - v) <= tol + 1e-12 for x, tol in zip(vs, tols)):
+            return True
+    return False
+
+
+def derived_problems(dmids, category, dms, dm_bad, ev, text=""):
+    """Išvestinių rodiklių citavimo taisyklės (validatorius 1.4):
+    ID egzistuoja; prieinamas rodiklis – pakartojamas, jo įvesčių įrodymai ataskaitoje ir jo REIKŠMĖ PARAŠYTA tekste;
+    neprieinamą galima cituoti tik aiškinant, kodėl jis neprasmingas (be reikšmės); VERIFIED_FACT išvestinių rodiklių necituoja."""
     P = []
     for x in dmids:
         d = dms.get(x)
         if d is None:
             P.append(f"nežinomas išvestinis rodiklis {x}")
         elif d.get("status") != "ok":
-            P.append(f"išvestinis rodiklis {x} neprieinamas: {d.get('reason')}")
+            if not EXPLAIN_NA_RE.search(text or ""):
+                P.append(f"išvestinis rodiklis {x} neprieinamas: {d.get('reason')} (cituoti galima tik aiškinant, kodėl jis neprasmingas)")
         elif x in dm_bad:
             P.append(f"išvestinis rodiklis {x} nepakartojamas: {dm_bad[x]}")
         elif [e for e in d.get("input_evidence_ids") or [] if e not in ev]:
             P.append(f"išvestinio rodiklio {x} įvesčių įrodymų nėra")
+        elif not dm_value_in_text(text, d):
+            P.append(f"cituojamas {x}, bet jo reikšmė ({d.get('display')}) tekste nenurodyta")
     if dmids and category == "VERIFIED_FACT":
         P.append("išvestinis rodiklis nėra tiesioginis SEC faktas – turi būti ANALYST_INTERPRETATION")
     return P
+
+
+# ---------------------------------------------------------------- žodinių palyginimų patikra pagal apskaičiuotus rodiklius
+CMP_STEMS = [(r"laisv\w* pinigų sraut\w*|\bfcf\b", "fcf"), (r"pinigų sraut\w* iš veiklos|veiklos pinigų sraut\w*", "cfo"),
+             (r"\bpajam(os|ų|oms|as|omis)\b", "revenue"), (r"savikain\w*", "cogs"), (r"bendr\w* pel\w*|bruto pel\w*", "gross_profit"),
+             (r"veiklos pel\w*|veiklos nuostol\w*", "operating_income"), (r"gryn\w* pel\w*|gryn\w* nuostol\w*", "net_income"),
+             (r"kapitalo investicij\w*|\bcapex\b", "capex"), (r"nusidėvėjim\w*", "da"), (r"akcijomis (atlygint|grįst|grindžiam)\w*|\bsbc\b", "sbc"),
+             (r"supirkim\w*", "buybacks"), (r"dividend\w*", "dividends"), (r"įsigijim\w*", "acquisitions"),
+             (r"trumpalaik\w* įsipareigojim\w*", "liab_cur"), (r"trumpalaik\w* turt\w*", "assets_cur"), (r"nuosav\w* kapital\w*", "equity"),
+             (r"pinigų likut\w*|\bpinigai\b", "cash"), (r"ilgalaik\w* skol\w*", "lt_debt"), (r"trumpalaik\w* skol\w*", "cur_debt")]
+BIGGER = re.compile(r"\b(labiau|daugiau|greičiau|sparčiau|stipriau)\b", re.I)
+SMALLER = re.compile(r"\b(lėčiau|mažiau|silpniau)\b", re.I)
+RET_RE = re.compile(r"(grąžin\w*|išmok\w* akcininkams|akcininkams išmok\w*|shareholder returns)", re.I)
+EXCEED_RE = re.compile(r"\b(viršijo|viršija|didesn\w* (nei|už)|exceeded)\b", re.I)
+BELOW_RE = re.compile(r"\b(neviršijo|neviršija|nesiekė|mažesn\w* (nei|už)|tilpo|buvo padengt\w*)\b", re.I)
+TGT = [(re.compile(r"(laisv\w* pinigų sraut\w*|\bfcf\b)", re.I), "returns_to_fcf"),
+       (re.compile(r"(gryn\w* pel\w*|\bpelno\b|\bpelną\b|net income)", re.I), "returns_to_net_income")]
+CLAUSE_CMP = re.compile(r",\s*(?=o\b|bet\b|tačiau\b|nors\b)|;")
+
+
+def _dm_period(report, key, year=None):
+    """Išvestinio rodiklio (vieno laikotarpio) reikšmė: nurodytų metų arba naujausia."""
+    ds = [d for d in report.get("derived_metrics") or [] if d["metric_id"].startswith(f"DM-{key}-") and d["status"] == "ok"]
+    if year:
+        ds = [d for d in ds if d["metric_id"][-10:-6] == str(year)] or []
+    return max(ds, key=lambda d: d["metric_id"]) if ds else None
+
+
+def _dm_change(report, kind, metric):
+    ds = [d for d in report.get("derived_metrics") or [] if d["metric_id"].startswith(f"DM-chg_{kind}_{metric}-") and d["status"] == "ok"]
+    return max(ds, key=lambda d: d["metric_id"]) if ds else None
+
+
+def comparison_conflicts(text, report, dmids=()):
+    """Žodiniai palyginimai, prieštaraujantys apskaičiuotiems rodikliams:
+    (1) „akcininkams grąžinta … viršijo grynąjį pelną / FCF“ ↔ santykis > 100 % (arba < 100 % – „buvo mažesni už“);
+    (2) „X mažėjo labiau / augo greičiau nei Y“ ↔ |pokytis X| > |pokytis Y| (cituota rūšis: % ar absoliutus; jei necituota –
+        prieštaravimas tik kai abi rūšys prieštarauja)."""
+    out = []
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-ZĄČĘĖĮŠŲŪŽ])", text or ""):
+        # (1) grąžinimai prieš pelną / FCF
+        year = None
+        has_ret = bool(RET_RE.search(sent))
+        for cl in CLAUSE_CMP.split(sent):
+            ys = YEAR_ANY.findall(cl)
+            year = ys[-1] if ys else year
+            if not has_ret:                                   # sakinyje kalbama apie akcininkams grąžintas sumas
+                continue
+            for rx, want in ((BELOW_RE, -1), (EXCEED_RE, 1)):
+                m = rx.search(cl)
+                if not m:
+                    continue
+                tg = [(t.search(cl, m.end()), key) for t, key in TGT]
+                tg = [(x.start(), key) for x, key in tg if x]
+                if not tg:
+                    break
+                key = min(tg)[1]
+                d = _dm_period(report, key, year)
+                if d is not None and ((want == 1 and d["value"] <= 1) or (want == -1 and d["value"] >= 1)):
+                    out.append(f"palyginimas prieštarauja apskaičiuotam rodikliui: „{cl.strip()[:70]}“ – {d['name']} = {d['display']} "
+                               f"({d['metric_id']})")
+                break
+        # (2) „labiau / greičiau nei“
+        low = sent.lower()
+        ments = sorted({(m.start(), key) for rx, key in CMP_STEMS for m in re.finditer(rx, low)})
+        for rx, bigger in ((BIGGER, True), (SMALLER, False)):
+            for m in rx.finditer(low):
+                if re.match(r"\s+(nei|už)\s+\d", low[m.end():]) or re.match(r"\s+neigiam", low[m.end():]):
+                    continue                                   # „daugiau nei 74 000“, „mažiau neigiamas“ – ne rodiklių palyginimas
+                before = [k for p_, k in ments if p_ < m.start()]
+                if not before:
+                    continue
+                subj = before[-1]
+                nxt = re.match(r"\s+(nei|už)\s+(\w+\s+){0,2}", low[m.end():])
+                after = [k for p_, k in ments if p_ > m.end() and (nxt and p_ <= m.end() + len(nxt.group(0)) + 2)]
+                other = after[0] if after else next((k for k in before[:-1] if k != subj), None)
+                if other is None or other == subj:
+                    continue
+                cited = {x.split("-")[1].split("_", 2)[1] for x in dmids if x.startswith(f"DM-chg_") and x.split("-")[1].endswith("_" + subj)}
+                kinds = [k for k in ("pct", "abs") if k in cited] or ["pct", "abs"]
+                verdicts = []
+                for k in kinds:
+                    a, b = _dm_change(report, k, subj), _dm_change(report, k, other)
+                    if a is None or b is None:
+                        continue
+                    ok = abs(a["value"]) > abs(b["value"]) if bigger else abs(a["value"]) < abs(b["value"])
+                    verdicts.append((ok, a, b))
+                if verdicts and not any(v[0] for v in verdicts):
+                    _, a, b = verdicts[0]
+                    out.append(f"palyginimas prieštarauja apskaičiuotiems rodikliams: „{sent.strip()[:70]}“ – {a['name']} {a['display']}, "
+                               f"{b['name']} {b['display']}")
+    return list(dict.fromkeys(out))
 
 
 def validate_ai(raw_text, report):
@@ -577,8 +744,9 @@ def validate_ai(raw_text, report):
             cl = {"section": sec, "text": c.get("text", ""), "category": c.get("category"), "evidence_ids": list(c.get("evidence_ids") or []), "origin": "ai"}
             dmids = [str(x) for x in _l(c.get("derived_metric_ids"))]
             prob = SC.claim_problems(cl, ev, src, rd)
-            prob += derived_problems(dmids, cl["category"], dms, dm_bad, ev)
-            dm_vals = [dms[x]["value"] for x in dmids if x in dms and not derived_problems([x], "ANALYST_INTERPRETATION", dms, dm_bad, ev)]
+            prob += derived_problems(dmids, cl["category"], dms, dm_bad, ev, cl["text"])
+            dm_vals = [dms[x]["value"] for x in dmids if x in dms and dms[x].get("status") == "ok"
+                       and not derived_problems([x], "ANALYST_INTERPRETATION", dms, dm_bad, ev, cl["text"])]
             texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
                      for e in cl["evidence_ids"] if e in ev]
             if not prob and cl["category"] == "VERIFIED_FACT" and not numbers_supported(cl["text"], texts, rd_dates):
@@ -587,8 +755,8 @@ def validate_ai(raw_text, report):
                                                                                                                     dm_vals):
                 prob.append("skaičiai ar datos nerasti nei įrodymuose, nei deterministiniuose teiginiuose, nei cituotuose išvestiniuose rodikliuose"
                             if dmids else "skaičiai ar datos nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
-            if not prob and cl["category"] in ("VERIFIED_FACT", "ANALYST_INTERPRETATION"):
-                prob += direction_conflicts(cl["text"], report)
+            if not prob and cl["category"] in ("VERIFIED_FACT", "ANALYST_INTERPRETATION", "AI_HYPOTHESIS"):
+                prob += direction_conflicts(cl["text"], report) + comparison_conflicts(cl["text"], report, dmids)
             if not prob and cl["category"] == "VERIFIED_FACT" and duplicates_deterministic(cl["text"], det_texts):
                 prob.append("dublikatas: tik pakartoja deterministinius rodiklius (nepridedama analitinės vertės)")
             if not prob and contradicts_availability(cl["text"], avail):

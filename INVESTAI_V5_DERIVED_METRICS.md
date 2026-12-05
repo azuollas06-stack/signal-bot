@@ -109,3 +109,27 @@ Laukas neprivalomas – senesnės (užšaldytos) ataskaitos lieka tinkamos.
 - Maržos pokyčio procentiniais punktais atskiro rodiklio nėra (galima cituoti abiejų metų maržas).
 - AI turi pats įrašyti ID; jei necituoja, skaičius atmetamas (kaip anksčiau). Kaip Haiku tai daro, dar nepatikrinta (reikia mokamo paleidimo).
 - Įrodymų paketas padidėja ~13–17 tūkst. simbolių (~4–5 tūkst. žetonų, ≈ $0,0005 už kvietimą).
+
+## 9. Validatorius 1.4 ir užklausa 1.3 (po Haiku v3 patikros)
+
+1. **Reikšmė tekste privaloma.** Cituojamo prieinamo rodiklio reikšmė turi būti parašyta tekste apvalinimo tikslumu
+   (ženklą galima išreikšti žodžiu: „sumažėjo 2,4 %“). Kitaip: „cituojamas X, bet jo reikšmė tekste nenurodyta“. Tai pašalina ir
+   nesusijusius citavimus (negalima cituoti rodiklio, kurio sakinys nenaudoja).
+2. **Žodiniai palyginimai tikrinami** (`comparison_conflicts`):
+   - „akcininkams grąžinta … viršijo grynąjį pelną / FCF“ ↔ `returns_to_net_income` / `returns_to_fcf` > 100 %;
+     „buvo mažesni už / neviršijo / buvo padengti“ ↔ < 100 %; metai – iš sakinio (paveldimi tarp sakinio dalių), kitaip naujausi;
+     tikrinama ir be citavimo;
+   - „X mažėjo labiau / augo greičiau / sparčiau / stipriau nei Y“, „lėčiau / mažiau“ ↔ |pokytis X| prieš |pokytis Y|; naudojama
+     cituota rūšis (% ar absoliutus), o jei necituota – klaida tik kai abi rūšys prieštarauja.
+   - Krypties patikra (`augo / krito / pagerėjo`) išplėsta maržoms, FCF, koreguotam FCF ir grąžintoms sumoms (abu laikotarpiai iš rodiklių).
+3. **Neprieinamą rodiklį galima cituoti tik aiškinant**, kodėl jis neprasmingas (tekste žodžiai „neprasmingas“, „neigiama bazė“,
+   „neapibrėžtas“ ir pan.); jo reikšmė neegzistuoja, todėl skaičiaus pagrįsti negali.
+4. **Datos žodžiais** („2026 m. kovo 10“, „kovo 10, birželio 4 ir rugsėjo 23 dienomis“, „March 10, 2026“) verčiamos į ISO ir tikrinamos
+   kaip datos; be metų – tikrinama mėnuo ir diena.
+
+Patikra be mokamų užklausų (užšaldyti atsakymai):
+- v3 priimti teiginiai (55, be vadovybės teiginių): palyginimų ir krypties patikra pažymėjo lygiai 2 – abi rankiniu būdu rastas klaidas
+  (JPM „viršijo grynąjį pelną“ – 84,5 %; MO „savikaina mažėjo labiau“ – cituoti absoliutūs pokyčiai). Klaidingų žymėjimų – 0.
+- v2 (54): 0 žymėjimų (v2 rankinėje patikroje klaidų nerasta). v1 (47): 2 žymėjimai – abu žinomos v1 klaidos (PLUG).
+- v3 atsakymai su nauju validatoriumi: dauguma rodiklius cituojančių teiginių būtų atmesti, nes reikšmių tekste nėra (tai buvo v3 užklausos
+  spraga; užklausa 1.3 to reikalauja aiškiai). Tikrasis efektas paaiškės tik kitame paleidime.

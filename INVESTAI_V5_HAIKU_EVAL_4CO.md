@@ -174,3 +174,9 @@ Pilna ataskaita – `INVESTAI_V5_DERIVED_METRICS_VALIDATION.md`. Santrauka:
 - JPM: rodikliai 57,49 % ir 84,52 % teisingi; Haiku nerašė „84 %“, bet viename teiginyje teigė, kad išmokos „viršijo grynąjį pelną“
   (klaida, cituojant 84,5 % rodiklį). MO: „savikaina mažėjo labiau“ prieštarauja cituotiems absoliutiems pokyčiams.
 - Rekomendacija: reikalauti reikšmės tekste ir tikrinti žodinius palyginimus pagal cituotus rodiklius; tada vienas kontrolinis paleidimas.
+
+## 11. Pataisymai po v3 (užklausa 1.3, validatorius 1.4) – be mokamų užklausų
+
+Reikšmė tekste privaloma, žodiniai palyginimai tikrinami pagal apskaičiuotus rodiklius, neprieinamą rodiklį galima cituoti tik aiškinant,
+datos žodžiais tikrinamos kaip datos. Ant užšaldytų v1–v3 atsakymų: pažymėtos visos 4 žinomos palyginimų / krypties klaidos (v3: 2, v1: 2),
+klaidingų žymėjimų 0 (v2 – 0 iš 54). Testai 148/148. Detalės – `INVESTAI_V5_DERIVED_METRICS.md`, 9 skyrius.

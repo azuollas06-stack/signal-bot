@@ -488,7 +488,7 @@ def test_flat_schema_roundtrip_gives_same_validation():
 
 # ---------------------------------------------------------------- užklausa 1.1 (Claude vertinimo išvados)
 def test_prompt_v11_contains_required_rules():
-    assert AI.PROMPT_VERSION == "research-prompt-1.2"
+    assert AI.PROMPT_VERSION == "research-prompt-1.3"
     for must in ("DO NOT DUPLICATE deterministic_claims", "SECTION MAP", "Do not leave G empty", "DATA AVAILABILITY",
                  "temporary or structural", "Never invent numbers", "No buy/sell", "Quality over quantity", "Competitive advantages"):
         assert must in AI.SYSTEM, must
@@ -554,7 +554,7 @@ def test_prompt_change_recorded_in_report_meta():
     rep, B, reg = build()
     res = AI.validate_ai(_ai_resp(rep, []), rep)
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "snap-test", "mock", "claude-haiku-5-5", res, {"cost_usd": 0})
-    assert full["meta"]["prompt_version"] == "research-prompt-1.2" and full["meta"]["prompt_hash"] == AI.prompt_hash()
+    assert full["meta"]["prompt_version"] == "research-prompt-1.3" and full["meta"]["prompt_hash"] == AI.prompt_hash()
     assert "ai_dropped_unresolved" in full and SC.validate_report(full) == []
 
 
@@ -644,7 +644,7 @@ def test_fcf_prev_and_validator_version_recorded():
     assert any(c.get("metric") == "fcf_prev" and c["value"] == 8e6 for c in rep["claims"])
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "s", "mock", "claude-haiku-5-5",
                        AI.validate_ai(_ai_resp(rep, []), rep), {"cost_usd": 0})
-    assert full["meta"]["validator_version"] == "ai-validator-1.3" and full["meta"]["engine_version"] == "v5-research-engine-1.10"
+    assert full["meta"]["validator_version"] == "ai-validator-1.4" and full["meta"]["engine_version"] == "v5-research-engine-1.10"
 
 
 def test_split_items_takes_f_pages_when_item8_is_only_a_reference():
@@ -793,7 +793,7 @@ def test_ai_claims_with_derived_metrics_validated():
     a0 = out["accepted"][0]
     assert a0["derived_metric_ids"] == [gm["metric_id"]] and set(gm["input_evidence_ids"]) <= set(a0["evidence_ids"])
     probs = {c["text"] + str(c.get("derived_metric_ids")): " ".join(c["problems"]) for c in out["rejected"]}
-    assert any("25 %" in k and "cituotuose išvestiniuose" in v for k, v in probs.items())
+    assert any("25 %" in k and "tekste nenurodyta" in v for k, v in probs.items())                # 25 % ≠ cituoto rodiklio 20,0 %
     assert any("nežinomas išvestinis rodiklis" in v for v in probs.values())
     assert any("nėra tiesioginis SEC faktas" in v for v in probs.values())
     assert any(k.startswith("Pajamos padidėjo 24,0") for k in probs)
@@ -820,7 +820,10 @@ def test_unavailable_tampered_and_invalid_evidence_derived_metrics_rejected():
                                        ("E", {"text": "Rodiklis neprasmingas.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e],
                                               "derived_metric_ids": [na["metric_id"]]})]), r2)
     ps = " ".join(p for c in out["rejected"] for p in c["problems"])
-    assert not out["accepted"] and "nepakartojamas" in ps and "neprieinamas" in ps
+    assert [c["text"] for c in out["accepted"]] == ["Rodiklis neprasmingas."] and "nepakartojamas" in ps   # neprieinamą galima cituoti aiškinant
+    bad = AI.validate_ai(_ai_resp(r2, [("E", {"text": "Rodiklis rodo augimą.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e],
+                                              "derived_metric_ids": [na["metric_id"]]})]), r2)
+    assert not bad["accepted"] and "neprieinamas" in bad["rejected"][0]["problems"][0]
     r3 = copy.deepcopy(rep)
     r3["derived_metrics"][0]["input_evidence_ids"] = ["Eneegzistuoja"]
     assert DV.verify(r3) and any("nėra įvesties įrodymų" in x for x in SC.validate_report(r3))
@@ -865,4 +868,81 @@ def test_jpm_shareholder_returns_from_frozen_source_data():
         mk("Kapitalo grąžinimas akcininkams išaugo nuo maždaug 34 mlrd. $ iki maždaug 48 mlrd. $. Tai sudarė apie 57 % grynojo pelno "
            "2024 m. ir apie 84,5 % 2025 m.")]), base)
     assert len(out["accepted"]) == 1 and out["accepted"][0]["text"].endswith("apie 84,5 % 2025 m.")       # 84,52 % apvalinama į 85 %, ne 84 %
-    assert "cituotuose išvestiniuose" in out["rejected"][0]["problems"][0]
+    assert "DM-returns_to_net_income-2025-12-31, bet jo reikšmė (84,5 %) tekste nenurodyta" in out["rejected"][0]["problems"][0]
+
+
+# ---------------------------------------------------------------- validatorius 1.4 (v3 vertinimo išvados)
+def _frozen(ticker, version="v3"):
+    path = os.path.join(os.path.dirname(__file__), "..", "research_registry", ticker, "2026-12-05", version, "report.json")
+    if not os.path.exists(path):
+        pytest.skip("užšaldyta ataskaita nerasta")
+    r = json.load(open(path))
+    base = copy.deepcopy(r)
+    base["claims"] = [c for c in r["claims"] if c.get("origin") == "deterministic"]
+    return base
+
+
+def _one(rep, text, ids, sec="E", cat="ANALYST_INTERPRETATION"):
+    e = next(c for c in rep["claims"] if c.get("metric") == "net_income")["evidence_ids"][0]
+    return AI.validate_ai(_ai_resp(rep, [(sec, {"text": text, "category": cat, "evidence_ids": [e], "derived_metric_ids": ids})]), rep)
+
+
+def test_cited_derived_metric_value_must_be_in_text():
+    rep = _frozen("JPM_19617")
+    i25 = "DM-returns_to_net_income-2025-12-31"
+    assert not _one(rep, "Akcininkams grąžinamų lėšų dalis 2025 m. smarkiai išaugo.", [i25])["accepted"]        # be reikšmės
+    assert _one(rep, "Akcininkams grąžinta 84,5 % 2025 m. grynojo pelno.", [i25])["accepted"]
+    assert _one(rep, "Akcininkams grąžinta apie 85 % 2025 m. grynojo pelno.", [i25])["accepted"]
+    r = _one(rep, "Akcininkams grąžinta 84,5 % 2025 m. grynojo pelno.", [i25, "DM-chg_pct_equity-2024-12-31_2025-12-31"])
+    assert not r["accepted"] and "chg_pct_equity" in r["rejected"][0]["problems"][0]                          # nesusijęs citavimas
+
+
+def test_returns_exceeded_net_income_checked_against_ratio():
+    rep = _frozen("JPM_19617")
+    i25 = "DM-returns_to_net_income-2025-12-31"
+    r = _one(rep, "Akcininkams grąžinamos sumos 2025 m. viršijo grynąjį pelną (84,5 %).", [i25])
+    assert not r["accepted"] and "palyginimas prieštarauja" in " ".join(r["rejected"][0]["problems"])
+    assert _one(rep, "Akcininkams grąžinamos sumos 2025 m. buvo mažesnės už grynąjį pelną (84,5 %).", [i25])["accepted"]
+    r = _one(rep, "Akcininkams grąžinamos sumos 2025 m. viršijo grynąjį pelną.", [])                         # ir be citavimo
+    assert not r["accepted"]
+    mo = _frozen("MO_764180")
+    ids = ["DM-returns_to_fcf-2024-12-31", "DM-returns_to_fcf-2025-12-31", "DM-returns_to_net_income-2025-12-31"]
+    ok = _one(mo, "2024 m. grąžinimai akcininkams viršijo laisvąjį pinigų srautą (119,0 %), o 2025 m. jie buvo mažesni už FCF (87,7 %), "
+                  "bet viršijo grynąjį pelną (114,6 %).", ids, "D")
+    assert ok["accepted"], ok["rejected"]
+
+
+def test_more_than_comparisons_checked_against_cited_kind():
+    mo = _frozen("MO_764180")
+    absd = ["DM-chg_abs_revenue-2024-12-31_2025-12-31", "DM-chg_abs_cogs-2024-12-31_2025-12-31"]
+    pctd = ["DM-chg_pct_revenue-2024-12-31_2025-12-31", "DM-chg_pct_cogs-2024-12-31_2025-12-31"]
+    r = _one(mo, "Pajamos sumažėjo 739,0 mln. $, bet savikaina mažėjo labiau (480,0 mln. $).", absd)
+    assert not r["accepted"] and "palyginimas prieštarauja" in " ".join(r["rejected"][0]["problems"])
+    assert _one(mo, "Pajamos sumažėjo 3,1 %, bet savikaina mažėjo labiau (7,9 %).", pctd)["accepted"]
+    ok = _one(mo, "Veiklos pelnas krito labiau (1,34 mlrd. $) nei bendrasis pelnas augo (175,0 mln. $).",
+              ["DM-chg_abs_operating_income-2024-12-31_2025-12-31", "DM-chg_abs_gross_profit-2024-12-31_2025-12-31"])
+    assert ok["accepted"], ok["rejected"]
+    assert not AI.comparison_conflicts("Bendrovė teigia, kad įdiegė daugiau nei 74 000 sistemų.", mo)
+    assert not AI.comparison_conflicts("Bendroji marža pagerėjo iki mažiau neigiamos.", mo)
+
+
+def test_direction_check_covers_derived_margins():
+    snow = _frozen("SNOW_1640147")                          # veiklos marža −40,2 % → −30,6 %
+    assert not AI.direction_conflicts("Veiklos marža pagerėjo.", snow)
+    assert AI.direction_conflicts("Veiklos marža sumažėjo.", snow)
+
+
+def test_unavailable_metric_may_be_cited_only_to_explain():
+    mo = _frozen("MO_764180")
+    na = "DM-chg_pct_equity-2024-12-31_2025-12-31"
+    assert _one(mo, "Nuosavas kapitalas sumažėjo 1,26 mlrd. $; procentinis pokytis neprasmingas dėl neigiamos bazės.",
+                ["DM-chg_abs_equity-2024-12-31_2025-12-31", na], "F")["accepted"]
+    assert not _one(mo, "Nuosavas kapitalas krito 56 %.", [na], "F")["accepted"]
+
+
+def test_word_dates_are_checked_as_dates():
+    ev = ['{"filing_date": "2026-03-10", "items": ["5.02"]}', '{"filing_date": "2026-06-04"}', '{"filing_date": "2026-09-23"}']
+    assert AI.normalize_word_dates("2026 m. kovo 10, birželio 4 ir rugsėjo 23 dienomis") == "2026 m. 2026-03-10, 2026-06-04 ir 2026-09-23 dienomis"
+    assert AI.numbers_supported("Bendrovė 2026 m. kovo 10, birželio 4 ir rugsėjo 23 dienomis pateikė 8-K (5.02).", ev)
+    assert not AI.numbers_supported("Bendrovė 2026 m. kovo 11 d. pateikė 8-K.", ev)                       # išgalvota diena
+    assert AI.numbers_supported("Pranešimas pateiktas kovo 10 d.", ev) and AI.normalize_word_dates("March 10, 2026") == "2026-03-10"
