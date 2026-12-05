@@ -128,5 +128,18 @@
   "model_id": "claude-haiku-5-5",
   "prompt_version": "research-prompt-1.0",
   "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2026-12-05/v8",
+  "report_id": "AXON-1069183-2026-12-05-6d38a231",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2026-12-05",
+  "version": 8,
+  "report_sha256": "2c67cf245d46b46c2f04aa23bde44ed479aeac2ec449ca1c9ead16217b9e6eba",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.0",
+  "confidence": "medium"
  }
 ]
