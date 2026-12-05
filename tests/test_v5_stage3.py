@@ -458,3 +458,19 @@ def test_ai_output_with_stringified_nested_objects_is_handled():
     bad = dict(resp, sections="nesuprantamas tekstas")
     with pytest.raises(ValueError):
         AI.validate_ai(json.dumps(bad), rep)
+
+
+def test_flat_schema_roundtrip_gives_same_validation():
+    rep, _, _ = build()
+    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    flat = {"section_status": [{"section": "A", "status": "partial"}],
+            "claims": [{"section": "A", "text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]},
+                       {"section": "G", "text": "Pajamos siekė 999 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}],
+            "scenarios": [{"name": n, "assumptions": ["x"], "required_developments": [], "key_risks": [], "supporting_evidence_ids": [e], "invalidated_if": []}
+                          for n in ("bear", "base", "bull")],
+            "invalidation": [], "unresolved": ["?"], "conflicts": []}
+    out = AI.validate_ai(json.dumps(flat), rep)
+    assert [c["text"] for c in out["accepted"]] == ["Pajamos siekė 144 mln. $."] and len(out["rejected"]) == 1
+    assert set(out["scenarios"]) == {"bear", "base", "bull"} and out["section_status"]["A"] == "partial"
+    sch = json.dumps(AI.output_schema_flat())
+    assert sch.count('"additionalProperties": false') >= 6

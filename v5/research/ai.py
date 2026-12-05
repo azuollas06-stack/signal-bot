@@ -54,6 +54,38 @@ def output_schema():
               "conflicts": arr(S({"description": st, "evidence_ids": arr(st)}))})
 
 
+def output_schema_flat():
+    """Plokščia schema (Claude gramatikos riboms): vienas teiginių sąrašas su skyriaus lauku vietoj 8 įdėtų objektų.
+    Prieš tikrinimą verčiama į tą pačią struktūrą kaip output_schema() (flat_to_nested) – tikrinimo taisyklės bendros."""
+    S = lambda props: {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
+    st = {"type": "string"}
+    arr = lambda x: {"type": "array", "items": x}
+    sec = {"type": "string", "enum": list(AI_SECTIONS)}
+    return S({"section_status": arr(S({"section": sec, "status": {"type": "string", "enum": ["supported", "partial", "insufficient_evidence"]}})),
+              "claims": arr(S({"section": sec, "text": st, "category": {"type": "string", "enum": list(SC.CATEGORIES)}, "evidence_ids": arr(st)})),
+              "scenarios": arr(S({"name": {"type": "string", "enum": ["bear", "base", "bull"]}, "assumptions": arr(st), "required_developments": arr(st),
+                                  "key_risks": arr(st), "supporting_evidence_ids": arr(st), "invalidated_if": arr(st)})),
+              "invalidation": arr(S({"condition": st, "evidence_ids": arr(st)})), "unresolved": arr(st),
+              "conflicts": arr(S({"description": st, "evidence_ids": arr(st)}))})
+
+
+def flat_to_nested(text):
+    o = json.loads(text)
+    if not isinstance(o, dict) or "claims" not in o:
+        return text
+    secs = {k: {"status": "insufficient_evidence", "claims": []} for k in AI_SECTIONS}
+    for x in o.get("section_status") or []:
+        if isinstance(x, dict) and x.get("section") in secs:
+            secs[x["section"]]["status"] = x.get("status")
+    for c in o.get("claims") or []:
+        if isinstance(c, dict):
+            secs.setdefault(c.get("section"), {"status": "partial", "claims": []})["claims"].append(
+                {k: c.get(k) for k in ("text", "category", "evidence_ids")})
+    scen = {x.get("name"): {k: v for k, v in x.items() if k != "name"} for x in o.get("scenarios") or [] if isinstance(x, dict)}
+    return json.dumps({"sections": secs, "scenarios": scen, "invalidation": o.get("invalidation") or [], "unresolved": o.get("unresolved") or [],
+                       "conflicts": o.get("conflicts") or []}, ensure_ascii=False)
+
+
 def evidence_pack(report, max_chars=180_000):
     """Įrodymų paketas AI: ištraukos sutrumpintos, eilės tvarka stabili (determinuota)."""
     src = {s["source_id"]: s for s in report["sources"]}
@@ -74,7 +106,7 @@ def evidence_pack(report, max_chars=180_000):
 
 
 def prompt_hash():
-    return hashlib.sha256((PROMPT_VERSION + SYSTEM + json.dumps(output_schema(), sort_keys=True)).encode()).hexdigest()[:16]
+    return hashlib.sha256((PROMPT_VERSION + SYSTEM + json.dumps([output_schema(), output_schema_flat()], sort_keys=True)).encode()).hexdigest()[:16]
 
 
 # ------------------------------------------------------------------ biudžetas
@@ -160,7 +192,7 @@ def _call_anthropic(requests, key, model, pack, max_output_tokens, est, month):
     """Claude Messages API su struktūrine išvestimi (output_config.format = json_schema; ta pati schema kaip OpenAI).
     Pirma versija naudojo įrankį (tool_choice) – Claude grąžino įdėtą objektą kaip tekstą, scenarijai buvo prarasti."""
     body = {"model": model, "max_tokens": min(max_output_tokens, 32000), "system": SYSTEM,
-            "output_config": {"format": {"type": "json_schema", "schema": output_schema()}},
+            "output_config": {"format": {"type": "json_schema", "schema": output_schema_flat()}},
             "messages": [{"role": "user", "content": pack}]}
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=600, json=body,
                       headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -181,7 +213,7 @@ def _call_anthropic(requests, key, model, pack, max_output_tokens, est, month):
     text = "".join(b.get("text", "") for b in j.get("content") or [] if b.get("type") == "text")
     if not text.strip():
         raise RuntimeError("Anthropic atsakyme nėra teksto (JSON)")
-    return text, usage
+    return text, usage                     # plokščias JSON; validate_ai jį paverčia įprasta struktūra
 
 
 # ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas
@@ -268,6 +300,8 @@ def validate_ai(raw_text, report):
         out = json.loads(raw_text)
     except (TypeError, ValueError) as e:
         raise ValueError(f"AI atsakymas – neteisingas JSON: {e}") from None
+    if isinstance(out, dict) and "claims" in out and "sections" not in out:
+        out = json.loads(flat_to_nested(raw_text))           # plokščia schema (Claude)
     if not isinstance(out, dict) or "sections" not in out:
         raise ValueError("AI atsakymas neatitinka schemos (nėra sections)")
     out = _coerce_tree(out)
