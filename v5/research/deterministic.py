@@ -323,17 +323,19 @@ def text_claims(B, reg, rd, tenk):
     for i, p in _pick(it1, lambda p: True, 3, 200):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 1, pastraipa {i + 1}")
         B.claim("A", f"Bendrovė (10-K) savo veiklą apibūdina taip: „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
-    for i, p in _pick(it1, lambda p: re.search(r"\b(competition|compete|competitive|competitors)\b", p[:200], re.I), 2):
+    for i, p in _pick(it1, lambda p: re.search(r"\b(competition|compete|highly competitive|competitive (landscape|position|environment|market))\b", p[:200], re.I), 2):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 1, pastraipa {i + 1}")
         B.claim("C", f"Bendrovė (10-K) apie konkurenciją: „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
     for i, p in _pick(it1, lambda p: re.search(r"\bregulat", p[:200], re.I) or len(re.findall(r"\bregulat", p, re.I)) >= 2, 1):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 1, pastraipa {i + 1}")
         B.claim("B", f"Bendrovė (10-K) apie reguliavimą: „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
-    for i, p in _pick(it1 + it7, lambda p: re.search(r"\bmarket\b", p, re.I) and re.search(r"(billion|million|grow|size|opportunit)", p, re.I), 2):
+    MKT = r"(addressable market|market opportunit|market size|size of the market|industry growth|market growth|growing market|markets? (is|are) (growing|expected)|total addressable)"
+    for i, p in _pick(it1 + it7, lambda p: re.search(MKT, p, re.I) and not re.search(r"at[- ]the[- ]market|\bATM\b", p), 2):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator="Item 1 / Item 7")
         B.claim("B", f"Bendrovės teiginys apie rinką (nepatikrintas nepriklausomai; TAM nėra skaičiuojamas): „{p[:420]}{'…' if len(p) > 420 else ''}“",
                 "MANAGEMENT_CLAIM", [eid])
-    for i, p in _pick(it7, lambda p: re.search(r"\b(expect|plan|intend|launch|introduc|expan)", p, re.I), 2):
+    FWD = r"\bwe (expect|plan|intend|anticipate|aim|will continue to|are investing|continue to invest)\b"
+    for i, p in _pick(it1 + it7, lambda p: re.search(FWD, p, re.I) and not re.search(r"non-GAAP|forward-looking statements|debt securities|ATM", p), 2):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 7, pastraipa {i + 1}")
         B.claim("G", f"Vadovybės ateities planai (prognozinis teiginys, nepatvirtintas): „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
     heads = [(i, p) for i, p in enumerate(it1a) if 40 <= len(p) <= 300 and p[0].isupper() and p.rstrip().endswith(".")
