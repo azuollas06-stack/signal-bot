@@ -246,3 +246,36 @@ def test_summary_with_real_price_coverage_output():
     pc = pd.DataFrame([{"cik": 10, **EO.price_coverage([{"date": "2014-12-31"}, {"date": "2015-12-31"}, {"date": "2016-04-29"}], [2014, 2015], "2016-05-01")}])
     s = EO.summarize(m, pc, "t")
     assert s["coverage"] == 1.0 and s["company_year_coverage"] == 1.0 and s["decision"] == "tęsti"
+
+
+def _mb(sym_dates, start_price=10.0):
+    return [{"date": d, "close": start_price, "adjusted_close": start_price} for d in sym_dates]
+
+
+def test_stitch_sequential_tickers_and_rejections():
+    """19. Tickerio pakeitimas (nepersidengia, tęsiasi, kaina tolygi) sujungiamas; persidengimas, tarpas ar šuolis – ne."""
+    old = _mb(["2013-12-31", "2014-12-31", "2015-06-30"])
+    new = _mb(["2015-07-31", "2015-12-31", "2016-04-29"])
+    r = EO.stitch({"OLD": old, "NEW": new}, [2014, 2015], "2016-05-01")
+    assert r["ok"] and [c[0] for c in r["chain"]] == ["OLD", "NEW"]
+    over = _mb(["2014-12-31", "2015-12-31", "2016-04-29"])
+    assert not EO.stitch({"A": old, "B": over}, [2014, 2015], "2016-05-01")["ok"]
+    late = _mb(["2015-12-31", "2016-04-29"])
+    assert "tarpas" in EO.stitch({"A": old, "B": late}, [2014, 2015], "2016-05-01")["reason"]
+    jump = _mb(["2015-07-31", "2015-12-31", "2016-04-29"], start_price=50.0)
+    assert "šuolis" in EO.stitch({"A": old, "B": jump}, [2014, 2015], "2016-05-01")["reason"]
+    unrelated = _mb(["2021-01-29", "2022-12-30"])
+    assert EO.stitch({"OLD": old, "NEW": new, "X": unrelated}, [2014, 2015], "2016-05-01")["ok"]   # už lango – ignoruojama
+
+
+def test_apply_stitch_counts_in_coverage():
+    """20. Sujungti CIK skaičiuojami į aprėptį; nesujungti lieka dviprasmiški."""
+    m = _need().iloc[:2].assign(status=["confirmed_cik", "ambiguous_cik"], symbol=["A", None], candidates=[["A"], ["B", "C"]])
+    pc = pd.DataFrame({"cik": [10], "ok": [True], "reason": [None]})
+    st = pd.DataFrame({"cik": [20], "stitch_ok": [True], "stitch_reason": [None], "chain": ["B:2013..2014;C:2014..2015"]})
+    m2, pc2 = EO.apply_stitch(m, pc, st)
+    s = EO.summarize(m2, pc2, "t")
+    assert s["coverage"] == 1.0 and m2.set_index("cik").loc[20, "status"] == "confirmed_cik_stitched"
+    st_bad = st.assign(stitch_ok=[False])
+    m3, pc3 = EO.apply_stitch(m, pc, st_bad)
+    assert EO.summarize(m3, pc3, "t")["coverage"] == 0.5

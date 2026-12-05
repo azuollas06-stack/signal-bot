@@ -177,6 +177,80 @@ def check_prices(c, matched, statuses=("confirmed_cik",), log=print):
     return pd.DataFrame(res), raw
 
 
+def stitch(cand_bars, years, exit_date, today=None):
+    """Taisyklė v5/eodhd_stitch_rule.json. cand_bars: {simbolis: mėnesiniai barai}.
+    Grąžina {'ok', 'reason', 'chain': [(simbolis, pirma, paskutinė)], 'bars': sujungti barai}."""
+    lo = pd.Timestamp(dt.date(min(years) - 1, 12, 1))
+    hi = pd.Timestamp(exit_date) + pd.Timedelta(days=62) if exit_date else pd.Timestamp(today or dt.date.today())
+    segs = []
+    for sym, bars in cand_bars.items():
+        if not bars:
+            continue
+        d = pd.DataFrame(bars)
+        d["date"] = pd.to_datetime(d.get("date"), errors="coerce")
+        d = d.dropna(subset=["date"]).sort_values("date")
+        w = d[(d.date >= lo) & (d.date <= hi)]
+        if len(w):
+            segs.append((sym, d))
+    if not segs:
+        return {"ok": False, "reason": "lange nėra kainų", "chain": []}
+    segs.sort(key=lambda x: (x[1].date.min(), x[0]))
+    for (s1, a), (s2, b) in zip(segs, segs[1:]):
+        overlap = (a.date.max() - b.date.min()).days
+        gap = (b.date.min() - a.date.max()).days
+        if overlap > 31:
+            return {"ok": False, "reason": f"persidengia {s1}/{s2}", "chain": []}
+        if gap > 62:
+            return {"ok": False, "reason": f"tarpas {s1}→{s2} {gap} d.", "chain": []}
+        p1, p2 = float(a.close.iloc[-1]), float(b.close.iloc[0])
+        if not (p1 > 0 and 0.5 <= p2 / p1 <= 2.0):
+            return {"ok": False, "reason": f"kainos šuolis {s1}→{s2}", "chain": []}
+    parts, prev_end = [], None
+    for sym, d in segs:
+        if prev_end is not None:
+            d = d[d.date > prev_end]
+        parts.append(d.assign(symbol=sym))
+        prev_end = d.date.max() if len(d) else prev_end
+    allb = pd.concat(parts)
+    bars = [{"date": str(x.date()), "close": c, "adjusted_close": a, "symbol": sy}
+            for x, c, a, sy in zip(allb.date, allb.close, allb.get("adjusted_close", allb.close), allb.symbol)]
+    pc = price_coverage(bars, years, exit_date)
+    chain = [(sym, str(d.date.min().date()), str(d.date.max().date())) for sym, d in segs]
+    return {"ok": pc["ok"], "reason": pc["reason"], "chain": chain, "bars": bars, "coverage": pc}
+
+
+def resolve_ambiguous(c, matched, log=print):
+    """Dviprasmiški CIK: atsisiunčiami visų kandidatų mėnesiniai barai, taikoma stitch(). Grąžina (rezultatai, barai)."""
+    res, raw = [], {}
+    amb = matched[matched.status == "ambiguous_cik"]
+    for k, (_, r) in enumerate(amb.iterrows()):
+        cb = {}
+        for s in r.candidates:
+            if s not in raw:
+                raw[s] = c.get(f"eod/{s}.US", {"period": "m", "from": f"{r.first_year - 1}-11-01"}) or []
+            cb[s] = raw[s]
+        st = stitch(cb, r.years, r.exit_date if r.exited else None)
+        res.append({"cik": int(r.cik), "stitch_ok": bool(st["ok"]), "stitch_reason": st["reason"],
+                    "chain": ";".join(f"{a}:{b}..{e}" for a, b, e in st["chain"])})
+        if k % 250 == 0:
+            log(f"  EODHD dviprasmiški: {k}/{len(amb)}")
+    return pd.DataFrame(res, columns=["cik", "stitch_ok", "stitch_reason", "chain"]), raw
+
+
+def apply_stitch(matched, pc, st):
+    """Sujungtiems CIK: status → confirmed_cik_stitched, ok iš stitch. Grąžina (matched, pc)."""
+    m, p = matched.copy(), pc.copy()
+    if not len(st):
+        return m, p
+    good = st[st.stitch_ok]
+    idx = m.cik.isin(good.cik)
+    m.loc[idx, "status"] = "confirmed_cik_stitched"
+    m.loc[idx, "symbol"] = m.loc[idx, "cik"].map(dict(zip(good.cik, good.chain)))
+    add = pd.DataFrame({"cik": good.cik, "ok": True, "reason": None})
+    p = pd.concat([p[~p.cik.isin(good.cik)], add], ignore_index=True)
+    return m, p
+
+
 def decision(coverage):
     if coverage is None:
         return "nevertinta"
@@ -190,7 +264,8 @@ def decision(coverage):
 def summarize(matched, pc, scope_label):
     m = matched.merge(pc, on="cik", how="left") if len(pc) else matched.assign(ok=np.nan)
     n = len(m)
-    conf = m[(m.status == "confirmed_cik") & (m.ok == True)]  # noqa: E712
+    CONF = ("confirmed_cik", "confirmed_cik_stitched")
+    conf = m[m.status.isin(CONF) & (m.ok == True)]  # noqa: E712
     cov = len(conf) / n if n else None
     yrs_total = int(m.years.map(len).sum()) if n else 0
     yrs_conf = int(conf.years.map(len).sum()) if len(conf) else 0
@@ -198,7 +273,7 @@ def summarize(matched, pc, scope_label):
             "confirmed_with_prices": int(len(conf)), "coverage": round(cov, 4) if cov is not None else None,
             "company_year_coverage": round(yrs_conf / yrs_total, 4) if yrs_total else None,
             "price_fail_reasons": m[(m.status == "confirmed_cik") & (m.ok == False)].reason.value_counts().to_dict() if "reason" in m else {},  # noqa: E712
-            "by_exit_type": {str(k): {"n": int(len(g)), "confirmed_with_prices": int(((g.status == "confirmed_cik") & (g.ok == True)).sum())}  # noqa: E712
+            "by_exit_type": {str(k): {"n": int(len(g)), "confirmed_with_prices": int((g.status.isin(CONF) & (g.ok == True)).sum())}  # noqa: E712
                              for k, g in m.groupby(m.exit_type.fillna("none"))},
             "decision": decision(cov)}
 

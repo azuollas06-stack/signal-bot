@@ -172,6 +172,12 @@ def eodhd_stage(eligible, uni, raw, guard):
     need_del = need_all[need_all.exited]
     m_del = EO.match(need_del, idmap, active, delisted)
     pc_del, bars = EO.check_prices(c, m_del, log=log)
+    out["delisted_before_stitch"] = EO.summarize(m_del, pc_del, "išbrauktos (be sujungimo)")
+    st_del, bars_amb = EO.resolve_ambiguous(c, m_del, log=log)
+    out["stitch"] = {"rule": "v5/eodhd_stitch_rule.json", "ambiguous": int(len(st_del)), "resolved": int(st_del.stitch_ok.sum()) if len(st_del) else 0,
+                     "reasons": st_del[~st_del.stitch_ok].stitch_reason.map(_reason_kind).value_counts().to_dict() if len(st_del) else {}}
+    bars.update(bars_amb)
+    m_del, pc_del = EO.apply_stitch(m_del, pc_del, st_del)
     out["delisted"] = EO.summarize(m_del, pc_del, "išbrauktos tinkamos įmonės (2012–2025)")
     m_all = EO.match(need_all, idmap, active, delisted)
     out["all_mapping"] = {"companies": int(len(m_all)), "status_counts": m_all.status.value_counts().to_dict()}
@@ -198,7 +204,8 @@ def eodhd_stage(eligible, uni, raw, guard):
             out["download"] = {"status": "sustabdyta – nėra DATA_KEY"}
         else:
             ok_del = m_del.merge(pc_del, on="cik")
-            syms = sorted(set(ok_del[(ok_del.status == "confirmed_cik") & ok_del.ok].symbol) |
+            chain_syms = {x.split(":")[0] for ch in ok_del[ok_del.status == "confirmed_cik_stitched"].symbol.dropna() for x in ch.split(";")}
+            syms = sorted(set(ok_del[(ok_del.status == "confirmed_cik") & (ok_del.ok == True)].symbol) | chain_syms |  # noqa: E712
                           set(m_all[(~m_all.exited) & (m_all.status == "confirmed_cik")].symbol.dropna()))
             parts = []
             pdir = os.path.join(WORK, "eodhd_parts")
@@ -219,6 +226,14 @@ def eodhd_stage(eligible, uni, raw, guard):
     out["errors"] = c.errors[:20]
     out["status"] = "ok"
     return out
+
+
+def _reason_kind(r):
+    r = str(r or "")
+    for k in ("persidengia", "tarpas", "kainos šuolis", "lange nėra kainų", "trūksta metų pabaigos kainų", "istorija baigiasi"):
+        if r.startswith(k):
+            return k
+    return r or "nežinoma"
 
 
 def yahoo_crosscheck(smp, bars):

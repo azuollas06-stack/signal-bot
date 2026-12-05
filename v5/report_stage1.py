@@ -76,6 +76,10 @@ def write(res, path="INVESTAI_V5_DATA_QUALITY.md"):
         L += [f"Būsena: **{eo.get('status')}**.", ""]
     else:
         d = eo["delisted"]
+        b, stc = eo.get("delisted_before_stitch") or {}, eo.get("stitch") or {}
+        if stc:
+            L += [f"**Tickerių sujungimas** (taisyklė `{stc['rule']}`, užregistruota prieš paleidimą): dviprasmiškų {stc['ambiguous']}, sujungta {stc['resolved']}. "
+                  f"Aprėptis prieš sujungimą {pc(b.get('coverage'))}. Nesujungimo priežastys: " + ", ".join(f"{k}: {v}" for k, v in stc["reasons"].items()), ""]
         L += [f"Simbolių sąrašai (paprastosios akcijos): aktyvių {eo['symbol_lists']['active_common']}, išbrauktų {eo['symbol_lists']['delisted_common']}. "
               f"ID mapping įrašų: {eo['id_mapping']['records']} (su CIK – {eo['id_mapping']['with_cik']}). Užklausų panaudota: {eo['calls_used']}.", "",
               f"**Išbrauktos tinkamos įmonės: {d['companies']}. Patvirtinta pagal CIK ir su kainomis visais tinkamais metais bei iki išbraukimo: "
