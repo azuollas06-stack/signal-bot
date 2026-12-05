@@ -643,3 +643,14 @@ def test_fcf_prev_and_validator_version_recorded():
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "s", "mock", "claude-haiku-5-5",
                        AI.validate_ai(_ai_resp(rep, []), rep), {"cost_usd": 0})
     assert full["meta"]["validator_version"] == "ai-validator-1.2" and full["meta"]["engine_version"] == "v5-research-engine-1.9"
+
+
+def test_split_items_takes_f_pages_when_item8_is_only_a_reference():
+    long = "x " * 1500
+    paras = ["Item 1. Business", "We make sensors. " + long, "Item 8. Financial Statements and Supplementary Data",
+             "The financial statements are included in Item 15 of this report.", "Item 15. Exhibits", "Exhibit 3.1 Charter",
+             "Report of Independent Registered Public Accounting Firm", "We have audited. " + long,
+             "One customer accounted for 23% of total revenue.", "SIGNATURES", "Name Title"]
+    it = EV.split_items(paras)
+    assert any(p.startswith("We have audited") for p in it["8"]) and any("23%" in p for p in it["8"])
+    assert all("Name Title" != p for p in it["8"]) and all("audited" not in p for p in it.get("15", []))

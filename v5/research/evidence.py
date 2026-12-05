@@ -211,6 +211,17 @@ def split_items(paras):
         ok, size, a, b = max(cs, key=lambda c: (c[0], c[1]))
         if size > 0:
             out[item] = paras[a:b]
+    if sum(map(len, out.get("8", []))) < 2000:          # 8 punktas tik nuoroda („žr. F puslapius“) – imami F puslapiai nuo auditoriaus išvados
+        head_idx = {i for i, _ in heads}
+        best = (0, 0, 0)
+        for a, p in enumerate(paras):
+            if len(p) < 200 and AUDIT_RE.match(p):
+                b = next((x for x in range(a + 1, len(paras)) if x in head_idx or (len(paras[x]) < 200 and STOP_RE.match(paras[x]))), len(paras))
+                size = sum(len(q) for q in paras[a:b])
+                if size > best[2]:
+                    best = (a, b, size)
+        if best[2] > 2000:
+            out["8"] = out.get("8", []) + paras[best[0]:best[1]]
     return out
 
 
