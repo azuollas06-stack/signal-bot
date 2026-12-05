@@ -17,6 +17,10 @@ TNAMES = {"biz25": "Augimas: pajamos +25 % per 4 ketv.", "quality_next": "Kokyb�
           "r10x84": "Grąža ≥ 10× per 84 mėn."}
 
 
+def _id(x):
+    return x["tic"] if isinstance(x.get("tic"), str) else f"CIK {x.get('cik')}"
+
+
 def pc(x, d=1):
     return "–" if x is None else f"{x * 100:.{d}f}".replace(".", ",") + " %"
 
@@ -84,8 +88,13 @@ def implementation(res):
         note = ""
         if best and wg:
             fails = [g for g, d in wg.items() if not d.get(best)]
-            note = (f" ⚠ Grupėje „{', '.join(fails)}“ modelis {best} baseline NElenkia – dalis pranašumo gali kilti iš atrankos (kainų buvimo)."
-                    if fails else " Pranašumas išlieka atskirai ir įmonėms su kainomis, ir be kainų (aprašomai, be PI).")
+            missing = [g for g in ("su kainomis", "be kainų") if g not in wg]
+            if fails:
+                note = f" ⚠ Grupėje „{', '.join(fails)}“ modelis {best} baseline NElenkia – dalis pranašumo gali kilti iš atrankos (kainų buvimo)."
+            else:
+                note = f" Atskirai grupėje „{', '.join(wg)}“ modelis {best} taip pat lenkia baseline (aprašomai, be PI)."
+            if missing:
+                note += f" Grupėje „{', '.join(missing)}“ per mažai teigiamų (< 10) – nevertinta (įmonės su kainomis beveik nebankrutuoja – išlikimo šališkumas)."
         L.append(f"- **{t}** – {TNAMES[t]}: pranašumas prieš baseline **{v}**.{note}")
     pr = res.get("previous_run")
     if pr and pr.get("auc"):
@@ -97,7 +106,8 @@ def implementation(res):
                     same += int(abs(o - v["auc"]) < 1e-9)
                     diff += int(abs(o - v["auc"]) >= 1e-9)
         L += ["", f"Ankstesnis paleidimas ({pr.get('finished')}, kodas `{(pr.get('code_commit') or '')[:7]}`): AUC sutampa {same}, skiriasi {diff} "
-              "(po jo pridėtos tik papildomos apsaugos ir atrankos diagnostika; modeliai, parametrai, tikslai ir taisyklė nekeisti)."]
+              "(po jo pridėtos tik papildomos apsaugos ir atrankos diagnostika; modeliai, parametrai, tikslai ir taisyklė nekeisti). "
+              "Skirtumai ≤ 0,0002 ir tik modeliuose su kainų požymiais: Yahoo kainos atsisiųstos iš naujo ir šiek tiek pasikeitė (kitokia kainų maiša)."]
     pl = res.get("priced_status_leakage") or {}
     if pl:
         L += ["", f"Atrankos diagnostika: finansiniai požymiai atskiria įmones su kainomis nuo įmonių be kainų AUC = **{f3(pl.get('auc_priced_vs_unpriced'))}** "
@@ -278,8 +288,8 @@ def validation(res):
         e = r.get("errors") or {}
         L += ["", f"Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių {len(e.get('false_positives', []))}, "
               f"klaidingai neigiamų {len(e.get('false_negatives', []))}. "
-              "FP: " + ", ".join(f"{x.get('tic') or x.get('cik')} {x.get('year')}" for x in e.get("false_positives", [])) +
-              ". FN: " + ", ".join(f"{x.get('tic') or x.get('cik')} {x.get('year')}" for x in e.get("false_negatives", [])) + "."]
+              "FP: " + ", ".join(f"{_id(x)} {x.get('year')}" for x in e.get("false_positives", [])) +
+              ". FN: " + ", ".join(f"{_id(x)} {x.get('year')}" for x in e.get("false_negatives", [])) + "."]
         if r.get("by_priced"):
             L += ["", "**Atskirai pagal grupę (atrankos patikra): AUC / PR-AUC**", "", "| Grupė | n | teig. | " + " | ".join(next(iter(r["by_priced"].values())).keys()) + " |",
                   "|---|---|---|" + "---|" * len(next(iter(r["by_priced"].values())))]

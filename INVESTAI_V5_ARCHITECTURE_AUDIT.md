@@ -169,3 +169,15 @@ Kiekvieną dalį reikia validuoti atskirai ir sąžiningai.
 2. Išbrauktų įmonių kainos: pirkti 1 mėn. EODHD (~20 $), ar tęsti be jų (su aiškiu šališkumo žymėjimu)?
 3. Engine C: naudoti esamą workerį (OpenAI su paieška) ir kokį mėnesio AI biudžetą nustatyti?
 4. PR sujungimo tvarka: signal-bot #2 → #3 → #4, investai #7 → #8. Sujungus V3, savaitinis V3 Telegram pranešimas įsijungs.
+
+## 11. Papildymas po 2 etapo (2026-12-05)
+
+Įgyvendinta kiekybinio variklio dalis (žr. `INVESTAI_V5_STAGE2_IMPLEMENTATION_REPORT.md`):
+
+- **Duomenys:** V3/V4 grandinė (SEC companyfacts, submissions, Yahoo) nekeista; papildyta SEC FS&Notes (klientų koncentracija, 2011–2021, matrix job) ir 8-K įvykiais. Kilmė – `data_v5/raw_manifest.json`, `data_v5/processed_lineage.json`.
+- **Visata:** įmonės su kainomis (V3 taisyklės) + įmonės be kainų pagal viešąją akcijų dalį ≤ 600 d. (V3/V4 500 d. klaidos pataisa V5 viduje; V3/V4 nekeisti).
+- **Atskiri modeliai** (ne vienas bendras balas): augimas (biz25), kokybė (quality_next), žlugimas (distress36, bk36), sunkus nuostolis (severe36), grąžos (r2x36, r5x60; r10x84 – netestuojamas).
+- **Apsaugos:** PIT visiems modelių požymiams (su kainomis ir be), 8-K ir FS&Notes nupjovimo testai, PIT visata, dublikatai, 2022+ draudimas, embargo = horizontas.
+- **Radinys:** V4 `acq_int` nėra PIT (NaN / 0 priklauso nuo ateities žymų) – V5 modeliuose nenaudojamas.
+- **Atranka:** finansiniai požymiai atskiria įmones su kainomis ir be jų (AUC ≈ 0,74), todėl visos visatos modelių rezultatai tikrinami ir atskirai pagal grupę.
+- **Ne šio etapo dalis:** AI tyrimų variklis, hibridinis sprendimų variklis, reitingai, rekomendacijos, Telegram, svetainė.

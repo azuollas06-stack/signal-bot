@@ -58,7 +58,7 @@ Metai: 2014: 0,849; 2015: 0,863; 2016: 0,856; 2017: 0,844; 2018: 0,858; 2019: 0,
 
 Sektoriai: Didmeninė prekyba: 0,829 (n=613); Finansai ir nekilnojamas turtas: 0,830 (n=3127); Gamyba: 0,815 (n=8492); Kasyba ir energetika: 0,711 (n=822); Mažmeninė prekyba: 0,887 (n=1255); Paslaugos: 0,859 (n=3228); Statyba: 0,836 (n=278); Transportas, ryšiai, komunalinės: 0,830 (n=1557); Žemės ūkis: 0,848 (n=69)
 
-Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: AGIO 2015, KPTIQ 2015, nan 2014, OCUL 2015, nan 2015, CHRS 2015, MTDR 2014, nan 2015. FN: SJM 2014, nan 2014, nan 2014, nan 2014, TAYD 2014, CSL 2014, AMN 2014, HDSN 2014.
+Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: AGIO 2015, KPTIQ 2015, CIK 1113481 2014, OCUL 2015, CIK 1583107 2015, CHRS 2015, MTDR 2014, CIK 1117480 2015. FN: SJM 2014, CIK 1004673 2014, CIK 814549 2014, CIK 708819 2014, TAYD 2014, CSL 2014, AMN 2014, HDSN 2014.
 
 **Atskirai pagal grupę (atrankos patikra): AUC / PR-AUC**
 
@@ -122,7 +122,7 @@ Metai: 2014: 0,877; 2015: 0,910; 2016: 0,914; 2017: 0,925; 2018: 0,913; 2019: 0,
 
 Sektoriai: Didmeninė prekyba: 0,756 (n=584); Finansai ir nekilnojamas turtas: 0,898 (n=1387); Gamyba: 0,925 (n=8254); Kasyba ir energetika: 0,714 (n=733); Mažmeninė prekyba: 0,855 (n=1163); Paslaugos: 0,921 (n=3076); Statyba: 0,787 (n=198); Transportas, ryšiai, komunalinės: 0,854 (n=1525); Žemės ūkis: 0,766 (n=64)
 
-Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: nan 2014, FN 2014, TECH 2014, UHT 2015, nan 2015, ICUI 2016, DRI 2019, CBRL 2019. FN: MBOT 2016, nan 2015, NBIX 2017, nan 2014, EFOI 2014, nan 2015, nan 2016, nan 2014.
+Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: CIK 1396033 2014, FN 2014, TECH 2014, UHT 2015, CIK 1305168 2015, ICUI 2016, DRI 2019, CBRL 2019. FN: MBOT 2016, CIK 910267 2015, NBIX 2017, CIK 75208 2014, EFOI 2014, CIK 885074 2015, CIK 1367920 2016, CIK 1477246 2014.
 
 **Atskirai pagal grupę (atrankos patikra): AUC / PR-AUC**
 
@@ -182,7 +182,7 @@ Metai: 2015: 0,773; 2016: 0,708; 2017: 0,729; 2018: 0,761; 2019: 0,802; 2020: 0,
 
 Sektoriai: Didmeninė prekyba: 0,666 (n=568); Finansai ir nekilnojamas turtas: 0,576 (n=3086); Gamyba: 0,714 (n=8155); Kasyba ir energetika: 0,664 (n=835); Mažmeninė prekyba: 0,754 (n=1160); Paslaugos: 0,748 (n=3116); Statyba: 0,431 (n=261); Transportas, ryšiai, komunalinės: 0,601 (n=1499)
 
-Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: nan 2015, FTFT 2018, nan 2016, nan 2016, nan 2017, CRC 2020, nan 2018, PHUN 2020. FN: IESC 2015, nan 2015, SWK 2015, SMCI 2016, nan 2016, AME 2015, nan 2015, ABBV 2016.
+Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: CIK 1344413 2015, FTFT 2018, CIK 1054274 2016, CIK 18172 2016, CIK 857737 2017, CRC 2020, CIK 1365916 2018, PHUN 2020. FN: IESC 2015, CIK 813828 2015, SWK 2015, SMCI 2016, CIK 2034 2016, AME 2015, CIK 1104188 2015, ABBV 2016.
 
 **Atskirai pagal grupę (atrankos patikra): AUC / PR-AUC**
 
@@ -245,7 +245,7 @@ Metai: 2015: 0,889; 2016: 0,883; 2017: 0,855; 2018: 0,890; 2019: 0,918; 2020: 0,
 
 Sektoriai: Didmeninė prekyba: 0,541 (n=568); Finansai ir nekilnojamas turtas: 0,726 (n=3086); Gamyba: 0,831 (n=8155); Kasyba ir energetika: 0,716 (n=835); Mažmeninė prekyba: 0,848 (n=1160); Paslaugos: 0,761 (n=3116); Transportas, ryšiai, komunalinės: 0,842 (n=1499)
 
-Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: nan 2017, nan 2015, nan 2017, WTI 2016, nan 2015, nan 2019, CHRD 2020, nan 2017. FN: nan 2017, nan 2016, nan 2015, nan 2015, nan 2016, nan 2017, nan 2015, nan 2017.
+Klaidos (HGB, iliustracija – ne rekomendacijos): klaidingai teigiamų pavyzdžių 8, klaidingai neigiamų 8. FP: CIK 857737 2017, CIK 844143 2015, CIK 1365916 2017, WTI 2016, CIK 1504747 2015, CIK 1409269 2019, CHRD 2020, CIK 1211759 2017. FN: CIK 904979 2017, CIK 2034 2016, CIK 1385228 2015, CIK 1385544 2015, CIK 1040719 2016, CIK 2034 2017, CIK 1577095 2015, CIK 708819 2017.
 
 **Atskirai pagal grupę (atrankos patikra): AUC / PR-AUC**
 

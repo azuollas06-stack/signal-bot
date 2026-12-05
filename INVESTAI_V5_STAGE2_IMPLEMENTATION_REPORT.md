@@ -8,12 +8,12 @@ Paleidimas: 2026-12-05T12:20:21+00:00 · duomenų versija `v5s2-v4-d01cd16b41ff4
 - **r5x60** – Grąža ≥ 5× per 60 mėn.: pranašumas prieš baseline **NEĮRODYTAS (pirminis: size, stipriausias: volatility)**.
 - **r10x84** – Grąža ≥ 10× per 84 mėn.: pranašumas prieš baseline **nevertinta**.
 - **severe36** – Sunkus nuostolis: ≤ 0,2× per 36 mėn.: pranašumas prieš baseline **ĮRODYTAS (hgb; prieš volatility)**.
-- **bk36** – Bankrotas per 36 mėn.: pranašumas prieš baseline **ĮRODYTAS (hgb, l1; prieš runway_rule ir size)**. Pranašumas išlieka atskirai ir įmonėms su kainomis, ir be kainų (aprašomai, be PI).
-- **distress36** – Žlugimas: bankrotas arba išbraukimas be įsigijimo per 36 mėn.: pranašumas prieš baseline **ĮRODYTAS (hgb, l1, logit; prieš runway_rule)**. Pranašumas išlieka atskirai ir įmonėms su kainomis, ir be kainų (aprašomai, be PI).
-- **biz25** – Augimas: pajamos +25 % per 4 ketv.: pranašumas prieš baseline **ĮRODYTAS (hgb, l1, logit; prieš last_growth)**. Pranašumas išlieka atskirai ir įmonėms su kainomis, ir be kainų (aprašomai, be PI).
-- **quality_next** – Kokybė: po 4 ketv. veiklos pelnas > 0 ir FCF > 0: pranašumas prieš baseline **ĮRODYTAS (hgb, l1, logit; prieš current_fcf_margin ir quality)**. Pranašumas išlieka atskirai ir įmonėms su kainomis, ir be kainų (aprašomai, be PI).
+- **bk36** – Bankrotas per 36 mėn.: pranašumas prieš baseline **ĮRODYTAS (hgb, l1; prieš runway_rule ir size)**. Atskirai grupėje „be kainų“ modelis hgb taip pat lenkia baseline (aprašomai, be PI). Grupėje „su kainomis“ per mažai teigiamų (< 10) – nevertinta (įmonės su kainomis beveik nebankrutuoja – išlikimo šališkumas).
+- **distress36** – Žlugimas: bankrotas arba išbraukimas be įsigijimo per 36 mėn.: pranašumas prieš baseline **ĮRODYTAS (hgb, l1, logit; prieš runway_rule)**. Atskirai grupėje „be kainų, su kainomis“ modelis hgb taip pat lenkia baseline (aprašomai, be PI).
+- **biz25** – Augimas: pajamos +25 % per 4 ketv.: pranašumas prieš baseline **ĮRODYTAS (hgb, l1, logit; prieš last_growth)**. Atskirai grupėje „be kainų, su kainomis“ modelis hgb taip pat lenkia baseline (aprašomai, be PI).
+- **quality_next** – Kokybė: po 4 ketv. veiklos pelnas > 0 ir FCF > 0: pranašumas prieš baseline **ĮRODYTAS (hgb, l1, logit; prieš current_fcf_margin ir quality)**. Atskirai grupėje „be kainų, su kainomis“ modelis hgb taip pat lenkia baseline (aprašomai, be PI).
 
-Ankstesnis paleidimas (2026-12-05T10:56:52+00:00, kodas `6dd5196`): AUC sutampa 70, skiriasi 2 (po jo pridėtos tik papildomos apsaugos ir atrankos diagnostika; modeliai, parametrai, tikslai ir taisyklė nekeisti).
+Ankstesnis paleidimas (2026-12-05T10:56:52+00:00, kodas `6dd5196`): AUC sutampa 70, skiriasi 2 (po jo pridėtos tik papildomos apsaugos ir atrankos diagnostika; modeliai, parametrai, tikslai ir taisyklė nekeisti). Skirtumai ≤ 0,0002 ir tik modeliuose su kainų požymiais: Yahoo kainos atsisiųstos iš naujo ir šiek tiek pasikeitė (kitokia kainų maiša).
 
 Atrankos diagnostika: finansiniai požymiai atskiria įmones su kainomis nuo įmonių be kainų AUC = **0,736** (0,5 – neatskiria). Kuo aukštesnis, tuo labiau žlugimo / verslo modeliai visoje visatoje gali mokytis ir atrankos – todėl jų rezultatai pateikiami ir atskirai pagal grupę.
 
