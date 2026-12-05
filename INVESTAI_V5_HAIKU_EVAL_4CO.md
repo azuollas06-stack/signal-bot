@@ -180,3 +180,9 @@ Pilna ataskaita – `INVESTAI_V5_DERIVED_METRICS_VALIDATION.md`. Santrauka:
 Reikšmė tekste privaloma, žodiniai palyginimai tikrinami pagal apskaičiuotus rodiklius, neprieinamą rodiklį galima cituoti tik aiškinant,
 datos žodžiais tikrinamos kaip datos. Ant užšaldytų v1–v3 atsakymų: pažymėtos visos 4 žinomos palyginimų / krypties klaidos (v3: 2, v1: 2),
 klaidingų žymėjimų 0 (v2 – 0 iš 54). Testai 148/148. Detalės – `INVESTAI_V5_DERIVED_METRICS.md`, 9 skyrius.
+
+## 12. Kontrolinis paleidimas v4 (užklausa 1.3, validatorius 1.4)
+
+JPM, MO, SNOW – $0,0390; PLUG nevykdytas (suveikė $0,05 riba). Haiku rašo reikšmes ir cituoja ID: 25 teiginiai su skaičiais, 0 skaičių ar
+palyginimo klaidų; JPM sakinys „84,5 % grynojo pelno, kai 2024 m. buvo 57,5 %“ – teisingas. 4 teisingi teiginiai atmesti (validatoriaus
+spragos), SNOW variklio koncentracijos klaida. Detalės – `INVESTAI_V5_DERIVED_METRICS_VALIDATION.md`, 2 dalis.

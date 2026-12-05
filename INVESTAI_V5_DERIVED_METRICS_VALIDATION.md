@@ -118,3 +118,85 @@ palyginimai („viršijo“, „mažėjo labiau“), kurie prieštarauja cituota
 4. Datos žodžiais (lietuviškų mėnesių pavadinimai) – tikrinti kaip datas.
 
 Po to – vienas kontrolinis paleidimas (~$0,045) tomis pačiomis 4 bendrovėmis. Hidden Gems reitingavimo ir rinkos signalų kol kas nepradėti.
+
+---
+
+# 2 dalis: kontrolinis paleidimas v4 (užklausa 1.3, validatorius 1.4)
+
+Paleidimas 47551085320, eiliškumas JPM, MO, SNOW, PLUG, riba $0,05. Ataskaitos `…/2026-12-05/v4` (užšaldytos).
+
+## Kaina
+
+| Bendrovė | Įvestis | Išvestis | Kaina |
+|---|---|---|---|
+| JPM | 31 236 | 18 095 | $0,012171 |
+| MO | 38 733 | 20 962 | $0,014354 |
+| SNOW | 36 365 | 17 583 | $0,012428 |
+| PLUG | – | – | **nevykdyta** |
+| **Iš viso** | | | **$0,038953** |
+
+PLUG kvietimas nedarytas: išleista 0,0390 + blogiausias įvertis 0,0144 = 0,0534 > 0,05 – biudžeto riba suveikė, kaip suprojektuota
+(išvestis šį kartą ilgesnė: 18–21 tūkst. žetonų). Pakartotinių kvietimų nebuvo. Workflow būsena „failure“ – tik dėl šio sustabdymo.
+Apskaita: 3 nauji įrašai; gruodžio AI išlaidos iš viso $0,1955 (+~$0,008 neužfiksuotas v1 PLUG kvietimas).
+
+## Rezultatai
+
+| | Priimta | Su DM ID | Atmesta | Teisingai atmesta | Teisingi, bet atmesti | Klaidos priimtuose |
+|---|---|---|---|---|---|---|
+| JPM | 14 | 5 | 4 | 1 (dublikatas) | 3 | 0 |
+| MO | 19 | 6 | 2 | 2 (dublikatai) | 0 | 0 |
+| SNOW | 18 | 8 | 4 | 3 (dublikatai) | 1 | 0 (1 kalbos netikslumas) |
+
+**Pagrindinis pokytis: Haiku dabar rašo reikšmes.** Visi 19 rodiklius cituojančių teiginių turi reikšmes tekste, ir jos sutampa
+su apskaičiuotomis (validatoriaus ir rankinė patikra). Iš 25 priimtų teiginių su skaičiais 19 (76 %) pagrįsti DM ID; likę 6 – skaičiai
+iš įrodymų ar deterministinių rodiklių (10-K tekstas, P/E, kaina). AI paties apskaičiuotų skaičių be DM ID – 0.
+
+## JPM
+
+> „Akcininkams 2025 m. grąžinta 48,22 mlrd. $ (dividendai ir supirkimai), o tai sudaro 84,5 % grynojo pelno, kai 2024 m. buvo 57,5 %.
+> Grynasis pelnas per tą patį laikotarpį sumažėjo 2,4 % …“ – cituoti `DM-shareholder_returns-2025-12-31`, `DM-returns_to_net_income-2025-12-31`,
+> `DM-returns_to_net_income-2024-12-31`, `DM-chg_pct_net_income-…`.
+
+Visi skaičiai teisingi (57,49 % → „57,5 %“, 84,52 % → „84,5 %“), komponentai nesupainioti, „84 %“ nėra, klaidingo „viršijo pelną“ nėra.
+
+## Rankinė patikra (visi 51 priimtas teiginys; 25 su skaičiais)
+
+Skaičių ar krypties klaidų nerasta. Smulkmenos: SNOW F „kapitalas sumažėjo …, **nors** grynasis rezultatas buvo neigiamas“ – turėtų būti
+„nes / kartu su“; JPM D „supirkimai padidėjo daugiau nei 12,76 mlrd. $“ – pokytis 12,761 mlrd. (formaliai teisinga, bet „daugiau nei“ perteklinis);
+MO G „savikaina krito greičiau, todėl bruto marža pagerėjo“ – procentais teisinga, bet MO bendrasis pelnas skaičiuojamas be akcizų,
+todėl priežastis supaprastinta.
+
+## Teisingi, bet atmesti (4) – validatoriaus spragos
+
+1. JPM E – neprieinamą veiklos maržą aiškino „nėra pateikti“; šios frazės nėra aiškinimo sąraše.
+2. JPM E – koreguotą FCF aiškino „negali būti apskaičiuotas, nes capex nėra“; sąraše tik „negalima apskaičiuoti“.
+3. JPM H – cituotas grynojo pelno pokytis, bet tekste „mažėjo“ be reikšmės (taisyklė veikė, kaip numatyta; turinys teisingas).
+4. SNOW H – sakinys „ši interpretacija **nėra** kainos tikslas“ atmestas kaip kainos tikslas (draudžiamų frazių filtras neatpažįsta neigimo).
+
+## Variklio klaida, kurią pastebėjo AI
+
+SNOW deterministinis variklis rodo dvi klaidingas „klientų koncentracijos“ raudonas vėliavas: 71 % (tai debesijos sąnaudų dalis) ir 68 %
+(tai visų didžiųjų klientų grupė, ne vienas klientas). Haiku F skyriuje tai teisingai pataisė. Nepataisyta (laukia patvirtinimo).
+
+## Palyginimas (tos pačios 3 bendrovės: JPM, MO, SNOW)
+
+| | v2 | v3 | v4 |
+|---|---|---|---|
+| Priimta | 51 | 62 | 51 |
+| Atmesta | 6 | 5 | 10 |
+| Teisingi, bet atmesti | 3 | 1 | 4 |
+| Klaidos priimtuose (skaičių / palyginimo) | 0 | 2 (+1 smulki) | 0 |
+| Teiginių su skaičiais | ~10 | 7 | 25 |
+| DM ID naudojimas (interpretacijose) | – | 26 / 38 | 19 / 34 |
+| AI apskaičiuoti skaičiai be pagrindo | 3 atmesti | 0 | 0 |
+| Kaina (3 bendr.) | $0,0336 | $0,0336 | $0,0390 |
+
+## Išvada
+
+v4 – pirmas paleidimas, kuriame AI pateikia apskaičiuotus skaičius ir visi jie patikrinti automatiškai bei rankiniu būdu:
+0 skaičių ar palyginimo klaidų iš 25 teiginių su skaičiais. Analizė konkretesnė nei v2 (25 prieš ~10 teiginių su skaičiais).
+Likę trūkumai – validatoriaus perteklinis griežtumas (4 teisingi atmesti) ir viena variklio klaida (SNOW koncentracija).
+
+**Rekomendacija:** išvestinių rodiklių sluoksnis veikia ir yra paruoštas. Prieš kitą etapą verta (nemokamai) sutvarkyti 3 smulkius dalykus:
+aiškinimo frazių sąrašą („nėra pateikti“, „negali būti apskaičiuotas“), draudžiamų frazių neigimą („nėra kainos tikslas“) ir SNOW
+koncentracijos taisyklę. PLUG šiame paleidime nepatikrintas (v3 neigiamo FCF atvejai buvo teisingi); jei reikia – atskiras kvietimas ~$0,011.
