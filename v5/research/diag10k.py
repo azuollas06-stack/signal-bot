@@ -30,6 +30,13 @@ def main(argv=None):
     paras = EV.html_to_paragraphs(html)
     heads = [(i, p[:70]) for i, p in enumerate(paras) if len(p) < 200 and EV.ITEM_RE.match(p)]
     print(f"pastraipų: {len(paras)}; punktų antraščių: {len(heads)}")
+    for i, h in heads:
+        m = EV.ITEM_RE.match(paras[i]).group(1).lower()
+        if m in ("1", "1a", "7"):
+            nxt = next((x for x in range(i + 1, len(paras)) if len(paras[x]) < 200 and (EV.ITEM_RE.match(paras[x]) or EV.STOP_RE.match(paras[x])
+                        or (m != "8" and EV.AUDIT_RE.match(paras[x])))), len(paras))
+            print(f"    antraštė {i} {h!r} → riba {nxt} {paras[nxt][:60]!r}" if nxt < len(paras) else f"    antraštė {i} {h!r} → iki galo",
+                  sum(len(q) for q in paras[i + 1:nxt]))
     items = EV.split_items(paras)
     for k in ("1", "1a", "7", "8"):
         ps = items.get(k, [])
