@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T19:56:20.622676+00:00",
+ "generated": "2026-12-05T20:18:20.322655+00:00",
  "seed": "investai-v5-stage4-parser-audit-1",
  "n_requested": 80,
  "n_documents": 80,
@@ -32,116 +32,100 @@
  },
  "summary": {
   "1": {
-   "ok": 69,
-   "missing": 7,
-   "short": 4
+   "ok": 75,
+   "missing": 3,
+   "short": 2
   },
   "1a": {
-   "missing": 6,
-   "ok": 68,
-   "short": 5,
-   "contaminated": 1
+   "missing": 1,
+   "ok": 73,
+   "short": 6
   },
   "7": {
-   "ok": 69,
+   "ok": 74,
    "contaminated": 1,
-   "missing": 6,
-   "short": 3,
+   "short": 4,
    "suspect_assignment": 1
   },
   "8": {
-   "ok": 77,
-   "suspect_assignment": 1,
-   "missing": 2
+   "ok": 78,
+   "cross_reference": 1,
+   "short": 1
   }
  },
  "by_division": {
   "H": {
-   "7:ok": 10,
-   "1a:missing": 2,
-   "1:ok": 12,
    "8:ok": 12,
+   "7:ok": 10,
+   "1:ok": 12,
+   "1a:missing": 1,
    "1a:ok": 10,
    "7:contaminated": 1,
    "7:suspect_assignment": 1,
-   "7:missing": 1,
-   "8:missing": 1,
+   "7:short": 1,
+   "1a:short": 2,
+   "1:short": 1,
+   "8:short": 1
+  },
+  "D": {
+   "8:ok": 14,
+   "1a:ok": 14,
+   "7:ok": 14,
+   "1:ok": 14,
+   "8:cross_reference": 1,
+   "7:short": 1,
    "1:missing": 1,
    "1a:short": 1
   },
-  "D": {
-   "1a:ok": 12,
-   "7:ok": 12,
-   "1:ok": 12,
-   "8:ok": 14,
-   "7:missing": 2,
-   "8:suspect_assignment": 1,
-   "1a:missing": 2,
-   "1:missing": 2,
-   "1a:short": 1,
-   "7:short": 1,
-   "1:short": 1
-  },
   "I": {
-   "1a:ok": 12,
-   "7:ok": 13,
-   "1:ok": 12,
    "8:ok": 14,
-   "7:missing": 1,
-   "1a:missing": 1,
+   "1a:ok": 13,
+   "7:ok": 14,
+   "1:ok": 13,
    "1:missing": 1,
-   "1:short": 1,
    "1a:short": 1
   },
   "F": {
-   "1a:ok": 7,
-   "7:ok": 7,
-   "1:ok": 7,
-   "8:ok": 7,
-   "7:missing": 1,
-   "8:missing": 1,
-   "1a:contaminated": 1,
-   "1:missing": 1
-  },
-  "E": {
+   "8:ok": 8,
    "1a:ok": 8,
    "7:ok": 8,
-   "1:ok": 8,
-   "8:ok": 8
+   "1:ok": 8
+  },
+  "E": {
+   "8:ok": 8,
+   "1a:ok": 8,
+   "7:ok": 8,
+   "1:ok": 8
   },
   "G": {
+   "8:ok": 8,
+   "1a:ok": 8,
+   "7:ok": 8,
+   "1:ok": 8
+  },
+  "B": {
+   "8:ok": 8,
    "1a:ok": 7,
    "7:ok": 7,
    "1:ok": 7,
-   "8:ok": 8,
-   "7:missing": 1,
-   "1a:missing": 1,
-   "1:missing": 1
-  },
-  "B": {
-   "1a:ok": 7,
-   "7:ok": 7,
-   "1:ok": 6,
-   "8:ok": 8,
-   "1:missing": 1,
-   "1a:short": 1,
    "7:short": 1,
+   "1a:short": 1,
    "1:short": 1
   },
   "C": {
-   "1a:short": 1,
    "7:short": 1,
+   "1:missing": 1,
+   "1a:short": 1,
    "8:ok": 5,
-   "1:short": 1,
    "1a:ok": 4,
    "7:ok": 4,
    "1:ok": 4
   },
   "A": {
+   "8:ok": 1,
    "1a:ok": 1,
    "7:ok": 1,
-   "1:ok": 1,
-   "8:ok": 1
+   "1:ok": 1
   }
  },
  "original_selected": 80,
@@ -460,8 +444,8 @@
    "filing_date_ok": true,
    "1": {
     "status": "ok",
-    "chars": 25886,
-    "head": "BUSINESS"
+    "chars": 25877,
+    "head": "Our Business"
    },
    "1a": {
     "status": "ok",
@@ -470,13 +454,13 @@
    },
    "7": {
     "status": "ok",
-    "chars": 65345,
-    "head": "MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
+    "chars": 65259,
+    "head": "The following discussion and analysis of the financial condition and results of operations (the “financial review”) of e"
    },
    "8": {
     "status": "ok",
-    "chars": 131191,
-    "head": "FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA"
+    "chars": 131147,
+    "head": "See the consolidated financial statements and schedules listed in the accompanying “Index to Financial Statements and Sc"
    },
    "notes_concentration_sentences": {},
    "paragraphs": 5328
@@ -499,69 +483,27 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2026767/000149315226012686/form10-k.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 52328,
+    "head": "We"
    },
    "1a": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 235603,
+    "head": "An"
    },
    "7": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 10331,
+    "head": "The"
    },
    "8": {
     "status": "ok",
-    "chars": 48708,
-    "head": "Report of Independent Registered Public Accounting Firm (PCAOB # 206 )"
+    "chars": 48803,
+    "head": "This"
    },
    "notes_concentration_sentences": {},
-   "paragraphs": 5375,
-   "item_like_paragraphs": [
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "with our audited financial statements and the notes related thereto which are included in “Item 8. F",
-    "result of many factors, including those set forth under “Cautionary Note Regarding Forward-Looking S",
-    "ITEM",
-    "ITEM",
-    "information appears following Item 15 of this Report and is included herein by reference.",
-    "ITEM",
-    "ITEM"
-   ]
+   "paragraphs": 5375
   },
   {
    "cik": 2062583,
@@ -1127,8 +1069,8 @@
    },
    "8": {
     "status": "ok",
-    "chars": 277910,
-    "head": "FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA"
+    "chars": 277998,
+    "head": "The financial statements and supplementary data filed as part of this report are set forth below beginning on page F-1 o"
    },
    "notes_concentration_sentences": {},
    "paragraphs": 7219
@@ -1273,69 +1215,27 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1610820/000149315226049041/form10-k.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 120569,
+    "head": "BUSINESS"
    },
    "1a": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 90025,
+    "head": "An"
    },
    "7": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 19511,
+    "head": "The"
    },
    "8": {
-    "status": "suspect_assignment",
-    "chars": 71805,
-    "head": "report of independent registered public accounting firm with PCAOB ID: 1930 and financial information required by this I"
+    "status": "cross_reference",
+    "chars": 235,
+    "head": "The"
    },
    "notes_concentration_sentences": {},
-   "paragraphs": 8588,
-   "item_like_paragraphs": [
-    "by check mark if disclosure of delinquent filers pursuant to Item 405 of Regulation S-K (§229.405 of",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "provide the information required under this Item 7A.",
-    "ITEM",
-    "report of independent registered public accounting firm with PCAOB ID: 1930 and financial informatio",
-    "ITEM",
-    "ITEM"
-   ]
+   "paragraphs": 8588
   },
   {
    "cik": 1819989,
@@ -1396,23 +1296,23 @@
    "filing_date_ok": true,
    "1": {
     "status": "ok",
-    "chars": 18161,
-    "head": "BUSINESS"
+    "chars": 18152,
+    "head": "The following discussion, as well as other portions of this Form 10-K, contains forward-looking statements that reflect "
    },
    "1a": {
     "status": "ok",
-    "chars": 26795,
-    "head": "RISK FACTORS"
+    "chars": 26782,
+    "head": "Risks Related to our Business and Business Strategy"
    },
    "7": {
     "status": "ok",
-    "chars": 29858,
-    "head": "MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
+    "chars": 29772,
+    "head": "This discussion is intended to assist in understanding our financial performance and should be read in conjunction with "
    },
    "8": {
     "status": "ok",
-    "chars": 62313,
-    "head": "CONSOLIDATED FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA"
+    "chars": 62256,
+    "head": "REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
    },
    "notes_concentration_sentences": {
     "negated": 1
@@ -1603,71 +1503,29 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1874875/000149315226012278/form10-k.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 37475,
+    "head": "This"
    },
    "1a": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 84601,
+    "head": "An"
    },
    "7": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 34948,
+    "head": "Special"
    },
    "8": {
     "status": "ok",
-    "chars": 51158,
-    "head": "Report of Independent Registered Public Accounting Firm (PCAOB ID No.: 7000 )"
+    "chars": 51259,
+    "head": "Reference"
    },
    "notes_concentration_sentences": {
     "negated": 2
    },
-   "paragraphs": 5430,
-   "item_like_paragraphs": [
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "ITEM",
-    "that drive our business and proactively try to optimize them. These include fine tuning our item sel",
-    "ITEM",
-    "stock may have will be in the form of appreciation, if any, in the market value of their shares of c",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "“Cost of revenues” line item in the unaudited consolidated statements of operations is principally i",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM"
-   ]
+   "paragraphs": 5430
   },
   {
    "cik": 1691303,
@@ -1703,8 +1561,8 @@
    },
    "8": {
     "status": "ok",
-    "chars": 87594,
-    "head": "Financial Statements and Supplementary Data"
+    "chars": 87667,
+    "head": "The information required by this item appears beginning on page F-1 following the signature pages of this Annual Report."
    },
    "notes_concentration_sentences": {},
    "paragraphs": 3194
@@ -1812,24 +1670,24 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2079999/000119312526120014/cdnl-20251231.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "short",
-    "chars": 8,
-    "head": "Business"
+    "status": "missing",
+    "chars": 0,
+    "head": ""
    },
    "1a": {
     "status": "short",
-    "chars": 15,
-    "head": "Risk Factors"
+    "chars": 2,
+    "head": "16"
    },
    "7": {
     "status": "short",
-    "chars": 88,
-    "head": "Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+    "chars": 2,
+    "head": "47"
    },
    "8": {
     "status": "ok",
-    "chars": 160155,
-    "head": "Financial Statements and Supplementary Data"
+    "chars": 160111,
+    "head": "64"
    },
    "notes_concentration_sentences": {
     "negated": 1,
@@ -2100,23 +1958,23 @@
    "filing_date_ok": true,
    "1": {
     "status": "ok",
-    "chars": 43141,
-    "head": "BUSINESS"
+    "chars": 43132,
+    "head": "Overview"
    },
    "1a": {
     "status": "ok",
-    "chars": 28572,
-    "head": "RISK FACTORS"
+    "chars": 28559,
+    "head": "Investing in our common stock involves risks. Before investing in our common stock, you should consider carefully the fa"
    },
    "7": {
     "status": "ok",
-    "chars": 56453,
-    "head": "MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
+    "chars": 56367,
+    "head": "Overview"
    },
    "8": {
     "status": "ok",
-    "chars": 105035,
-    "head": "FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA"
+    "chars": 104991,
+    "head": "Page"
    },
    "notes_concentration_sentences": {},
    "paragraphs": 3714
@@ -2387,23 +2245,23 @@
    "filing_date_ok": true,
    "1": {
     "status": "ok",
-    "chars": 73968,
-    "head": "BUSINESS."
+    "chars": 73958,
+    "head": "We are incorporated under the laws of the state of Delaware, and our Class A common stock is listed on the Nasdaq Stock "
    },
    "1a": {
     "status": "ok",
-    "chars": 197818,
-    "head": "RISK FACTORS."
+    "chars": 197804,
+    "head": "Risks Related to Our Business"
    },
    "7": {
     "status": "ok",
-    "chars": 64174,
-    "head": "MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS."
+    "chars": 64087,
+    "head": "The following is a discussion and analysis of our financial condition and results of operations as of December 31, 2025,"
    },
    "8": {
     "status": "ok",
-    "chars": 118850,
-    "head": "FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA."
+    "chars": 118805,
+    "head": "SOLV Energy, Inc."
    },
    "notes_concentration_sentences": {
     "single": 2
@@ -2428,69 +2286,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1743745/000149315226014263/form10-k.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 41338,
+    "head": "Overview"
    },
    "1a": {
-    "status": "contaminated",
-    "chars": 512787,
-    "head": "Additional"
+    "status": "ok",
+    "chars": 248170,
+    "head": "Our"
    },
    "7": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 38578,
+    "head": "Business Transformation Overview"
    },
    "8": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 134597,
+    "head": "Index"
    },
-   "notes_concentration_sentences": {},
-   "paragraphs": 8165,
-   "item_like_paragraphs": [
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "in Part I, Item 1A of this Form 10-K under the heading “Risk Factors” and in other documents that we",
-    "Item 1A of this Form 10-K under the heading “Risk Factors.”",
-    "fully in Item 1A. Risk Factors herein. These risks include, but are not limited to, the following:",
-    "ITEM",
-    "more detailed description of risks related to pricing volatility, custody, valuation, and regulation",
-    "within Item 8 for further information on the Company’s organization and the IPO and related transact",
-    "Additional information regarding these financings is included in Item 7 and the notes to the consoli",
-    "as defined by Item 404 of Regulation S-K.",
-    "ITEM",
-    "such items” and “(2) any item that, in the normal lawful course of business, is imported, exported, ",
-    "activities we have undertaken to date, please see “Item 7 — Management’s Discussion and Analysis of ",
-    "described in Item 9A of Part II of this Annual Report on Form 10-K, we are continuing to implement o",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "ITEM",
-    "Notes to Consolidated Financial Statements included in Part II, Item 8 of this Form 10-K."
-   ]
+   "notes_concentration_sentences": {
+    "group": 1,
+    "single": 1
+   },
+   "paragraphs": 8165
   },
   {
    "cik": 1695295,
@@ -2716,9 +2535,9 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2074176/000207417626000010/vnom-20251231.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 68178,
+    "head": "Overview"
    },
    "1a": {
     "status": "ok",
@@ -2736,49 +2555,7 @@
     "head": "(a) Documents included in this report:"
    },
    "notes_concentration_sentences": {},
-   "paragraphs": 2100,
-   "item_like_paragraphs": [
-    "Item 1A. Risk Factors",
-    "Item 1B. Unresolved Staff Comments",
-    "Item 1C. Cybersecurity",
-    "Item 3. Legal Proceedings",
-    "Item 4. Mine Safety Disclosures",
-    "Item 5. Market for Registrant’s Common Equity, Related Stockholder Matters and Issuer Purchases of E",
-    "Item 6. [Reserved]",
-    "Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations",
-    "Item 7A. Quantitative and Qualitative Disclosures About Market Risk",
-    "Item 8. Financial Statements and Supplementary Data",
-    "Item 9. Changes in and Disagreements with Accountants on Accounting and Financial Disclosure",
-    "Item 9A. Controls and Procedures",
-    "Item 9B. Other Information",
-    "Item 9C. Disclosure Regarding Foreign Jurisdictions that Prevent Inspections",
-    "Item 10. Directors, Executive Officers and Corporate Governance",
-    "Item 11. Executive Compensation",
-    "Item 12. Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matt",
-    "Item 13. Certain Relationships and Related Transactions, and Director Independence",
-    "Item 14. Principal Accountant Fees and Services",
-    "Item 15. Exhibits and Financial Statement Schedules",
-    "Item 16. Form 10-K Summary",
-    "See Note 1— Organization and Basis of Presentation in Item 8. Financial Statements and Supplementary",
-    "See Note 4— Acquisitions and Divestitures in Item 8. Financial Statements and Supplementary Data of ",
-    "ITEM 1A. RISK FACTORS",
-    "For additional information regarding stockholders’ equity and our repurchase program, see Note 7— St",
-    "ITEM 1B. UNRESOLVED STAFF COMMENTS",
-    "ITEM 1C. CYBERSECURITY",
-    "ITEM 3. LEGAL PROCEEDINGS",
-    "ITEM 4. MINE SAFETY DISCLOSURES",
-    "ITEM 5. MARKET FOR REGISTRANT’S COMMON EQUITY, RELATED STOCKHOLDER MATTERS AND ISSUER PURCHASES OF E",
-    "ITEM 6. [RESERVED]",
-    "ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
-    "See Note 4— Acquisitions and Divestitures in Item 8. Financial Statements and Supplementary Data of ",
-    "See Note 6— Debt in Item 8. Financial Statements and Supplementary Data of this report for additiona",
-    "See Note 6— Debt in Item 8. Financial Statements and Supplementary Data of this report for additiona",
-    "ITEM 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK",
-    "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA",
-    "ITEM 9. CHANGES IN AND DISAGREEMENTS WITH ACCOUNTANTS ON ACCOUNTING AND FINANCIAL DISCLOSURE",
-    "ITEM 9A. CONTROLS AND PROCEDURES",
-    "ITEM 9B. OTHER INFORMATION"
-   ]
+   "paragraphs": 2100
   },
   {
    "cik": 1469367,
@@ -2839,13 +2616,13 @@
    "filing_date_ok": true,
    "1": {
     "status": "ok",
-    "chars": 17843,
-    "head": "Business"
+    "chars": 17834,
+    "head": "Overview"
    },
    "1a": {
     "status": "ok",
-    "chars": 57833,
-    "head": "Risk Factors"
+    "chars": 57820,
+    "head": "You should carefully consider the following risk factors in addition to the other information included in this Annual Re"
    },
    "7": {
     "status": "ok",
@@ -2854,8 +2631,8 @@
    },
    "8": {
     "status": "ok",
-    "chars": 60545,
-    "head": "Financial Statements and Supplementary Data"
+    "chars": 60501,
+    "head": "Report of Independent Registered Public Accounting Firm"
    },
    "notes_concentration_sentences": {},
    "paragraphs": 3689
@@ -2921,18 +2698,18 @@
    "filing_date_ok": true,
    "1": {
     "status": "short",
-    "chars": 268,
-    "head": "BUSINESS"
+    "chars": 259,
+    "head": "Introduction"
    },
    "1a": {
     "status": "short",
-    "chars": 194,
-    "head": "RISK FACTORS"
+    "chars": 181,
+    "head": "Risks Related to Our Business"
    },
    "7": {
     "status": "short",
-    "chars": 392,
-    "head": "MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
+    "chars": 306,
+    "head": "44"
    },
    "8": {
     "status": "ok",
@@ -3203,71 +2980,29 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1417926/000149315226026775/form10-k.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 51190,
+    "head": "Introduction"
    },
    "1a": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 86486,
+    "head": "You"
    },
    "7": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "ok",
+    "chars": 63798,
+    "head": "Forward-Looking"
    },
    "8": {
     "status": "ok",
-    "chars": 179320,
-    "head": "Report of Independent Registered Public Accounting Firm (PCAOB ID No. 100 )"
+    "chars": 172854,
+    "head": "Page"
    },
    "notes_concentration_sentences": {
     "single": 1
    },
-   "paragraphs": 9927,
-   "item_like_paragraphs": [
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "additional information about competition, see Risk Factors in Item 1A of this Annual Report on Form ",
-    "additional information about government regulation applicable to our business, see Risk Factors in I",
-    "additional information about our intellectual property, see Risk Factors in Item 1A of this Annual R",
-    "Item",
-    "a timely basis. As disclosed in Item 9A of this Annual Report on Form 10-K, our management concluded",
-    "Item",
-    "Item",
-    "strategy, results of operations, or financial condition. For additional information, see Part I, Ite",
-    "Item",
-    "Item",
-    "Item",
-    "Item",
-    "required with respect to equity compensation plans in this Item 5 is included in Item 11 on page 92 ",
-    "Item",
-    "Item",
-    "contained in Item 1A of Part I of this Annual Report on Form 10-K. The risks and uncertainties discu",
-    "both IVF and IVC. (See Item 1 for additional information on the acquisition of Family Beginnings)."
-   ]
+   "paragraphs": 9927
   },
   {
    "cik": 1714899,
@@ -3395,9 +3130,9 @@
    "url": "https://www.sec.gov/Archives/edgar/data/731012/000073101226000009/hcsg-20251231.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "short",
-    "chars": 8,
-    "head": "Business"
+    "status": "missing",
+    "chars": 0,
+    "head": ""
    },
    "1a": {
     "status": "ok",
@@ -3479,24 +3214,24 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1281895/000119312526076551/rckt-20251231.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "short",
-    "chars": 8,
-    "head": "Business"
+    "status": "missing",
+    "chars": 0,
+    "head": ""
    },
    "1a": {
     "status": "short",
-    "chars": 15,
-    "head": "Risk Factors"
+    "chars": 2,
+    "head": "37"
    },
    "7": {
     "status": "short",
-    "chars": 88,
-    "head": "Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+    "chars": 2,
+    "head": "67"
    },
    "8": {
     "status": "ok",
-    "chars": 99289,
-    "head": "Financial Statements and Supplementary Data"
+    "chars": 99245,
+    "head": "76"
    },
    "notes_concentration_sentences": {},
    "paragraphs": 2671,
@@ -3760,24 +3495,24 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1286405/000199937126007173/strats20046-10k_123125.htm",
    "filing_date_ok": true,
    "1": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "short",
+    "chars": 14,
+    "head": "Not"
    },
    "1a": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "short",
+    "chars": 14,
+    "head": "Not"
    },
    "7": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "short",
+    "chars": 14,
+    "head": "Not"
    },
    "8": {
-    "status": "missing",
-    "chars": 0,
-    "head": ""
+    "status": "short",
+    "chars": 14,
+    "head": "Not"
    },
    "notes_concentration_sentences": {},
    "paragraphs": 315,
