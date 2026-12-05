@@ -161,3 +161,12 @@ Pastebėjimai apie Haiku:
 - Klaidingai teigia, kad kainos duomenų nėra.
 
 **Visos AI išlaidos iki šiol:** 0,0293 $ (5 kvietimai, iš jų 1 nepavykęs su įrankio formatu).
+
+## Užklausa research-prompt-1.1 (pagal AXON Haiku vertinimą)
+
+- Pagrindinė skyrių klaidos priežastis: AI galėjo rašyti tik A,B,C,D,F,G,I,L – E (finansinė kokybė) ir H (vertinimas) buvo neleidžiami, todėl finansai krito į F. Dabar leidžiami A–L be J/K.
+- Užklausoje: nedubliuoti deterministinių teiginių (rodiklis – tik interpretacijoje su priežastimis, pasekmėmis, laikina/struktūrinė), skyrių žemėlapis, „G netuščias, jei yra augimo įrodymų“, konkurenciniai pranašumai tik su įrodymais, duomenų prieinamumo taisyklė.
+- Į įrodymų paketą pridėtas `available_data` (kaina, apskaičiuoti vertinimo rodikliai, 10-K tekstas, 8-K, XBRL metai, jau esami rodikliai, tikrai trūkstami duomenys).
+- Validatorius griežtesnis: AI VERIFIED_FACT, kuris tik pakartoja deterministinius skaičius → atmetamas („dublikatas“); teiginys ar neišspręstas klausimas, kad duomenų nėra, kai jie pakete yra → atmetamas / išmetamas (`ai_dropped_unresolved`).
+- Patikra be mokamų užklausų: senasis AXON v8 Haiku atsakymas pervertintas nauju validatoriumi – 11 dublikatų ir 1 klaidingas „vertinimo duomenų nėra“ būtų atmesti. Užšaldyta v8 ataskaita nekeista.
+- Testai: 122/122 (6 nauji).

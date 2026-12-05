@@ -6,7 +6,7 @@ import json
 from . import ai as AI
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.7"
+ENGINE_VERSION = "v5-research-engine-1.8"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -120,6 +120,7 @@ def assemble(company, research_date, reg, B, snapshot, provider="none", model_id
     rep = {"meta": meta, "sections": sections, "claims": claims, "sources": sorted(reg.sources.values(), key=lambda s: s["source_id"]),
            "evidence": sorted(reg.evidence.values(), key=lambda e: e["evidence_id"]), "conflicts": conflicts,
            "unresolved_questions": unresolved, "ai_rejected_claims": (ai_result or {}).get("rejected", []),
+           "ai_dropped_unresolved": (ai_result or {}).get("dropped_unresolved", []),
            "evaluation_schedule": schedule(research_date)}
     rep["confidence"] = confidence(rep)
     return rep

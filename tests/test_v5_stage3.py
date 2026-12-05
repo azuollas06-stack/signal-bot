@@ -263,9 +263,17 @@ def _ai_resp(rep, claims):
                        "invalidation": [], "unresolved": ["Ar konkurentai mažina kainas?"], "conflicts": []})
 
 
+def _nodup(rep):
+    """Ataskaitos kopija be deterministinio pajamų teiginio – kad testas tikrintų skaičių patikrą, o ne dublikatų taisyklę."""
+    r = copy.deepcopy(rep)
+    r["claims"] = [c for c in r["claims"] if "144" not in c["text"]]
+    return r
+
+
 def test_ai_hypothesis_cannot_be_promoted_without_evidence():
-    rep, _, _ = build()
-    rev = next(c for c in rep["claims"] if c.get("metric") == "revenue")
+    full = build()[0]
+    rev = next(c for c in full["claims"] if c.get("metric") == "revenue")
+    rep = _nodup(full)
     e = rev["evidence_ids"][0]
     txt = _ai_resp(rep, [("A", {"text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}),
                          ("A", {"text": "Pajamos siekė 999 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}),
@@ -446,8 +454,9 @@ def test_anthropic_provider_parses_tool_output_and_records_cost(monkeypatch, tmp
 
 
 def test_ai_output_with_stringified_nested_objects_is_handled():
-    rep, _, _ = build()
-    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    full, _, _ = build()
+    e = next(c for c in full["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    rep = _nodup(full)
     resp = json.loads(_ai_resp(rep, [("A", {"text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]})]))
     resp["scenarios"] = json.dumps(resp["scenarios"])                       # Claude kartais grąžina įdėtą objektą kaip tekstą
     resp["sections"]["A"] = json.dumps(resp["sections"]["A"])
@@ -461,8 +470,9 @@ def test_ai_output_with_stringified_nested_objects_is_handled():
 
 
 def test_flat_schema_roundtrip_gives_same_validation():
-    rep, _, _ = build()
-    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    full, _, _ = build()
+    e = next(c for c in full["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    rep = _nodup(full)
     flat = {"section_status": [{"section": "A", "status": "partial"}],
             "claims": [{"section": "A", "text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]},
                        {"section": "G", "text": "Pajamos siekė 999 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}],
@@ -474,3 +484,74 @@ def test_flat_schema_roundtrip_gives_same_validation():
     assert set(out["scenarios"]) == {"bear", "base", "bull"} and out["section_status"]["A"] == "partial"
     sch = json.dumps(AI.output_schema_flat())
     assert sch.count('"additionalProperties": false') >= 6
+
+
+# ---------------------------------------------------------------- užklausa 1.1 (Claude vertinimo išvados)
+def test_prompt_v11_contains_required_rules():
+    assert AI.PROMPT_VERSION == "research-prompt-1.1"
+    for must in ("DO NOT DUPLICATE deterministic_claims", "SECTION MAP", "Do not leave G empty", "DATA AVAILABILITY",
+                 "temporary or structural", "Never invent numbers", "No buy/sell", "Quality over quantity", "Competitive advantages"):
+        assert must in AI.SYSTEM, must
+    assert {"E", "H"} <= set(AI.AI_SECTIONS)
+    assert set(json.loads(json.dumps(AI.output_schema_flat()))["properties"]["claims"]["items"]["properties"]["section"]["enum"]) == set(AI.AI_SECTIONS)
+
+
+def test_evidence_pack_declares_available_data():
+    rep, _, _ = build()
+    pack = json.loads(AI.evidence_pack(rep))
+    av = pack["available_data"]
+    assert av["market_price"] is True and {"ps", "pe", "market_cap"} <= set(av["valuation_metrics_computed"])
+    assert av["annual_report_text"] is True and "revenue" in av["deterministic_metrics_already_in_report"]
+    assert "2024" in av["xbrl_fiscal_years"]
+    nop, _, _ = build(price=False)
+    assert json.loads(AI.evidence_pack(nop))["available_data"]["market_price"] is False
+
+
+def test_duplicate_deterministic_fact_rejected_but_interpretation_kept():
+    rep, _, _ = build()
+    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    txt = _ai_resp(rep, [
+        ("E", {"text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]}),
+        ("E", {"text": "Pajamų augimas 20,0 % kartu su stabilia bendrąja marža rodo, kad augimas kol kas nevyksta kainų sąskaita; "
+                       "ar tai tvaru, iš vienų metų duomenų nustatyti negalima.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]})])
+    out = AI.validate_ai(txt, rep)
+    assert [c["category"] for c in out["accepted"]] == ["ANALYST_INTERPRETATION"]
+    assert any("dublikatas" in p for c in out["rejected"] for p in c["problems"])
+
+
+def test_false_missing_data_claims_are_dropped():
+    rep, _, _ = build()
+    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    resp = json.loads(_ai_resp(rep, [("H", {"text": "Vertinimo rodiklių pateikti negalima, nes kainos duomenų nėra.",
+                                            "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]})]))
+    resp["unresolved"] = ["Kainos duomenys nepateikti, todėl vertinimas negalimas.", "Nėra nepriklausomų TAM įverčių."]
+    out = AI.validate_ai(json.dumps(resp), rep)
+    assert not out["accepted"] and any("prieštarauja turimiems duomenims" in p for c in out["rejected"] for p in c["problems"])
+    assert out["unresolved"] == ["Nėra nepriklausomų TAM įverčių."] and len(out["dropped_unresolved"]) == 1
+    nop, _, _ = build(price=False)                       # be kainos – toks teiginys teisingas ir paliekamas
+    assert AI.validate_ai(json.dumps(resp), nop)["unresolved"][0].startswith("Kainos")
+
+
+def test_ai_can_write_financial_quality_and_valuation_sections_with_pit_rules():
+    rep, _, _ = build()
+    rev = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    price = next(c for c in rep["claims"] if c.get("metric") == "price")["evidence_ids"][0]
+    txt = _ai_resp(rep, [("E", {"text": "Pelningumas plonas, todėl augimo kokybę reikia stebėti.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [rev]}),
+                         ("H", {"text": "Vertinimas priklauso nuo to, ar augimas išliks.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [price, rev]})])
+    out = AI.validate_ai(txt, rep)
+    assert {c["section"] for c in out["accepted"]} == {"E", "H"}
+    reg = EV.Registry(RD_DATE)                           # H skyriuje šaltinis be datos – atmetamas (PIT taisyklė nepakeista)
+    r2 = copy.deepcopy(rep)
+    r2["sources"].append({"source_id": "Sx", "source_type": "financial_news", "tier": 6, "name": "Naujiena", "url_or_identifier": "u",
+                          "publication_date": None, "date_status": "uncertain", "period_covered": None, "retrieved_at": "x", "sha256": "y"})
+    r2["evidence"].append({"evidence_id": "Ex", "source_id": "Sx", "kind": "text_excerpt", "excerpt_or_data": "tekstas", "sha256": "z"})
+    bad = AI.validate_ai(_ai_resp(r2, [("H", {"text": "Rinka vertina optimistiškai.", "category": "ANALYST_INTERPRETATION", "evidence_ids": ["Ex"]})]), r2)
+    assert not bad["accepted"] and "data nežinoma" in " ".join(bad["rejected"][0]["problems"])
+
+
+def test_prompt_change_recorded_in_report_meta():
+    rep, B, reg = build()
+    res = AI.validate_ai(_ai_resp(rep, []), rep)
+    full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "snap-test", "mock", "claude-haiku-5-5", res, {"cost_usd": 0})
+    assert full["meta"]["prompt_version"] == "research-prompt-1.1" and full["meta"]["prompt_hash"] == AI.prompt_hash()
+    assert "ai_dropped_unresolved" in full and SC.validate_report(full) == []

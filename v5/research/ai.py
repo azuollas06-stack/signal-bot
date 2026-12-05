@@ -15,7 +15,7 @@ import re
 
 from . import schema as SC
 
-PROMPT_VERSION = "research-prompt-1.0"
+PROMPT_VERSION = "research-prompt-1.1"
 PROVIDERS = {"none", "mock", "openai", "anthropic"}
 DEFAULT_MODEL = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "mock": "gpt-6-luna"}
 # kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
@@ -27,19 +27,42 @@ MODEL_KNOWLEDGE_CUTOFF = {"gpt-6-luna": "2026-05-18"}     # trečiųjų šalių 
 MONTHLY_CAP_USD = float(os.getenv("V5_AI_MONTHLY_CAP_USD", "10"))
 LEDGER = os.getenv("V5_AI_LEDGER", "data_v5/ai_usage.json")
 
-SYSTEM = """You are a cautious equity research analyst. Write in Lithuanian.
-RULES (mandatory):
-1. Use ONLY the evidence items provided (IDs like E1234abcd). Do not use memory or outside knowledge as evidence.
-2. Every claim must list evidence_ids that directly support it. If you cannot support a statement, either omit it or label it AI_HYPOTHESIS.
-3. Categories: VERIFIED_FACT (directly stated in SEC data/filings; every number must appear in the cited evidence),
-   MANAGEMENT_CLAIM (statement by the company, not independently verified), ANALYST_INTERPRETATION (your reasoning from cited evidence),
-   AI_HYPOTHESIS (unverified possibility). Never present a hypothesis as fact.
-4. No buy/sell recommendations, no price targets, no return percentages, no probabilities of returns.
-5. Prefer "insufficient evidence" over unsupported conclusions. Do not invent TAM, competitors' numbers, dates or management biographies.
-6. If evidence items conflict, report the conflict and keep both sides.
-7. Scenarios are qualitative: assumptions, required developments, key risks, supporting evidence_ids, what would invalidate them."""
+SYSTEM = """You are a cautious equity research analyst. Write all output text in Lithuanian.
+Your job is to ADD ANALYTICAL VALUE on top of a deterministic engine. Quality over quantity: fewer, deeper, evidence-backed claims.
 
-AI_SECTIONS = ("A", "B", "C", "D", "F", "G", "I", "L")
+INPUT
+- "evidence": items with IDs (E...), source type, publication date and content (SEC XBRL facts, 10-K excerpts, 8-K filing index, market price).
+- "deterministic_claims": facts and metrics the engine ALREADY computed (financials, growth, margins, FCF, debt, dilution, valuation
+  multiples, red-flag rules, invalidation rules). They are already in the report.
+- "available_data": what data exists in this package (e.g. market price and valuation multiples, 10-K sections, XBRL years).
+
+RULES (mandatory)
+1. Use ONLY the provided evidence. No memory or outside knowledge as evidence. Never invent numbers, dates, competitors,
+   market sizes, catalysts or management biographies.
+2. Every claim lists evidence_ids that directly support it. Unsupported statements: omit, or label AI_HYPOTHESIS.
+3. Categories: VERIFIED_FACT (directly stated in the cited evidence; every number must appear there), MANAGEMENT_CLAIM
+   (company statement, not independently verified), ANALYST_INTERPRETATION (your reasoning from cited evidence),
+   AI_HYPOTHESIS (unverified possibility). Never present a hypothesis or a management claim as fact.
+4. DO NOT DUPLICATE deterministic_claims. Do not restate a metric as a standalone fact. You may mention a metric only inside an
+   ANALYST_INTERPRETATION that explains (a) why it matters for this business, (b) possible causes found in the evidence,
+   (c) likely consequences, and (d) whether it looks temporary or structural - and say when the evidence cannot tell.
+5. SECTION MAP (put each claim in exactly one section):
+   A business model, products, customers, revenue model | B industry, market, regulation | C competition, competitive advantages
+   | D management, capital allocation (acquisitions, buybacks, dividends, executive changes) | E financial quality: profitability,
+   margins, cash flow, cash conversion, earnings quality | F risks: debt, liquidity, dilution, concentration, regulatory, operational,
+   financial vulnerabilities | G growth: revenue trends, growth drivers, new products, markets, expansion, operating leverage
+   | H valuation: multiples and what they imply relative to growth and profitability (no price targets)
+   | I catalysts: dated events only when a source gives the date | L unresolved questions.
+   Do not leave G empty when revenue trends or growth-related evidence exists.
+6. Competitive advantages: claim one only if evidence supports it; otherwise say evidence is insufficient.
+7. DATA AVAILABILITY: before stating that data is missing, check "evidence" and "available_data". Never call data missing
+   because it is not from SEC (e.g. market price is market data and IS available when listed). Only list genuinely absent data.
+8. No buy/sell recommendations, no price targets, no return percentages, no probabilities of returns.
+9. Prefer "insufficient evidence" over unsupported conclusions. If evidence items conflict, report the conflict and keep both sides.
+10. Scenarios (bear/base/bull) are qualitative AI_HYPOTHESIS: assumptions, required developments, key risks,
+    supporting evidence_ids, what would invalidate them. No return figures."""
+
+AI_SECTIONS = ("A", "B", "C", "D", "E", "F", "G", "H", "I", "L")   # 1.1: + E (finansų kokybė) ir H (vertinimas)
 
 
 def output_schema():
@@ -86,6 +109,25 @@ def flat_to_nested(text):
                        "conflicts": o.get("conflicts") or []}, ensure_ascii=False)
 
 
+def available_data(report):
+    """Kas paketo duomenyse YRA (kad modelis neteigtų, jog duomenų trūksta). Iš šaltinių ir deterministinių teiginių."""
+    src = report["sources"]
+    metrics = sorted({c.get("metric") for c in report["claims"] if c.get("metric")})
+    types = {}
+    for s in src:
+        types[s["source_type"]] = types.get(s["source_type"], 0) + 1
+    xbrl_years = sorted({str(c.get("period"))[:4] for c in report["claims"] if c.get("metric") in ("revenue", "revenue_prev") and c.get("period")})
+    return {"source_types": types,
+            "market_price": any(s["source_type"] == "market_data" for s in src),
+            "valuation_metrics_computed": [m for m in metrics if m in ("price", "market_cap", "ps", "pe", "ev", "ev_sales", "ev_ebitda", "fcf_yield",
+                                                                      "ev_sales_to_growth")],
+            "annual_report_text": any(s["source_type"] == "sec_filing" and s["name"].startswith(("SEC 10-K", "SEC 20-F")) for s in src),
+            "filings_index_8k": any("submissions" in s["name"] for s in src),
+            "xbrl_fiscal_years": xbrl_years,
+            "deterministic_metrics_already_in_report": metrics,
+            "genuinely_missing": [m["metric"] for m in report["sections"]["E"].get("missing_data", [])]}
+
+
 def evidence_pack(report, max_chars=180_000):
     """Įrodymų paketas AI: ištraukos sutrumpintos, eilės tvarka stabili (determinuota)."""
     src = {s["source_id"]: s for s in report["sources"]}
@@ -97,7 +139,8 @@ def evidence_pack(report, max_chars=180_000):
                       "locator": e.get("locator"), "content": d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)})
     claims = [{"id": c["claim_id"], "section": c["section"], "category": c["category"], "text": c["text"], "evidence_ids": c["evidence_ids"]}
               for c in report["claims"]]
-    pack = {"company": {k: report["meta"][k] for k in ("ticker", "cik", "company_name", "research_date")}, "evidence": items, "deterministic_claims": claims}
+    pack = {"company": {k: report["meta"][k] for k in ("ticker", "cik", "company_name", "research_date")},
+            "available_data": available_data(report), "evidence": items, "deterministic_claims": claims}
     txt = json.dumps(pack, ensure_ascii=False)
     while len(txt) > max_chars and items:
         items.pop()                                     # paskutiniai (ID tvarka) – deterministiškai
@@ -293,6 +336,30 @@ def _l(x):
     return x if isinstance(x, list) else []
 
 
+MISSING_RE = re.compile(r"(nėra|nepateikt|trūksta|nežinom|neįtraukt|unavailable|not available|missing|no data)", re.I)
+TOPIC_RE = {"market_price": re.compile(r"(kain|price|kapitalizacij|market cap|vertinimo rodikl|valuation|P/S|P/E|EV/)", re.I),
+            "annual_report_text": re.compile(r"(10-K tekst|metinės ataskaitos tekst|annual report text)", re.I)}
+
+
+def contradicts_availability(text, avail):
+    """Teiginys, kad duomenų nėra, nors paketas juos turi (pvz., kaina iš rinkos duomenų)."""
+    if not MISSING_RE.search(text or ""):
+        return False
+    for key, rx in TOPIC_RE.items():
+        has = avail.get(key) and (key != "market_price" or avail.get("valuation_metrics_computed"))
+        if has and rx.search(text):
+            return True
+    return False
+
+
+def duplicates_deterministic(text, det_texts):
+    """AI „faktas“, kurio visi reikšmingi skaičiai jau yra deterministiniuose teiginiuose (tik pakartojimas)."""
+    nums = [vs for vs, _ in _numbers(text) if not any(float(v).is_integer() and (abs(v) <= 10 or 1900 <= abs(v) <= 2100) for v in vs)]
+    if not nums:
+        return False
+    return numbers_supported(text, det_texts)
+
+
 def validate_ai(raw_text, report):
     """AI atsakymas → (priimti teiginiai, atmesti teiginiai su priežastimis, scenarijai, paneigimas, klausimai, konfliktai).
     Neteisingas JSON → ValueError."""
@@ -313,6 +380,7 @@ def validate_ai(raw_text, report):
     acc, rej = [], []
     statuses = {}
     det_texts = [c["text"] for c in report["claims"] if c.get("origin") == "deterministic"]
+    avail = available_data(report)
     for sec, body in _d(out.get("sections")).items():
         body = _d(body)
         if sec not in AI_SECTIONS:
@@ -331,6 +399,10 @@ def validate_ai(raw_text, report):
                 prob.append("VERIFIED_FACT skaičiai nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
             elif not prob and cl["category"] in ("MANAGEMENT_CLAIM", "ANALYST_INTERPRETATION") and not numbers_supported(cl["text"], texts + det_texts):
                 prob.append("skaičiai nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
+            if not prob and cl["category"] == "VERIFIED_FACT" and duplicates_deterministic(cl["text"], det_texts):
+                prob.append("dublikatas: tik pakartoja deterministinius rodiklius (nepridedama analitinės vertės)")
+            if not prob and contradicts_availability(cl["text"], avail):
+                prob.append("prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra")
             (rej if prob else acc).append({**cl, "problems": prob} if prob else cl)
     scen = {}
     for k, s in _d(out.get("scenarios")).items():
@@ -349,7 +421,9 @@ def validate_ai(raw_text, report):
     confl = [{"description": str(x.get("description", "")), "evidence_ids": [e for e in _l(x.get("evidence_ids")) if e in ev]}
              for x in _l(out.get("conflicts")) if isinstance(x, dict)]
     return {"accepted": acc, "rejected": rej, "section_status": statuses, "scenarios": scen, "invalidation": inval,
-            "unresolved": [q for q in _l(out.get("unresolved")) if isinstance(q, str)], "conflicts": confl}
+            "unresolved": [q for q in _l(out.get("unresolved")) if isinstance(q, str) and not contradicts_availability(q, avail)],
+            "dropped_unresolved": [q for q in _l(out.get("unresolved")) if isinstance(q, str) and contradicts_availability(q, avail)],
+            "conflicts": confl}
 
 
 def reclassify(claim, new_category, evidence_ids, report):
