@@ -20,6 +20,9 @@ on:
       max_usd:
         description: "Vieno AI kvietimo limitas, USD"
         default: "0.25"
+      run_budget_usd:
+        description: "Viso paleidimo AI išlaidų riba, USD (tuščia – be ribos)"
+        default: ""
       mode:
         description: "research | diag10k (diag10k – tik 10-K skaidymo patikra, be AI ir be įrašų)"
         default: "research"
@@ -69,6 +72,7 @@ jobs:
           DATES: ${{ github.event.inputs.dates }}
           PROVIDER: ${{ github.event.inputs.provider }}
           MAX_USD: ${{ github.event.inputs.max_usd }}
+          RUN_BUDGET: ${{ github.event.inputs.run_budget_usd }}
         run: |
           set -e
           if [ "$PROVIDER" = "openai" ] && [ -z "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY nenustatytas – AI žingsnis negalimas"; exit 1; fi
@@ -76,8 +80,10 @@ jobs:
           IFS=',' read -ra T <<< "$TICKERS"
           IFS=',' read -ra D <<< "${DATES:-$(date -u +%F)}"
           FAIL=""
+          START=$(python -c "import json;print(len(json.load(open('data_v5/ai_usage.json'))))" 2>/dev/null || echo 0)
+          BUDGET_ARGS=""; if [ -n "$RUN_BUDGET" ]; then BUDGET_ARGS="--run-budget-usd $RUN_BUDGET --run-ledger-start $START"; fi
           for t in "${T[@]}"; do for d in "${D[@]}"; do         # vieno tickerio klaida nesustabdo kitų
-            python -m v5.research.run --ticker "$(echo $t | xargs)" --date "$(echo $d | xargs)" --provider "$PROVIDER" --max-usd "$MAX_USD" || FAIL="$FAIL $t/$d"
+            python -m v5.research.run --ticker "$(echo $t | xargs)" --date "$(echo $d | xargs)" --provider "$PROVIDER" --max-usd "$MAX_USD" $BUDGET_ARGS || FAIL="$FAIL $t/$d"
           done; done
           if [ -n "$FAIL" ]; then echo "Nepavyko:$FAIL"; exit 1; fi
       - name: Atsarginė kopija (jei įrašymas nepavyktų – rezultatai neprarandami)

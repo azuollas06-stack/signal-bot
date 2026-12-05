@@ -90,6 +90,9 @@ def main(argv=None):
     ap.add_argument("--provider", default="none", choices=sorted(AI.PROVIDERS - {"mock"}))
     ap.add_argument("--model", default=None, help="numatytasis pagal tiekėją: openai → gpt-6-luna, anthropic → claude-haiku-5-5")
     ap.add_argument("--max-usd", type=float, default=0.25)
+    ap.add_argument("--run-budget-usd", type=float, default=None,
+                    help="viso paleidimo (kelių bendrovių) AI išlaidų riba; kvietimas nedaromas, jei jau išleista + blogiausias įvertis > riba")
+    ap.add_argument("--run-ledger-start", type=int, default=0, help="AI apskaitos įrašų skaičius paleidimo pradžioje")
     a = ap.parse_args(argv)
     rd = a.date
     if rd > dt.date.today().isoformat():
@@ -119,7 +122,14 @@ def main(argv=None):
     model = (a.model or AI.DEFAULT_MODEL.get(a.provider)) if a.provider != "none" else None
     if a.provider != "none":
         draft = RP.assemble(company, rd, reg, B, snapshot, a.provider, model)
-        txt, usage = AI.call(a.provider, model, AI.evidence_pack(draft), max_usd=a.max_usd)
+        pack = AI.evidence_pack(draft)
+        if a.run_budget_usd is not None:
+            spent = sum(x.get("cost_usd") or 0 for x in AI._ledger()[a.run_ledger_start:])
+            worst = AI.estimate_cost(model, len(AI.SYSTEM) + len(pack), 25000)
+            print(f"paleidimo biudžetas: išleista {spent:.4f} $, blogiausias šio kvietimo įvertis {worst:.4f} $, riba {a.run_budget_usd} $")
+            if spent + worst > a.run_budget_usd:
+                raise SystemExit(f"STOP: paleidimo biudžetas ({a.run_budget_usd} $) būtų viršytas – kvietimas nedaromas")
+        txt, usage = AI.call(a.provider, model, pack, max_usd=a.max_usd)
         ai_result = AI.validate_ai(txt, draft)
     rep = RP.assemble(company, rd, reg, B, snapshot, a.provider, model, ai_result, usage)
     rep["stage2_features"] = stage2_features(cf, rd, price)
