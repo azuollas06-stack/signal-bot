@@ -155,6 +155,78 @@ ITEM_WORD_ONLY = re.compile(r"^\s*items?\s*$", re.I)
 ITEM_NUM_ONLY = re.compile(r"^\s*(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
 
 
+# 4.4: raidėmis išretintos / į tekstą įlietos antraštės (rankinė peržiūra: Donnelley 0001193125 – „It em 1. Business.“,
+# „I TEM 1A. RISK FACTORS“, „ITEM 1A. R ISK FACTORS Our business…“, „PA RT I ITEM 1. B USINESS Introdu ction“,
+# „Item 6. Re served Item 7. Management’s …“; HCSG – „Item I. Business.“). Atpažįstama tik kai po numerio eina to punkto
+# standartinis pavadinimas (be tarpų palyginus) – kitaip pastraipa nekeičiama.
+SQ_HEAD_RE = re.compile(r"^(?:PART[IV]+\.?)?ITEMS?(1[0-6]|1[A-C]|[1-9][A-C]?|I)(?![0-9])(?:(?:AND|&|,)\d{1,2}[A-C]?)?[\.:\-–—]?")
+SQ_TITLES = {"1": r"BUSINESS", "1A": r"RISKFACTORS", "1B": r"UNRESOLVED(STAFF|SEC)COMMENTS", "1C": r"CYBERSECURITY", "2": r"PROPERTIES",
+             "3": r"LEGALPROCEEDINGS", "4": r"MINESAFETYDISCLOSURES?", "5": r"MARKETFORTHE?REGISTRANT[’'`]?S",
+             "6": r"(\[?RESERVED\]?|SELECTEDFINANCIALDATA|NOTAPPLICABLE)", "7": r"MANAGEMENT[’'`]?S?DISCUSSIONANDANALYSIS(OFFINANCIALCONDITIONANDRESULTSOFOPERATIONS)?",
+             "7A": r"QUANTITATIVEANDQUALITATIVEDISCLOSURES?ABOUTMARKETRISKS?", "8": r"(CONSOLIDATED)?FINANCIALSTATEMENTSANDSUPPLEMENTA(RY|L)DATA",
+             "9": r"CHANGESINANDDISAGREEMENTSWITHACCOUNTANTS(ONACCOUNTINGANDFINANCIALDISCLOSURE)?", "9A": r"CONTROLSANDPROCEDURES",
+             "9B": r"OTHERINFORMATION", "9C": r"DISCLOSUREREGARDINGFOREIGNJURISDICTIONS(THATPREVENTINSPECTIONS?)?",
+             "10": r"DIRECTORS,?EXECUTIVEOFFICERS,?ANDCORPORATEGOVERNANCE", "11": r"EXECUTIVECOMPENSATION",
+             "12": r"SECURITYOWNERSHIPOFCERTAINBENEFICIALOWNERSANDMANAGEMENT(ANDRELATEDSTOCKHOLDERMATTERS|ANDRELATEDSHAREHOLDERMATTERS)?",
+             "13": r"CERTAINRELATIONSHIPSANDRELATED(PARTY)?TRANSACTIONS,?(ANDDIRECTORINDEPENDENCE)?",
+             "14": r"PRINCIPALACCOUNT(ANT|ING)FEESANDSERVICES", "15": r"EXHIBITS?(,|AND)?(FINANCIALSTATEMENTSCHEDULES)?", "16": r"FORM10-?KSUMMARY"}
+SQ_TITLE_RE = {k: re.compile(v) for k, v in SQ_TITLES.items()}
+CANON = {"1": "Business", "1A": "Risk Factors", "1B": "Unresolved Staff Comments", "1C": "Cybersecurity", "2": "Properties",
+         "3": "Legal Proceedings", "4": "Mine Safety Disclosures", "5": "Market for Registrant's Common Equity", "6": "Reserved",
+         "7": "Management's Discussion and Analysis of Financial Condition and Results of Operations",
+         "7A": "Quantitative and Qualitative Disclosures About Market Risk", "8": "Financial Statements and Supplementary Data",
+         "9": "Changes in and Disagreements with Accountants", "9A": "Controls and Procedures", "9B": "Other Information",
+         "9C": "Disclosure Regarding Foreign Jurisdictions", "10": "Directors, Executive Officers and Corporate Governance",
+         "11": "Executive Compensation", "12": "Security Ownership", "13": "Certain Relationships and Related Transactions",
+         "14": "Principal Accountant Fees and Services", "15": "Exhibits and Financial Statement Schedules", "16": "Form 10-K Summary"}
+
+
+def squeezed_heading(p):
+    """(punktas, pavadinimo pabaigos vieta originaliame tekste) arba None. Lyginama be tarpų ir didžiosiomis raidėmis."""
+    pos = [i for i, ch in enumerate(p) if not ch.isspace()]
+    sq = "".join(p[i] for i in pos).upper()
+    m = SQ_HEAD_RE.match(sq)
+    if not m:
+        return None
+    item = "1" if m.group(1) == "I" else m.group(1)
+    t = SQ_TITLE_RE[item].match(sq, m.end())
+    if not t:
+        return None
+    end = t.end()
+    while end < len(sq) and sq[end] in ".:;-–—)":
+        end += 1
+    return item, (pos[end - 1] + 1 if end > 0 else 0)
+
+
+def heading_item(p):
+    """Punktas, jei pastraipa – (galbūt išretinta) antraštė, o ne sakinio dalis su nuoroda; kitaip None."""
+    h = squeezed_heading(p)
+    if not h:
+        return None
+    rest = p[h[1]:].strip()
+    return None if rest and (rest[0] in ",;" or rest[0].islower()) else h[0]
+
+
+def normalize_headings(paras, _depth=0):
+    """Išretintos / įlietos antraštės → „Item N. Pavadinimas“ (+ likęs tekstas atskira pastraipa). Kiti tekstai nekeičiami."""
+    out = []
+    for p in paras:
+        h = squeezed_heading(p)
+        rest = p[h[1]:].strip() if h else ""
+        # sakinio tęsinys („Item 1A. Risk Factors, of this report …“) – tai nuoroda, ne antraštė
+        if not h or (rest and (rest[0] in ",;" or rest[0].islower())):
+            out.append(p)
+            continue
+        item = h[0]
+        head = f"Item {item}. {CANON[item]}"
+        if rest.startswith("(") and len(rest) < 80:
+            rest = ""                                   # „(CONTINUED FROM PRIOR PAGE)“ ir pan. – antraštės dalis
+        out.append(head)
+        if rest:
+            out.extend(normalize_headings([rest], _depth + 1) if _depth < 3 else [rest])
+    return out
+
+
 def merge_split_headings(paras):
     """Antraštės, kurias HTML lentelė išskaido į kelias pastraipas, sujungiamos (4.3 patikra):
     „Item“ + „1.“ (+ „Business“) → „Item 1. Business“; „Item 1.“ + „Business“ → „Item 1. Business“. Kitas tekstas nekeičiamas."""
@@ -220,6 +292,14 @@ def _stops(p, item):
     return bool(STOP_RE.match(p))
 
 
+def _audit_at(paras, i):
+    """Auditoriaus išvados antraštė – ir kai ji suskaidyta į dvi pastraipas („REPORT“ + „OF INDEPENDENT REGISTERED …“, BCTX)."""
+    p = paras[i]
+    if AUDIT_RE.match(p):
+        return True
+    return len(p) < 40 and i + 1 < len(paras) and len(paras[i + 1]) < 200 and bool(AUDIT_RE.match(f"{p} {paras[i + 1]}"))
+
+
 def _item_title(paras, i):
     m = ITEM_RE.match(paras[i])
     t = (m.group(2) or "").strip()
@@ -230,7 +310,7 @@ def _item_title(paras, i):
 
 def split_items_detail(paras):
     """Kaip split_items, bet grąžina ir ribas: (sujungtos pastraipos, {punktas: {"start", "end", "candidates", "f_pages"}})."""
-    paras = merge_split_headings(paras)
+    paras = normalize_headings(merge_split_headings(paras))
     heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 200 and ITEM_RE.match(p)]
     cands = {}
     for k, (i, item) in enumerate(heads):
@@ -238,8 +318,8 @@ def split_items_detail(paras):
         stop = "next_item" if k + 1 < len(heads) else "end_of_document"
         for x in range(i + 1, j):
             p = paras[x]
-            if len(p) < 200 and (_stops(p, item) or (item != "8" and AUDIT_RE.match(p))):
-                j, stop = x, ("auditor_report" if (item != "8" and AUDIT_RE.match(p)) else "stop_marker")
+            if len(p) < 200 and (_stops(p, item) or (item != "8" and _audit_at(paras, x))):
+                j, stop = x, ("auditor_report" if (item != "8" and _audit_at(paras, x)) else "stop_marker")
                 break
         size = sum(len(p) for p in paras[i + 1:j])
         want = ITEM_TITLES.get(item)
@@ -251,13 +331,15 @@ def split_items_detail(paras):
         # pavadinimas teikia pirmenybę tik jei skyrius nėra vien trumpa nuoroda (JPM: „Item 1A“ santrauka, o tikras tekstas kitur)
         ok, size, a, b, stop = max(cs, key=lambda c: (c[0] and c[1] >= 0.3 * biggest, c[1]))
         if size > 0:
-            det[item] = {"start": a, "end": b, "chars": size, "stop": stop, "title_ok": ok,
-                         "candidates": [{"start": c[2], "end": c[3], "chars": c[1], "title_ok": c[0], "stop": c[4]} for c in cs]}
+            # ribos neaiškios → INSUFFICIENT_DATA (tekstas nenaudojamas): viduje – kito punkto antraštė (išretinta / be numerio atpažinimo)
+            leak = next((x for x in range(a, b) if len(paras[x]) < 200 and (heading_item(paras[x]) or item).lower() != item), None)
+            det[item] = {"start": a, "end": b, "chars": size, "stop": stop, "title_ok": ok, "confidence": "uncertain" if leak is not None else "ok",
+                         "leak_at": leak, "candidates": [{"start": c[2], "end": c[3], "chars": c[1], "title_ok": c[0], "stop": c[4]} for c in cs]}
     if sum(len(p) for p in paras[det["8"]["start"]:det["8"]["end"]]) < 2000 if "8" in det else True:
         head_idx = {i for i, _ in heads}
         best = (0, 0, 0)
         for a, p in enumerate(paras):
-            if len(p) < 200 and AUDIT_RE.match(p):
+            if len(p) < 200 and _audit_at(paras, a):
                 b = next((x for x in range(a + 1, len(paras)) if x in head_idx or (len(paras[x]) < 200 and _stops(paras[x], "8"))), len(paras))
                 size = sum(len(q) for q in paras[a:b])
                 if size > best[2]:
@@ -275,6 +357,8 @@ def split_items(paras):
     paras, det = split_items_detail(paras)
     out = {}
     for item, x in det.items():
+        if x.get("confidence") == "uncertain":
+            continue                                   # INSUFFICIENT_DATA: geriau jokio teksto nei neteisingos ribos
         part = paras[x["start"]:x["end"]] if x.get("start") is not None else []
         if x.get("f_pages"):
             part = part + paras[x["f_pages"]["start"]:x["f_pages"]["end"]]

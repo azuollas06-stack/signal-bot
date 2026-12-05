@@ -72,12 +72,14 @@ def main(argv=None):
             paras = EV.html_to_paragraphs(html)
             merged, det = EV.split_items_detail(paras)
             items = EV.split_items(paras)
-            st = {it: PA.section_status(it, items.get(it))[0] for it in ("1", "1a", "7", "8")}
+            aud = PA.audit_doc(paras, items, det, merged)
+            st = {it: aud[it]["status"] for it in ("1", "1a", "7", "8")}
+            ctx = {it: aud[it].get("contam_context") for it in ("1", "1a", "7", "8") if aud[it].get("contam_context")}
             sk = skeleton(merged, det)
             fn = f"{d['ticker']}_{d['accession']}.json.gz"
             with gzip.open(os.path.join(a.out, fn), "wt") as fh:
                 json.dump({"ticker": d["ticker"], "accession": d["accession"], "filing_date": d["filing_date"], "agent": d["accession"][:10],
-                           "sic": d["sic"], "url": d["url"], "status_now": st, **sk}, fh)
+                           "sic": d["sic"], "url": d["url"], "status_now": st, "contam_context": ctx, **sk}, fh)
             index.append({"ticker": d["ticker"], "accession": d["accession"], "filing_date": d["filing_date"], "agent": d["accession"][:10],
                           "sic": d["sic"], "division": d["division"], "status_4_3": {i: d[i]["status"] for i in ("1", "1a", "7", "8")},
                           "status_now": st, "n_paragraphs": len(merged), "file": fn})

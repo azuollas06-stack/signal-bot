@@ -8,7 +8,7 @@ from . import derived as DV
 from .. import fin_class as FC
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.13"
+ENGINE_VERSION = "v5-research-engine-1.14"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 

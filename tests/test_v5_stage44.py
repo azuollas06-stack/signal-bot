@@ -97,3 +97,88 @@ def test_f13_union_counts_distinct_managers():
     h = pd.DataFrame({"filer": [1, 2, 2, 3, 4], "cusip6": ["AAA111", "AAA111", "BBB222", "BBB222", "CCC333"], "shares": [5, 5, 5, 5, 5]})
     r = FU.union_counts([{"cik": 9, "t": "2020-12-31", "cusip6": ["AAA111", "BBB222"]}], {"2020-12-31": h})[0]
     assert r == {"cik": 9, "t": "2020-12-31", "union": 3, "max": 2, "sum": 4}     # max ≤ sąjunga ≤ suma; 2 neskaičiuojamas dukart
+
+
+# ---------------------------------------------------------------- 2. 10-K skaidytuvas: tikrų dokumentų skeletai (rankinė peržiūra 4.4)
+FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "tenk")
+
+
+def _doc(t):
+    fx = json.load(gzip.open(os.path.join(FIX, f"{t}.json.gz"), "rt"))
+    # ilgos pastraipos atkuriamos iki pradinio ilgio neutraliu tekstu (antraštės ir trumpos pastraipos – tikros)
+    return [s if n < 200 else s + " " + "Text continues here." * ((n - len(s)) // 20 + 1) for s, n in fx["paragraphs"]]
+
+
+def _det(t):
+    return EV.split_items_detail(_doc(t))
+
+
+def test_tenk_letter_spaced_and_run_in_headings_donnelley():
+    for t in ("CDNL", "NB", "RCKT", "OSW", "TIPT"):
+        paras, det = _det(t)
+        assert det["1"]["chars"] > 10000 and det["1a"]["chars"] > 50000, t
+        assert det["1"]["end"] <= det["1a"]["start"], t                       # 1 punktas nebeapima rizikos veiksnių
+        assert det["1"]["confidence"] == "ok" and det["1a"]["confidence"] == "ok", t
+    for t in ("CDNL", "NB"):
+        assert _det(t)[1]["7"]["chars"] > 20000, t
+    # prieš 4.4: OSW / TIPT 1 punktas apėmė 1A (ribos klaida), CDNL / NB / RCKT – tik turinys
+    assert _det("OSW")[1]["1"]["chars"] < 80000 and _det("TIPT")[1]["1"]["chars"] < 20000
+
+
+def test_tenk_roman_numeral_split_cells_and_items_1_and_2():
+    assert _det("HCSG")[1]["1"]["chars"] > 10000                                # „Item I. Business.“
+    paras, det = _det("ALIS")                                                     # „Item“ | „1.“ | „Business“ atskirose ląstelėse
+    assert all(det[k]["chars"] > 5000 for k in ("1", "1a", "7"))
+    assert _det("VNOM")[1]["1"]["chars"] > 30000                                 # „ITEMS 1 and 2. BUSINESS AND PROPERTIES“
+    assert _det("CXW")[1]["1"]["title_ok"]                                       # „ITEM 1. B US INESS.“
+
+
+def test_tenk_auditor_heading_split_over_two_paragraphs():
+    paras, det = _det("BCTX")                                                     # „REPORT“ + „OF INDEPENDENT REGISTERED …“
+    assert det["8"].get("f_pages", {}).get("chars", 0) > 50000
+
+
+def test_tenk_no_signature_or_auditor_inside_business_risk_mdna():
+    sig = __import__("re").compile(r"^\s*SIGNATURES?\s*$", 2)
+    for t in ("CDNL", "NB", "RCKT", "OSW", "TIPT", "HCSG", "BCTX", "CHCI", "VNOM", "ALIS", "CXW", "GLRE"):
+        paras, det = _det(t)
+        for it in ("1", "1a", "7"):
+            if it in det and det[it].get("start") is not None:
+                part = paras[det[it]["start"]:det[it]["end"]]
+                assert not any(len(p) < 200 and (EV.AUDIT_RE.match(p) or sig.match(p)) for p in part), (t, it)
+
+
+def test_tenk_genuinely_absent_sections_are_not_parser_failures():
+    from v5 import parser_audit as PA
+    paras = _doc("CHCI")                                                         # 1A nėra nei turinyje, nei tekste
+    merged, det = EV.split_items_detail(paras)
+    a = PA.audit_doc(paras, EV.split_items(paras), det, merged)
+    assert a["1a"]["status"] == "not_present"
+    paras = _doc("GJH")                                                          # trust sertifikatai: „Not Applicable“
+    merged, det = EV.split_items_detail(paras)
+    a = PA.audit_doc(paras, EV.split_items(paras), det, merged)
+    assert a["1"]["status"] == "not_applicable" and a["7"]["status"] == "not_applicable"
+    # bet jei punkto nėra, o kitų antraščių irgi nerasta – tai skaidymo klaida („missing“), ne „nėra“
+    assert PA.section_status("1a", None, None, False, 2)[0] == "missing"
+
+
+def test_tenk_cross_reference_sentence_is_not_a_heading_and_leak_returns_no_text(monkeypatch):
+    body = "We make products for customers. " * 200
+    # normalizacija neperrašo sakinio su nuoroda (išretinta forma nelaikoma antrašte, jei po pavadinimo – sakinio tęsinys)
+    assert EV.normalize_headings(["Ite m 1A. Risk Factors, of this report describes risks"]) == ["Ite m 1A. Risk Factors, of this report describes risks"]
+    assert EV.heading_item("Ite m 1A. Risk Factors, of this report") is None and EV.heading_item("Ite m 1A. Risk Factors") == "1A"
+    # jei kito punkto antraštė lieka skyriaus viduje (pvz., neatpažinta normalizacijos), ribos neaiškios → tekstas nenaudojamas
+    monkeypatch.setattr(EV, "normalize_headings", lambda p, _depth=0: p)
+    leak = ["Item 1. Business", body, "Ite m 1A. Risk Factors", body, "Item 2. Properties", "We lease."]
+    _, det = EV.split_items_detail(leak)
+    assert det["1"]["confidence"] == "uncertain" and "1" not in EV.split_items(leak)
+
+
+def test_tenk_nested_table_heading_cells_html():
+    html = ("<html><body><table><tr><td><table><tr><td>Item</td><td>1.</td></tr></table></td><td>Business</td></tr></table>"
+            + "<p>" + "We sell widgets to customers in many segments and markets. " * 80 + "</p>"
+            + "<table><tr><td>Item</td><td>1A.</td><td>Risk Factors</td></tr></table>"
+            + "<p>" + "Our business could be adversely affected by risks. " * 80 + "</p>"
+            + "<p>Item 2. Properties</p><p>We lease an office.</p></body></html>")
+    it = EV.split_items(EV.html_to_paragraphs(html))
+    assert "widgets" in " ".join(it.get("1", [])) and "adversely" in " ".join(it.get("1a", [])) and "adversely" not in " ".join(it.get("1", []))

@@ -43,15 +43,30 @@ def division(sic):
 ITEM_WORD = re.compile(r"\bitem\b", re.I)
 
 
-def section_status(item, paras):
-    """Vienos dalies būsena: ok / cross_reference / not_required / short / missing / suspect_assignment / contaminated / boundary_leak."""
+NA_RE = re.compile(r"^(notapplicable|none|omitted|n/?a|notrequired)\.?$")
+
+
+def contam_context(text, width=120):
+    m = CONTAM.search(text or "")
+    return None if not m else text[max(0, m.start() - width):m.end() + width]
+
+
+def section_status(item, paras, det_item=None, present_anywhere=True, n_items_found=99):
+    """Vienos dalies būsena.
+    Tikrai nėra (ne skaidymo klaida): not_applicable (parašyta „Not applicable“ / „None“), not_required (1A mažoms įmonėms),
+    not_present (punkto nėra nei turinyje, nei tekste, nors kitų punktų antraštės rastos).
+    Skaidymo problema: missing, short, cross_reference, suspect_assignment, contaminated, boundary_leak, insufficient_data (ribos neaiškios)."""
+    if det_item and det_item.get("confidence") == "uncertain":
+        return "insufficient_data", det_item.get("chars", 0)
     text = "\n".join(paras or [])
     n = len(text)
     if not paras:
-        return "missing", n
+        return ("not_present" if not present_anywhere and n_items_found >= 8 else "missing"), n
+    if NA_RE.match(re.sub(r"\s", "", text).lower()):
+        return "not_applicable", n
     if item != "8" and CONTAM.search(text):
         return "contaminated", n
-    if any(len(p) < 200 and EV.ITEM_RE.match(p) for p in paras):
+    if any(len(p) < 200 and (EV.ITEM_RE.match(p) or (EV.heading_item(p) or item).lower() != item) for p in paras):
         return "boundary_leak", n
     if n < MIN_CHARS[item]:
         if NOT_REQ.search(text) and item == "1a":
@@ -65,15 +80,23 @@ def section_status(item, paras):
     return "ok", n
 
 
-def audit_doc(paras, items):
+ABSENT_OK = ("ok", "not_required", "not_applicable", "not_present")
+
+
+def audit_doc(paras, items, det=None, merged=None):
     out = {}
+    merged = merged if merged is not None else paras
+    found = {EV.ITEM_RE.match(p).group(1).lower() for p in merged if len(p) < 200 and EV.ITEM_RE.match(p)}
     for it in ("1", "1a", "7", "8"):
-        st, n = section_status(it, items.get(it))
+        present = it in found or any(len(p) < 200 and (EV.heading_item(p) or "").lower() == it for p in merged)
+        st, n = section_status(it, items.get(it), (det or {}).get(it), present, len(found))
         out[it] = {"status": st, "chars": n, "head": ((items.get(it) or [""])[0])[:120]}
+        if st == "contaminated":
+            out[it]["contam_context"] = contam_context("\n".join(items.get(it) or []))
     conc = Counter(EV.classify_concentration(s)[0] for p in items.get("8", []) for s in EV.SENT_RE.split(p))
     out["notes_concentration_sentences"] = {k: v for k, v in conc.items() if k}
     out["paragraphs"] = len(paras)
-    if any(out[it]["status"] in ("missing", "short", "suspect_assignment", "contaminated") for it in ("1", "1a", "7", "8")):
+    if any(out[it]["status"] not in ABSENT_OK for it in ("1", "1a", "7", "8")):
         # diagnostika: trumpos pastraipos su žodžiu „item“ (kaip dokumente užrašytos antraštės), be viso teksto
         out["item_like_paragraphs"] = [p[:100] for p in paras if len(p) < 200 and ITEM_WORD.search(p)][:40]
     return out
@@ -143,7 +166,8 @@ def main(argv=None):
         try:
             html = cl.get(url)
             paras = EV.html_to_paragraphs(html)
-            rec.update(audit_doc(paras, EV.split_items(paras)))
+            merged, det = EV.split_items_detail(paras)
+            rec.update(audit_doc(paras, EV.split_items(paras), det, merged))
         except Exception as e:
             rec["error"] = f"{type(e).__name__}: {e}"
         docs.append(rec)
