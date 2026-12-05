@@ -41,6 +41,7 @@ SEVERE_8K = {"1.03": "bankrotas / restruktūrizavimas", "2.04": "įsipareigojim�
 EVENT_8K = {"1.01": "reikšminga sutartis", "2.01": "įsigijimo / pardavimo užbaigimas", "2.02": "rezultatų paskelbimas",
             "5.02": "vadovų / direktorių pokyčiai", "7.01": "FD informacija", "8.01": "kiti įvykiai", "2.05": "restruktūrizavimo kaštai",
             "2.06": "turto nuvertėjimas", "3.02": "neregistruotas akcijų išleidimas"}
+MAX_FACT_AGE_DAYS = 550          # metinis faktas senesnis – laikomas nežinomu (ne 0 ir ne „dabartiniu“)
 RULES = {  # raudonų vėliavų taisyklės (ANALYST_INTERPRETATION) – slenksčiai užfiksuoti iš anksto
     "fcf_negative": "Laisvasis pinigų srautas (CFO − capex) < 0 paskutiniais finansiniais metais",
     "runway_short": "Esant neigiamam FCF, pinigų užtektų < 2 metams (pinigai / |FCF|)",
@@ -73,21 +74,36 @@ class Builder:
     def __init__(self, reg, research_date):
         self.reg, self.rd = reg, research_date
         self.claims, self.conflicts, self.missing, self.unresolved = [], [], [], []
-        self.values = {}                  # metrika → (reikšmė, claim_id)
+        self.values = {}                  # metrika → (reikšmė, claim_id, evidence_id, faktas)
+        self.ev_of = {}                   # claim_id → visi jo įrodymai (išvestiniams rodikliams perduodami toliau)
         self.n = 0
 
     def claim(self, section, text, category, evidence_ids, origin="deterministic", **kw):
         self.n += 1
         cid = f"C{self.n:04d}"
+        eids = list(dict.fromkeys(e for e in evidence_ids if e))
         self.claims.append({"claim_id": cid, "section": section, "text": text, "category": category,
-                            "evidence_ids": [e for e in evidence_ids if e], "origin": origin, **{k: v for k, v in kw.items() if v is not None}})
+                            "evidence_ids": eids, "origin": origin, **{k: v for k, v in kw.items() if v is not None}})
+        self.ev_of[cid] = eids
         return cid
+
+    def _eids(self, inputs):
+        out = []
+        for x in inputs:
+            if not x:
+                continue
+            out += self.ev_of.get(x[1], []) if x[1] else ([x[2]] if isinstance(x[2], str) else list(x[2] or []))
+        return sorted(set(out))
 
     # ---------------- XBRL
     def xbrl(self, cf, key, tags, duration=True, section="E"):
         cur, prev = EV.xbrl_facts(cf, tags, self.rd, duration=duration)
         if cur is None:
             self.missing.append({"metric": key, "section": section, "note": "XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)"})
+            return None, None
+        if (dt.date.fromisoformat(self.rd) - dt.date.fromisoformat(cur["end"])).days > MAX_FACT_AGE_DAYS:
+            self.missing.append({"metric": key, "section": section,
+                                 "note": f"naujausias XBRL faktas – už laikotarpį iki {cur['end']} (per senas, > {MAX_FACT_AGE_DAYS} d.); dabartinė reikšmė nežinoma (≠ 0)"})
             return None, None
         out = []
         for f in (cur, prev):
@@ -110,14 +126,13 @@ class Builder:
 
     def derived(self, section, key, text, value, inputs):
         """Aritmetinis rodiklis iš patikrintų faktų – VERIFIED_FACT su formule ir įvesčių teiginiais."""
-        eids = sorted({x[2] for x in inputs if x})
-        cid = self.claim(section, text, "VERIFIED_FACT", eids, metric=key, value=value, derivation={"inputs": [x[1] for x in inputs if x]})
+        eids = self._eids(inputs)
+        cid = self.claim(section, text, "VERIFIED_FACT", eids, metric=key, value=value, derivation={"inputs": [x[1] for x in inputs if x and x[1]]})
         self.values[key] = (value, cid, eids[0] if eids else None, None)
         return cid
 
     def rule(self, section, rule_id, text, inputs):
-        eids = sorted({e for x in inputs if x for e in ([x[2]] if isinstance(x[2], str) else x[2] or [])})
-        return self.claim(section, text, "ANALYST_INTERPRETATION", eids, rule=rule_id, rule_text=RULES.get(rule_id))
+        return self.claim(section, text, "ANALYST_INTERPRETATION", self._eids(inputs), rule=rule_id, rule_text=RULES.get(rule_id))
 
     def revenue_conflicts(self, cf):
         """Skirtingos pajamų žymos tam pačiam laikotarpiui su skirtingomis reikšmėmis – abu teiginiai išsaugomi."""
@@ -211,6 +226,9 @@ def build(reg, research_date, company, sub, cf, tenk=None, price=None):
                 lev = nd / (oi[0] + da[0])
                 B.derived("E", "net_debt_to_ebitda", f"Grynoji skola / EBITDA (veiklos pelnas + D&A): {num(lev, 2)}.", lev,
                           [x for x in debt_parts if x] + [V["cash"], oi, da])
+                if (oi[0] + da[0]) < 0.05 * (rev[0] if rev else float("inf")):
+                    B.claim("E", "Pastaba: EBITDA sudaro < 5 % pajamų, todėl skolos / EBITDA ir EV / EBITDA santykiai labai jautrūs ir menkai informatyvūs.",
+                            "ANALYST_INTERPRETATION", B._eids([oi, da, rev]), rule="ebitda_small")
                 if lev > 3:
                     B.rule("F", "leverage_high", f"Raudona vėliava: grynoji skola / EBITDA = {num(lev, 1)} (> 3).", [x for x in debt_parts if x] + [oi, da])
     else:
@@ -271,8 +289,9 @@ def build(reg, research_date, company, sub, cf, tenk=None, price=None):
         sid = reg.add_source("sec_filing", f"SEC {r['form']} ({r['accession']})", url, r["filing_date"], period=r.get("report_date"))
         eid = reg.add_evidence(sid, "filing_index", {"form": r["form"], "accession": r["accession"], "filing_date": r["filing_date"], "items": items})
         desc = ", ".join(f"{i} – {SEVERE_8K.get(i) or EVENT_8K.get(i)}" for i in sev + ev_)
-        sec = "F" if sev else "I"
-        B.claim(sec, f"{r['filing_date']} pateiktas {r['form']} su punktais: {desc}. (Punktas rodo tik įvykio tipą, ne turinį.)", "VERIFIED_FACT", [eid],
+        sec = "F" if sev or "3.02" in ev_ or "2.06" in ev_ else ("D" if set(ev_) <= {"5.02"} else "I")
+        note = " Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius." if sec == "I" else ""
+        B.claim(sec, f"{r['filing_date']} pateiktas {r['form']} su punktais: {desc}. (Punktas rodo tik įvykio tipą, ne turinį.){note}", "VERIFIED_FACT", [eid],
                 metric="8k_event", period=r["filing_date"])
     # ---------------- H: vertinimas
     valuation(B, reg, research_date, price)
@@ -304,10 +323,10 @@ def text_claims(B, reg, rd, tenk):
     for i, p in _pick(it1, lambda p: True, 3, 200):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 1, pastraipa {i + 1}")
         B.claim("A", f"Bendrovė (10-K) savo veiklą apibūdina taip: „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
-    for i, p in _pick(it1, lambda p: re.search(r"\bcompet", p, re.I), 2):
+    for i, p in _pick(it1, lambda p: re.search(r"\b(competition|compete|competitive|competitors)\b", p[:200], re.I), 2):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 1, pastraipa {i + 1}")
         B.claim("C", f"Bendrovė (10-K) apie konkurenciją: „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
-    for i, p in _pick(it1, lambda p: re.search(r"\bregulat", p, re.I), 1):
+    for i, p in _pick(it1, lambda p: re.search(r"\bregulat", p[:200], re.I) or len(re.findall(r"\bregulat", p, re.I)) >= 2, 1):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 1, pastraipa {i + 1}")
         B.claim("B", f"Bendrovė (10-K) apie reguliavimą: „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
     for i, p in _pick(it1 + it7, lambda p: re.search(r"\bmarket\b", p, re.I) and re.search(r"(billion|million|grow|size|opportunit)", p, re.I), 2):
@@ -325,19 +344,27 @@ def text_claims(B, reg, rd, tenk):
     if not it1a:
         B.unresolved.append({"question": "Nepavyko automatiškai atskirti 10-K 1A punkto (Risk Factors).", "section": "F"})
     allp = [("8", p) for p in it8] + [("other", p) for k, v in items.items() if k != "8" for p in v]
-    found = 0
+    seen, found = set(), 0
     for where, p in allp:
-        m = EV.CONC_RE.search(p)
-        if m and found < 4:
-            s = p[max(0, m.start() - 120): m.end() + 80]
-            eid = reg.add_evidence(sid, "text_excerpt", s, locator=f"Item {where}")
-            cat = "VERIFIED_FACT" if where == "8" else "MANAGEMENT_CLAIM"
-            c = B.claim("E", f"Klientų koncentracija (10-K {'finansinių ataskaitų pastabos' if where == '8' else 'tekstas'}): „{s.strip()}“", cat, [eid],
-                        metric="customer_concentration")
-            nums = [float(x) for x in re.findall(r"(\d{1,3}(?:\.\d+)?)\s?%", m.group(0))]
-            if nums and max(nums) >= 10:
-                B.rule("F", "customer_concentration", f"Raudona vėliava: klientas sudaro {num(max(nums), 0)} % pajamų ar gautinų sumų (pagal 10-K).", [(None, c, eid)])
+        for sent in EV.SENT_RE.split(p):
+            m = EV.CONC_RE.search(sent)
+            if not m and not (EV.NEG_CONC_RE.search(sent) and re.search(r"\d{1,3}\s?%", sent)):
+                continue
+            key = re.sub(r"\W+", " ", sent.lower()).strip()
+            if key in seen or found >= 4:
+                continue
+            seen.add(key)
             found += 1
+            s_ = sent.strip()[:600]
+            eid = reg.add_evidence(sid, "text_excerpt", s_, locator=f"Item {where}")
+            cat = "VERIFIED_FACT" if where == "8" else "MANAGEMENT_CLAIM"
+            neg = bool(EV.NEG_CONC_RE.search(sent))
+            c = B.claim("E", f"Klientų koncentracija (10-K {'finansinių ataskaitų pastabos' if where == '8' else 'tekstas'}"
+                             f"{'; atskleidžiama, kad koncentracijos virš ribos NĖRA' if neg else ''}): „{s_}“", cat, [eid], metric="customer_concentration",
+                        negated=neg or None)
+            nums = [float(x) for x in re.findall(r"(\d{1,3}(?:\.\d+)?)\s?%", sent)]
+            if not neg and nums and max(nums) >= 10:
+                B.rule("F", "customer_concentration", f"Raudona vėliava: klientas sudaro {num(max(nums), 0)} % pajamų ar gautinų sumų (pagal 10-K).", [(None, c, eid)])
     if not found:
         B.missing.append({"metric": "customer_concentration", "section": "E",
                           "note": "10-K tekste automatiškai nerasta klientų koncentracijos sakinio – tai NEreiškia, kad koncentracijos nėra"})
@@ -409,15 +436,18 @@ def invalidation(B):
         f = V["fcf"][0]
         conds.append(("fcf", "FCF tampa neigiamas du metus iš eilės." if f >= 0 else "FCF lieka neigiamas, o pinigų rezervas krenta žemiau 1 metų.", [V["fcf"]]))
     if V.get("net_debt_to_ebitda"):
-        conds.append(("leverage", f"Grynoji skola / EBITDA viršija 3 (dabar {num(V['net_debt_to_ebitda'][0], 1)}).", [V["net_debt_to_ebitda"]]))
+        lv = V["net_debt_to_ebitda"][0]
+        conds.append(("leverage", f"Grynoji skola / EBITDA viršija 3 (dabar {num(lv, 1)})." if lv <= 3 else
+                      f"Grynoji skola / EBITDA (dabar {num(lv, 1)}) per 2 finansinius metus nesumažėja žemiau 3.", [V["net_debt_to_ebitda"]]))
     if V.get("dilution_1y"):
-        conds.append(("dilution", f"Akcijų skaičius per metus išauga > 5 % (dabar {pct(V['dilution_1y'][0])}).", [V["dilution_1y"]]))
+        dl = V["dilution_1y"][0]
+        conds.append(("dilution", f"Akcijų skaičius per metus išauga > 5 % (dabar {pct(dl)})." if dl <= 0.05 else
+                      f"Akcijų skaičiaus augimas (dabar {pct(dl)}) per metus nesulėtėja žemiau 5 %.", [V["dilution_1y"]]))
     if B.values.get("filings_index"):
         conds.append(("severe_8k", "Pateikiamas 8-K su punktu 1.03, 2.04, 3.01 arba 4.02 (bankrotas, įsipareigojimų pagreitinimas, biržos reikalavimų "
                                    "neatitikimas, ankstesnių ataskaitų nepatikimumas).", [B.values["filings_index"]]))
     for key, text, inputs in conds:
-        eids = sorted({x[2] for x in inputs if x and x[2]})
-        B.claim("K", text, "ANALYST_INTERPRETATION", eids, rule="invalidation:" + key, observable=True)
+        B.claim("K", text, "ANALYST_INTERPRETATION", B._eids(inputs), rule="invalidation:" + key, observable=True)
 
 
 def unresolved(B, tenk, price):

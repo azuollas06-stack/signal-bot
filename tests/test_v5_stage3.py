@@ -349,3 +349,36 @@ def test_recommendation_filter_ignores_company_quotes_but_blocks_ours():
     for bad in ("Strong buy – akcija pigi.", "Tikslinė kaina 120 $.", "Buy rating išlieka.", "Tikimybė 2x: 40 % tikimybė."):
         c = dict(ok, text=bad, category="ANALYST_INTERPRETATION")
         assert any("rekomendacija" in p for p in SC.claim_problems(c, {}, {}, RD_DATE)), bad
+
+
+def test_negated_concentration_is_not_a_red_flag_and_stale_facts_are_missing():
+    html = HTML.replace("One customer accounted for 23% of total revenue in 2024 and another customer represented 12% of accounts receivable at year end.",
+                        "No customer represented more than 10% of total net sales for the years ended December 31, 2024, 2023 or 2022.")
+    reg = EV.Registry(RD_DATE)
+    paras = EV.html_to_paragraphs(html)
+    sub = submissions()
+    tk = EV.latest(EV.filings_table(sub, RD_DATE), ("10-K",))
+    tenk = {"row": tk, "url": "u", "paragraphs": paras, "items": EV.split_items(paras), "sha256": "ab" * 32, "retrieved_at": "x"}
+    cf = company_facts()
+    cf["facts"]["us-gaap"]["PaymentsForRepurchaseOfCommonStock"] = {"units": {"USD": fy({2018: 0.0, 2017: 5e6})}}
+    B = DT.build(reg, RD_DATE, {"ticker": "ACME", "cik": 1, "name": "Acme"}, sub, cf, tenk, None)
+    conc = [c for c in B.claims if c.get("metric") == "customer_concentration"]
+    assert conc and conc[0].get("negated") is True
+    assert not any(c.get("rule") == "customer_concentration" for c in B.claims)
+    assert not any(c.get("metric") == "buybacks" for c in B.claims)               # 2018 m. faktas – per senas, ne „0 $ dabar“
+    assert any(m["metric"] == "buybacks" and "per senas" in m["note"] for m in B.missing)
+
+
+def test_long_item_headings_are_split():
+    paras = ["ITEM 7. MANAGEMENT’S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS (CONTINUED FROM PRIOR PAGE)",
+             "x" * 300, "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA", "y" * 100]
+    it = EV.split_items(paras)
+    assert it["7"] == ["x" * 300] and it["8"] == ["y" * 100]
+
+
+def test_derived_metrics_carry_all_input_evidence():
+    rep, _, _ = build()
+    ev = {c["claim_id"]: set(c["evidence_ids"]) for c in rep["claims"]}
+    by = {c.get("metric"): c for c in rep["claims"] if c.get("metric")}
+    assert ev[by["price"]["claim_id"]] <= set(by["ev_sales"]["evidence_ids"])      # EV/Sales remiasi ir kaina
+    assert all(len(c["evidence_ids"]) == len(set(c["evidence_ids"])) for c in rep["claims"])

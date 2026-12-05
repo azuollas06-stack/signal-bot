@@ -132,7 +132,7 @@ def dei_fact(cf, tag, research_date, unit="shares"):
 
 
 # ------------------------------------------------------------------ 10-K tekstas
-ITEM_RE = re.compile(r"^\s*item\s+(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9|10|11|12|13|14|15)\s*[\.:\-–—]?\s*(.{0,80})$", re.I)
+ITEM_RE = re.compile(r"^\s*item\s+(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9|10|11|12|13|14|15)\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
 
 
 def html_to_paragraphs(html):
@@ -160,7 +160,7 @@ def html_to_paragraphs(html):
 
 def split_items(paras):
     """{item: [pastraipos]} – kiekvienam punktui imamas pasikartojimas su ilgiausiu tekstu (ne turinys)."""
-    heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 120 and ITEM_RE.match(p)]
+    heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 200 and ITEM_RE.match(p)]
     spans = {}
     for k, (i, item) in enumerate(heads):
         j = heads[k + 1][0] if k + 1 < len(heads) else len(paras)
@@ -170,4 +170,7 @@ def split_items(paras):
     return {item: paras[a:b] for item, (a, b, _) in spans.items()}
 
 
+NEG_CONC_RE = re.compile(r"\b(no (single |one |individual )?(customer|client|distributor)s?|none of (our|the) customers|did not have any customer|"
+                         r"no customers? (accounted|represented))", re.I)
+SENT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(“\"])")
 CONC_RE = re.compile(r"(customer|customers|client|distributor)[^.]{0,200}?(accounted for|represented|comprised|constituted)[^.]{0,120}?\d{1,3}(\.\d+)?\s?%", re.I)

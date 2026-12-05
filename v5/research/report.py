@@ -6,7 +6,7 @@ import json
 from . import ai as AI
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.0"
+ENGINE_VERSION = "v5-research-engine-1.1"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -60,6 +60,8 @@ def section_status(claims, sec, generated=True):
     cs = [c for c in claims if c["section"] == sec]
     if not cs:
         return "insufficient_evidence"
+    if sec == "I" and not any(c.get("future_dated") for c in cs):
+        return "partial"                         # tik praeities įvykiai – būsimų katalizatorių datos nepatvirtintos
     if any(c["category"] == "VERIFIED_FACT" for c in cs) and len(cs) >= 3:
         return "supported"
     return "partial"
