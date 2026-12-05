@@ -1,0 +1,162 @@
+name: InvestAI v5 stage 4.4 (duomenų vientisumo auditas)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Tik nemokami SEC duomenys + esama Yahoo grandinė (kaip 4.3). Jokių mokamų duomenų,
+# AI užklausų, reitingų, signalų, Telegram, svetainės ar main pakeitimų. Rezultatai – tik out_v5/stage44/.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v5_stage44.yml"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "all – visas auditas; reaudit – tik 10-K patikra po pataisymų"
+        required: false
+        default: "all"
+      f13_run_id:
+        description: "Paleidimas, kurio 13F artefaktas naudojamas (4.3)"
+        required: false
+        default: "47557074326"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+env:
+  COMMIT: |
+    test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+    git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+    git add -f out_v5/stage44 || true
+    git diff --cached --quiet && exit 0
+    git commit -q -m "v5: 4.4 audito rezultatai ($JOB_TAG) ${GITHUB_RUN_ID} [skip ci]"
+    for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
+
+jobs:
+  tenk:
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'reaudit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: 10-K rankinės peržiūros medžiaga ir pakartotinė patikra
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          mkdir -p out_v5/stage44
+          if [ "$MODE" = "all" ]; then
+            python -m v5.tenk_manual --audit out_v5/stage4_parser_audit.json --out out_v5/stage44/tenk_manual
+          else
+            python -m v5.tenk_manual --audit out_v5/stage4_parser_audit.json --out out_v5/stage44/tenk_manual_after
+            python -m v5.parser_audit --n 80 --out out_v5/stage44/parser_audit_after.json
+          fi
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        env:
+          JOB_TAG: 10k
+        run: bash -c "$COMMIT"
+
+  main:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v5-13f
+          run-id: ${{ inputs.f13_run_id }}
+          github-token: ${{ github.token }}
+          path: work_13f
+      - name: Automatiniai testai (V2–V5)
+        run: |
+          mkdir -p out_v5/stage44
+          python -m pytest -q tests/ 2>&1 | tee out_v5/stage44/pytest.txt
+      - name: V5 4.4 auditas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.run_stage44
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-44-work
+          path: work_44/*.json
+          retention-days: 30
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        env:
+          JOB_TAG: main
+        run: bash -c "$COMMIT"
+
+  sic:
+    needs: main
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v5-44-work
+          path: work_44
+      - name: Istorinis SIC iš 10-K antraščių
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.sic_hist --list work_44/sic_tenk_list.json --out out_v5/stage44/sic_hist.json
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        env:
+          JOB_TAG: sic
+        run: bash -c "$COMMIT"
+
+  union:
+    needs: main
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v5-44-work
+          path: work_44
+      - uses: actions/download-artifact@v4
+        with:
+          name: v5-13f
+          run-id: ${{ inputs.f13_run_id }}
+          github-token: ${{ github.token }}
+          path: work_13f
+      - name: 13F valdytojų sąjunga (keli CUSIP6)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.f13_union --groups work_44/f13_multi_groups.json --subs work_13f/subs_13f.csv.gz --out out_v5/stage44/f13_union.json
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        env:
+          JOB_TAG: union
+        run: bash -c "$COMMIT"

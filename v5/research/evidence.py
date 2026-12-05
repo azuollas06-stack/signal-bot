@@ -228,32 +228,32 @@ def _item_title(paras, i):
     return t
 
 
-def split_items(paras):
-    """{item: [pastraipos]}. Kiekvienam punktui imamas pasikartojimas, kurio pavadinimas atitinka laukiamą (Business, Risk Factors,
-    Management's Discussion, Financial Statements) ir kurio tekstas ilgiausias (ne turinys). Punkto tekstas nutraukiamas ties
-    kitu punktu arba riba (parašai, priedų sąrašas, įgaliojimas, kita dalis; ne 8 punktui – ir auditoriaus išvada)."""
+def split_items_detail(paras):
+    """Kaip split_items, bet grąžina ir ribas: (sujungtos pastraipos, {punktas: {"start", "end", "candidates", "f_pages"}})."""
     paras = merge_split_headings(paras)
     heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 200 and ITEM_RE.match(p)]
     cands = {}
     for k, (i, item) in enumerate(heads):
         j = heads[k + 1][0] if k + 1 < len(heads) else len(paras)
+        stop = "next_item" if k + 1 < len(heads) else "end_of_document"
         for x in range(i + 1, j):
             p = paras[x]
             if len(p) < 200 and (_stops(p, item) or (item != "8" and AUDIT_RE.match(p))):
-                j = x
+                j, stop = x, ("auditor_report" if (item != "8" and AUDIT_RE.match(p)) else "stop_marker")
                 break
         size = sum(len(p) for p in paras[i + 1:j])
         want = ITEM_TITLES.get(item)
         ok = bool(want and re.search(want, _item_title(paras, i), re.I))
-        cands.setdefault(item, []).append((ok, size, i + 1, j))
-    out = {}
+        cands.setdefault(item, []).append((ok, size, i + 1, j, stop))
+    det = {}
     for item, cs in cands.items():
         biggest = max(c[1] for c in cs)
         # pavadinimas teikia pirmenybę tik jei skyrius nėra vien trumpa nuoroda (JPM: „Item 1A“ santrauka, o tikras tekstas kitur)
-        ok, size, a, b = max(cs, key=lambda c: (c[0] and c[1] >= 0.3 * biggest, c[1]))
+        ok, size, a, b, stop = max(cs, key=lambda c: (c[0] and c[1] >= 0.3 * biggest, c[1]))
         if size > 0:
-            out[item] = paras[a:b]
-    if sum(map(len, out.get("8", []))) < 2000:          # 8 punktas tik nuoroda („žr. F puslapius“) – imami F puslapiai nuo auditoriaus išvados
+            det[item] = {"start": a, "end": b, "chars": size, "stop": stop, "title_ok": ok,
+                         "candidates": [{"start": c[2], "end": c[3], "chars": c[1], "title_ok": c[0], "stop": c[4]} for c in cs]}
+    if sum(len(p) for p in paras[det["8"]["start"]:det["8"]["end"]]) < 2000 if "8" in det else True:
         head_idx = {i for i, _ in heads}
         best = (0, 0, 0)
         for a, p in enumerate(paras):
@@ -263,7 +263,23 @@ def split_items(paras):
                 if size > best[2]:
                     best = (a, b, size)
         if best[2] > 2000:
-            out["8"] = out.get("8", []) + paras[best[0]:best[1]]
+            det.setdefault("8", {"start": None, "end": None, "chars": 0, "stop": None, "title_ok": False, "candidates": []})
+            det["8"]["f_pages"] = {"start": best[0], "end": best[1], "chars": best[2]}
+    return paras, det
+
+
+def split_items(paras):
+    """{item: [pastraipos]}. Kiekvienam punktui imamas pasikartojimas, kurio pavadinimas atitinka laukiamą (Business, Risk Factors,
+    Management's Discussion, Financial Statements) ir kurio tekstas ilgiausias (ne turinys). Punkto tekstas nutraukiamas ties
+    kitu punktu arba riba (parašai, priedų sąrašas, įgaliojimas, kita dalis; ne 8 punktui – ir auditoriaus išvada)."""
+    paras, det = split_items_detail(paras)
+    out = {}
+    for item, x in det.items():
+        part = paras[x["start"]:x["end"]] if x.get("start") is not None else []
+        if x.get("f_pages"):
+            part = part + paras[x["f_pages"]["start"]:x["f_pages"]["end"]]
+        if part:
+            out[item] = part
     return out
 
 

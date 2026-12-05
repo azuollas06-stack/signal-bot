@@ -312,8 +312,11 @@ def registry_table(reg):
     L = ["| ID | Teikėjas / rinkinys | Kategorija | Komercinis naudojimas | Rodymo teisės | Išvestiniai rezultatai | Patvirtinimas | Apribojimai |",
          "|---|---|---|---|---|---|---|---|"]
     for s in reg["sources"]:
-        L.append(f"| `{s['id']}` | {s['provider']} – {s['dataset']} | {s['category']} | {s['commercial_use']} | {s['display_rights']} | "
-                 f"{s['derivative_outputs']} | {s['approval_status']} | {'; '.join(s.get('restrictions') or [])} |")
+        r = s.get("legacy_v1") or s          # 4.4: schema v2 – 4.3 lentelei naudojami tuometiniai (v1) laukai
+        if "commercial_use" not in r:
+            continue
+        L.append(f"| `{s['id']}` | {s['provider']} – {s['dataset']} | {s['category']} | {r['commercial_use']} | {r['display_rights']} | "
+                 f"{r['derivative_outputs']} | {s['approval_status']} | {'; '.join(s.get('restrictions') or [])} |")
     return L
 
 

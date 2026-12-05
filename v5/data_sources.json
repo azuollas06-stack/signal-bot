@@ -1,92 +1,411 @@
 {
-  "version": "2026-12-05",
-  "note": "Licencijų registras. Tai ne teisinė išvada: kai teisės neaiškios – REQUIRES_REVIEW. Išvestinių rezultatų (reitingų, signalų, backtest statistikos) teisės niekada nelaikomos savaime leidžiamomis.",
-  "categories": {
-    "PUBLIC": "viešai prieinami duomenys (laikantis prieigos taisyklių)",
-    "PERSONAL_USE": "tik asmeniniam naudojimui",
-    "COMMERCIAL_LICENSED": "komercinė licencija sudaryta",
-    "INTERNAL_NO_REDISTRIBUTION": "galima naudoti viduje, negalima platinti",
-    "UNCERTAIN": "teisės neaiškios"
+ "version": "2026-12-05-v2",
+ "note": "Licencijų registras – techninė registracija, NE teisinė išvada. Kai teisės neaiškios – REQUIRES_REVIEW. Išvestinių rezultatų (rodiklių, reitingų, signalų, backtest statistikos) teisės niekada nelaikomos savaime leidžiamomis. APPROVED – tik su dokumentiniu įrodymu (evidence). Kol teisės nepatvirtintos: Yahoo / yfinance ir EODHD Personal duomenys bei jų išvestiniai rezultatai neskelbiami; jokie apriboti duomenys nerodomi svetainėje ar Telegram; SEC duomenims komerciniuose produktuose galioja peržiūros reikalavimas; CUSIP duomenys nelaikomi laisvais nuo trečiųjų šalių teisių.",
+ "categories": {
+  "PUBLIC": "viešai prieinami duomenys (laikantis prieigos taisyklių); komercinės / rodymo teisės – atskirai",
+  "PERSONAL_USE": "tik asmeniniam naudojimui",
+  "COMMERCIAL_LICENSED": "komercinė licencija sudaryta (reikia dokumento evidence)",
+  "INTERNAL_NO_REDISTRIBUTION": "galima naudoti viduje, negalima platinti",
+  "UNCERTAIN": "teisės ar taikomos sąlygos neaiškios"
+ },
+ "sources": [
+  {
+   "id": "sec_companyfacts",
+   "provider": "U.S. SEC",
+   "dataset": "XBRL companyfacts (bulk companyfacts.zip, data.sec.gov API)",
+   "intended_use": "PIT finansiniai požymiai, išvestiniai rodikliai, tyrimų ataskaitos",
+   "category": "PUBLIC",
+   "historical_coverage": "2009+ (XBRL)",
+   "update_frequency": "kasdien",
+   "attribution": "nurodyti SEC kaip šaltinį (rekomenduojama)",
+   "restrictions": [
+    "SEC fair access: ≤ 10 užklausų/s",
+    "deklaruotas User-Agent",
+    "be nedeklaruotų botų"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "Savininko sprendimas D2: SEC duomenis galima naudoti laikantis prieigos taisyklių; teisinis komercinio naudojimo patvirtinimas – atskirai.",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "REQUIRES_REVIEW"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ],
+    "personal_use": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
   },
-  "sources": [
-    {
-      "id": "sec_companyfacts", "provider": "U.S. SEC", "dataset": "XBRL companyfacts (bulk companyfacts.zip, data.sec.gov API)",
-      "intended_use": "PIT finansiniai požymiai, išvestiniai rodikliai, tyrimų ataskaitos", "category": "PUBLIC",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "2009+ (XBRL)", "update_frequency": "kasdien", "attribution": "nurodyti SEC kaip šaltinį (rekomenduojama)",
-      "restrictions": ["SEC fair access: ≤ 10 užklausų/s", "deklaruotas User-Agent", "be nedeklaruotų botų"],
-      "approval_status": "APPROVED_INTERNAL_RESEARCH",
-      "notes": "Savininko sprendimas D2: SEC duomenis galima naudoti laikantis prieigos taisyklių; teisinis komercinio naudojimo patvirtinimas – atskirai."
-    },
-    {
-      "id": "sec_submissions", "provider": "U.S. SEC", "dataset": "submissions (bulk submissions.zip), 8-K punktai, išėjimų tipai",
-      "intended_use": "visata, PIT listingas, 8-K įvykiai, SIC", "category": "PUBLIC",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "1994+ (EDGAR)", "update_frequency": "kasdien", "attribution": "nurodyti SEC",
-      "restrictions": ["SEC fair access"], "approval_status": "APPROVED_INTERNAL_RESEARCH", "notes": ""
-    },
-    {
-      "id": "sec_10k_html", "provider": "U.S. SEC", "dataset": "10-K / 10-Q / 8-K dokumentai (EDGAR Archives)",
-      "intended_use": "AI tyrimų įrodymai, 10-K skaidymas", "category": "PUBLIC",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "1994+", "update_frequency": "realiu laiku", "attribution": "nurodyti SEC ir dokumentą",
-      "restrictions": ["SEC fair access"], "approval_status": "APPROVED_INTERNAL_RESEARCH", "notes": "Citatos – bendrovių tekstas; ilgų ištraukų viešinimą peržiūrėti."
-    },
-    {
-      "id": "sec_fsn", "provider": "U.S. SEC", "dataset": "Financial Statement and Notes data sets",
-      "intended_use": "klientų koncentracija", "category": "PUBLIC",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "2009+", "update_frequency": "ketvirtį / mėnesį", "attribution": "nurodyti SEC",
-      "restrictions": ["SEC fair access"], "approval_status": "APPROVED_INTERNAL_RESEARCH", "notes": ""
-    },
-    {
-      "id": "sec_13f", "provider": "U.S. SEC", "dataset": "Form 13F data sets (struktūrizuoti, nuo 2013-05 pateikimų)",
-      "intended_use": "institucinių turėtojų skaičius – eksperimentinis „dėmesio“ proxy (NE analitikų aprėptis)", "category": "PUBLIC",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "pateikimai nuo 2013-05", "update_frequency": "ketvirtį", "attribution": "nurodyti SEC",
-      "restrictions": ["SEC fair access", "duomenys „kaip pateikta“ – gali būti pasikartojimų ir neatitikimų"],
-      "approval_status": "APPROVED_INTERNAL_RESEARCH", "notes": "CUSIP ↔ CIK susiejimas – pagal pavadinimą (nemokamo oficialaus susiejimo nėra)."
-    },
-    {
-      "id": "sec_company_tickers", "provider": "U.S. SEC", "dataset": "company_tickers_exchange.json",
-      "intended_use": "CIK ↔ dabartinis tickeris", "category": "PUBLIC",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "tik dabartiniai tickeriai", "update_frequency": "kasdien", "attribution": "nurodyti SEC",
-      "restrictions": ["SEC fair access", "istorinių tickerių nėra"], "approval_status": "APPROVED_INTERNAL_RESEARCH", "notes": ""
-    },
-    {
-      "id": "yahoo_yfinance", "provider": "Yahoo (per neoficialią yfinance biblioteką)", "dataset": "mėnesinės kainos, apimtis, dividendai, splitai",
-      "intended_use": "V2–V5 tyrimų grąžos, vertinimo daugikliai, likvidumas, V3 produkcija", "category": "PERSONAL_USE",
-      "commercial_use": "NOT_APPROVED", "display_rights": "NOT_APPROVED", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "daugiausia išlikusios įmonės (išlikimo šališkumas)", "update_frequency": "kasdien",
-      "attribution": "Yahoo prekių ženklai – ne mūsų",
-      "restrictions": ["yfinance nėra Yahoo produktas", "Yahoo API skirta asmeniniam naudojimui", "nelaikyti patvirtintu komerciniu šaltiniu (D2)"],
-      "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
-      "notes": "Esamos integracijos šiame etape nekeičiamos (D2). Komerciniam produktui – pakeisti licencijuotu tiekėju."
-    },
-    {
-      "id": "eodhd_personal", "provider": "EODHD", "dataset": "EOD Historical Data – asmeninis planas (tik aprėpties auditas)",
-      "intended_use": "tik 2026-12 aprėpties auditas; pilnas rinkinys neatsisiųstas", "category": "PERSONAL_USE",
-      "commercial_use": "NOT_APPROVED", "display_rights": "NOT_APPROVED", "derivative_outputs": "NOT_APPROVED",
-      "historical_coverage": "išbrauktos įmonės: 59,3 % (bankrutavusios 22,4 %)", "update_frequency": "–", "attribution": "–",
-      "restrictions": ["asmeniniam, nekomerciniam naudojimui", "negalima dalintis duomenimis ar jų išvestiniais rezultatais", "viešos svetainės / botai nepadengiami"],
-      "approval_status": "NOT_APPROVED_FOR_OUTPUTS", "notes": "D1/D2: nenaudoti viešoms, bendrinamoms ar komercinėms išvestims."
-    },
-    {
-      "id": "sharadar_candidate", "provider": "Sharadar / Nasdaq Data Link", "dataset": "SEP, SF1 (be išlikimo šališkumo)",
-      "intended_use": "BŪSIMAS kandidatas išbrauktų įmonių kainoms (D1) – NEPIRKTA", "category": "UNCERTAIN",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "~1998+ (pagal tiekėjo aprašą; netikrinta)", "update_frequency": "kasdien", "attribution": "pagal licenciją",
-      "restrictions": ["draudžiamas pardavimas, licencijavimas, komercinis platinimas be atitinkamos licencijos", "nepirkti be savininko leidimo (D1)"],
-      "approval_status": "NOT_PURCHASED", "notes": "Prieš sprendimą: komercinės sąlygos, aprėpties ir bankrotų auditas, rodymo SaaS teisės."
-    },
-    {
-      "id": "anthropic_api", "provider": "Anthropic", "dataset": "Claude API (Haiku 5.5) – AI tyrimų tekstas",
-      "intended_use": "tyrimų ataskaitų interpretacijos (tik validuotos)", "category": "COMMERCIAL_LICENSED",
-      "commercial_use": "REQUIRES_REVIEW", "display_rights": "REQUIRES_REVIEW", "derivative_outputs": "REQUIRES_REVIEW",
-      "historical_coverage": "–", "update_frequency": "–", "attribution": "–",
-      "restrictions": ["≤ 10 $/mėn.", "išvestys gali klysti – tik validuotos", "finansinių rekomendacijų reguliavimas – atskira peržiūra"],
-      "approval_status": "APPROVED_INTERNAL_RESEARCH", "notes": "Raktas tik V5_ANTHROPIC_API_KEY."
-    }
-  ]
+  {
+   "id": "sec_submissions",
+   "provider": "U.S. SEC",
+   "dataset": "submissions (bulk submissions.zip), 8-K punktai, išėjimų tipai",
+   "intended_use": "visata, PIT listingas, 8-K įvykiai, SIC",
+   "category": "PUBLIC",
+   "historical_coverage": "1994+ (EDGAR)",
+   "update_frequency": "kasdien",
+   "attribution": "nurodyti SEC",
+   "restrictions": [
+    "SEC fair access"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "REQUIRES_REVIEW"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ],
+    "personal_use": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "sec_10k_html",
+   "provider": "U.S. SEC",
+   "dataset": "10-K / 10-Q / 8-K dokumentai (EDGAR Archives)",
+   "intended_use": "AI tyrimų įrodymai, 10-K skaidymas",
+   "category": "PUBLIC",
+   "historical_coverage": "1994+",
+   "update_frequency": "realiu laiku",
+   "attribution": "nurodyti SEC ir dokumentą",
+   "restrictions": [
+    "SEC fair access"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "Citatos – bendrovių tekstas; ilgų ištraukų viešinimą peržiūrėti.",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "REQUIRES_REVIEW"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ],
+    "personal_use": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "sec_fsn",
+   "provider": "U.S. SEC",
+   "dataset": "Financial Statement and Notes data sets",
+   "intended_use": "klientų koncentracija",
+   "category": "PUBLIC",
+   "historical_coverage": "2009+",
+   "update_frequency": "ketvirtį / mėnesį",
+   "attribution": "nurodyti SEC",
+   "restrictions": [
+    "SEC fair access"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "REQUIRES_REVIEW"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ],
+    "personal_use": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "sec_13f",
+   "provider": "U.S. SEC",
+   "dataset": "Form 13F data sets (struktūrizuoti, nuo 2013-05 pateikimų)",
+   "intended_use": "institucinių turėtojų skaičius – eksperimentinis „dėmesio“ proxy (NE analitikų aprėptis)",
+   "category": "PUBLIC",
+   "historical_coverage": "pateikimai nuo 2013-05",
+   "update_frequency": "ketvirtį",
+   "attribution": "nurodyti SEC",
+   "restrictions": [
+    "SEC fair access",
+    "duomenys „kaip pateikta“ – gali būti pasikartojimų ir neatitikimų"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "CUSIP ↔ CIK susiejimas – pagal pavadinimą (nemokamo oficialaus susiejimo nėra).",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "REQUIRES_REVIEW"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ],
+    "personal_use": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "sec_company_tickers",
+   "provider": "U.S. SEC",
+   "dataset": "company_tickers_exchange.json",
+   "intended_use": "CIK ↔ dabartinis tickeris",
+   "category": "PUBLIC",
+   "historical_coverage": "tik dabartiniai tickeriai",
+   "update_frequency": "kasdien",
+   "attribution": "nurodyti SEC",
+   "restrictions": [
+    "SEC fair access",
+    "istorinių tickerių nėra"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "REQUIRES_REVIEW"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ],
+    "personal_use": [
+     "Savininko sprendimas D2 (4.3 etapo specifikacija, 2026-12-05; INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md)"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "yahoo_yfinance",
+   "provider": "Yahoo (per neoficialią yfinance biblioteką)",
+   "dataset": "mėnesinės kainos, apimtis, dividendai, splitai",
+   "intended_use": "V2–V5 tyrimų grąžos, vertinimo daugikliai, likvidumas, V3 produkcija",
+   "category": "PERSONAL_USE",
+   "historical_coverage": "daugiausia išlikusios įmonės (išlikimo šališkumas)",
+   "update_frequency": "kasdien",
+   "attribution": "Yahoo prekių ženklai – ne mūsų",
+   "restrictions": [
+    "yfinance nėra Yahoo produktas",
+    "Yahoo API skirta asmeniniam naudojimui",
+    "nelaikyti patvirtintu komerciniu šaltiniu (D2)"
+   ],
+   "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
+   "notes": "Esamos integracijos nekeičiamos (D2). Vidiniai tyrimai su šiais duomenimis – tiriamieji (D1), teisės peržiūrimos; išvestiniai rezultatai (grąžos, kapitalizacija, likvidumas) neskelbiami. 4.4: derivative_outputs pakeista iš REQUIRES_REVIEW į NOT_APPROVED (konservatyviau, D2).",
+   "rights": {
+    "internal_research": "REQUIRES_REVIEW",
+    "personal_use": "APPROVED",
+    "commercial_use": "NOT_APPROVED",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "NOT_APPROVED",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {
+    "personal_use": [
+     "Savininko sprendimas D2: Yahoo / yfinance nėra patvirtintas komercinis šaltinis; tik asmeniniam naudojimui"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "NOT_APPROVED",
+    "display_rights": "NOT_APPROVED",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "eodhd_personal",
+   "provider": "EODHD",
+   "dataset": "EOD Historical Data – asmeninis planas (tik aprėpties auditas)",
+   "intended_use": "tik 2026-12 aprėpties auditas; pilnas rinkinys neatsisiųstas",
+   "category": "PERSONAL_USE",
+   "historical_coverage": "išbrauktos įmonės: 59,3 % (bankrutavusios 22,4 %)",
+   "update_frequency": "–",
+   "attribution": "–",
+   "restrictions": [
+    "asmeniniam, nekomerciniam naudojimui",
+    "negalima dalintis duomenimis ar jų išvestiniais rezultatais",
+    "viešos svetainės / botai nepadengiami"
+   ],
+   "approval_status": "NOT_APPROVED_FOR_OUTPUTS",
+   "notes": "D1/D2: nenaudoti viešoms, bendrinamoms ar komercinėms išvestims.",
+   "rights": {
+    "internal_research": "NOT_APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "NOT_APPROVED",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "NOT_APPROVED",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {
+    "personal_use": [
+     "EODHD asmeninio plano sąlygos (asmeniniam, nekomerciniam naudojimui); savininko sprendimas D1/D2"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "NOT_APPROVED",
+    "display_rights": "NOT_APPROVED",
+    "derivative_outputs": "NOT_APPROVED"
+   }
+  },
+  {
+   "id": "sharadar_candidate",
+   "provider": "Sharadar / Nasdaq Data Link",
+   "dataset": "SEP, SF1 (be išlikimo šališkumo)",
+   "intended_use": "BŪSIMAS kandidatas išbrauktų įmonių kainoms (D1) – NEPIRKTA",
+   "category": "UNCERTAIN",
+   "historical_coverage": "~1998+ (pagal tiekėjo aprašą; netikrinta)",
+   "update_frequency": "kasdien",
+   "attribution": "pagal licenciją",
+   "restrictions": [
+    "draudžiamas pardavimas, licencijavimas, komercinis platinimas be atitinkamos licencijos",
+    "nepirkti be savininko leidimo (D1)"
+   ],
+   "approval_status": "NOT_PURCHASED",
+   "notes": "Prieš sprendimą: komercinės sąlygos, aprėpties ir bankrotų auditas, rodymo SaaS teisės. Nepirkta – jokių teisių; naudoti negalima.",
+   "rights": {
+    "internal_research": "NOT_APPLICABLE",
+    "personal_use": "NOT_APPLICABLE",
+    "commercial_use": "NOT_APPLICABLE",
+    "public_display": "NOT_APPLICABLE",
+    "derivative_outputs": "NOT_APPLICABLE",
+    "redistribution": "NOT_APPLICABLE"
+   },
+   "evidence": {},
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "anthropic_api",
+   "provider": "Anthropic",
+   "dataset": "Claude API (Haiku 5.5) – AI tyrimų tekstas",
+   "intended_use": "tyrimų ataskaitų interpretacijos (tik validuotos)",
+   "category": "UNCERTAIN",
+   "historical_coverage": "–",
+   "update_frequency": "–",
+   "attribution": "–",
+   "restrictions": [
+    "≤ 10 $/mėn.",
+    "išvestys gali klysti – tik validuotos",
+    "finansinių rekomendacijų reguliavimas – atskira peržiūra"
+   ],
+   "approval_status": "APPROVED_INTERNAL_RESEARCH",
+   "notes": "Raktas tik V5_ANTHROPIC_API_KEY. 4.4: kategorija pakeista iš COMMERCIAL_LICENSED į UNCERTAIN – repozitorijoje nėra dokumento, kurios Anthropic sąlygos (komercinės / vartotojų) taikomos ir ar jos leidžia AI išvesčių viešą ar komercinį rodymą finansinėse paslaugose; iki peržiūros – REQUIRES_REVIEW.",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "APPROVED",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "NOT_APPLICABLE"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko patvirtinti V5 3 etapo AI paleidimai ir biudžetas ≤ 10 $/mėn. (INVESTAI_V5_STAGE3_IMPLEMENTATION_REPORT.md)"
+    ],
+    "personal_use": [
+     "Ten pat"
+    ]
+   },
+   "legacy_v1": {
+    "commercial_use": "REQUIRES_REVIEW",
+    "display_rights": "REQUIRES_REVIEW",
+    "derivative_outputs": "REQUIRES_REVIEW"
+   }
+  },
+  {
+   "id": "cusip_identifiers",
+   "provider": "CUSIP Global Services (American Bankers Association / FactSet)",
+   "dataset": "CUSIP identifikatoriai, matomi SEC 13F duomenyse; V5 CUSIP6 ↔ CIK susiejimas pagal pavadinimą",
+   "intended_use": "13F turėtojų susiejimas su įmonėmis (tik vidiniai tyrimai)",
+   "category": "UNCERTAIN",
+   "historical_coverage": "kaip 13F",
+   "update_frequency": "ketvirtį",
+   "attribution": "CUSIP® – CGS prekių ženklas",
+   "restrictions": [
+    "CUSIP duomenų bazės ir identifikatorių komercinis naudojimas gali reikalauti CGS licencijos",
+    "susiejimo lentelės neskelbti ir neperduoti"
+   ],
+   "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
+   "rights": {
+    "internal_research": "REQUIRES_REVIEW",
+    "personal_use": "REQUIRES_REVIEW",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {},
+   "notes": "4.4: pridėta. Nelaikyti laisvais nuo trečiųjų šalių teisių."
+  }
+ ],
+ "schema": "v2: teisės išskaidytos (rights); APPROVED reikalauja dokumentinio įrodymo (evidence); senieji laukai commercial_use / display_rights / derivative_outputs pašalinti",
+ "rights_keys": {
+  "internal_research": "vidiniai tyrimai (neskelbiami)",
+  "personal_use": "asmeninis savininko naudojimas",
+  "commercial_use": "naudojimas mokamame / komerciniame produkte",
+  "public_display": "rodymas viešai (svetainė, Telegram, klientai)",
+  "derivative_outputs": "išvestiniai rezultatai (rodikliai, reitingai, signalai, statistika) iš šių duomenų",
+  "redistribution": "žalių duomenų perdavimas kitiems"
+ }
 }

@@ -80,10 +80,11 @@ def test_data_source_registry_valid_and_conservative():
     assert DSR.problems(reg) == []
     ids = {s["id"]: s for s in reg["sources"]}
     assert {"sec_companyfacts", "sec_13f", "yahoo_yfinance", "eodhd_personal", "sharadar_candidate"} <= set(ids)
-    assert ids["yahoo_yfinance"]["category"] == "PERSONAL_USE" and ids["yahoo_yfinance"]["commercial_use"] == "NOT_APPROVED"
-    assert ids["eodhd_personal"]["derivative_outputs"] == "NOT_APPROVED" and ids["sharadar_candidate"]["approval_status"] == "NOT_PURCHASED"
+    # 4.4: schema v2 – teisės `rights` objekte (anksčiau commercial_use / display_rights / derivative_outputs tiesiogiai)
+    assert ids["yahoo_yfinance"]["category"] == "PERSONAL_USE" and ids["yahoo_yfinance"]["rights"]["commercial_use"] == "NOT_APPROVED"
+    assert ids["eodhd_personal"]["rights"]["derivative_outputs"] == "NOT_APPROVED" and ids["sharadar_candidate"]["approval_status"] == "NOT_PURCHASED"
     assert not any(DSR.public_output_allowed(reg, s) for s in ids)          # šiuo metu niekas neviešinama
-    bad = {"sources": [dict(ids["yahoo_yfinance"], display_rights="APPROVED")]}
+    bad = {"sources": [dict(ids["yahoo_yfinance"], rights=dict(ids["yahoo_yfinance"]["rights"], public_display="APPROVED"))]}
     assert DSR.problems(bad)
 
 
