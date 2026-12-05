@@ -184,7 +184,7 @@ SNOW deterministinis variklis rodo dvi klaidingas „klientų koncentracijos“ 
 |---|---|---|---|
 | Priimta | 51 | 62 | 51 |
 | Atmesta | 6 | 5 | 10 |
-| Teisingi, bet atmesti | 3 | 1 | 4 |
+| Teisingi, bet atmesti | 4 | 1 | 4 |
 | Klaidos priimtuose (skaičių / palyginimo) | 0 | 2 (+1 smulki) | 0 |
 | Teiginių su skaičiais | ~10 | 7 | 25 |
 | DM ID naudojimas (interpretacijose) | – | 26 / 38 | 19 / 34 |
