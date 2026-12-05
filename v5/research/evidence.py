@@ -147,8 +147,32 @@ def dei_fact(cf, tag, research_date, unit="shares"):
 
 
 # ------------------------------------------------------------------ 10-K tekstas
-# 10–15 tikrinami pirmi ir po numerio negali eiti skaitmuo: kitaip „Item 10“ / „Item 15“ būdavo skaitomi kaip „Item 1“ (4.3 patikra: VNOM, HCSG)
-ITEM_RE = re.compile(r"^\s*item\s+(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
+# 10–15 tikrinami pirmi ir po numerio negali eiti skaitmuo: kitaip „Item 10“ / „Item 15“ būdavo skaitomi kaip „Item 1“ (4.3 patikra: VNOM, HCSG).
+# „Items 1 and 2. Business and Properties“ (kasyba, nafta ir dujos) – laikoma 1 punktu.
+ITEM_RE = re.compile(r"^\s*items?\s+(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])(?:\s*(?:and|&|,)\s*\d{1,2}[a-c]?(?![0-9]))?"
+                     r"\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
+ITEM_WORD_ONLY = re.compile(r"^\s*items?\s*$", re.I)
+ITEM_NUM_ONLY = re.compile(r"^\s*(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
+
+
+def merge_split_headings(paras):
+    """Antraštės, kurias HTML lentelė išskaido į kelias pastraipas, sujungiamos (4.3 patikra):
+    „Item“ + „1.“ (+ „Business“) → „Item 1. Business“; „Item 1.“ + „Business“ → „Item 1. Business“. Kitas tekstas nekeičiamas."""
+    out, i, n = [], 0, len(paras)
+    while i < n:
+        p = paras[i]
+        if ITEM_WORD_ONLY.match(p) and i + 1 < n and len(paras[i + 1]) < 200 and ITEM_NUM_ONLY.match(paras[i + 1]):
+            p, i = f"Item {paras[i + 1].strip()}", i + 1
+        m = ITEM_RE.match(p) if len(p) < 200 else None
+        if m and not re.search(r"[A-Za-z]", m.group(2) or "") and i + 1 < n:
+            nxt = paras[i + 1].strip()
+            title_like = (0 < len(nxt) <= 100 and len(nxt.split()) <= 12 and re.search(r"[A-Za-z]{3}", nxt)
+                          and (nxt.isupper() or not nxt.endswith((".", ":"))))
+            if title_like and not ITEM_RE.match(nxt) and not ITEM_WORD_ONLY.match(nxt):
+                p, i = f"{p.strip()} {nxt}", i + 1
+        out.append(p)
+        i += 1
+    return out
 
 
 def html_to_paragraphs(html):
@@ -208,6 +232,7 @@ def split_items(paras):
     """{item: [pastraipos]}. Kiekvienam punktui imamas pasikartojimas, kurio pavadinimas atitinka laukiamą (Business, Risk Factors,
     Management's Discussion, Financial Statements) ir kurio tekstas ilgiausias (ne turinys). Punkto tekstas nutraukiamas ties
     kitu punktu arba riba (parašai, priedų sąrašas, įgaliojimas, kita dalis; ne 8 punktui – ir auditoriaus išvada)."""
+    paras = merge_split_headings(paras)
     heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 200 and ITEM_RE.match(p)]
     cands = {}
     for k, (i, item) in enumerate(heads):

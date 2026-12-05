@@ -347,3 +347,19 @@ def test_item_regex_does_not_read_item_10_15_as_item_1():
              "Item 15. Exhibits and Financial Statement Schedules", "(a) Documents filed as a part of this Form 10-K"]
     items = EV.split_items(paras)
     assert "widgets" in "\n".join(items["1"]) and "Documents filed" not in "\n".join(items["1"])
+
+
+def test_split_headings_from_html_tables_are_merged():
+    from v5.research import evidence as EV
+    body = "We design and sell widgets to customers in many segments. " * 60
+    risk = "Our business could be adversely affected by many risks. " * 60
+    # M2 Compliance tipas: „Item“ ir numeris atskirose lentelės ląstelėse; turinys su puslapiais ir tikri skyriai
+    paras = ["Item", "1.", "Business", "4", "Item", "1A.", "Risk Factors", "12",
+             "Item", "1.", "Business", body, "Item", "1A.", "Risk Factors", risk, "Item", "2.", "Properties", "We lease an office."]
+    it = EV.split_items(paras)
+    assert "widgets" in "\n".join(it["1"]) and "adversely" in "\n".join(it["1a"]) and "adversely" not in "\n".join(it["1"])
+    # Donnelley tipas: „Item 1.“ ir pavadinimas atskirai; ITEM 1A antraštė nesujungiama su ankstesne
+    paras = ["Item 1.", "Business", body, "ITEM 1A.", "RISK FACTORS", risk, "Items 1 and 2. Business and Properties"]
+    m = EV.merge_split_headings(paras)
+    assert m[0] == "Item 1. Business" and m[2] == "ITEM 1A. RISK FACTORS" and EV.ITEM_RE.match(m[-1]).group(1) == "1"
+    assert EV.merge_split_headings(["Item 8.", "We are a company. This is text."]) == ["Item 8.", "We are a company. This is text."]
