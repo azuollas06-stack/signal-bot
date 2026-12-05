@@ -167,5 +167,18 @@
   "model_id": "claude-haiku-5-5",
   "prompt_version": "research-prompt-1.1",
   "confidence": "medium"
+ },
+ {
+  "path": "JPM_19617/2026-12-05/v1",
+  "report_id": "JPM-19617-2026-12-05-cd7af003",
+  "ticker": "JPM",
+  "cik": 19617,
+  "research_date": "2026-12-05",
+  "version": 1,
+  "report_sha256": "991611f7c7007b20343ade873fd77341cdbdd111b49ade9884d09ff54f6cfe68",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.1",
+  "confidence": "medium"
  }
 ]

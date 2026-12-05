@@ -869,6 +869,36 @@
   "source": "sec_fsn",
   "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_10_notes.zip"
  },
+ "sec_research/CIK0000019617.json@00db97dca71f": {
+  "bytes": 4630236,
+  "encrypted": false,
+  "id": "sec_research/CIK0000019617.json@00db97dca71f",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "CIK0000019617.json",
+  "note": null,
+  "path": "work_v5/raw/sec_research/CIK0000019617@00db97dca71f.json",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:44:43+00:00",
+  "sha256": "00db97dca71fe46fe9889f45510eda9687f1fb17c9cf26336eadf93281f83136",
+  "source": "sec_research",
+  "url": "https://data.sec.gov/submissions/CIK0000019617.json"
+ },
+ "sec_research/CIK0000019617.json@e7be391e437a": {
+  "bytes": 8177268,
+  "encrypted": false,
+  "id": "sec_research/CIK0000019617.json@e7be391e437a",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "CIK0000019617.json",
+  "note": null,
+  "path": "work_v5/raw/sec_research/CIK0000019617@e7be391e437a.json",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:44:43+00:00",
+  "sha256": "e7be391e437a0721488c98c7521c4596d0f71d98cca215e56a8fed4b56318e30",
+  "source": "sec_research",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json"
+ },
  "sec_research/CIK0000764180.json@2c194634e017": {
   "bytes": 3819070,
   "encrypted": false,
@@ -1003,6 +1033,21 @@
   "sha256": "28df77f049ca1dc84b6d2d90cc7e3de9475d5429965ba9804f1c860bbd2cc1cc",
   "source": "sec_research",
   "url": "https://www.sec.gov/files/company_tickers.json"
+ },
+ "sec_research/jpm-20251231.htm@5fce74f5aa2a": {
+  "bytes": 12927436,
+  "encrypted": false,
+  "id": "sec_research/jpm-20251231.htm@5fce74f5aa2a",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "jpm-20251231.htm",
+  "note": null,
+  "path": "work_v5/raw/sec_research/jpm-20251231@5fce74f5aa2a.htm",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:44:44+00:00",
+  "sha256": "5fce74f5aa2af42057260f360627388166970865e04c42e6ad38ffe3498b4f4a",
+  "source": "sec_research",
+  "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm"
  },
  "sec_research/mo-20251231.htm@ef73eec5ab8c": {
   "bytes": 48441,

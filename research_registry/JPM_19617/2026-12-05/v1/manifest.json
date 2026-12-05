@@ -1,0 +1,11 @@
+{
+ "frozen_at": "2026-12-05T15:46:01+00:00",
+ "previous_versions": [],
+ "report_id": "JPM-19617-2026-12-05-cd7af003",
+ "sha256": {
+  "report.json": "991611f7c7007b20343ade873fd77341cdbdd111b49ade9884d09ff54f6cfe68",
+  "report.md": "66d66e8f9aa6d67b89f4590f329a30b41adf910683bbdfabaf1ea2442a586711",
+  "sources.json": "519d5bb82ee3916c1fbc19669916d8203e108e013c2cced4b23d74650bd2cb81"
+ },
+ "version": 1
+}
