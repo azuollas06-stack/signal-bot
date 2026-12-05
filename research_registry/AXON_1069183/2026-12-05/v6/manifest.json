@@ -1,0 +1,17 @@
+{
+ "frozen_at": "2026-12-05T13:36:12+00:00",
+ "previous_versions": [
+  "v1",
+  "v2",
+  "v3",
+  "v4",
+  "v5"
+ ],
+ "report_id": "AXON-1069183-2026-12-05-bc972b68",
+ "sha256": {
+  "report.json": "6a0eb665af55fea6b4b059dd160c6dfd2ac3b7bbde3b3d46911245a6f739ca99",
+  "report.md": "eab0027bfacd6a4b48a24683e2dbe6b77313f39b5ed4b058567239b90776bec5",
+  "sources.json": "6cf88856401971b92c44aac0417685c509c43f06db11679ee0cc0d1bb8df9781"
+ },
+ "version": 6
+}
