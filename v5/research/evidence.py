@@ -147,7 +147,8 @@ def dei_fact(cf, tag, research_date, unit="shares"):
 
 
 # ------------------------------------------------------------------ 10-K tekstas
-ITEM_RE = re.compile(r"^\s*item\s+(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9|10|11|12|13|14|15)\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
+# 10–15 tikrinami pirmi ir po numerio negali eiti skaitmuo: kitaip „Item 10“ / „Item 15“ būdavo skaitomi kaip „Item 1“ (4.3 patikra: VNOM, HCSG)
+ITEM_RE = re.compile(r"^\s*item\s+(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
 
 
 def html_to_paragraphs(html):

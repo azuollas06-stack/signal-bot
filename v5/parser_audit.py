@@ -40,6 +40,9 @@ def division(sic):
     return next((d for d in DIVISIONS if d[2] <= x <= d[3]), None)
 
 
+ITEM_WORD = re.compile(r"\bitem\b", re.I)
+
+
 def section_status(item, paras):
     """Vienos dalies būsena: ok / cross_reference / not_required / short / missing / suspect_assignment / contaminated / boundary_leak."""
     text = "\n".join(paras or [])
@@ -70,6 +73,9 @@ def audit_doc(paras, items):
     conc = Counter(EV.classify_concentration(s)[0] for p in items.get("8", []) for s in EV.SENT_RE.split(p))
     out["notes_concentration_sentences"] = {k: v for k, v in conc.items() if k}
     out["paragraphs"] = len(paras)
+    if any(out[it]["status"] in ("missing", "short", "suspect_assignment", "contaminated") for it in ("1", "1a", "7", "8")):
+        # diagnostika: trumpos pastraipos su žodžiu „item“ (kaip dokumente užrašytos antraštės), be viso teksto
+        out["item_like_paragraphs"] = [p[:100] for p in paras if len(p) < 200 and ITEM_WORD.search(p)][:40]
     return out
 
 

@@ -331,3 +331,15 @@ def test_parser_audit_section_status():
     assert PA.section_status("1a", [risks, "Item 2. Properties"])[0] == "boundary_leak"
     assert PA.section_status("7", ["lorem ipsum " * 400])[0] == "suspect_assignment"
     assert PA.division("6021")[0] == "H" and PA.division("3571")[0] == "D" and PA.division(None) is None
+
+
+def test_item_regex_does_not_read_item_10_15_as_item_1():
+    from v5.research import evidence as EV
+    got = {t: EV.ITEM_RE.match(t).group(1).lower() for t in ["Item 10. Directors, Executive Officers", "ITEM 15. EXHIBITS", "Item 1. Business",
+                                                               "Item 1A. Risk Factors", "Item 13 Certain Relationships", "Item 7A."]}
+    assert got == {"Item 10. Directors, Executive Officers": "10", "ITEM 15. EXHIBITS": "15", "Item 1. Business": "1",
+                   "Item 1A. Risk Factors": "1a", "Item 13 Certain Relationships": "13", "Item 7A.": "7a"}
+    paras = ["Item 1. Business", "We make widgets for customers. " * 120, "Item 1A. Risk Factors", "Risks could adversely affect us. " * 120,
+             "Item 15. Exhibits and Financial Statement Schedules", "(a) Documents filed as a part of this Form 10-K"]
+    items = EV.split_items(paras)
+    assert "widgets" in "\n".join(items["1"]) and "Documents filed" not in "\n".join(items["1"])
