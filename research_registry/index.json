@@ -297,5 +297,44 @@
   "model_id": "claude-haiku-5-5",
   "prompt_version": "research-prompt-1.2",
   "confidence": "medium"
+ },
+ {
+  "path": "JPM_19617/2026-12-05/v4",
+  "report_id": "JPM-19617-2026-12-05-17e5cdc3",
+  "ticker": "JPM",
+  "cik": 19617,
+  "research_date": "2026-12-05",
+  "version": 4,
+  "report_sha256": "6ada3c576f8f29afa1937d0484d220ab1e0e0bba0ed10fafca2db116974e5360",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.3",
+  "confidence": "medium"
+ },
+ {
+  "path": "MO_764180/2026-12-05/v4",
+  "report_id": "MO-764180-2026-12-05-6db23588",
+  "ticker": "MO",
+  "cik": 764180,
+  "research_date": "2026-12-05",
+  "version": 4,
+  "report_sha256": "52948d3b0f76a3e9a427cb86b7025eb91d50236746663a618a8e4e1400f95136",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.3",
+  "confidence": "medium"
+ },
+ {
+  "path": "SNOW_1640147/2026-12-05/v4",
+  "report_id": "SNOW-1640147-2026-12-05-ca537e4e",
+  "ticker": "SNOW",
+  "cik": 1640147,
+  "research_date": "2026-12-05",
+  "version": 4,
+  "report_sha256": "15d78938bc9f98c195cc0e726c255aeab362cc8748c170e51af6596c904f53a3",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.3",
+  "confidence": "medium"
  }
 ]
