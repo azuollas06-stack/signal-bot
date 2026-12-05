@@ -1,0 +1,1048 @@
+{
+ "evidence": [
+  {
+   "evidence_id": "E06e8db00f7",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 3301183000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "06e8db00f7f6ca5f5a87adaf145b54a8d7a3e3baf80489e0f7c74403eb8e5fb2",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E09a79254c1",
+   "excerpt_or_data": "If we are not successful in executing an effective AI strategy, our business, financial condition, and results of operations could be harmed.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 35",
+   "sha256": "09a79254c18fa09f4f7dd543322bce67c295ab685c4b8de3b094da078666fcbe",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E0bbe76e9f0",
+   "excerpt_or_data": "(1) Third-party cloud infrastructure expenses incurred in connection with customers’ use of the Snowflake platform and the deployment and maintenance of the platform on public clouds, including different regional deployments, represented approximately 71 %, 65 %, and 67 % for the fiscal years ended January 31, 2026, 2025, and 2024, respectively.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "0bbe76e9f0d158a88484cee9bc8e6672a0cfdddbd98edef911b865bbcfee56c1",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E0f9eaea169",
+   "excerpt_or_data": "Such customers represented approximately 68% and 66% of our product revenue for the trailing 12 months ended January 31, 2026 and 2025, respectively.",
+   "kind": "text_excerpt",
+   "locator": "Item other",
+   "sha256": "0f9eaea169f02ed8dd8b5d1522f5fbe0f9ef316b4c323fead6874dde5e32d817",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E14f8670dab",
+   "excerpt_or_data": "We or our third-party service providers could suffer disruptions, outages, defects, and other performance and quality problems with our platform or with the public cloud and internet infrastructure on which it relies.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 57",
+   "sha256": "14f8670dab1b5c18849508658be22aba69dbf16b588d846d933a74b21c95d3f1",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E155e41a9a3",
+   "excerpt_or_data": "Failure to effectively develop and expand our sales and marketing capabilities could harm our ability to increase our customer base and achieve broader market acceptance of our products and platform.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 105",
+   "sha256": "155e41a9a383ab95d6ec8af0c5f04dcd1ec2f6b7553c0dd975ebd42b184f3dfb",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E1ab4fd4065",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 1221942000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "1ab4fd4065c253ab9f485ea463e70bfd581ea14f66ab00787d7e9e84ab8d1aac",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E21ca837e64",
+   "excerpt_or_data": "Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer-centric, consumption-based business model.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 2",
+   "sha256": "21ca837e646a2947b350347b9622a77f4762e0cb71518ef77aff54c4978564fe",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E22d1f7220a",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-076732",
+    "filing_date": "2026-12-02",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "22d1f7220a08cba0def0dfe4e4ab9db8490962a687bc6055fe2a319944ed427a",
+   "source_id": "Sc0a6194927"
+  },
+  {
+   "evidence_id": "E2890394341",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 178850000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "2890394341347a0d845ebebdb33879b4e54a97c08a472847b7e7fd30ed8898fb",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E2b0d03e286",
+   "excerpt_or_data": "Additionally, there were no customers that represented 10% or more of the Company’s revenue for each of the fiscal years ended January 31, 2026, 2025, and 2024.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "2b0d03e28648b4f735dfea2d1c27242d0b22c9031dc1f4a2ad7a156352416cd2",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E35279165f1",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 2411723000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "35279165f1322e85a8aa9be75d743a0e510a9449287b1355a77a736016016fbf",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E3a1ec3bbd8",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": -1435165000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "3a1ec3bbd8e078ef71a1d77d8b657a477e5032e7d4afc8ee0a5e20eda67584e1",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E3b6dc2358f",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": -1331616000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "3b6dc2358f3ad5325daa3a9e42377eefa2c95fcc3cdd745b1b5ae345ac105aa9",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E4679530385",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 4683946000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "4679530385567be6331995704d1b396d850f2d5a9666e7e51f28955bb5539308",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E4aef3a9583",
+   "excerpt_or_data": "• large, well-established, public cloud providers that generally compete in all of our markets, including Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP);",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 134",
+   "sha256": "4aef3a95831992754fce2834c3d3460186059244bff4e265b362e2ef0d3505ee",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E57af4551cf",
+   "excerpt_or_data": {
+    "filings": 290,
+    "latest_filing": "2026-12-04",
+    "severe_8k": 0,
+    "window": [
+     "2025-12-05",
+     "2026-12-05"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "57af4551cf1262b43601448555d30a33e2be61da0df49a67a677b895df5eb092",
+   "source_id": "Sd6ce947369"
+  },
+  {
+   "evidence_id": "E5880610054",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "ShareBasedCompensation",
+    "unit": "USD",
+    "value": 1479314000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/ShareBasedCompensation",
+   "sha256": "58806100541d91c848d98096a991ed42e850f5b2249881b24df94c2de47602b4",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E67bf7f987e",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 3626396000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "67bf7f987ec5726f51df9c35cfdedd24bebea3245011d1282d16788ce50ab080",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E68310e5136",
+   "excerpt_or_data": "Any litigation against us could be costly and time-consuming to defend.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 55",
+   "sha256": "68310e5136862597e0a5c8cd71f23fa9dbeaed68f1b293511e4502946d0000c8",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E69c88c7894",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 2828163000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "69c88c7894d4fed84cf2df674c4078c10034b3609355f5a3f572ad4dbc58cffe",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E71e44376c3",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 5869372000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "71e44376c3f6849efba58bb53a2e84b66ae78ea9f65d652b6d3113faf639c317",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E75569b276e",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 101628000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "75569b276ebfeb049a754ce597953fc2c3cd462d921c5f40391e20e7ad1ae571",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E7a57382e81",
+   "excerpt_or_data": "Snowflake solves the decades-old problem of data silos and data governance. Leveraging the elasticity and performance of the public cloud, our platform enables customers to unify and query data to support a wide variety of use cases. It also provides frictionless and governed data access so users can securely share data inside and outside of their organizations, generally without copying or moving the underlying data. As a result, customers can blend existing data with new data for broader context, augment data science efforts, and create new monetization streams. Delivered as a service, our platform requires near-zero infrastructure maintenance, enabling customers to focus on deriving value",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 3",
+   "sha256": "7a57382e81b2074927b306db79b86c3f727af7e909f2d52b7c799298c7205e75",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E7a80a931bd",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 873537000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "7a80a931bdd6fd2b9af01dadeedf64a1c8b8cf6ddeb79f2070ca559d01c96783",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E7ce62c98da",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 182508000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "7ce62c98da676168f881d0c556e530fcb8e41bad304f5f0fad29efb078fe809f",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E7d66f90747",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 959764000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "7d66f907478fa98046ddb2cb9dc9d09479e773bdacbcfabc319730e7e34221bc",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E811efb2d17",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "ShareBasedCompensation",
+    "unit": "USD",
+    "value": 1599547000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/ShareBasedCompensation",
+   "sha256": "811efb2d171b5ec4ac46ac70899f938df3675e00afda31aec3666729866b3108",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "E84a9214672",
+   "excerpt_or_data": {
+    "accession": "0001640147-26-000013",
+    "filing_date": "2026-03-31",
+    "form": "8-K",
+    "items": [
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "84a92146726d325a98d2f742d37af34091052a253c8a039ce8a5c99a9e368a60",
+   "source_id": "Saac522f500"
+  },
+  {
+   "evidence_id": "E8a3edc0ca4",
+   "excerpt_or_data": "As of January 31, 2026 and 2025, there were no customers that represented 10% or more of the Company’s accounts receivable, net balance.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "8a3edc0ca4228e48dde99d05c65d5307c4902982920234cd5f9e66c8003cd385",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E90becc0f67",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 46279000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "90becc0f6767738cba8a593e39cca21d060ed95898c8ea62160fd8c8f57f30ef",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "E93b18d8aef",
+   "excerpt_or_data": "We expect fluctuations in our financial results, making it difficult to project future results, and if we fail to meet the expectations of securities analysts or investors with respect to our results of operations, our stock price could decline.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 63",
+   "sha256": "93b18d8aef85628caa1d82b646aa73649dc85caa2182da60c61db4d466ea015f",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E99a26be6f9",
+   "excerpt_or_data": "The markets in which we operate are highly competitive, and if we do not compete effectively, our business, financial condition, and results of operations could be harmed.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 14",
+   "sha256": "99a26be6f932394c26a1a5877a178b415d99031a32e72ae74f45af7297a83625",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "E9baf193ed6",
+   "excerpt_or_data": {
+    "accession": "0001640147-26-000043",
+    "filing_date": "2026-10-02",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "2.03",
+     "3.02",
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "9baf193ed6017a6ed881f1686e20f8bd76765f4aa9b3a5b7cf003a69abddfd34",
+   "source_id": "S44cd11b34a"
+  },
+  {
+   "evidence_id": "E9fc2eaf366",
+   "excerpt_or_data": "We have a history of operating losses and may not achieve or sustain profitability in the future.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 12",
+   "sha256": "9fc2eaf3661be3f887e03c23cf4084f2573ad0f207be858a22be90b41791b6c4",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ea2df8dae8a",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": 2999929000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "a2df8dae8a60ae13e766f60a7ae769f234bd8c0cff74fec09759bc07b27d82aa",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Ea4313e87a7",
+   "excerpt_or_data": "Our business activities are subject to various federal, state, local, and foreign laws, rules, and regulations. Compliance with these laws, rules, and regulations has not had a material effect on our capital expenditures, results of operations, and competitive position as compared to prior periods. Nevertheless, compliance with existing or future governmental regulations, including, but not limited to, those related to global trade, business acquisitions, consumer and data protection, AI, government contracts, environmental or related requirements or disclosures, and taxes, could have a material impact on our business in future periods. For more information on the potential impacts of govern",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 190",
+   "sha256": "a4313e87a760e25a71fb849200c234c9f35894a8d66eaad3f1c4e8dcd703b8eb",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ea6d69d0e1f",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 3146141000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "a6d69d0e1f1bfb5a9ecf16be63f0bb0013802b2278e204edd6ffb1eddb44c3d9",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Ea83294f969",
+   "excerpt_or_data": "The markets we serve are highly competitive and rapidly evolving. With the introduction of new technologies and innovations, we expect the competitive environment to remain intense. Our competition includes the following:",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 133",
+   "sha256": "a83294f9690ecaacf3a2efde2010890772cdc772e161ccde44178921483da155",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eaae4b5143d",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-004606",
+    "filing_date": "2026-02-02",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "aae4b5143d1ae768ae8698c426414f79fb29fb47cf7bb865e262ca42c853c353",
+   "source_id": "Sb76aa6837b"
+  },
+  {
+   "evidence_id": "Eabc808d5bb",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 5742612000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "abc808d5bb36a476da96cb1d88a7a2292210bf2147e3cb4cbf9f7aab94ef782f",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Eacc594b4f7",
+   "excerpt_or_data": {
+    "close": 291.21,
+    "month": "2026-11",
+    "ticker": "SNOW"
+   },
+   "kind": "market_price",
+   "locator": null,
+   "sha256": "acc594b4f776ed2cbecac8f958250ded455a6e8def47f0e8756e877754e988c1",
+   "source_id": "Saa3253b8c3"
+  },
+  {
+   "evidence_id": "Eadb6754971",
+   "excerpt_or_data": "Our future success depends in large part on the market adoption of our platform, including new product functionality, such as Snowpark and our AI and machine learning technology (collectively, AI Technology). While we see growing demand for our platform, particularly from large enterprises, many of these organizations have invested substantial technical, financial, and personnel resources in their existing database products or big data offerings. In addition, customers’ use of our AI Technology is often dependent on their ability to meet evolving regulatory standards, successfully complete internal compliance reviews, and enter into mutually acceptable contractual terms. While this makes it ",
+   "kind": "text_excerpt",
+   "locator": "Item 1 / Item 7",
+   "sha256": "adb67549715e929024db096bd81371c7a419f9468e2a8bdab1d74e8d24891b6a",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eafd817078a",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": -1285640000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "afd817078a7c9db34509ed87bb1eba4a3bdce1247d405cb6eb6d8b9c972a6923",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Eb65076beaf",
+   "excerpt_or_data": "We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses. By offering rich primitives for data and applications, we believe that we can create a data connected world where organizations have seamless access to explore, share, and unlock the value of data. Our vision is a world where data and AI turn possibilities into reality. To realize this vision, we deliver the AI Data Cloud, a network where Snowflake customers, partners, developers, data providers, and data consumers can break down data silos and derive value from a growi",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 1",
+   "sha256": "b65076beaf55e0aea89d4e3f45feef2e06627e5e970b352f08128b914e70894d",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ec5d35f009f",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 4421691000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "c5d35f009f72401651fde845d2577447a8cfa20d1c77885a3ae6589a3d54b6fe",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Ecad07939ea",
+   "excerpt_or_data": {
+    "accession": "0001628280-26-048373",
+    "filing_date": "2026-07-16",
+    "form": "8-K",
+    "items": [
+     "5.02"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "cad07939ea6249d2eef02624fb4e6a8a17937485e019e6b7595b0914504f1e16",
+   "source_id": "S89ba2a0f4b"
+  },
+  {
+   "evidence_id": "Ece780414ea",
+   "excerpt_or_data": "If we fail to innovate in response to changing customer needs, new technologies, or other market requirements, our business, financial condition, and results of operations could be harmed.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 29",
+   "sha256": "ce780414ea0a0a1cf8481e9d6dfedd9cae751a34147750c78215f3a3ddbb6222",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ecf767af4ba",
+   "excerpt_or_data": "Sales efforts to large customers involve risks that may not be present or that are present to a lesser extent with respect to sales to smaller organizations.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 107",
+   "sha256": "cf767af4ba7b42458ac9619d3afcaf2d37a9b55c8dd789cf574c0481be754519",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ed5f62d4120",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": 1924102000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "d5f62d4120f869a6051a73d81065611b3c16ef2d703239526a317c0e38c2e616",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Ed769de4eea",
+   "excerpt_or_data": "We may not have visibility into our future financial position and results of operations.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 10",
+   "sha256": "d769de4eea570de2c6437bb5a5b4706cd91f7eb07f457084a95cf1ea242346c4",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Ed894349510",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 30305000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "d89434951071d1f3b0655449074d269264cd2ac5114a5d8982e5d4c096542b2d",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Edb7f09a4a0",
+   "excerpt_or_data": "• Drive growth by acquiring new customers. We believe that nearly all organizations will eventually embrace a cloud strategy, and that the opportunity to continue growing our customer base, particularly with larger organizations and organizations with vast amounts of data, is substantial. To drive new customer growth, we intend to continue investing in sales and marketing, with a focus on replacing legacy solutions and big data offerings and providing industry-specific services. We are also investing heavily to meet the heightened needs of our customers in regulated markets, such as the public sector, financial services, and countries with data localization requirements.",
+   "kind": "text_excerpt",
+   "locator": "Item 7, pastraipa 37",
+   "sha256": "db7f09a4a09164d0e47aa41f72d70aab1f5c2cb4f250fb332546727efc3872b9",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Edbe0ef8e04",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 1214673000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "dbe0ef8e04a88ba85778d319ed4d5e8e3099de46e32044c64fec983401528576",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Ede4d7eb05a",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 1537805000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "de4d7eb05ad1c094d73d2c4b6210203c182e6458e26be038058b1f0a53378e9b",
+   "source_id": "S6bb361343c"
+  },
+  {
+   "evidence_id": "Edf9e33fcfa",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000051",
+    "end": "2026-11-20",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 356200000
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "df9e33fcfa2f917e7dd8fd210d1496145d78d9922163416ecea1a4ef76aff457",
+   "source_id": "S5825ba93ce"
+  },
+  {
+   "evidence_id": "Ee03dbe9e0f",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": -1456010000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "e03dbe9e0fde53d895c4e9161663fc98d0706a50b041b6573a6b468608207d62",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Ee1e3fb5904",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2024-02-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 1932333000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "e1e3fb59047de16f9af8269157cdaf809d3fe42755fdb31c7c6ac04ff87ac672",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Eebf2773244",
+   "excerpt_or_data": "We are focused on our long-term revenue potential, and believe our market opportunity is large. We will continue to invest significantly in research and development to improve our platform, including in the areas of data science and AI Technology. In addition, we are focused on expanding our business both domestically and internationally. As part of these efforts, we are investing in meeting the needs of organizations in geographies and government and regulated industries that have heightened requirements, including with respect to data localization, privacy, and security. We intend to continue to invest heavily to grow our business to take advantage of our expansive market opportunity, whil",
+   "kind": "text_excerpt",
+   "locator": "Item 1 / Item 7",
+   "sha256": "ebf27732441a3ddd71f7ec7e021ca8e3bd399417506d83d8d272a550503caf50",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eec8c23d16e",
+   "excerpt_or_data": "Our platform supports a wide range of product categories that enable our customers’ most important business objectives, including analytics, data engineering, AI, and applications and collaboration. We are committed to expanding our platform’s product features and use cases and supporting developers in building their applications and businesses. Many of our product features help power multiple product categories. In 2021, we launched Snowpark for Java and Scala to allow developers to build in the language of their choice, and in 2022 we added support for Python. Snowpark brings the power of Python and Java to our platform and complements many use cases for our customers across several produc",
+   "kind": "text_excerpt",
+   "locator": "Item 7, pastraipa 5",
+   "sha256": "ec8c23d16e258652b09a47c596238feb1229bee8afe103e4d4257e361330cdc7",
+   "source_id": "Sc1237353f2"
+  },
+  {
+   "evidence_id": "Eed9fe30f7b",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000052",
+    "end": "2025-01-31",
+    "filed": "2025-03-21",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 2628798000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "ed9fe30f7be3caaac6553913d29d6b38f91a0f8c8ee26f31e786c92a3daa0b5e",
+   "source_id": "S789ea8dda7"
+  },
+  {
+   "evidence_id": "Eede3f8bc05",
+   "excerpt_or_data": {
+    "accn": "0001640147-25-000211",
+    "end": "2025-11-21",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 342200000
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "ede3f8bc05eecff471f8a64a87ef795410dae551ac9f19c0a5135ab531c7ea20",
+   "source_id": "S0b3a447ad5"
+  },
+  {
+   "evidence_id": "Eff741a6051",
+   "excerpt_or_data": {
+    "accn": "0001640147-26-000008",
+    "end": "2026-01-31",
+    "filed": "2026-03-20",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2026,
+    "start": "2025-02-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 220443000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "ff741a60515ab49bc02223badfaebe904c668b567c13adbc75e01b702477aade",
+   "source_id": "S6bb361343c"
+  }
+ ],
+ "sources": [
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0001640147-25-000211)",
+   "period_covered": "2025-11-21",
+   "publication_date": "2025-12-05",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "ddbe623db48dcde38f0571a63deb88537a9662a6b723b421336938642dd5704a",
+   "source_id": "S0b3a447ad5",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-25-000211"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001640147-26-000043)",
+   "period_covered": "2026-09-28",
+   "publication_date": "2026-10-02",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "0f15b2b2401b63edd29959bfe58ddeca26c31f6df58b8bb04499455a6932cd42",
+   "source_id": "S44cd11b34a",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000043/snow-20260928.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0001640147-26-000051)",
+   "period_covered": "2026-11-20",
+   "publication_date": "2026-12-04",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "ed181859c4b31dbe5f8d93d10fa395d9e594f03afd3a8efa36617ec65d2a1e52",
+   "source_id": "S5825ba93ce",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-26-000051"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001640147-26-000008)",
+   "period_covered": "2025-02-01–2026-01-31",
+   "publication_date": "2026-03-20",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "37289ac008553fec7172a1c2067328728d85c2365eae7c449ac319a9d8da8964",
+   "source_id": "S6bb361343c",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-26-000008"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0001640147-25-000052)",
+   "period_covered": "2024-02-01–2025-01-31",
+   "publication_date": "2025-03-21",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "d307a3943f86a42d59939742fb350b110430f5b53839651687dcbd1af4ff0756",
+   "source_id": "S789ea8dda7",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0001640147-25-000052"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-048373)",
+   "period_covered": "2026-07-15",
+   "publication_date": "2026-07-16",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "c4460f197c429100c94b5ab130ba4cbf8920ae3b8a206375a5b1723c182e9cbc",
+   "source_id": "S89ba2a0f4b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026048373/snow-20260715.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "Yahoo Finance mėnesio uždarymo kaina",
+   "period_covered": "2026-11",
+   "publication_date": "2026-11-30",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "dd84d6b2646a1212b21bf6d52cf2fee79820ceadcef4988101b04199c0439b81",
+   "source_id": "Saa3253b8c3",
+   "source_type": "market_data",
+   "tier": 6,
+   "url_or_identifier": "Yahoo Finance:SNOW:2026-11"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001640147-26-000013)",
+   "period_covered": "2026-03-31",
+   "publication_date": "2026-03-31",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "7e8d1c15e879ab3f17511abcdb32ca4449a1a3a47727238676697c39d5b9fc4d",
+   "source_id": "Saac522f500",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000013/snow-20260331.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-004606)",
+   "period_covered": "2026-01-28",
+   "publication_date": "2026-02-02",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "a7d0e9afa6e52f5fe39abd23e5657d7e64e81edf3865170130467f8805a8d856",
+   "source_id": "Sb76aa6837b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026004606/snow-20260128.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0001628280-26-076732)",
+   "period_covered": "2026-11-27",
+   "publication_date": "2026-12-02",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "058b7c32e44275ca4ed6518a2dd2df7a029dfed675c7785416bb7609db949b27",
+   "source_id": "Sc0a6194927",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/snow-20261127.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 10-K (0001640147-26-000008), periodas 2026-01-31",
+   "period_covered": "2026-01-31",
+   "publication_date": "2026-03-20",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "60bf73d15b9ba8e553a492490db46aa6d17000d82cbb9bfd2d12f7a7e874e44f",
+   "source_id": "Sc1237353f2",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC EDGAR pateikimų sąrašas (submissions), atfiltruotas iki tyrimo datos",
+   "period_covered": "2025-12-05–2026-12-05",
+   "publication_date": "2026-12-04",
+   "retrieved_at": "2026-12-05T17:34:55+00:00",
+   "sha256": "15817888781b826482222e00f2117b3acb13d6880e5776ea9e60e770907209ae",
+   "source_id": "Sd6ce947369",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://data.sec.gov/submissions/CIK0001640147.json#iki=2026-12-05"
+  }
+ ]
+}

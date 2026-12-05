@@ -1,0 +1,14 @@
+{
+ "frozen_at": "2026-12-05T17:36:16+00:00",
+ "previous_versions": [
+  "v1",
+  "v2"
+ ],
+ "report_id": "SNOW-1640147-2026-12-05-1df2bea7",
+ "sha256": {
+  "report.json": "917bf42a06115d2cad717fa6bc2986d8b8d1342c899a88d1618ae454525bddcd",
+  "report.md": "540f13ee23abb6e4110380476d95ab5090ba1119b2810b32e71971bcaf1ee09c",
+  "sources.json": "5e0d2f125639251aefff58835f9746de4d42842f45383b55cd6453fe16775be9"
+ },
+ "version": 3
+}

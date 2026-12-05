@@ -1,0 +1,14 @@
+{
+ "frozen_at": "2026-12-05T17:37:51+00:00",
+ "previous_versions": [
+  "v1",
+  "v2"
+ ],
+ "report_id": "PLUG-1093691-2026-12-05-301a7969",
+ "sha256": {
+  "report.json": "e6e9bd7e8b80e7471d58df772e1401e82e55360914d09d49095f46a848924262",
+  "report.md": "63e33ffacfeb50eff6600b2bc20787d100a2b905223112ed8e7ac12e8cdb4b63",
+  "sources.json": "33659b4e16e39fe76035b1af86074210bc9dd7a9cae06076958036951ffaa86d"
+ },
+ "version": 3
+}

@@ -139,5 +139,49 @@
   "cost_usd": 0.010222,
   "estimate_usd": 0.013975,
   "finish_reason": "end_turn"
+ },
+ {
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "month": "2026-12",
+  "at": "2026-12-05T17:33:21+00:00",
+  "prompt_tokens": 31072,
+  "completion_tokens": 11209,
+  "cost_usd": 0.008712,
+  "estimate_usd": 0.014222,
+  "finish_reason": "end_turn"
+ },
+ {
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "month": "2026-12",
+  "at": "2026-12-05T17:34:54+00:00",
+  "prompt_tokens": 38569,
+  "completion_tokens": 18142,
+  "cost_usd": 0.012928,
+  "estimate_usd": 0.014631,
+  "finish_reason": "end_turn"
+ },
+ {
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "month": "2026-12",
+  "at": "2026-12-05T17:36:16+00:00",
+  "prompt_tokens": 36201,
+  "completion_tokens": 16610,
+  "cost_usd": 0.011925,
+  "estimate_usd": 0.014581,
+  "finish_reason": "end_turn"
+ },
+ {
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "month": "2026-12",
+  "at": "2026-12-05T17:37:50+00:00",
+  "prompt_tokens": 33305,
+  "completion_tokens": 15218,
+  "cost_usd": 0.01094,
+  "estimate_usd": 0.014382,
+  "finish_reason": "end_turn"
  }
 ]

@@ -1,0 +1,1143 @@
+{
+ "evidence": [
+  {
+   "evidence_id": "E02e8f7a624",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 216000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "02e8f7a62410e3bdde0a6bf85518f8a9f3255b0e40410e6ddf8e7ca3f9bfcf7f",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E033caf47b6",
+   "excerpt_or_data": {
+    "close": 76.43,
+    "month": "2026-11",
+    "ticker": "MO"
+   },
+   "kind": "market_price",
+   "locator": null,
+   "sha256": "033caf47b62366c60d756c19ed85edcc5abbe7233b2170a97fa121b31306cb78",
+   "source_id": "Se1f3cb4069"
+  },
+  {
+   "evidence_id": "E0cdda5611c",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 1000000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "0cdda5611c2b190e2ca0d4863abdcea935ee6f8cf5900f2ed05c6eaf714b64f1",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E0ebc426d79",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": -2238000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "0ebc426d795e85319516d124e2dfa34ce5decae56dd7ed86b127f3efd809d468",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E158b9e6a7a",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 5932000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "158b9e6a7a30a7faed2f989eca2f06c8bce92be4a7869145d7f5a9ee73bc0740",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E1c4af4d270",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 6077000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "1c4af4d270d09a86097494858353d16e93d0e2a84d66bc0b4babe6d6e83b0387",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E1e0fe34eaa",
+   "excerpt_or_data": "For the years ended December 31, 2025, 2024 and 2023, we had one customer that accounted for approximately 23 %, 22 % and 25 % of our consolidated net revenues, respectively, and one customer that accounted for approximately 19 %, 20 % and 23 % of our consolidated net revenues, respectively.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "1e0fe34eaaac37bf2691563e3e4436964ccfdfab4035fbe17d92ac377f077012",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E1f2a853478",
+   "excerpt_or_data": "We may be required to write down goodwill and other intangible assets, including trademarks and other intellectual property, due to impairment, which could have a material adverse effect on our results of operations or financial position.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 46",
+   "sha256": "1f2a8534780bc1ab022d37c8d22f8aafa526976d8603848771c02355ca6442b5",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E1f8e63b16b",
+   "excerpt_or_data": {
+    "filings": 62,
+    "latest_filing": "2026-10-29",
+    "severe_8k": 0,
+    "window": [
+     "2025-12-05",
+     "2026-12-05"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "1f8e63b16b34b7b07740328a8d42148c3c7bbbbb9f8090fdb5355b9a7ea5635b",
+   "source_id": "S70a77bb4a3"
+  },
+  {
+   "evidence_id": "E25d5c1664b",
+   "excerpt_or_data": "▪ Distribution, Competition and Raw Materials: Our tobacco subsidiaries sell their tobacco products principally to wholesalers (including distributors) and large retail organizations, including chain stores.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 18",
+   "sha256": "25d5c1664bf6726ef35088f9641c6d4c0ff9e9d2cb9ea5c7ed7b530c74f3649d",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E2740ac8e6c",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 286000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "2740ac8e6c1e9cfb81d9fff2aca79a529530390c6c706d4372ddb30e3c56b5ac",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E294828a4e1",
+   "excerpt_or_data": "Product assortment, regulation and enforcement continue to evolve in the e-vapor category. Flavored disposable e-vapor products have continued driving growth in the e-vapor category. We estimate that flavored disposable e-vapor products, the majority of which we believe have evaded the regulatory process, represent approximately 70% of the e-vapor category. In response to the proliferation of illicit flavored disposable e-vapor products, states and the federal government have taken various regulatory and enforcement actions. For example, the FDA and U.S. Customs and Border Protection have made it more difficult to import properly declared illicit e-vapor products, seized unauthorized e-vapor",
+   "kind": "text_excerpt",
+   "locator": "Item 7, pastraipa 100",
+   "sha256": "294828a4e1ce080b4cf8877b6f7bd7fb02da1312609054a1a49ef33faecfe21f",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E2e42e822e3",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": 11264000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "2e42e822e3d94bcdaccabefa30c2a2b75e71cf33c0b14c163212c9897bbbe01a",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E2f7814fb69",
+   "excerpt_or_data": "Our inability to successfully counter the effects of illicit trade in nicotine products, including e-vapor products, could have a material adverse effect on our business, results of operations, cash flows or financial position and our ability to achieve our Vision.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 26",
+   "sha256": "2f7814fb69d7611e4a2408d27ab2ad7fb4b6b1563934b0b37e133c26b4b520e7",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E36acc2290e",
+   "excerpt_or_data": "Unfavorable outcomes with respect to litigation proceedings or any governmental investigations could materially adversely affect our results of operations, cash flows or financial position and our ability to achieve our Vision.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 65",
+   "sha256": "36acc2290ed428d0c6995be81835a72b5c69e33d86f5ef002f2424330310c48c",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E3aad259205",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 4513000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "3aad259205addaecb598777601e0add08e92004d48dc34fd1b349a8b61e39f43",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E3de2fe9aa6",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 8781000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "3de2fe9aa69b092daf9d61acc2562c8650f136fe0b0fc402f19982345f7c1e9b",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E467a4c29d8",
+   "excerpt_or_data": "▪ Government Regulations: We are subject to various federal, state and local laws and regulations. For example, the Family Smoking Prevention and Tobacco Control Act (“FSPTCA”) provides the FDA with broad authority to regulate the design, manufacture, packaging, advertising, promotion, sale and distribution of tobacco products; the authority to require disclosures of related information; and the authority to enforce the FSPTCA and related regulations. For further discussion of laws and regulations impacting our operating companies, see Operating Results by Business Segment - Business Environment in Item 7.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 58",
+   "sha256": "467a4c29d8c6297b25319cfdd62ab8c1bbe90101f6a8a8ca2451cd14e821d7c9",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E4c808e20e6",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsOfDividendsCommonStock",
+    "unit": "USD",
+    "value": 6845000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsOfDividendsCommonStock",
+   "sha256": "4c808e20e610b613d39d5a250336361b6a093182ac83546fc4f0608aee079519",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E4ee8e76413",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "4ee8e7641356150743aff426022811171b6a8b7aaefb56f0a6563efe7a8bc32e",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E5358b48e75",
+   "excerpt_or_data": "Our wholly owned subsidiaries include Philip Morris USA Inc. (“PM USA”), which is engaged in the manufacture and sale of cigarettes; John Middleton Co. (“Middleton”), which is engaged in the manufacture and sale of machine-made large cigars and is a wholly owned subsidiary of PM USA; UST LLC (“UST”), which, through its wholly owned subsidiary U.S. Smokeless Tobacco Company LLC (“USSTC”), is engaged in the manufacture and sale of moist smokeless tobacco (“MST”) products; Helix Innovations LLC (“Helix”) and its foreign affiliates (“Helix International”), which are engaged in the manufacture and sale of oral nicotine pouches; and NJOY, LLC (“NJOY”), which is engaged in the manufacture and sale ",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 4",
+   "sha256": "5358b48e75e332f07285e56efb6fa6cecee438e737cfda2b6a2b0370ec298e88",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E540b9ce1f2",
+   "excerpt_or_data": "We have a leading portfolio of tobacco products for U.S. tobacco consumers age 21+. We are Moving Beyond Smoking TM , by responsibly transitioning adult smokers to a smoke-free future, competing vigorously for existing smoke-free adult nicotine consumers and exploring new growth opportunities - beyond the United States and beyond nicotine (“Vision”).",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 3",
+   "sha256": "540b9ce1f2b4bed45a962f30ad9d301e821d8179035d7861465e3d52d88608b4",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E6125b4efe2",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000130",
+    "end": "2025-10-22",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 1678671552
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "6125b4efe2e05826773349c6152c8537c48818062428355552cdf287498a0d91",
+   "source_id": "Sc728a78a1a"
+  },
+  {
+   "evidence_id": "E620a35beb9",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 9290000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "620a35beb966bba1a37da7e02b3eb1a71daa7f0653e93d5373fba8441a44dc50",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E6783a810d7",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000105",
+    "filing_date": "2026-10-09",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "6783a810d70c8377e9f3337779945fdc139744fe34cb93df5afd1a6ebd54e1aa",
+   "source_id": "Sea2861a4d7"
+  },
+  {
+   "evidence_id": "E6f053fc052",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LongTermDebtNoncurrent",
+    "unit": "USD",
+    "value": 23399000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtNoncurrent",
+   "sha256": "6f053fc05282cbb268685ce6aa77bae316aa76ebff22ee4dd8c034494ee9fbfe",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E7c2bedfe9d",
+   "excerpt_or_data": "We have defended, and will continue to defend, vigorously against litigation challenges. However, we may enter into settlement discussions in particular cases if we believe it is in our best interests to do so.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 74",
+   "sha256": "7c2bedfe9df0cb3d1b417ea7c989d79f1c565b05ebd48a8e9024c5901517388b",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E7f1d0aa23a",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 3127000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "7f1d0aa23a61007d35ba5489bc938052d3378c89264bcbca7a3797072e9c1648",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E8245671259",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 3400000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "8245671259600308519b0058a4111d8310934b31a4f53442685a2875dd318e0d",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E83f4aad2f9",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": 9899000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "83f4aad2f9e0a9a4f52fd7b0c27139767c33d0d1f511016c73142d336ff0c7e9",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E93d187ab62",
+   "excerpt_or_data": "We may be unable to attract and retain a highly skilled workforce due to the decreasing social acceptance of tobacco usage, tobacco control actions and other factors, which could have a material adverse effect on our business and our ability to achieve our Vision.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 60",
+   "sha256": "93d187ab62802b82db961c05e48e1f237bd8de6ae583fb5f93d40b929f71d71e",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E941e8b684f",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 9154000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "941e8b684f38a7926ac012c0bffc80334aef31977e8335dcffbd3ae53b8f46c0",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E9a7cfc9662",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 142000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "9a7cfc96622b1e4d26db547722bcfc5816003d76567a3173ee424a1badb8480e",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E9f2fde5aa0",
+   "excerpt_or_data": "Significant changes in price, availability or quality of tobacco, other raw materials or component parts could have a material adverse effect on our profitability and business.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 36",
+   "sha256": "9f2fde5aa036cd44f0303387cf57f570400db7411311637b6d2a713640a2dab1",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "E9fd2493994",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsOfDividendsCommonStock",
+    "unit": "USD",
+    "value": 6960000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsOfDividendsCommonStock",
+   "sha256": "9fd24939947f0c971c2a02daf22443c7efdd383a5835eebc5197a05273362912",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ea3cb91bd99",
+   "excerpt_or_data": "We continue to monitor several factors that impact the fair value of our goodwill and intangible assets. If any impairment is determined to exist, we will incur impairment charges, which could have a material adverse effect on our results of operations or financial position.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 51",
+   "sha256": "a3cb91bd9969c12f3004c2282a0414cd213025ee9847b49da8503062adad8b42",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Ea3d4d3f133",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LongTermDebtNoncurrent",
+    "unit": "USD",
+    "value": 24140000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtNoncurrent",
+   "sha256": "a3d4d3f133942b5d72ff88065f522cfb9fa83215a4bedc53dccfc98790a5ca44",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ea4cddc0da7",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 8753000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "a4cddc0da704f5649716b538d9ce2805bc93fb1132350d42342b21af1f180288",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Eb45075221a",
+   "excerpt_or_data": "No other customer accounted for more than 10% of our consolidated net revenues for the years ended December 31, 2025, 2024 and 2023.",
+   "kind": "text_excerpt",
+   "locator": "Item 8",
+   "sha256": "b45075221a8cb74f142032e6e6422e34a583cb9c682feeab4fec4f6bf07ddf1e",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Ec28ffaf858",
+   "excerpt_or_data": "The market for tobacco products is highly competitive, characterized by brand recognition and loyalty, with product quality, taste, price, product innovation, marketing, packaging, distribution and promotional activities constituting the significant methods of competition. Promotional activities include, in certain instances and where permitted by law, allowances, the distribution of incentive items, price promotions, product promotions, coupons and other discounts.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 19",
+   "sha256": "c28ffaf858b7c3c9e3ef40d14a0d872230d301dab5613fb632d927ca4f25fa5f",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Ecbec2772f9",
+   "excerpt_or_data": "When used in this Annual Report on Form 10-K (“Form 10-K”), the terms “Altria,” “we,” “us” and “our” refer to either (i) Altria Group, Inc. and its consolidated subsidiaries or (ii) Altria Group, Inc. only and not its consolidated subsidiaries, as appropriate in the context.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 2",
+   "sha256": "cbec2772f931f2158d2c9a8133f3eac6938ad0c14a2b9ce8e3c1c2cd6d20d5b1",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Ecc6f9ff9df",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": -3502000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "cc6f9ff9df0556a56b0783975822106fdcf2dec16b5851b26bdd1779b399ddfa",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ed1f5fd8cc7",
+   "excerpt_or_data": "We face significant competition, including from the growth of innovative nicotine products, and our failure to compete effectively could have a material adverse effect on our business, results of operations, cash flows or financial position and our ability to achieve our Vision.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 13",
+   "sha256": "d1f5fd8cc76ce1eed626be6fbe3caeaefcac279ec86691c48a3be12d92c7d8a6",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Ed87a839f22",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000098",
+    "filing_date": "2026-08-28",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "d87a839f22423035d34d37c4b04d34783a060dcccda2d1f6f0dc81d01fb4e275",
+   "source_id": "S96e43d4e05"
+  },
+  {
+   "evidence_id": "Ede09502f32",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000112",
+    "filing_date": "2026-10-29",
+    "form": "8-K",
+    "items": [
+     "2.02",
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "de09502f32ad6ba211c2a4fc451f6ee6eee5a0ad825a41085cf5c6fe66dc8e3c",
+   "source_id": "S2cc824ccfa"
+  },
+  {
+   "evidence_id": "Edf352dcab8",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": 11241000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "df352dcab88917834188a7c0bcb977bea5ce2b19b0d6be8056369b5d38619492",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ee082013224",
+   "excerpt_or_data": {
+    "accession": "0000764180-25-000133",
+    "filing_date": "2025-12-11",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "e08201322455f32781c6e82c9e6449af1de936987862559d60cbe52072b99a67",
+   "source_id": "S066ae5d68f"
+  },
+  {
+   "evidence_id": "Ee44367c1a2",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 4474000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "e44367c1a2e147e0c88e2c4512d08c8e4a16452bd2877f8fbb599df2ce87787d",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ee4b19f459c",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 5597000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "e4b19f459ce76cec5863409e94b125b6dc7b63fc66051012e1f75155d791195a",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ee7a0228c58",
+   "excerpt_or_data": "Our operating companies could decide, or be required to, recall products, which could have a material adverse effect on our business, reputation, results of operations, cash flows or financial position.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 55",
+   "sha256": "e7a0228c58fd2ba6e63f8aba4974a79c8155665303641a2805bd72c55f190d04",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Eebb44a6a96",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "ebb44a6a96b852ac7c4a0c72e440087427679922eab8d419da65c981bc210a59",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Eeea0694ba0",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000073",
+    "filing_date": "2026-05-18",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "5.07",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "eea0694ba0561a37e19996a4358fc0d408921bb60b2d198df1a647262930a01d",
+   "source_id": "S29b318301b"
+  },
+  {
+   "evidence_id": "Ef075931f0b",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 266000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "f075931f0b14264b7729c32e041d7ff9603eadd568026525bc6120170aa7c405",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ef243d6f549",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": 6947000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "f243d6f5495944e9a5711be80f31b7bab2176c7d405744d2ccb552c82d00ea37",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ef2c5bbc61f",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 24018000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "f2c5bbc61f6679abefba9374413c8c7ec8cb6cafc001d60dadfda40d08537a82",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ef2db1b5a59",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000007",
+    "filing_date": "2026-01-29",
+    "form": "8-K",
+    "items": [
+     "2.02",
+     "5.02",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "f2db1b5a59795abff476e769a22249b562e0298adc2a066d178ae6a4ca6960f8",
+   "source_id": "S1615bf09c1"
+  },
+  {
+   "evidence_id": "Ef31f6b181f",
+   "excerpt_or_data": "We cannot predict the outcome of any litigation proceedings or governmental investigations, and unfavorable outcomes in any such proceedings or investigations could materially adversely affect our results of operations, cash flows or financial position.",
+   "kind": "text_excerpt",
+   "locator": "Item 1A, pastraipa 77",
+   "sha256": "f31f6b181f6084ddbbb8696353768dc479e07a437c18db8ac5b1e4b38fc07173",
+   "source_id": "S0184d990d0"
+  },
+  {
+   "evidence_id": "Ef4d1dbefed",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LongTermDebtCurrent",
+    "unit": "USD",
+    "value": 1569000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtCurrent",
+   "sha256": "f4d1dbefed0fb5755905cc1e4cf725328b6cdcfeb57ffcbc171bae6adb68ef01",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ef8a93f1717",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 14367000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "f8a93f1717ffe6f19706dee7e1a7ce9db55a5eeb53105735b6d50841d74c9207",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ef904d25be1",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LongTermDebtCurrent",
+    "unit": "USD",
+    "value": 1527000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtCurrent",
+   "sha256": "f904d25be11f1adaa89a6fa168b2b2054155b43bf8f4f44459b08c4b8639b92c",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ef984990b84",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 14542000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "f984990b84b0ef91d661b7afe55c458c1b5053c43da1a97c3b9264666e5bd904",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Efc17b6fb6b",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 23279000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "fc17b6fb6bbecedb174ffa34ab5266b21c6e88a8f1b2bf118277227398e76d44",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Efec2a382f6",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000114",
+    "end": "2026-10-21",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 1663436915
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "fec2a382f664cf06a88d3450d61e315d9b97a3f0593edc76e8fc28bb963af033",
+   "source_id": "S0e78fa6bb8"
+  },
+  {
+   "evidence_id": "Efee71f74a7",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000009",
+    "filing_date": "2026-01-29",
+    "form": "8-K",
+    "items": [
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "fee71f74a7b36fd338d30e492b86e7cc058fe86bfcf6fae95486e29d463f7c67",
+   "source_id": "S909f1f6770"
+  }
+ ],
+ "sources": [
+  {
+   "date_status": "known",
+   "name": "SEC 10-K (0000764180-26-000017), periodas 2025-12-31",
+   "period_covered": "2025-12-31",
+   "publication_date": "2026-02-25",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "b79a2e9885212ec89b8ba904a7d3d13f53a6baf13870796e2f46cd3b0fa030c5",
+   "source_id": "S0184d990d0",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000017/mo-20251231.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-25-000133)",
+   "period_covered": "2025-12-08",
+   "publication_date": "2025-12-11",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "df304fb2219f687fa65486aadbb54f91561de1bbc2039df12025ce75852a6464",
+   "source_id": "S066ae5d68f",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418025000133/mo-20251208.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0000764180-26-000114)",
+   "period_covered": "2026-10-21",
+   "publication_date": "2026-10-29",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "f2d9c60282f4ff5a7834ddc018739327fdedc420c51e16a62b8158f42f04aec1",
+   "source_id": "S0e78fa6bb8",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-26-000114"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0000764180-25-000019)",
+   "period_covered": "2024-01-01–2024-12-31",
+   "publication_date": "2025-02-26",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "562840a40137c7e3781872b6b2a9b0bb234c038d672c3e177eceeb8a9edca152",
+   "source_id": "S1411516366",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-25-000019"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000007)",
+   "period_covered": "2026-01-28",
+   "publication_date": "2026-01-29",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "e1d57cdb0a4e8144cdb46f9fb59af9216e96a280e08bf108aff1394c47610025",
+   "source_id": "S1615bf09c1",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000007/mo-20260128.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000073)",
+   "period_covered": "2026-05-13",
+   "publication_date": "2026-05-18",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "6c538a842df3e19828f4da8e231e2f3020f954d2716fcddbfb4bd49eb464bd5b",
+   "source_id": "S29b318301b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000073/mo-20260513.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000112)",
+   "period_covered": "2026-10-28",
+   "publication_date": "2026-10-29",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "461acebfd450c936f6bba3b2b4f37ef4707a8eefab4d6d854590586640330e76",
+   "source_id": "S2cc824ccfa",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000112/mo-20261028.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC EDGAR pateikimų sąrašas (submissions), atfiltruotas iki tyrimo datos",
+   "period_covered": "2025-12-05–2026-12-05",
+   "publication_date": "2026-10-29",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "621666c1ad66767f866279d7d7655616eadc03c47887bab46c065e531b4f6b3a",
+   "source_id": "S70a77bb4a3",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://data.sec.gov/submissions/CIK0000764180.json#iki=2026-12-05"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0000764180-26-000017)",
+   "period_covered": "2025-01-01–2025-12-31",
+   "publication_date": "2026-02-25",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "22ca5fdfc0ff20e38080b2f098302af2dba6ada7b8749d28c5d1f54a759435ef",
+   "source_id": "S83a8b57d83",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-26-000017"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000009)",
+   "period_covered": "2026-01-29",
+   "publication_date": "2026-01-29",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "d5e461213798e7f92f315d571ebfdb907642a74d0cc5abdbd789956c35998c72",
+   "source_id": "S909f1f6770",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000009/mo-20260129.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000098)",
+   "period_covered": "2026-08-27",
+   "publication_date": "2026-08-28",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "3c30878919dc1ce538ebcaa09df3fadd68216fd00f8a94f716d14f2ffeb4d654",
+   "source_id": "S96e43d4e05",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000098/mo-20260827.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0000764180-25-000130)",
+   "period_covered": "2025-10-22",
+   "publication_date": "2025-10-30",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "a2fd0635b5e15769b83661f193b19612f519bd6678cf84dad2db8b74e6e99072",
+   "source_id": "Sc728a78a1a",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-25-000130"
+  },
+  {
+   "date_status": "known",
+   "name": "Yahoo Finance mėnesio uždarymo kaina",
+   "period_covered": "2026-11",
+   "publication_date": "2026-11-30",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "e81ff8bfba486d7880f84bedb5801c1687b8c90f6f7ad4bd0d7b3fbed5f1bd5e",
+   "source_id": "Se1f3cb4069",
+   "source_type": "market_data",
+   "tier": 6,
+   "url_or_identifier": "Yahoo Finance:MO:2026-11"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000105)",
+   "period_covered": "2026-10-07",
+   "publication_date": "2026-10-09",
+   "retrieved_at": "2026-12-05T17:33:22+00:00",
+   "sha256": "5eec3c3aae34ea5bd61357b010d8f63cfd8a1147ba5a4472ccce77005d9c5769",
+   "source_id": "Sea2861a4d7",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000105/mo-20261007.htm"
+  }
+ ]
+}
