@@ -57,7 +57,7 @@ def main(argv=None):
             sub.to_csv(os.path.join(a.out, f"subs_{tag}.csv.gz"), index=False)
             hold.to_csv(hp, index=False)
             nm.to_csv(os.path.join(a.out, f"names_{tag}.csv.gz"), index=False)
-            src.update(filings=len(sub), positions=len(hold))
+            src.update(filings=len(sub), positions=len(hold), dropped_non_equity_issue_code=hold.attrs.get("dropped_non_equity_issue_code"))
             subs.append(sub)
             os.remove(zp)
             log(f"  {tag}: pateikimų {len(sub)}, pozicijų {len(hold)}")
@@ -111,7 +111,8 @@ def main(argv=None):
     out = {"finished": dt.datetime.now(dt.timezone.utc).isoformat(), "sources": sources, "grid": diags, "delay_days": F.DELAY_DAYS,
            "first_reliable_t": F.FIRST_RELIABLE_T.isoformat(), "last_filed": last_filed.isoformat(), "pit_delay_violations": viol,
            "pit_truncation_checks": checks, "client_stats": cl.stats, "filings_total": len(S),
-           "kinds": S.kind.value_counts().to_dict(), "grid_rows": len(G)}
+           "kinds": S.kind.value_counts().to_dict(), "grid_rows": len(G),
+           "dropped_non_equity_issue_code": sum(int(x.get("dropped_non_equity_issue_code") or 0) for x in sources)}
     json.dump(out, open(os.path.join(a.out, "diag_13f.json"), "w"), ensure_ascii=False, indent=1, default=str)
     log("baigta")
     return 0 if viol == 0 and all(c["identical_after_truncation"] for c in checks) else 1

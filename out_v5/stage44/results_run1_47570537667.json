@@ -1,0 +1,9951 @@
+{
+ "stage": "4.4",
+ "started": "2026-12-05T21:21:09.476253+00:00",
+ "years": [
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "test_years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "embargo": 3,
+ "data_version": "v5s44-v4-d01cd16b41ff42ff-6f6909bc",
+ "reconciliation": {
+  "total_rows": 26068,
+  "companies": 5017,
+  "duplicate_cik_year": 0,
+  "priced": 15385,
+  "unpriced": 10683,
+  "labeled_S2": 26059,
+  "unlabeled_S2": 9,
+  "unlabeled_by_reason": {
+   "unknown_exit_type": 9
+  },
+  "unlabeled_by_priced": {
+   "0": 9
+  },
+  "unlabeled_examples": [
+   {
+    "cik": 1462506,
+    "name": "SunGame Corp",
+    "year": 2012,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1163573,
+    "name": "ProText Mobility, Inc.",
+    "year": 2013,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1462506,
+    "name": "SunGame Corp",
+    "year": 2013,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1462506,
+    "name": "SunGame Corp",
+    "year": 2014,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1098881,
+    "name": "U.S. RARE EARTHS, INC",
+    "year": 2015,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1587476,
+    "name": "Principal Solar, Inc.",
+    "year": 2015,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1378125,
+    "name": "Toga Ltd",
+    "year": 2019,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1355250,
+    "name": "Innovation Pharmaceuticals Inc.",
+    "year": 2021,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   },
+   {
+    "cik": 1316517,
+    "name": "Kandi Technologies Group, Inc.",
+    "year": 2021,
+    "priced": 0,
+    "exit36_type": "unknown",
+    "sec36_status": "unknown_exit_type"
+   }
+  ],
+  "labeled_by_priced": {
+   "0": 10674,
+   "1": 15385
+  },
+  "labeled_S1": 26059,
+  "walk_forward_test_rows": 18757,
+  "walk_forward_test_by_priced": {
+   "0": 6849,
+   "1": 11908
+  },
+  "walk_forward_train_only_rows (2012–2014)": 7302,
+  "v4_spec_test_rows (2017–2021)": 13653,
+  "by_year": {
+   "2012": {
+    "rows": 2377,
+    "priced": 1051,
+    "labeled": 2376
+   },
+   "2013": {
+    "rows": 2413,
+    "priced": 1168,
+    "labeled": 2411
+   },
+   "2014": {
+    "rows": 2516,
+    "priced": 1258,
+    "labeled": 2515
+   },
+   "2015": {
+    "rows": 2564,
+    "priced": 1328,
+    "labeled": 2562
+   },
+   "2016": {
+    "rows": 2542,
+    "priced": 1415,
+    "labeled": 2542
+   },
+   "2017": {
+    "rows": 2456,
+    "priced": 1467,
+    "labeled": 2456
+   },
+   "2018": {
+    "rows": 2653,
+    "priced": 1660,
+    "labeled": 2653
+   },
+   "2019": {
+    "rows": 2744,
+    "priced": 1806,
+    "labeled": 2743
+   },
+   "2020": {
+    "rows": 2816,
+    "priced": 1986,
+    "labeled": 2816
+   },
+   "2021": {
+    "rows": 2987,
+    "priced": 2246,
+    "labeled": 2985
+   }
+  },
+  "_status": "ok",
+  "_seconds": 0
+ },
+ "s2_semantics": {
+  "version": "exit_detail_v1",
+  "categories": [
+   "bankruptcy",
+   "acquisition",
+   "going_private",
+   "exchange_transfer",
+   "distress_delisting",
+   "voluntary_delisting",
+   "exchange_removal",
+   "unknown"
+  ],
+  "S2_positive_by_v2_type_and_detail": {
+   "bankrupt": {
+    "bankruptcy": 609
+   },
+   "delisted_other": {
+    "distress_delisting": 379,
+    "exchange_removal": 361,
+    "exchange_transfer": 129,
+    "unknown": 35,
+    "voluntary_delisting": 11
+   }
+  },
+  "S2_positive_detail_by_priced": {
+   "0": {
+    "bankruptcy": 601,
+    "distress_delisting": 308,
+    "exchange_removal": 60,
+    "unknown": 26,
+    "exchange_transfer": 12,
+    "voluntary_delisting": 6
+   },
+   "1": {
+    "exchange_removal": 301,
+    "exchange_transfer": 117,
+    "distress_delisting": 71,
+    "unknown": 9,
+    "bankruptcy": 8,
+    "voluntary_delisting": 5
+   }
+  },
+  "all_exits_detail_by_priced": {
+   "0": {
+    "acquisition": 3418,
+    "bankruptcy": 601,
+    "distress_delisting": 311,
+    "going_private": 296,
+    "exchange_removal": 60,
+    "unknown": 32,
+    "exchange_transfer": 12,
+    "voluntary_delisting": 6
+   },
+   "1": {
+    "exchange_removal": 301,
+    "exchange_transfer": 117,
+    "distress_delisting": 71,
+    "acquisition": 54,
+    "unknown": 9,
+    "bankruptcy": 8,
+    "voluntary_delisting": 5,
+    "going_private": 5
+   }
+  },
+  "S2_positive_flag_rates_by_priced": {
+   "8k_103": {
+    "0": 0.5933,
+    "1": 0.0157
+   },
+   "8k_501": {
+    "0": 0.1461,
+    "1": 0.0078
+   },
+   "merger_docs": {
+    "0": 0.0355,
+    "1": 0.0
+   },
+   "sc13e3": {
+    "0": 0.0039,
+    "1": 0.0
+   },
+   "8k_301": {
+    "0": 0.8746,
+    "1": 0.2035
+   },
+   "form25_issuer": {
+    "0": 0.1362,
+    "1": 0.1331
+   },
+   "form25_nse": {
+    "0": 0.613,
+    "1": 0.8474
+   },
+   "new_8a12b_90d": {
+    "0": 0.0296,
+    "1": 0.2329
+   },
+   "otc_or_continued_reporting": {
+    "0": 0.2725,
+    "1": 0.9961
+   },
+   "deregistered": {
+    "0": 0.5923,
+    "1": 0.1213
+   },
+   "later_bankruptcy": {
+    "0": 0.1046,
+    "1": 0.0078
+   }
+  },
+  "distress36_v2_desc": {
+   "definition": "1 – bankrotas arba 8-K 3.01 prieš išbraukimą per 36 mėn.; 0 – S2 = 0; S2 = 1 su kita / nežinoma priežastimi – neįtraukiama",
+   "pos": 988,
+   "neg": 24535,
+   "excluded_ambiguous": 536,
+   "pos_by_priced": {
+    "0": 909,
+    "1": 79
+   }
+  },
+  "companies_checked": 5017,
+  "errors": 0,
+  "_status": "ok",
+  "_seconds": 21
+ },
+ "survival_subgroups": {
+  "features": [
+   "cash_runway_y",
+   "current_ratio",
+   "quick_ratio",
+   "current_ratio_chg",
+   "netdebt_ebitda",
+   "debt_equity",
+   "neg_equity",
+   "liab_assets",
+   "int_cov",
+   "debt_g",
+   "fcf_margin",
+   "burn_to_cash",
+   "cfo_pos_share",
+   "fcf_conv",
+   "dilution",
+   "sbc_rev",
+   "eq_issue_assets",
+   "gm_chg",
+   "opmargin_chg",
+   "roa",
+   "roic",
+   "gm_stab",
+   "asset_turn",
+   "rev_g"
+  ],
+  "distress36": {
+   "folds": {
+    "2015": {
+     "train_years": "2012–2012",
+     "n_train": 2376,
+     "train_pos": 128,
+     "n_test": 2562,
+     "test_pos": 149,
+     "l1_C": 0.1,
+     "l1_choice": {
+      "status": "per mažai duomenų – C = 0,1 (iš anksto nustatyta)"
+     },
+     "l1_nonzero": 35
+    },
+    "2016": {
+     "train_years": "2012–2013",
+     "n_train": 4787,
+     "train_pos": 257,
+     "n_test": 2542,
+     "test_pos": 158,
+     "l1_C": 0.1,
+     "l1_choice": {
+      "status": "per mažai duomenų – C = 0,1 (iš anksto nustatyta)"
+     },
+     "l1_nonzero": 39
+    },
+    "2017": {
+     "train_years": "2012–2014",
+     "n_train": 7302,
+     "train_pos": 410,
+     "n_test": 2456,
+     "test_pos": 155,
+     "l1_C": 0.1,
+     "l1_choice": {
+      "status": "per mažai duomenų – C = 0,1 (iš anksto nustatyta)"
+     },
+     "l1_nonzero": 39
+    },
+    "2018": {
+     "train_years": "2012–2015",
+     "n_train": 9864,
+     "train_pos": 559,
+     "n_test": 2653,
+     "test_pos": 162,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2015,
+      "inner_train": "≤ 2012",
+      "auc_by_C": {
+       "0.03": 0.746,
+       "0.1": 0.723,
+       "0.3": 0.712,
+       "1.0": 0.7087
+      }
+     },
+     "l1_nonzero": 38
+    },
+    "2019": {
+     "train_years": "2012–2016",
+     "n_train": 12406,
+     "train_pos": 717,
+     "n_test": 2743,
+     "test_pos": 155,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2016,
+      "inner_train": "≤ 2013",
+      "auc_by_C": {
+       "0.03": 0.6853,
+       "0.1": 0.6794,
+       "0.3": 0.6766,
+       "1.0": 0.676
+      }
+     },
+     "l1_nonzero": 35
+    },
+    "2020": {
+     "train_years": "2012–2017",
+     "n_train": 14862,
+     "train_pos": 872,
+     "n_test": 2816,
+     "test_pos": 142,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2017,
+      "inner_train": "≤ 2014",
+      "auc_by_C": {
+       "0.03": 0.659,
+       "0.1": 0.6561,
+       "0.3": 0.6561,
+       "1.0": 0.656
+      }
+     },
+     "l1_nonzero": 37
+    },
+    "2021": {
+     "train_years": "2012–2018",
+     "n_train": 17515,
+     "train_pos": 1034,
+     "n_test": 2985,
+     "test_pos": 193,
+     "l1_C": 0.3,
+     "l1_choice": {
+      "validation_year": 2018,
+      "inner_train": "≤ 2015",
+      "auc_by_C": {
+       "0.03": 0.6986,
+       "0.1": 0.7014,
+       "0.3": 0.7018,
+       "1.0": 0.7015
+      }
+     },
+     "l1_nonzero": 41
+    }
+   },
+   "overall": {
+    "hgb": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6943,
+     "pr_auc": 0.1391,
+     "auc_ci95": [
+      0.6751,
+      0.7106
+     ],
+     "precision": 0.1899,
+     "recall": 0.3205,
+     "f1": 0.2385,
+     "confusion": {
+      "tp": 357,
+      "fp": 1523,
+      "fn": 757,
+      "tn": 16120
+     }
+    },
+    "l1": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6963,
+     "pr_auc": 0.1308,
+     "auc_ci95": [
+      0.6794,
+      0.7104
+     ],
+     "precision": 0.1612,
+     "recall": 0.272,
+     "f1": 0.2024,
+     "confusion": {
+      "tp": 303,
+      "fp": 1577,
+      "fn": 811,
+      "tn": 16066
+     }
+    },
+    "logit": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6932,
+     "pr_auc": 0.128,
+     "auc_ci95": [
+      0.6755,
+      0.7079
+     ],
+     "precision": 0.1622,
+     "recall": 0.2738,
+     "f1": 0.2037,
+     "confusion": {
+      "tp": 305,
+      "fp": 1575,
+      "fn": 809,
+      "tn": 16068
+     }
+    },
+    "runway_rule": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.5928,
+     "pr_auc": 0.0853,
+     "auc_ci95": [
+      0.5762,
+      0.6065
+     ],
+     "precision": 0.133,
+     "recall": 0.2244,
+     "f1": 0.167,
+     "confusion": {
+      "tp": 250,
+      "fp": 1630,
+      "fn": 864,
+      "tn": 16013
+     }
+    },
+    "size": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.5593,
+     "pr_auc": 0.0872,
+     "auc_ci95": [
+      0.5392,
+      0.5791
+     ],
+     "precision": 0.1122,
+     "recall": 0.1894,
+     "f1": 0.1409,
+     "confusion": {
+      "tp": 211,
+      "fp": 1669,
+      "fn": 903,
+      "tn": 15974
+     }
+    },
+    "random": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.4677,
+     "pr_auc": 0.0542,
+     "auc_ci95": [
+      0.4529,
+      0.4859
+     ],
+     "precision": 0.05,
+     "recall": 0.0844,
+     "f1": 0.0628,
+     "confusion": {
+      "tp": 94,
+      "fp": 1786,
+      "fn": 1020,
+      "tn": 15857
+     }
+    }
+   },
+   "by_priced": {
+    "hgb": {
+     "0": {
+      "n": 6849,
+      "pos": 737,
+      "prevalence": 0.1076,
+      "reliability": "ok",
+      "auc": 0.7321,
+      "pr_auc": 0.249,
+      "auc_ci95": [
+       0.7133,
+       0.7494
+      ],
+      "precision": 0.3159,
+      "recall": 0.2944,
+      "f1": 0.3048,
+      "confusion": {
+       "tp": 217,
+       "fp": 470,
+       "fn": 520,
+       "tn": 5642
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 377,
+      "prevalence": 0.0317,
+      "reliability": "ok",
+      "auc": 0.6116,
+      "pr_auc": 0.0488,
+      "auc_ci95": [
+       0.5805,
+       0.6425
+      ],
+      "precision": 0.0754,
+      "recall": 0.2387,
+      "f1": 0.1146,
+      "confusion": {
+       "tp": 90,
+       "fp": 1103,
+       "fn": 287,
+       "tn": 10428
+      }
+     }
+    }
+   },
+   "by_year": {
+    "hgb": {
+     "2015": {
+      "n": 2562,
+      "pos": 149,
+      "prevalence": 0.0582,
+      "reliability": "ok",
+      "auc": 0.7261,
+      "pr_auc": 0.1766,
+      "auc_ci95": [
+       0.6819,
+       0.7695
+      ],
+      "precision": 0.2023,
+      "recall": 0.349,
+      "f1": 0.2562,
+      "confusion": {
+       "tp": 52,
+       "fp": 205,
+       "fn": 97,
+       "tn": 2208
+      }
+     },
+     "2016": {
+      "n": 2542,
+      "pos": 158,
+      "prevalence": 0.0622,
+      "reliability": "ok",
+      "auc": 0.6882,
+      "pr_auc": 0.1543,
+      "auc_ci95": [
+       0.6468,
+       0.7299
+      ],
+      "precision": 0.1765,
+      "recall": 0.2848,
+      "f1": 0.2179,
+      "confusion": {
+       "tp": 45,
+       "fp": 210,
+       "fn": 113,
+       "tn": 2174
+      }
+     },
+     "2017": {
+      "n": 2456,
+      "pos": 155,
+      "prevalence": 0.0631,
+      "reliability": "ok",
+      "auc": 0.7149,
+      "pr_auc": 0.1353,
+      "auc_ci95": [
+       0.6756,
+       0.7537
+      ],
+      "precision": 0.1585,
+      "recall": 0.2516,
+      "f1": 0.1945,
+      "confusion": {
+       "tp": 39,
+       "fp": 207,
+       "fn": 116,
+       "tn": 2094
+      }
+     },
+     "2018": {
+      "n": 2653,
+      "pos": 162,
+      "prevalence": 0.0611,
+      "reliability": "ok",
+      "auc": 0.7581,
+      "pr_auc": 0.1791,
+      "auc_ci95": [
+       0.7194,
+       0.7949
+      ],
+      "precision": 0.2143,
+      "recall": 0.3519,
+      "f1": 0.2664,
+      "confusion": {
+       "tp": 57,
+       "fp": 209,
+       "fn": 105,
+       "tn": 2282
+      }
+     },
+     "2019": {
+      "n": 2743,
+      "pos": 155,
+      "prevalence": 0.0565,
+      "reliability": "ok",
+      "auc": 0.79,
+      "pr_auc": 0.2207,
+      "auc_ci95": [
+       0.7521,
+       0.8309
+      ],
+      "precision": 0.2473,
+      "recall": 0.4387,
+      "f1": 0.3163,
+      "confusion": {
+       "tp": 68,
+       "fp": 207,
+       "fn": 87,
+       "tn": 2381
+      }
+     },
+     "2020": {
+      "n": 2816,
+      "pos": 142,
+      "prevalence": 0.0504,
+      "reliability": "ok",
+      "auc": 0.7239,
+      "pr_auc": 0.1225,
+      "auc_ci95": [
+       0.6827,
+       0.7614
+      ],
+      "precision": 0.1383,
+      "recall": 0.2746,
+      "f1": 0.184,
+      "confusion": {
+       "tp": 39,
+       "fp": 243,
+       "fn": 103,
+       "tn": 2431
+      }
+     },
+     "2021": {
+      "n": 2985,
+      "pos": 193,
+      "prevalence": 0.0647,
+      "reliability": "ok",
+      "auc": 0.7052,
+      "pr_auc": 0.1543,
+      "auc_ci95": [
+       0.665,
+       0.7422
+      ],
+      "precision": 0.1906,
+      "recall": 0.2953,
+      "f1": 0.2317,
+      "confusion": {
+       "tp": 57,
+       "fp": 242,
+       "fn": 136,
+       "tn": 2550
+      }
+     }
+    }
+   },
+   "by_size_grp": {
+    "hgb": {
+     "float_q0": {
+      "n": 1371,
+      "pos": 252,
+      "prevalence": 0.1838,
+      "reliability": "ok",
+      "auc": 0.6853,
+      "pr_auc": 0.3108,
+      "auc_ci95": [
+       0.6503,
+       0.7206
+      ],
+      "precision": 0.3741,
+      "recall": 0.2063,
+      "f1": 0.266,
+      "confusion": {
+       "tp": 52,
+       "fp": 87,
+       "fn": 200,
+       "tn": 1032
+      }
+     },
+     "float_q1": {
+      "n": 1367,
+      "pos": 194,
+      "prevalence": 0.1419,
+      "reliability": "ok",
+      "auc": 0.7357,
+      "pr_auc": 0.3249,
+      "auc_ci95": [
+       0.6939,
+       0.7723
+      ],
+      "precision": 0.3741,
+      "recall": 0.268,
+      "f1": 0.3123,
+      "confusion": {
+       "tp": 52,
+       "fp": 87,
+       "fn": 142,
+       "tn": 1086
+      }
+     },
+     "float_q2": {
+      "n": 1370,
+      "pos": 131,
+      "prevalence": 0.0956,
+      "reliability": "ok",
+      "auc": 0.7255,
+      "pr_auc": 0.2204,
+      "auc_ci95": [
+       0.682,
+       0.7686
+      ],
+      "precision": 0.2806,
+      "recall": 0.2977,
+      "f1": 0.2889,
+      "confusion": {
+       "tp": 39,
+       "fp": 100,
+       "fn": 92,
+       "tn": 1139
+      }
+     },
+     "float_q3": {
+      "n": 1369,
+      "pos": 89,
+      "prevalence": 0.065,
+      "reliability": "ok",
+      "auc": 0.7344,
+      "pr_auc": 0.1675,
+      "auc_ci95": [
+       0.6806,
+       0.7839
+      ],
+      "precision": 0.2086,
+      "recall": 0.3258,
+      "f1": 0.2544,
+      "confusion": {
+       "tp": 29,
+       "fp": 110,
+       "fn": 60,
+       "tn": 1170
+      }
+     },
+     "float_q4": {
+      "n": 1372,
+      "pos": 71,
+      "prevalence": 0.0517,
+      "reliability": "ok",
+      "auc": 0.7394,
+      "pr_auc": 0.1449,
+      "auc_ci95": [
+       0.674,
+       0.7967
+      ],
+      "precision": 0.1655,
+      "recall": 0.3239,
+      "f1": 0.219,
+      "confusion": {
+       "tp": 23,
+       "fp": 116,
+       "fn": 48,
+       "tn": 1185
+      }
+     },
+     "mcap_q0": {
+      "n": 2385,
+      "pos": 50,
+      "prevalence": 0.021,
+      "reliability": "ok",
+      "auc": 0.5973,
+      "pr_auc": 0.031,
+      "auc_ci95": [
+       0.5279,
+       0.6674
+      ],
+      "precision": 0.0289,
+      "recall": 0.14,
+      "f1": 0.0479,
+      "confusion": {
+       "tp": 7,
+       "fp": 235,
+       "fn": 43,
+       "tn": 2100
+      }
+     },
+     "mcap_q1": {
+      "n": 2380,
+      "pos": 33,
+      "prevalence": 0.0139,
+      "reliability": "ok",
+      "auc": 0.4298,
+      "pr_auc": 0.0126,
+      "auc_ci95": [
+       0.3295,
+       0.5334
+      ],
+      "precision": 0.0165,
+      "recall": 0.1212,
+      "f1": 0.0291,
+      "confusion": {
+       "tp": 4,
+       "fp": 238,
+       "fn": 29,
+       "tn": 2109
+      }
+     },
+     "mcap_q2": {
+      "n": 2381,
+      "pos": 24,
+      "prevalence": 0.0101,
+      "reliability": "limited",
+      "auc": 0.5668,
+      "pr_auc": 0.0154,
+      "auc_ci95": [
+       0.4405,
+       0.7025
+      ],
+      "precision": 0.0165,
+      "recall": 0.1667,
+      "f1": 0.03,
+      "confusion": {
+       "tp": 4,
+       "fp": 239,
+       "fn": 20,
+       "tn": 2118
+      }
+     },
+     "mcap_q3": {
+      "n": 2380,
+      "pos": 32,
+      "prevalence": 0.0134,
+      "reliability": "ok",
+      "auc": 0.6479,
+      "pr_auc": 0.0296,
+      "auc_ci95": [
+       0.5484,
+       0.7344
+      ],
+      "precision": 0.0496,
+      "recall": 0.375,
+      "f1": 0.0876,
+      "confusion": {
+       "tp": 12,
+       "fp": 230,
+       "fn": 20,
+       "tn": 2118
+      }
+     },
+     "mcap_q4": {
+      "n": 2382,
+      "pos": 238,
+      "prevalence": 0.0999,
+      "reliability": "ok",
+      "auc": 0.629,
+      "pr_auc": 0.1676,
+      "auc_ci95": [
+       0.5861,
+       0.6661
+      ],
+      "precision": 0.2438,
+      "recall": 0.2479,
+      "f1": 0.2458,
+      "confusion": {
+       "tp": 59,
+       "fp": 183,
+       "fn": 179,
+       "tn": 1961
+      }
+     }
+    }
+   },
+   "by_sector": {
+    "hgb": {
+     "Didmeninė prekyba": {
+      "n": 568,
+      "pos": 18,
+      "prevalence": 0.0317,
+      "reliability": "limited",
+      "auc": 0.6963,
+      "pr_auc": 0.1245,
+      "auc_ci95": null,
+      "precision": 0.1311,
+      "recall": 0.4444,
+      "f1": 0.2025,
+      "confusion": {
+       "tp": 8,
+       "fp": 53,
+       "fn": 10,
+       "tn": 497
+      }
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 3086,
+      "pos": 215,
+      "prevalence": 0.0697,
+      "reliability": "ok",
+      "auc": 0.6092,
+      "pr_auc": 0.1253,
+      "auc_ci95": [
+       0.5712,
+       0.6483
+      ],
+      "precision": 0.1801,
+      "recall": 0.2605,
+      "f1": 0.2129,
+      "confusion": {
+       "tp": 56,
+       "fp": 255,
+       "fn": 159,
+       "tn": 2616
+      }
+     },
+     "Gamyba": {
+      "n": 8155,
+      "pos": 405,
+      "prevalence": 0.0497,
+      "reliability": "ok",
+      "auc": 0.7007,
+      "pr_auc": 0.1207,
+      "auc_ci95": [
+       0.6696,
+       0.7271
+      ],
+      "precision": 0.1538,
+      "recall": 0.3111,
+      "f1": 0.2059,
+      "confusion": {
+       "tp": 126,
+       "fp": 693,
+       "fn": 279,
+       "tn": 7057
+      }
+     },
+     "Kasyba ir energetika": {
+      "n": 835,
+      "pos": 134,
+      "prevalence": 0.1605,
+      "reliability": "ok",
+      "auc": 0.6275,
+      "pr_auc": 0.2276,
+      "auc_ci95": [
+       0.5801,
+       0.6759
+      ],
+      "precision": 0.3182,
+      "recall": 0.209,
+      "f1": 0.2523,
+      "confusion": {
+       "tp": 28,
+       "fp": 60,
+       "fn": 106,
+       "tn": 641
+      }
+     },
+     "Mažmeninė prekyba": {
+      "n": 1160,
+      "pos": 83,
+      "prevalence": 0.0716,
+      "reliability": "ok",
+      "auc": 0.7616,
+      "pr_auc": 0.2691,
+      "auc_ci95": [
+       0.6984,
+       0.8192
+      ],
+      "precision": 0.2881,
+      "recall": 0.4096,
+      "f1": 0.3383,
+      "confusion": {
+       "tp": 34,
+       "fp": 84,
+       "fn": 49,
+       "tn": 993
+      }
+     },
+     "Nežinoma": {
+      "n": 3,
+      "pos": 2,
+      "prevalence": 0.6667,
+      "reliability": "too_small",
+      "auc": 0.5,
+      "pr_auc": 0.8333,
+      "auc_ci95": null,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "confusion": {
+       "tp": 2,
+       "fp": 1,
+       "fn": 0,
+       "tn": 0
+      }
+     },
+     "Paslaugos": {
+      "n": 3116,
+      "pos": 119,
+      "prevalence": 0.0382,
+      "reliability": "ok",
+      "auc": 0.7453,
+      "pr_auc": 0.1169,
+      "auc_ci95": [
+       0.6962,
+       0.792
+      ],
+      "precision": 0.1333,
+      "recall": 0.3529,
+      "f1": 0.1935,
+      "confusion": {
+       "tp": 42,
+       "fp": 273,
+       "fn": 77,
+       "tn": 2724
+      }
+     },
+     "SPAC / tuščios bendrovės": {
+      "n": 12,
+      "pos": 5,
+      "prevalence": 0.4167,
+      "reliability": "too_small",
+      "auc": 0.7429,
+      "pr_auc": 0.6926,
+      "auc_ci95": null,
+      "precision": 0.6667,
+      "recall": 0.8,
+      "f1": 0.7273,
+      "confusion": {
+       "tp": 4,
+       "fp": 2,
+       "fn": 1,
+       "tn": 5
+      }
+     },
+     "Statyba": {
+      "n": 261,
+      "pos": 6,
+      "prevalence": 0.023,
+      "reliability": "too_small",
+      "auc": 0.4078,
+      "pr_auc": 0.0247,
+      "auc_ci95": null,
+      "precision": 0.0357,
+      "recall": 0.1667,
+      "f1": 0.0588,
+      "confusion": {
+       "tp": 1,
+       "fp": 27,
+       "fn": 5,
+       "tn": 228
+      }
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1498,
+      "pos": 125,
+      "prevalence": 0.0834,
+      "reliability": "ok",
+      "auc": 0.5951,
+      "pr_auc": 0.1577,
+      "auc_ci95": [
+       0.5443,
+       0.6517
+      ],
+      "precision": 0.2078,
+      "recall": 0.256,
+      "f1": 0.2294,
+      "confusion": {
+       "tp": 32,
+       "fp": 122,
+       "fn": 93,
+       "tn": 1251
+      }
+     },
+     "Žemės ūkis": {
+      "n": 63,
+      "pos": 2,
+      "prevalence": 0.0317,
+      "reliability": "too_small",
+      "auc": 0.9344,
+      "pr_auc": 0.6,
+      "auc_ci95": null,
+      "precision": 0.125,
+      "recall": 0.5,
+      "f1": 0.2,
+      "confusion": {
+       "tp": 1,
+       "fp": 7,
+       "fn": 1,
+       "tn": 54
+      }
+     }
+    }
+   },
+   "by_priced_baselines": {
+    "runway_rule": {
+     "0": {
+      "n": 6849,
+      "pos": 737,
+      "prevalence": 0.1076,
+      "reliability": "ok",
+      "auc": 0.6274,
+      "pr_auc": 0.161,
+      "auc_ci95": [
+       0.6064,
+       0.6486
+      ],
+      "precision": 0.2285,
+      "recall": 0.213,
+      "f1": 0.2205,
+      "confusion": {
+       "tp": 157,
+       "fp": 530,
+       "fn": 580,
+       "tn": 5582
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 377,
+      "prevalence": 0.0317,
+      "reliability": "ok",
+      "auc": 0.4887,
+      "pr_auc": 0.0327,
+      "auc_ci95": [
+       0.47,
+       0.5095
+      ],
+      "precision": 0.0327,
+      "recall": 0.1034,
+      "f1": 0.0497,
+      "confusion": {
+       "tp": 39,
+       "fp": 1154,
+       "fn": 338,
+       "tn": 10377
+      }
+     }
+    },
+    "size": {
+     "0": {
+      "n": 6849,
+      "pos": 737,
+      "prevalence": 0.1076,
+      "reliability": "ok",
+      "auc": 0.6498,
+      "pr_auc": 0.1741,
+      "auc_ci95": [
+       0.6286,
+       0.6709
+      ],
+      "precision": 0.198,
+      "recall": 0.1845,
+      "f1": 0.191,
+      "confusion": {
+       "tp": 136,
+       "fp": 551,
+       "fn": 601,
+       "tn": 5561
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 377,
+      "prevalence": 0.0317,
+      "reliability": "ok",
+      "auc": 0.2672,
+      "pr_auc": 0.0212,
+      "auc_ci95": [
+       0.236,
+       0.2956
+      ],
+      "precision": 0.0226,
+      "recall": 0.0716,
+      "f1": 0.0344,
+      "confusion": {
+       "tp": 27,
+       "fp": 1166,
+       "fn": 350,
+       "tn": 10365
+      }
+     }
+    },
+    "random": {
+     "0": {
+      "n": 6849,
+      "pos": 737,
+      "prevalence": 0.1076,
+      "reliability": "ok",
+      "auc": 0.4695,
+      "pr_auc": 0.0986,
+      "auc_ci95": [
+       0.4493,
+       0.4893
+      ],
+      "precision": 0.083,
+      "recall": 0.0773,
+      "f1": 0.0801,
+      "confusion": {
+       "tp": 57,
+       "fp": 630,
+       "fn": 680,
+       "tn": 5482
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 377,
+      "prevalence": 0.0317,
+      "reliability": "ok",
+      "auc": 0.4659,
+      "pr_auc": 0.0295,
+      "auc_ci95": [
+       0.4389,
+       0.4956
+      ],
+      "precision": 0.0327,
+      "recall": 0.1034,
+      "f1": 0.0497,
+      "confusion": {
+       "tp": 39,
+       "fp": 1154,
+       "fn": 338,
+       "tn": 10377
+      }
+     }
+    },
+    "l1": {
+     "0": {
+      "n": 6849,
+      "pos": 737,
+      "prevalence": 0.1076,
+      "reliability": "ok",
+      "auc": 0.709,
+      "pr_auc": 0.2327,
+      "auc_ci95": [
+       0.6878,
+       0.7281
+      ],
+      "precision": 0.2751,
+      "recall": 0.2564,
+      "f1": 0.2654,
+      "confusion": {
+       "tp": 189,
+       "fp": 498,
+       "fn": 548,
+       "tn": 5614
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 377,
+      "prevalence": 0.0317,
+      "reliability": "ok",
+      "auc": 0.6233,
+      "pr_auc": 0.0451,
+      "auc_ci95": [
+       0.5953,
+       0.6489
+      ],
+      "precision": 0.0511,
+      "recall": 0.1618,
+      "f1": 0.0777,
+      "confusion": {
+       "tp": 61,
+       "fp": 1132,
+       "fn": 316,
+       "tn": 10399
+      }
+     }
+    }
+   },
+   "by_label_category": {
+    "bankruptcy": {
+     "all": {
+      "n": 18095,
+      "pos": 452,
+      "prevalence": 0.025,
+      "reliability": "ok",
+      "auc": 0.7744,
+      "pr_auc": 0.1035,
+      "auc_ci95": [
+       0.7534,
+       0.7971
+      ],
+      "precision": 0.112,
+      "recall": 0.4491,
+      "f1": 0.1793,
+      "confusion": {
+       "tp": 203,
+       "fp": 1609,
+       "fn": 249,
+       "tn": 16034
+      }
+     },
+     "priced": {
+      "n": 11536,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.7388,
+      "pr_auc": 0.0014,
+      "auc_ci95": null,
+      "precision": 0.0009,
+      "recall": 0.2,
+      "f1": 0.0017,
+      "confusion": {
+       "tp": 1,
+       "fp": 1156,
+       "fn": 4,
+       "tn": 10375
+      }
+     },
+     "unpriced": {
+      "n": 6559,
+      "pos": 447,
+      "prevalence": 0.0682,
+      "reliability": "ok",
+      "auc": 0.7692,
+      "pr_auc": 0.204,
+      "auc_ci95": [
+       0.7473,
+       0.7901
+      ],
+      "precision": 0.2352,
+      "recall": 0.3468,
+      "f1": 0.2803,
+      "confusion": {
+       "tp": 155,
+       "fp": 504,
+       "fn": 292,
+       "tn": 5608
+      }
+     }
+    },
+    "distress_delisting": {
+     "all": {
+      "n": 17916,
+      "pos": 273,
+      "prevalence": 0.0152,
+      "reliability": "ok",
+      "auc": 0.647,
+      "pr_auc": 0.0292,
+      "auc_ci95": [
+       0.6117,
+       0.6815
+      ],
+      "precision": 0.0457,
+      "recall": 0.3004,
+      "f1": 0.0793,
+      "confusion": {
+       "tp": 82,
+       "fp": 1713,
+       "fn": 191,
+       "tn": 15930
+      }
+     },
+     "priced": {
+      "n": 11584,
+      "pos": 53,
+      "prevalence": 0.0046,
+      "reliability": "ok",
+      "auc": 0.5007,
+      "pr_auc": 0.0062,
+      "auc_ci95": [
+       0.4136,
+       0.5796
+      ],
+      "precision": 0.0095,
+      "recall": 0.2075,
+      "f1": 0.0181,
+      "confusion": {
+       "tp": 11,
+       "fp": 1150,
+       "fn": 42,
+       "tn": 10381
+      }
+     },
+     "unpriced": {
+      "n": 6332,
+      "pos": 220,
+      "prevalence": 0.0347,
+      "reliability": "ok",
+      "auc": 0.6782,
+      "pr_auc": 0.0643,
+      "auc_ci95": [
+       0.6462,
+       0.7109
+      ],
+      "precision": 0.0943,
+      "recall": 0.2727,
+      "f1": 0.1402,
+      "confusion": {
+       "tp": 60,
+       "fp": 576,
+       "fn": 160,
+       "tn": 5536
+      }
+     }
+    },
+    "exchange_removal": {
+     "all": {
+      "n": 17899,
+      "pos": 256,
+      "prevalence": 0.0143,
+      "reliability": "ok",
+      "auc": 0.6323,
+      "pr_auc": 0.0242,
+      "auc_ci95": [
+       0.6012,
+       0.6656
+      ],
+      "precision": 0.0307,
+      "recall": 0.2148,
+      "f1": 0.0537,
+      "confusion": {
+       "tp": 55,
+       "fp": 1739,
+       "fn": 201,
+       "tn": 15904
+      }
+     },
+     "priced": {
+      "n": 11746,
+      "pos": 215,
+      "prevalence": 0.0183,
+      "reliability": "ok",
+      "auc": 0.6237,
+      "pr_auc": 0.0271,
+      "auc_ci95": [
+       0.5846,
+       0.6625
+      ],
+      "precision": 0.0399,
+      "recall": 0.2186,
+      "f1": 0.0675,
+      "confusion": {
+       "tp": 47,
+       "fp": 1130,
+       "fn": 168,
+       "tn": 10401
+      }
+     },
+     "unpriced": {
+      "n": 6153,
+      "pos": 41,
+      "prevalence": 0.0067,
+      "reliability": "ok",
+      "auc": 0.6801,
+      "pr_auc": 0.0283,
+      "auc_ci95": [
+       0.5867,
+       0.7628
+      ],
+      "precision": 0.0194,
+      "recall": 0.2927,
+      "f1": 0.0364,
+      "confusion": {
+       "tp": 12,
+       "fp": 606,
+       "fn": 29,
+       "tn": 5506
+      }
+     }
+    },
+    "exchange_transfer": {
+     "all": {
+      "n": 17748,
+      "pos": 105,
+      "prevalence": 0.0059,
+      "reliability": "ok",
+      "auc": 0.6443,
+      "pr_auc": 0.0122,
+      "auc_ci95": [
+       0.5858,
+       0.7021
+      ],
+      "precision": 0.0191,
+      "recall": 0.3238,
+      "f1": 0.0361,
+      "confusion": {
+       "tp": 34,
+       "fp": 1744,
+       "fn": 71,
+       "tn": 15899
+      }
+     },
+     "priced": {
+      "n": 11630,
+      "pos": 99,
+      "prevalence": 0.0085,
+      "reliability": "ok",
+      "auc": 0.6439,
+      "pr_auc": 0.0184,
+      "auc_ci95": [
+       0.5826,
+       0.7011
+      ],
+      "precision": 0.0283,
+      "recall": 0.3333,
+      "f1": 0.0522,
+      "confusion": {
+       "tp": 33,
+       "fp": 1133,
+       "fn": 66,
+       "tn": 10398
+      }
+     },
+     "unpriced": {
+      "n": 6118,
+      "pos": 6,
+      "prevalence": 0.001,
+      "reliability": "too_small",
+      "auc": 0.6558,
+      "pr_auc": 0.0047,
+      "auc_ci95": null,
+      "precision": 0.0049,
+      "recall": 0.5,
+      "f1": 0.0097,
+      "confusion": {
+       "tp": 3,
+       "fp": 612,
+       "fn": 3,
+       "tn": 5500
+      }
+     }
+    },
+    "unknown": {
+     "all": {
+      "n": 17667,
+      "pos": 24,
+      "prevalence": 0.0014,
+      "reliability": "limited",
+      "auc": 0.607,
+      "pr_auc": 0.0027,
+      "auc_ci95": [
+       0.4902,
+       0.7203
+      ],
+      "precision": 0.0034,
+      "recall": 0.25,
+      "f1": 0.0067,
+      "confusion": {
+       "tp": 6,
+       "fp": 1765,
+       "fn": 18,
+       "tn": 15878
+      }
+     },
+     "priced": {
+      "n": 11536,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.5026,
+      "pr_auc": 0.0007,
+      "auc_ci95": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": {
+       "tp": 0,
+       "fp": 1157,
+       "fn": 5,
+       "tn": 10374
+      }
+     },
+     "unpriced": {
+      "n": 6131,
+      "pos": 19,
+      "prevalence": 0.0031,
+      "reliability": "limited",
+      "auc": 0.6339,
+      "pr_auc": 0.0062,
+      "auc_ci95": null,
+      "precision": 0.0097,
+      "recall": 0.3158,
+      "f1": 0.0189,
+      "confusion": {
+       "tp": 6,
+       "fp": 611,
+       "fn": 13,
+       "tn": 5501
+      }
+     }
+    },
+    "voluntary_delisting": {
+     "all": {
+      "n": 17647,
+      "pos": 4,
+      "prevalence": 0.0002,
+      "reliability": "too_small",
+      "auc": 0.6694,
+      "pr_auc": 0.0008,
+      "auc_ci95": null,
+      "precision": 0.0006,
+      "recall": 0.25,
+      "f1": 0.0011,
+      "confusion": {
+       "tp": 1,
+       "fp": 1768,
+       "fn": 3,
+       "tn": 15875
+      }
+     },
+     "priced": {
+      "n": 11531,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     },
+     "unpriced": {
+      "n": 6116,
+      "pos": 4,
+      "prevalence": 0.0007,
+      "reliability": "too_small",
+      "auc": 0.6653,
+      "pr_auc": 0.0019,
+      "auc_ci95": null,
+      "precision": 0.0016,
+      "recall": 0.25,
+      "f1": 0.0032,
+      "confusion": {
+       "tp": 1,
+       "fp": 614,
+       "fn": 3,
+       "tn": 5498
+      }
+     }
+    }
+   },
+   "v2_desc_with_existing_scores": {
+    "all": {
+     "n": 18368,
+     "pos": 725,
+     "prevalence": 0.0395,
+     "reliability": "ok",
+     "auc": 0.7265,
+     "pr_auc": 0.118,
+     "auc_ci95": [
+      0.7079,
+      0.7461
+     ],
+     "precision": 0.1505,
+     "recall": 0.3821,
+     "f1": 0.2159,
+     "confusion": {
+      "tp": 277,
+      "fp": 1564,
+      "fn": 448,
+      "tn": 16079
+     }
+    },
+    "unpriced": {
+     "n": 6779,
+     "pos": 667,
+     "prevalence": 0.0984,
+     "reliability": "ok",
+     "auc": 0.7392,
+     "pr_auc": 0.2355,
+     "auc_ci95": [
+      0.7199,
+      0.7586
+     ],
+     "precision": 0.2966,
+     "recall": 0.3028,
+     "f1": 0.2997,
+     "confusion": {
+      "tp": 202,
+      "fp": 479,
+      "fn": 465,
+      "tn": 5633
+     }
+    },
+    "priced": {
+     "n": 11589,
+     "pos": 58,
+     "prevalence": 0.005,
+     "reliability": "ok",
+     "auc": 0.5212,
+     "pr_auc": 0.007,
+     "auc_ci95": [
+      0.4339,
+      0.6081
+     ],
+     "precision": 0.0103,
+     "recall": 0.2069,
+     "f1": 0.0197,
+     "confusion": {
+      "tp": 12,
+      "fp": 1151,
+      "fn": 46,
+      "tn": 10380
+     }
+    }
+   }
+  },
+  "bk36": {
+   "folds": {
+    "2015": {
+     "train_years": "2012–2012",
+     "n_train": 2376,
+     "train_pos": 44,
+     "n_test": 2562,
+     "test_pos": 59,
+     "l1_C": 0.1,
+     "l1_choice": {
+      "status": "per mažai duomenų – C = 0,1 (iš anksto nustatyta)"
+     },
+     "l1_nonzero": 31
+    },
+    "2016": {
+     "train_years": "2012–2013",
+     "n_train": 4787,
+     "train_pos": 96,
+     "n_test": 2542,
+     "test_pos": 44,
+     "l1_C": 0.1,
+     "l1_choice": {
+      "status": "per mažai duomenų – C = 0,1 (iš anksto nustatyta)"
+     },
+     "l1_nonzero": 36
+    },
+    "2017": {
+     "train_years": "2012–2014",
+     "n_train": 7302,
+     "train_pos": 157,
+     "n_test": 2456,
+     "test_pos": 57,
+     "l1_C": 0.1,
+     "l1_choice": {
+      "status": "per mažai duomenų – C = 0,1 (iš anksto nustatyta)"
+     },
+     "l1_nonzero": 41
+    },
+    "2018": {
+     "train_years": "2012–2015",
+     "n_train": 9864,
+     "train_pos": 216,
+     "n_test": 2653,
+     "test_pos": 72,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2015,
+      "inner_train": "≤ 2012",
+      "auc_by_C": {
+       "0.03": 0.825,
+       "0.1": 0.8086,
+       "0.3": 0.7924,
+       "1.0": 0.7823
+      }
+     },
+     "l1_nonzero": 38
+    },
+    "2019": {
+     "train_years": "2012–2016",
+     "n_train": 12406,
+     "train_pos": 260,
+     "n_test": 2743,
+     "test_pos": 80,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2016,
+      "inner_train": "≤ 2013",
+      "auc_by_C": {
+       "0.03": 0.8772,
+       "0.1": 0.8707,
+       "0.3": 0.8673,
+       "1.0": 0.8658
+      }
+     },
+     "l1_nonzero": 41
+    },
+    "2020": {
+     "train_years": "2012–2017",
+     "n_train": 14862,
+     "train_pos": 317,
+     "n_test": 2816,
+     "test_pos": 54,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2017,
+      "inner_train": "≤ 2014",
+      "auc_by_C": {
+       "0.03": 0.7996,
+       "0.1": 0.7975,
+       "0.3": 0.7964,
+       "1.0": 0.796
+      }
+     },
+     "l1_nonzero": 39
+    },
+    "2021": {
+     "train_years": "2012–2018",
+     "n_train": 17515,
+     "train_pos": 389,
+     "n_test": 2985,
+     "test_pos": 86,
+     "l1_C": 0.03,
+     "l1_choice": {
+      "validation_year": 2018,
+      "inner_train": "≤ 2015",
+      "auc_by_C": {
+       "0.03": 0.8325,
+       "0.1": 0.8308,
+       "0.3": 0.8302,
+       "1.0": 0.8298
+      }
+     },
+     "l1_nonzero": 36
+    }
+   },
+   "overall": {
+    "hgb": {
+     "n": 18757,
+     "pos": 452,
+     "prevalence": 0.0241,
+     "reliability": "ok",
+     "auc": 0.8043,
+     "pr_auc": 0.1397,
+     "auc_ci95": [
+      0.7807,
+      0.8254
+     ],
+     "precision": 0.1383,
+     "recall": 0.5752,
+     "f1": 0.223,
+     "confusion": {
+      "tp": 260,
+      "fp": 1620,
+      "fn": 192,
+      "tn": 16685
+     }
+    },
+    "l1": {
+     "n": 18757,
+     "pos": 452,
+     "prevalence": 0.0241,
+     "reliability": "ok",
+     "auc": 0.8212,
+     "pr_auc": 0.109,
+     "auc_ci95": [
+      0.8013,
+      0.8403
+     ],
+     "precision": 0.1223,
+     "recall": 0.5088,
+     "f1": 0.1973,
+     "confusion": {
+      "tp": 230,
+      "fp": 1650,
+      "fn": 222,
+      "tn": 16655
+     }
+    },
+    "logit": {
+     "n": 18757,
+     "pos": 452,
+     "prevalence": 0.0241,
+     "reliability": "ok",
+     "auc": 0.8145,
+     "pr_auc": 0.1049,
+     "auc_ci95": [
+      0.7941,
+      0.8355
+     ],
+     "precision": 0.116,
+     "recall": 0.4823,
+     "f1": 0.187,
+     "confusion": {
+      "tp": 218,
+      "fp": 1662,
+      "fn": 234,
+      "tn": 16643
+     }
+    },
+    "runway_rule": {
+     "n": 18757,
+     "pos": 452,
+     "prevalence": 0.0241,
+     "reliability": "ok",
+     "auc": 0.6749,
+     "pr_auc": 0.0487,
+     "auc_ci95": [
+      0.6501,
+      0.6976
+     ],
+     "precision": 0.0718,
+     "recall": 0.2987,
+     "f1": 0.1158,
+     "confusion": {
+      "tp": 135,
+      "fp": 1745,
+      "fn": 317,
+      "tn": 16560
+     }
+    },
+    "size": {
+     "n": 18757,
+     "pos": 452,
+     "prevalence": 0.0241,
+     "reliability": "ok",
+     "auc": 0.731,
+     "pr_auc": 0.0489,
+     "auc_ci95": [
+      0.7114,
+      0.7477
+     ],
+     "precision": 0.0521,
+     "recall": 0.2168,
+     "f1": 0.084,
+     "confusion": {
+      "tp": 98,
+      "fp": 1782,
+      "fn": 354,
+      "tn": 16523
+     }
+    },
+    "random": {
+     "n": 18757,
+     "pos": 452,
+     "prevalence": 0.0241,
+     "reliability": "ok",
+     "auc": 0.4759,
+     "pr_auc": 0.022,
+     "auc_ci95": [
+      0.4511,
+      0.5043
+     ],
+     "precision": 0.0191,
+     "recall": 0.0796,
+     "f1": 0.0309,
+     "confusion": {
+      "tp": 36,
+      "fp": 1844,
+      "fn": 416,
+      "tn": 16461
+     }
+    }
+   },
+   "by_priced": {
+    "hgb": {
+     "0": {
+      "n": 6849,
+      "pos": 447,
+      "prevalence": 0.0653,
+      "reliability": "ok",
+      "auc": 0.7903,
+      "pr_auc": 0.2389,
+      "auc_ci95": [
+       0.7704,
+       0.8107
+      ],
+      "precision": 0.2533,
+      "recall": 0.3893,
+      "f1": 0.3069,
+      "confusion": {
+       "tp": 174,
+       "fp": 513,
+       "fn": 273,
+       "tn": 5889
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.8051,
+      "pr_auc": 0.0023,
+      "auc_ci95": null,
+      "precision": 0.0025,
+      "recall": 0.6,
+      "f1": 0.005,
+      "confusion": {
+       "tp": 3,
+       "fp": 1190,
+       "fn": 2,
+       "tn": 10713
+      }
+     }
+    }
+   },
+   "by_year": {
+    "hgb": {
+     "2015": {
+      "n": 2562,
+      "pos": 59,
+      "prevalence": 0.023,
+      "reliability": "ok",
+      "auc": 0.8581,
+      "pr_auc": 0.2109,
+      "auc_ci95": [
+       0.8046,
+       0.9062
+      ],
+      "precision": 0.1362,
+      "recall": 0.5932,
+      "f1": 0.2215,
+      "confusion": {
+       "tp": 35,
+       "fp": 222,
+       "fn": 24,
+       "tn": 2281
+      }
+     },
+     "2016": {
+      "n": 2542,
+      "pos": 44,
+      "prevalence": 0.0173,
+      "reliability": "ok",
+      "auc": 0.8808,
+      "pr_auc": 0.2161,
+      "auc_ci95": [
+       0.8207,
+       0.9347
+      ],
+      "precision": 0.1098,
+      "recall": 0.6364,
+      "f1": 0.1873,
+      "confusion": {
+       "tp": 28,
+       "fp": 227,
+       "fn": 16,
+       "tn": 2271
+      }
+     },
+     "2017": {
+      "n": 2456,
+      "pos": 57,
+      "prevalence": 0.0232,
+      "reliability": "ok",
+      "auc": 0.7996,
+      "pr_auc": 0.1246,
+      "auc_ci95": [
+       0.7346,
+       0.855
+      ],
+      "precision": 0.1057,
+      "recall": 0.4561,
+      "f1": 0.1716,
+      "confusion": {
+       "tp": 26,
+       "fp": 220,
+       "fn": 31,
+       "tn": 2179
+      }
+     },
+     "2018": {
+      "n": 2653,
+      "pos": 72,
+      "prevalence": 0.0271,
+      "reliability": "ok",
+      "auc": 0.8638,
+      "pr_auc": 0.1618,
+      "auc_ci95": [
+       0.8223,
+       0.9067
+      ],
+      "precision": 0.1729,
+      "recall": 0.6389,
+      "f1": 0.2722,
+      "confusion": {
+       "tp": 46,
+       "fp": 220,
+       "fn": 26,
+       "tn": 2361
+      }
+     },
+     "2019": {
+      "n": 2743,
+      "pos": 80,
+      "prevalence": 0.0292,
+      "reliability": "ok",
+      "auc": 0.8973,
+      "pr_auc": 0.3134,
+      "auc_ci95": [
+       0.861,
+       0.9287
+      ],
+      "precision": 0.2036,
+      "recall": 0.7,
+      "f1": 0.3155,
+      "confusion": {
+       "tp": 56,
+       "fp": 219,
+       "fn": 24,
+       "tn": 2444
+      }
+     },
+     "2020": {
+      "n": 2816,
+      "pos": 54,
+      "prevalence": 0.0192,
+      "reliability": "ok",
+      "auc": 0.887,
+      "pr_auc": 0.1424,
+      "auc_ci95": [
+       0.8465,
+       0.9226
+      ],
+      "precision": 0.1099,
+      "recall": 0.5741,
+      "f1": 0.1845,
+      "confusion": {
+       "tp": 31,
+       "fp": 251,
+       "fn": 23,
+       "tn": 2511
+      }
+     },
+     "2021": {
+      "n": 2985,
+      "pos": 86,
+      "prevalence": 0.0288,
+      "reliability": "ok",
+      "auc": 0.778,
+      "pr_auc": 0.1027,
+      "auc_ci95": [
+       0.7293,
+       0.8269
+      ],
+      "precision": 0.1271,
+      "recall": 0.4419,
+      "f1": 0.1974,
+      "confusion": {
+       "tp": 38,
+       "fp": 261,
+       "fn": 48,
+       "tn": 2638
+      }
+     }
+    }
+   },
+   "by_size_grp": {
+    "hgb": {
+     "float_q0": {
+      "n": 1371,
+      "pos": 132,
+      "prevalence": 0.0963,
+      "reliability": "ok",
+      "auc": 0.7353,
+      "pr_auc": 0.2522,
+      "auc_ci95": [
+       0.6867,
+       0.7787
+      ],
+      "precision": 0.2734,
+      "recall": 0.2879,
+      "f1": 0.2804,
+      "confusion": {
+       "tp": 38,
+       "fp": 101,
+       "fn": 94,
+       "tn": 1138
+      }
+     },
+     "float_q1": {
+      "n": 1367,
+      "pos": 126,
+      "prevalence": 0.0922,
+      "reliability": "ok",
+      "auc": 0.8027,
+      "pr_auc": 0.3612,
+      "auc_ci95": [
+       0.7629,
+       0.8392
+      ],
+      "precision": 0.3381,
+      "recall": 0.373,
+      "f1": 0.3547,
+      "confusion": {
+       "tp": 47,
+       "fp": 92,
+       "fn": 79,
+       "tn": 1149
+      }
+     },
+     "float_q2": {
+      "n": 1370,
+      "pos": 105,
+      "prevalence": 0.0766,
+      "reliability": "ok",
+      "auc": 0.7653,
+      "pr_auc": 0.2283,
+      "auc_ci95": [
+       0.7186,
+       0.813
+      ],
+      "precision": 0.2518,
+      "recall": 0.3333,
+      "f1": 0.2869,
+      "confusion": {
+       "tp": 35,
+       "fp": 104,
+       "fn": 70,
+       "tn": 1161
+      }
+     },
+     "float_q3": {
+      "n": 1369,
+      "pos": 62,
+      "prevalence": 0.0453,
+      "reliability": "ok",
+      "auc": 0.7854,
+      "pr_auc": 0.1876,
+      "auc_ci95": [
+       0.7235,
+       0.8437
+      ],
+      "precision": 0.2302,
+      "recall": 0.5161,
+      "f1": 0.3184,
+      "confusion": {
+       "tp": 32,
+       "fp": 107,
+       "fn": 30,
+       "tn": 1200
+      }
+     },
+     "float_q4": {
+      "n": 1372,
+      "pos": 22,
+      "prevalence": 0.016,
+      "reliability": "limited",
+      "auc": 0.823,
+      "pr_auc": 0.1947,
+      "auc_ci95": [
+       0.7311,
+       0.9117
+      ],
+      "precision": 0.0647,
+      "recall": 0.4091,
+      "f1": 0.1118,
+      "confusion": {
+       "tp": 9,
+       "fp": 130,
+       "fn": 13,
+       "tn": 1220
+      }
+     },
+     "mcap_q0": {
+      "n": 2385,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     },
+     "mcap_q1": {
+      "n": 2380,
+      "pos": 4,
+      "prevalence": 0.0017,
+      "reliability": "too_small",
+      "auc": 0.7431,
+      "pr_auc": 0.0065,
+      "auc_ci95": null,
+      "precision": 0.0041,
+      "recall": 0.25,
+      "f1": 0.0081,
+      "confusion": {
+       "tp": 1,
+       "fp": 241,
+       "fn": 3,
+       "tn": 2135
+      }
+     },
+     "mcap_q2": {
+      "n": 2381,
+      "pos": 1,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.9592,
+      "pr_auc": 0.0102,
+      "auc_ci95": null,
+      "precision": 0.0041,
+      "recall": 1.0,
+      "f1": 0.0082,
+      "confusion": {
+       "tp": 1,
+       "fp": 241,
+       "fn": 0,
+       "tn": 2139
+      }
+     },
+     "mcap_q3": {
+      "n": 2380,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     },
+     "mcap_q4": {
+      "n": 2382,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     }
+    }
+   },
+   "by_sector": {
+    "hgb": {
+     "Didmeninė prekyba": {
+      "n": 568,
+      "pos": 10,
+      "prevalence": 0.0176,
+      "reliability": "limited",
+      "auc": 0.609,
+      "pr_auc": 0.0362,
+      "auc_ci95": null,
+      "precision": 0.0656,
+      "recall": 0.4,
+      "f1": 0.1127,
+      "confusion": {
+       "tp": 4,
+       "fp": 57,
+       "fn": 6,
+       "tn": 501
+      }
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 3086,
+      "pos": 19,
+      "prevalence": 0.0062,
+      "reliability": "limited",
+      "auc": 0.6677,
+      "pr_auc": 0.026,
+      "auc_ci95": null,
+      "precision": 0.0161,
+      "recall": 0.2632,
+      "f1": 0.0303,
+      "confusion": {
+       "tp": 5,
+       "fp": 306,
+       "fn": 14,
+       "tn": 2761
+      }
+     },
+     "Gamyba": {
+      "n": 8155,
+      "pos": 169,
+      "prevalence": 0.0207,
+      "reliability": "ok",
+      "auc": 0.8223,
+      "pr_auc": 0.1243,
+      "auc_ci95": [
+       0.7905,
+       0.8534
+      ],
+      "precision": 0.1111,
+      "recall": 0.5385,
+      "f1": 0.1842,
+      "confusion": {
+       "tp": 91,
+       "fp": 728,
+       "fn": 78,
+       "tn": 7258
+      }
+     },
+     "Kasyba ir energetika": {
+      "n": 835,
+      "pos": 110,
+      "prevalence": 0.1317,
+      "reliability": "ok",
+      "auc": 0.6687,
+      "pr_auc": 0.2432,
+      "auc_ci95": [
+       0.61,
+       0.718
+      ],
+      "precision": 0.3977,
+      "recall": 0.3182,
+      "f1": 0.3535,
+      "confusion": {
+       "tp": 35,
+       "fp": 53,
+       "fn": 75,
+       "tn": 672
+      }
+     },
+     "Mažmeninė prekyba": {
+      "n": 1160,
+      "pos": 61,
+      "prevalence": 0.0526,
+      "reliability": "ok",
+      "auc": 0.8436,
+      "pr_auc": 0.3087,
+      "auc_ci95": [
+       0.7875,
+       0.8892
+      ],
+      "precision": 0.2797,
+      "recall": 0.541,
+      "f1": 0.3687,
+      "confusion": {
+       "tp": 33,
+       "fp": 85,
+       "fn": 28,
+       "tn": 1014
+      }
+     },
+     "Nežinoma": {
+      "n": 3,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     },
+     "Paslaugos": {
+      "n": 3116,
+      "pos": 52,
+      "prevalence": 0.0167,
+      "reliability": "ok",
+      "auc": 0.7185,
+      "pr_auc": 0.0608,
+      "auc_ci95": [
+       0.6368,
+       0.7897
+      ],
+      "precision": 0.0667,
+      "recall": 0.4038,
+      "f1": 0.1144,
+      "confusion": {
+       "tp": 21,
+       "fp": 294,
+       "fn": 31,
+       "tn": 2770
+      }
+     },
+     "SPAC / tuščios bendrovės": {
+      "n": 12,
+      "pos": 1,
+      "prevalence": 0.0833,
+      "reliability": "too_small",
+      "auc": 0.9091,
+      "pr_auc": 0.5,
+      "auc_ci95": null,
+      "precision": 0.1667,
+      "recall": 1.0,
+      "f1": 0.2857,
+      "confusion": {
+       "tp": 1,
+       "fp": 5,
+       "fn": 0,
+       "tn": 6
+      }
+     },
+     "Statyba": {
+      "n": 261,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1498,
+      "pos": 30,
+      "prevalence": 0.02,
+      "reliability": "ok",
+      "auc": 0.8438,
+      "pr_auc": 0.232,
+      "auc_ci95": [
+       0.7568,
+       0.9212
+      ],
+      "precision": 0.1364,
+      "recall": 0.7,
+      "f1": 0.2283,
+      "confusion": {
+       "tp": 21,
+       "fp": 133,
+       "fn": 9,
+       "tn": 1335
+      }
+     },
+     "Žemės ūkis": {
+      "n": 63,
+      "pos": 0,
+      "prevalence": 0.0,
+      "reliability": "too_small"
+     }
+    }
+   },
+   "by_priced_baselines": {
+    "runway_rule": {
+     "0": {
+      "n": 6849,
+      "pos": 447,
+      "prevalence": 0.0653,
+      "reliability": "ok",
+      "auc": 0.6474,
+      "pr_auc": 0.1051,
+      "auc_ci95": [
+       0.6217,
+       0.6718
+      ],
+      "precision": 0.1426,
+      "recall": 0.2192,
+      "f1": 0.1728,
+      "confusion": {
+       "tp": 98,
+       "fp": 589,
+       "fn": 349,
+       "tn": 5813
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.5711,
+      "pr_auc": 0.0006,
+      "auc_ci95": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": {
+       "tp": 0,
+       "fp": 1193,
+       "fn": 5,
+       "tn": 10710
+      }
+     }
+    },
+    "size": {
+     "0": {
+      "n": 6849,
+      "pos": 447,
+      "prevalence": 0.0653,
+      "reliability": "ok",
+      "auc": 0.6473,
+      "pr_auc": 0.0962,
+      "auc_ci95": [
+       0.623,
+       0.6689
+      ],
+      "precision": 0.1033,
+      "recall": 0.1588,
+      "f1": 0.1252,
+      "confusion": {
+       "tp": 71,
+       "fp": 616,
+       "fn": 376,
+       "tn": 5786
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.6307,
+      "pr_auc": 0.0006,
+      "auc_ci95": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": {
+       "tp": 0,
+       "fp": 1193,
+       "fn": 5,
+       "tn": 10710
+      }
+     }
+    },
+    "random": {
+     "0": {
+      "n": 6849,
+      "pos": 447,
+      "prevalence": 0.0653,
+      "reliability": "ok",
+      "auc": 0.4784,
+      "pr_auc": 0.0605,
+      "auc_ci95": [
+       0.4535,
+       0.5037
+      ],
+      "precision": 0.0539,
+      "recall": 0.0828,
+      "f1": 0.0653,
+      "confusion": {
+       "tp": 37,
+       "fp": 650,
+       "fn": 410,
+       "tn": 5752
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.3992,
+      "pr_auc": 0.0004,
+      "auc_ci95": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": {
+       "tp": 0,
+       "fp": 1193,
+       "fn": 5,
+       "tn": 10710
+      }
+     }
+    },
+    "l1": {
+     "0": {
+      "n": 6849,
+      "pos": 447,
+      "prevalence": 0.0653,
+      "reliability": "ok",
+      "auc": 0.7731,
+      "pr_auc": 0.1857,
+      "auc_ci95": [
+       0.75,
+       0.7935
+      ],
+      "precision": 0.2271,
+      "recall": 0.349,
+      "f1": 0.2751,
+      "confusion": {
+       "tp": 156,
+       "fp": 531,
+       "fn": 291,
+       "tn": 5871
+      }
+     },
+     "1": {
+      "n": 11908,
+      "pos": 5,
+      "prevalence": 0.0004,
+      "reliability": "too_small",
+      "auc": 0.8993,
+      "pr_auc": 0.0033,
+      "auc_ci95": null,
+      "precision": 0.0017,
+      "recall": 0.4,
+      "f1": 0.0033,
+      "confusion": {
+       "tp": 2,
+       "fp": 1191,
+       "fn": 3,
+       "tn": 10712
+      }
+     }
+    }
+   }
+  },
+  "_status": "ok",
+  "_seconds": 75
+ },
+ "survival_ablation": {
+  "feature_sets": {
+   "F1_full": [
+    "cash_runway_y",
+    "current_ratio",
+    "quick_ratio",
+    "current_ratio_chg",
+    "netdebt_ebitda",
+    "debt_equity",
+    "neg_equity",
+    "liab_assets",
+    "int_cov",
+    "debt_g",
+    "fcf_margin",
+    "burn_to_cash",
+    "cfo_pos_share",
+    "fcf_conv",
+    "dilution",
+    "sbc_rev",
+    "eq_issue_assets",
+    "gm_chg",
+    "opmargin_chg",
+    "roa",
+    "roic",
+    "gm_stab",
+    "asset_turn",
+    "rev_g"
+   ],
+   "F2_available_both_groups (<10 % trūksta abiejose)": [
+    "cash_runway_y",
+    "neg_equity",
+    "fcf_margin",
+    "burn_to_cash",
+    "cfo_pos_share",
+    "roa",
+    "asset_turn",
+    "rev_g"
+   ],
+   "F3_no_missingness_gap (skirtumas < 5 p. p.)": [
+    "cash_runway_y",
+    "current_ratio",
+    "quick_ratio",
+    "neg_equity",
+    "liab_assets",
+    "int_cov",
+    "debt_g",
+    "fcf_margin",
+    "burn_to_cash",
+    "cfo_pos_share",
+    "sbc_rev",
+    "eq_issue_assets",
+    "gm_chg",
+    "opmargin_chg",
+    "roa",
+    "roic",
+    "gm_stab",
+    "asset_turn",
+    "rev_g"
+   ]
+  },
+  "missing_by_priced": {
+   "cash_runway_y": [
+    0.032,
+    0.0263
+   ],
+   "current_ratio": [
+    0.1569,
+    0.1313
+   ],
+   "quick_ratio": [
+    0.1569,
+    0.1313
+   ],
+   "current_ratio_chg": [
+    0.192,
+    0.1408
+   ],
+   "netdebt_ebitda": [
+    0.3484,
+    0.4075
+   ],
+   "debt_equity": [
+    0.3536,
+    0.4242
+   ],
+   "neg_equity": [
+    0.0153,
+    0.0358
+   ],
+   "liab_assets": [
+    0.2431,
+    0.2126
+   ],
+   "int_cov": [
+    0.4731,
+    0.4487
+   ],
+   "debt_g": [
+    0.4568,
+    0.4738
+   ],
+   "fcf_margin": [
+    0.0178,
+    0.0191
+   ],
+   "burn_to_cash": [
+    0.0031,
+    0.0034
+   ],
+   "cfo_pos_share": [
+    0.0208,
+    0.0016
+   ],
+   "fcf_conv": [
+    0.3479,
+    0.4056
+   ],
+   "dilution": [
+    0.051,
+    0.1011
+   ],
+   "sbc_rev": [
+    0.1373,
+    0.1043
+   ],
+   "eq_issue_assets": [
+    0.3264,
+    0.3152
+   ],
+   "gm_chg": [
+    0.4666,
+    0.4831
+   ],
+   "opmargin_chg": [
+    0.2308,
+    0.183
+   ],
+   "roa": [
+    0.0037,
+    0.0062
+   ],
+   "roic": [
+    0.2389,
+    0.2345
+   ],
+   "gm_stab": [
+    0.3238,
+    0.3601
+   ],
+   "asset_turn": [
+    0.0009,
+    0.0018
+   ],
+   "rev_g": [
+    0.0756,
+    0.0552
+   ]
+  },
+  "results": {
+   "F1_full": {
+    "n_features": 24,
+    "all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6943,
+     "pr_auc": 0.1391,
+     "auc_ci95": [
+      0.6751,
+      0.7106
+     ],
+     "precision": 0.1899,
+     "recall": 0.3205,
+     "f1": 0.2385,
+     "confusion": {
+      "tp": 357,
+      "fp": 1523,
+      "fn": 757,
+      "tn": 16120
+     }
+    },
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.6116,
+     "pr_auc": 0.0488,
+     "auc_ci95": [
+      0.5805,
+      0.6425
+     ],
+     "precision": 0.0754,
+     "recall": 0.2387,
+     "f1": 0.1146,
+     "confusion": {
+      "tp": 90,
+      "fp": 1103,
+      "fn": 287,
+      "tn": 10428
+     }
+    },
+    "unpriced": {
+     "n": 6849,
+     "pos": 737,
+     "prevalence": 0.1076,
+     "reliability": "ok",
+     "auc": 0.7321,
+     "pr_auc": 0.249,
+     "auc_ci95": [
+      0.7133,
+      0.7494
+     ],
+     "precision": 0.3159,
+     "recall": 0.2944,
+     "f1": 0.3048,
+     "confusion": {
+      "tp": 217,
+      "fp": 470,
+      "fn": 520,
+      "tn": 5642
+     }
+    },
+    "l1_all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6963,
+     "pr_auc": 0.1308,
+     "auc_ci95": [
+      0.6794,
+      0.7104
+     ],
+     "precision": 0.1612,
+     "recall": 0.272,
+     "f1": 0.2024,
+     "confusion": {
+      "tp": 303,
+      "fp": 1577,
+      "fn": 811,
+      "tn": 16066
+     }
+    },
+    "price_availability_probe_auc": 0.7074
+   },
+   "F2_available_both_groups (<10 % trūksta abiejose)": {
+    "n_features": 8,
+    "all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6476,
+     "pr_auc": 0.123,
+     "auc_ci95": [
+      0.6288,
+      0.665
+     ],
+     "precision": 0.1516,
+     "recall": 0.2558,
+     "f1": 0.1904,
+     "confusion": {
+      "tp": 285,
+      "fp": 1595,
+      "fn": 829,
+      "tn": 16048
+     }
+    },
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.5773,
+     "pr_auc": 0.0437,
+     "auc_ci95": [
+      0.5459,
+      0.6065
+     ],
+     "precision": 0.0536,
+     "recall": 0.1698,
+     "f1": 0.0814,
+     "confusion": {
+      "tp": 64,
+      "fp": 1131,
+      "fn": 313,
+      "tn": 10400
+     }
+    },
+    "unpriced": {
+     "n": 6849,
+     "pos": 737,
+     "prevalence": 0.1076,
+     "reliability": "ok",
+     "auc": 0.6772,
+     "pr_auc": 0.2162,
+     "auc_ci95": [
+      0.6553,
+      0.6954
+     ],
+     "precision": 0.2514,
+     "recall": 0.2429,
+     "f1": 0.2471,
+     "confusion": {
+      "tp": 179,
+      "fp": 533,
+      "fn": 558,
+      "tn": 5579
+     }
+    },
+    "l1_all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6677,
+     "pr_auc": 0.1223,
+     "auc_ci95": [
+      0.651,
+      0.683
+     ],
+     "precision": 0.1468,
+     "recall": 0.2478,
+     "f1": 0.1844,
+     "confusion": {
+      "tp": 276,
+      "fp": 1604,
+      "fn": 838,
+      "tn": 16039
+     }
+    },
+    "price_availability_probe_auc": 0.6475
+   },
+   "F3_no_missingness_gap (skirtumas < 5 p. p.)": {
+    "n_features": 19,
+    "all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.6987,
+     "pr_auc": 0.1417,
+     "auc_ci95": [
+      0.6811,
+      0.7154
+     ],
+     "precision": 0.1936,
+     "recall": 0.3268,
+     "f1": 0.2432,
+     "confusion": {
+      "tp": 364,
+      "fp": 1516,
+      "fn": 750,
+      "tn": 16127
+     }
+    },
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.6223,
+     "pr_auc": 0.0491,
+     "auc_ci95": [
+      0.5929,
+      0.6514
+     ],
+     "precision": 0.0872,
+     "recall": 0.2759,
+     "f1": 0.1325,
+     "confusion": {
+      "tp": 104,
+      "fp": 1089,
+      "fn": 273,
+      "tn": 10442
+     }
+    },
+    "unpriced": {
+     "n": 6849,
+     "pos": 737,
+     "prevalence": 0.1076,
+     "reliability": "ok",
+     "auc": 0.7309,
+     "pr_auc": 0.2518,
+     "auc_ci95": [
+      0.7126,
+      0.7489
+     ],
+     "precision": 0.3159,
+     "recall": 0.2944,
+     "f1": 0.3048,
+     "confusion": {
+      "tp": 217,
+      "fp": 470,
+      "fn": 520,
+      "tn": 5642
+     }
+    },
+    "l1_all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.696,
+     "pr_auc": 0.1307,
+     "auc_ci95": [
+      0.6784,
+      0.7099
+     ],
+     "precision": 0.1644,
+     "recall": 0.2774,
+     "f1": 0.2064,
+     "confusion": {
+      "tp": 309,
+      "fp": 1571,
+      "fn": 805,
+      "tn": 16072
+     }
+    },
+    "price_availability_probe_auc": 0.6802
+   },
+   "baseline_size": {
+    "all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.5593,
+     "pr_auc": 0.0872,
+     "auc_ci95": [
+      0.5392,
+      0.5791
+     ],
+     "precision": 0.1122,
+     "recall": 0.1894,
+     "f1": 0.1409,
+     "confusion": {
+      "tp": 211,
+      "fp": 1669,
+      "fn": 903,
+      "tn": 15974
+     }
+    },
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.2672,
+     "pr_auc": 0.0212,
+     "auc_ci95": [
+      0.236,
+      0.2956
+     ],
+     "precision": 0.0226,
+     "recall": 0.0716,
+     "f1": 0.0344,
+     "confusion": {
+      "tp": 27,
+      "fp": 1166,
+      "fn": 350,
+      "tn": 10365
+     }
+    },
+    "unpriced": {
+     "n": 6849,
+     "pos": 737,
+     "prevalence": 0.1076,
+     "reliability": "ok",
+     "auc": 0.6498,
+     "pr_auc": 0.1741,
+     "auc_ci95": [
+      0.6286,
+      0.6709
+     ],
+     "precision": 0.198,
+     "recall": 0.1845,
+     "f1": 0.191,
+     "confusion": {
+      "tp": 136,
+      "fp": 551,
+      "fn": 601,
+      "tn": 5561
+     }
+    }
+   },
+   "baseline_runway_rule": {
+    "all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.5928,
+     "pr_auc": 0.0853,
+     "auc_ci95": [
+      0.5762,
+      0.6065
+     ],
+     "precision": 0.133,
+     "recall": 0.2244,
+     "f1": 0.167,
+     "confusion": {
+      "tp": 250,
+      "fp": 1630,
+      "fn": 864,
+      "tn": 16013
+     }
+    },
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.4887,
+     "pr_auc": 0.0327,
+     "auc_ci95": [
+      0.47,
+      0.5095
+     ],
+     "precision": 0.0327,
+     "recall": 0.1034,
+     "f1": 0.0497,
+     "confusion": {
+      "tp": 39,
+      "fp": 1154,
+      "fn": 338,
+      "tn": 10377
+     }
+    },
+    "unpriced": {
+     "n": 6849,
+     "pos": 737,
+     "prevalence": 0.1076,
+     "reliability": "ok",
+     "auc": 0.6274,
+     "pr_auc": 0.161,
+     "auc_ci95": [
+      0.6064,
+      0.6486
+     ],
+     "precision": 0.2285,
+     "recall": 0.213,
+     "f1": 0.2205,
+     "confusion": {
+      "tp": 157,
+      "fp": 530,
+      "fn": 580,
+      "tn": 5582
+     }
+    }
+   },
+   "baseline_random": {
+    "all": {
+     "n": 18757,
+     "pos": 1114,
+     "prevalence": 0.0594,
+     "reliability": "ok",
+     "auc": 0.4677,
+     "pr_auc": 0.0542,
+     "auc_ci95": [
+      0.4529,
+      0.4859
+     ],
+     "precision": 0.05,
+     "recall": 0.0844,
+     "f1": 0.0628,
+     "confusion": {
+      "tp": 94,
+      "fp": 1786,
+      "fn": 1020,
+      "tn": 15857
+     }
+    },
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.4659,
+     "pr_auc": 0.0295,
+     "auc_ci95": [
+      0.4389,
+      0.4956
+     ],
+     "precision": 0.0327,
+     "recall": 0.1034,
+     "f1": 0.0497,
+     "confusion": {
+      "tp": 39,
+      "fp": 1154,
+      "fn": 338,
+      "tn": 10377
+     }
+    },
+    "unpriced": {
+     "n": 6849,
+     "pos": 737,
+     "prevalence": 0.1076,
+     "reliability": "ok",
+     "auc": 0.4695,
+     "pr_auc": 0.0986,
+     "auc_ci95": [
+      0.4493,
+      0.4893
+     ],
+     "precision": 0.083,
+     "recall": 0.0773,
+     "f1": 0.0801,
+     "confusion": {
+      "tp": 57,
+      "fp": 630,
+      "fn": 680,
+      "tn": 5482
+     }
+    }
+   },
+   "F7_full_trained_priced_only": {
+    "priced": {
+     "n": 11908,
+     "pos": 377,
+     "prevalence": 0.0317,
+     "reliability": "ok",
+     "auc": 0.6839,
+     "pr_auc": 0.1008,
+     "auc_ci95": [
+      0.6532,
+      0.7128
+     ],
+     "precision": 0.1132,
+     "recall": 0.3581,
+     "f1": 0.172,
+     "confusion": {
+      "tp": 135,
+      "fp": 1058,
+      "fn": 242,
+      "tn": 10473
+     }
+    },
+    "folds_skipped": []
+   }
+  },
+  "_status": "ok",
+  "_seconds": 69
+ },
+ "selection_bias": {
+  "univariate_auc_for_price_availability": {
+   "cash_runway_y": {
+    "value_auc": 0.5519,
+    "missing_auc": 0.5029
+   },
+   "current_ratio": {
+    "value_auc": 0.5237,
+    "missing_auc": 0.5128
+   },
+   "quick_ratio": {
+    "value_auc": 0.51,
+    "missing_auc": 0.5128
+   },
+   "current_ratio_chg": {
+    "value_auc": 0.527,
+    "missing_auc": 0.5256
+   },
+   "netdebt_ebitda": {
+    "value_auc": 0.4747,
+    "missing_auc": 0.4705
+   },
+   "debt_equity": {
+    "value_auc": 0.4674,
+    "missing_auc": 0.4647
+   },
+   "neg_equity": {
+    "value_auc": 0.4862,
+    "missing_auc": 0.4898
+   },
+   "liab_assets": {
+    "value_auc": 0.476,
+    "missing_auc": 0.5153
+   },
+   "int_cov": {
+    "value_auc": 0.5991,
+    "missing_auc": 0.5122
+   },
+   "debt_g": {
+    "value_auc": 0.504,
+    "missing_auc": 0.4915
+   },
+   "fcf_margin": {
+    "value_auc": 0.5529,
+    "missing_auc": 0.4994
+   },
+   "burn_to_cash": {
+    "value_auc": 0.4455,
+    "missing_auc": 0.4998
+   },
+   "cfo_pos_share": {
+    "value_auc": 0.5586,
+    "missing_auc": 0.5096
+   },
+   "fcf_conv": {
+    "value_auc": 0.519,
+    "missing_auc": 0.4711
+   },
+   "dilution": {
+    "value_auc": 0.445,
+    "missing_auc": 0.475
+   },
+   "sbc_rev": {
+    "value_auc": 0.4508,
+    "missing_auc": 0.5165
+   },
+   "eq_issue_assets": {
+    "value_auc": 0.5069,
+    "missing_auc": 0.5056
+   },
+   "gm_chg": {
+    "value_auc": 0.5234,
+    "missing_auc": 0.4918
+   },
+   "opmargin_chg": {
+    "value_auc": 0.5242,
+    "missing_auc": 0.5239
+   },
+   "roa": {
+    "value_auc": 0.6055,
+    "missing_auc": 0.4988
+   },
+   "roic": {
+    "value_auc": 0.5984,
+    "missing_auc": 0.5022
+   },
+   "gm_stab": {
+    "value_auc": 0.4374,
+    "missing_auc": 0.4818
+   },
+   "asset_turn": {
+    "value_auc": 0.5148,
+    "missing_auc": 0.4996
+   },
+   "rev_g": {
+    "value_auc": 0.5162,
+    "missing_auc": 0.5102
+   },
+   "n_features_present": {
+    "value_auc": 0.5194,
+    "missing_auc": 0.5
+   },
+   "q_reports_400d": {
+    "value_auc": 0.4673,
+    "missing_auc": 0.5
+   },
+   "history_years": {
+    "value_auc": 0.6055,
+    "missing_auc": 0.5
+   },
+   "start_inferred": {
+    "value_auc": 0.5381,
+    "missing_auc": 0.5
+   },
+   "log_size": {
+    "value_auc": 0.6687,
+    "missing_auc": 0.5
+   }
+  },
+  "future_status_auc_for_price_availability (paaiškinimui, ne požymis)": {
+   "listed_now": 0.9823,
+   "exit_by_today": 0.0177,
+   "any_exit_36m": 0.2969
+  },
+  "priced_share_by_listed_now": {
+   "0": [
+    10666,
+    0.02
+   ],
+   "1": [
+    15402,
+    0.9851
+   ]
+  },
+  "priced_share_by_any_exit_36m": {
+   "0": [
+    20762,
+    0.7136
+   ],
+   "1": [
+    5306,
+    0.1074
+   ]
+  },
+  "priced_share_by_sector": {
+   "Didmeninė prekyba": [
+    809,
+    0.6156
+   ],
+   "Finansai ir nekilnojamas turtas": [
+    4075,
+    0.6483
+   ],
+   "Gamyba": [
+    11439,
+    0.6282
+   ],
+   "Kasyba ir energetika": [
+    1222,
+    0.4092
+   ],
+   "Mažmeninė prekyba": [
+    1691,
+    0.5642
+   ],
+   "Nežinoma": [
+    9,
+    0.3333
+   ],
+   "Paslaugos": [
+    4259,
+    0.5104
+   ],
+   "SPAC / tuščios bendrovės": [
+    16,
+    0.0
+   ],
+   "Statyba": [
+    347,
+    0.6686
+   ],
+   "Transportas, ryšiai, komunalinės": [
+    2111,
+    0.5471
+   ],
+   "Žemės ūkis": [
+    90,
+    0.4556
+   ]
+  },
+  "size_measure_note": "su kainomis – rinkos kapitalizacija; be kainų – public float (sistemingai mažesnis matas)",
+  "probe_full_features": 0.7074,
+  "_status": "ok",
+  "_seconds": 2
+ },
+ "f13_audit": {
+  "mapping_status": {
+   "minority": 5266,
+   "none": 28461,
+   "core": 619,
+   "ambiguous": 172,
+   "exact": 6318
+  },
+  "companies_mapped": 4133,
+  "empty_issuer_name_rows": 0,
+  "invariants": {
+   "zero_only_when_mapped": true,
+   "unmapped_is_missing": true,
+   "before_data_is_missing": true,
+   "status_counts": {
+    "ok": 19282,
+    "unmapped": 4313,
+    "suspicious_ownership_gt_150pct": 96
+   },
+   "zero_rows": 1314,
+   "missing_rows": 4313
+  },
+  "unmapped_rows": 4313,
+  "unmapped_companies": 846,
+  "unmapped_reasons_companies": {
+   "name_only_minority_in_cusip": 708,
+   "multiple_possible_ciks": 92,
+   "name_mismatch_partial": 33,
+   "no_13f_name_match (galimai nelaikoma 13F valdytojų arba kitas pavadinimas)": 10,
+   "other": 3
+  },
+  "unmapped_reasons_rows": {
+   "name_only_minority_in_cusip": 3643,
+   "multiple_possible_ciks": 479,
+   "name_mismatch_partial": 159,
+   "other": 6,
+   "no_13f_name_match (galimai nelaikoma 13F valdytojų arba kitas pavadinimas)": 26
+  },
+  "mapped_via_former_name_only_companies": 191,
+  "cusip_reuse": "netestuojama: 13F pavadinimai agreguoti be datų; CUSIP pakartotinis naudojimas aptinkamas tik kaip „ambiguous“",
+  "review_sample": {
+   "exact": [
+    {
+     "cusip6": "85236P",
+     "status": "exact",
+     "cik": 1043186,
+     "sec_names": [
+      "Stabilis Solutions, Inc.",
+      "Stabilis Energy, Inc.",
+      "American Electric Technologies Inc"
+     ],
+     "top_13f_names": [
+      [
+       "STABILIS SOLUTIONS INC",
+       371
+      ],
+      [
+       "STABILIS ENERGY INC",
+       27
+      ],
+      [
+       "STABILIS SOLUTIONS",
+       19
+      ],
+      [
+       "STABILIS SOLUTIONS  INC",
+       12
+      ]
+     ],
+     "total": 434
+    },
+    {
+     "cusip6": "771049",
+     "status": "exact",
+     "cik": 1315098,
+     "sec_names": [
+      "Roblox Corp"
+     ],
+     "top_13f_names": [
+      [
+       "ROBLOX CORP",
+       18351
+      ],
+      [
+       "ROBLOX CORP CL A",
+       1650
+      ],
+      [
+       "ROBLOX CORP -CLASS A",
+       658
+      ],
+      [
+       "ROBLOX CORPORATION",
+       305
+      ]
+     ],
+     "total": 22424
+    },
+    {
+     "cusip6": "03969F",
+     "status": "exact",
+     "cik": 1724521,
+     "sec_names": [
+      "Arcus Biosciences, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "ARCUS BIOSCIENCES INC",
+       7524
+      ],
+      [
+       "ARCUS BIOSCIENCES INC COM",
+       271
+      ],
+      [
+       "ARCUS BIOSCIENCES",
+       52
+      ],
+      [
+       "ARCUS BIOSCIENCES  INC",
+       44
+      ]
+     ],
+     "total": 8111
+    },
+    {
+     "cusip6": "525558",
+     "status": "exact",
+     "cik": 1158895,
+     "sec_names": [
+      "LEMAITRE VASCULAR INC"
+     ],
+     "top_13f_names": [
+      [
+       "LEMAITRE VASCULAR INC",
+       12445
+      ],
+      [
+       "LEMAITRE VASCULAR INC COM",
+       691
+      ],
+      [
+       "LEMAITRE VASCULAR",
+       189
+      ],
+      [
+       "LEMAITRE VASCULAR INC.",
+       184
+      ]
+     ],
+     "total": 14122
+    },
+    {
+     "cusip6": "26622P",
+     "status": "exact",
+     "cik": 1516513,
+     "sec_names": [
+      "Doximity, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "DOXIMITY INC",
+       9202
+      ],
+      [
+       "DOXIMITY INC CL A",
+       746
+      ],
+      [
+       "DOXIMITY INC-CLASS A",
+       592
+      ],
+      [
+       "DOXIMITY INC CLASS A",
+       128
+      ]
+     ],
+     "total": 11054
+    },
+    {
+     "cusip6": "834251",
+     "status": "exact",
+     "cik": 1548187,
+     "sec_names": [
+      "Soliton, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "SOLITON INC",
+       760
+      ],
+      [
+       "SOLITON INC COM",
+       29
+      ],
+      [
+       "SOLITON  INC",
+       2
+      ],
+      [
+       "SOLITON     INC",
+       1
+      ]
+     ],
+     "total": 794
+    },
+    {
+     "cusip6": "48129G",
+     "status": "exact",
+     "cik": 1665650,
+     "sec_names": [
+      "JPMorgan Chase Financial Co. LLC",
+      "JPMorgan Chase Financial Co. LLC"
+     ],
+     "top_13f_names": [
+      [
+       "JPMORGAN CHASE FINL CO LLC",
+       55
+      ],
+      [
+       "JPMORGAN CUSHING 30 MLP INDEX ETNS DUE JUNE 15, 2037",
+       5
+      ],
+      [
+       "CUSHING 30 MLP INDEX ETNS",
+       2
+      ],
+      [
+       "J.P. MORGAN CUSHING 30 MLP INDEX ETN",
+       2
+      ]
+     ],
+     "total": 64
+    },
+    {
+     "cusip6": "91324T",
+     "status": "exact",
+     "cik": 826773,
+     "sec_names": [
+      "UniTek Global Services, Inc.",
+      "BERLINER COMMUNICATIONS INC",
+      "NOVO NETWORKS INC"
+     ],
+     "top_13f_names": [
+      [
+       "UNITEK GLOBAL SVCS INC",
+       75
+      ],
+      [
+       "UNITEK GLOBAL SERVICES INC",
+       29
+      ],
+      [
+       "UNITEK GLOBAL SERVICES INC.",
+       9
+      ],
+      [
+       "UNITEK GLOBAL SERVIC",
+       5
+      ]
+     ],
+     "total": 150
+    },
+    {
+     "cusip6": "81616X",
+     "status": "exact",
+     "cik": 827187,
+     "sec_names": [
+      "Sleep Number Corp",
+      "SELECT COMFORT CORP"
+     ],
+     "top_13f_names": [
+      [
+       "SELECT COMFORT CORP",
+       3444
+      ],
+      [
+       "SELECT COMFORT CORPORATION",
+       858
+      ],
+      [
+       "SELECT COMFORT CORP COM",
+       237
+      ],
+      [
+       "SELECT COMFORT CORP OC-CAP STK",
+       95
+      ]
+     ],
+     "total": 5075
+    },
+    {
+     "cusip6": "63910B",
+     "status": "exact",
+     "cik": 1078207,
+     "sec_names": [
+      "BOWFLEX INC.",
+      "NAUTILUS, INC.",
+      "NAUTILUS GROUP INC"
+     ],
+     "top_13f_names": [
+      [
+       "NAUTILUS INC",
+       6656
+      ],
+      [
+       "NAUTILUS INC COM",
+       293
+      ],
+      [
+       "NAUTILUS GROUP INC",
+       130
+      ],
+      [
+       "BOWFLEX INC",
+       71
+      ]
+     ],
+     "total": 7649
+    },
+    {
+     "cusip6": "893641",
+     "status": "exact",
+     "cik": 1260221,
+     "sec_names": [
+      "TransDigm Group INC",
+      "TD HOLDING CORP"
+     ],
+     "top_13f_names": [
+      [
+       "TRANSDIGM GROUP INC",
+       43504
+      ],
+      [
+       "TRANSDIGM GROUP INC COM",
+       2844
+      ],
+      [
+       "TRANSDIGM GROUP",
+       896
+      ],
+      [
+       "TRANSDIGM GROUP INCORPORATED",
+       528
+      ]
+     ],
+     "total": 49719
+    },
+    {
+     "cusip6": "918204",
+     "status": "exact",
+     "cik": 103379,
+     "sec_names": [
+      "V F CORP",
+      "V F CORP/NC",
+      "V F CORP /PA/"
+     ],
+     "top_13f_names": [
+      [
+       "V F CORP",
+       43418
+      ],
+      [
+       "VF CORP",
+       9452
+      ],
+      [
+       "V F CORP COM",
+       3852
+      ],
+      [
+       "V F CORPORATION",
+       1700
+      ]
+     ],
+     "total": 64228
+    },
+    {
+     "cusip6": "45170X",
+     "status": "exact",
+     "cik": 1036044,
+     "sec_names": [
+      "INVE Technologies, Inc.",
+      "Identiv, Inc.",
+      "IDENTIVE GROUP, INC."
+     ],
+     "top_13f_names": [
+      [
+       "IDENTIV INC",
+       2854
+      ],
+      [
+       "IDENTIVE GROUP INC",
+       155
+      ],
+      [
+       "IDENTIV INC COM NEW",
+       110
+      ],
+      [
+       "IDENTIVE INC",
+       67
+      ]
+     ],
+     "total": 3320
+    },
+    {
+     "cusip6": "106764",
+     "status": "exact",
+     "cik": 99359,
+     "sec_names": [
+      "BREEZE-EASTERN LLC",
+      "BREEZE-EASTERN CORP",
+      "TRANSTECHNOLOGY CORP."
+     ],
+     "top_13f_names": [
+      [
+       "BREEZE EASTERN CORP",
+       256
+      ],
+      [
+       "BREEZE-EASTERN CORP",
+       49
+      ],
+      [
+       "BREEZE EASTERN",
+       19
+      ],
+      [
+       "BREEZE EASTERN CORP COM",
+       3
+      ]
+     ],
+     "total": 330
+    },
+    {
+     "cusip6": "088786",
+     "status": "exact",
+     "cik": 1761612,
+     "sec_names": [
+      "BICYCLE THERAPEUTICS PLC",
+      "BICYCLE THERAPEUTICS Ltd"
+     ],
+     "top_13f_names": [
+      [
+       "BICYCLE THERAPEUTICS PLC",
+       2421
+      ],
+      [
+       "BICYCLE THERAPEUTICS PLC SPONSORED ADS",
+       84
+      ],
+      [
+       "BICYCLE THERAPEUTICS PLC-ADR",
+       80
+      ],
+      [
+       "BICYCLE THER-ADR",
+       26
+      ]
+     ],
+     "total": 2814
+    },
+    {
+     "cusip6": "15930P",
+     "status": "exact",
+     "cik": 1106838,
+     "sec_names": [
+      "Sonnet BioTherapeutics Holdings, Inc.",
+      "Chanticleer Holdings, Inc.",
+      "TULVINE SYSTEMS INC"
+     ],
+     "top_13f_names": [
+      [
+       "CHANTICLEER HLDGS INC",
+       424
+      ],
+      [
+       "CHANTICLEER HLDGS INCORPORATED UNIT EXP 122923",
+       32
+      ],
+      [
+       "CHANTICLEER HLDGS INCORPORATED COM PAR",
+       24
+      ],
+      [
+       "CHANTICLEER HOLDINGS INC",
+       19
+      ]
+     ],
+     "total": 578
+    },
+    {
+     "cusip6": "47009K",
+     "status": "exact",
+     "cik": 1685715,
+     "sec_names": [
+      "Jagged Peak Energy Inc."
+     ],
+     "top_13f_names": [
+      [
+       "JAGGED PEAK ENERGY INC",
+       1858
+      ],
+      [
+       "JAGGED PEAK ENERGY INC COM",
+       31
+      ],
+      [
+       "JAGGED PEAK ENERGY, INC.",
+       14
+      ],
+      [
+       "JAGGED PEAK ENER",
+       13
+      ]
+     ],
+     "total": 1971
+    },
+    {
+     "cusip6": "835431",
+     "status": "exact",
+     "cik": 1407973,
+     "sec_names": [
+      "Sonendo, Inc.",
+      "Dentatek CORP"
+     ],
+     "top_13f_names": [
+      [
+       "SONENDO INC",
+       360
+      ],
+      [
+       "SONENDO INC COM",
+       16
+      ],
+      [
+       "SONENDO",
+       8
+      ],
+      [
+       "SONENDO     INC",
+       7
+      ]
+     ],
+     "total": 401
+    },
+    {
+     "cusip6": "205477",
+     "status": "exact",
+     "cik": 23111,
+     "sec_names": [
+      "COMPUTER TASK GROUP INC"
+     ],
+     "top_13f_names": [
+      [
+       "COMPUTER TASK GROUP INC",
+       2854
+      ],
+      [
+       "COMPUTER TASK GROUP INC COM",
+       133
+      ],
+      [
+       "COMPUTER TASK GROUP",
+       112
+      ],
+      [
+       "COMPUTER TASK",
+       38
+      ]
+     ],
+     "total": 3294
+    },
+    {
+     "cusip6": "931422",
+     "status": "exact",
+     "cik": 104207,
+     "sec_names": [
+      "WALGREEN CO"
+     ],
+     "top_13f_names": [
+      [
+       "WALGREEN CO",
+       8078
+      ],
+      [
+       "WALGREEN COMPANY",
+       966
+      ],
+      [
+       "WALGREEN CO.",
+       549
+      ],
+      [
+       "WALGREEN CO COM",
+       463
+      ]
+     ],
+     "total": 11151
+    },
+    {
+     "cusip6": "25382K",
+     "status": "exact",
+     "cik": 1438231,
+     "sec_names": [
+      "Old Digimarc CORP",
+      "Digimarc CORP",
+      "DMRC CORP"
+     ],
+     "top_13f_names": [
+      [
+       "DIGIMARC CORP",
+       131
+      ],
+      [
+       "DIGIMARC CORP COM",
+       7
+      ],
+      [
+       "DIGIMARC CORPORATION",
+       3
+      ],
+      [
+       "DIGIMARC PARENT INC",
+       3
+      ]
+     ],
+     "total": 147
+    },
+    {
+     "cusip6": "052800",
+     "status": "exact",
+     "cik": 1034670,
+     "sec_names": [
+      "AUTOLIV INC",
+      "AUTOLIV INC"
+     ],
+     "top_13f_names": [
+      [
+       "AUTOLIV INC",
+       22151
+      ],
+      [
+       "AUTOLIV INC COM",
+       946
+      ],
+      [
+       "AUTOLIV INC.",
+       229
+      ],
+      [
+       "AUTOLIV",
+       199
+      ]
+     ],
+     "total": 24569
+    },
+    {
+     "cusip6": "59001K",
+     "status": "exact",
+     "cik": 1113256,
+     "sec_names": [
+      "MERITOR, INC.",
+      "MERITOR INC",
+      "ARVINMERITOR INC"
+     ],
+     "top_13f_names": [
+      [
+       "MERITOR INC",
+       10562
+      ],
+      [
+       "MERITOR INC COM",
+       452
+      ],
+      [
+       "MERITOR INC.",
+       158
+      ],
+      [
+       "MERITOR, INC.",
+       124
+      ]
+     ],
+     "total": 11649
+    },
+    {
+     "cusip6": "320557",
+     "status": "exact",
+     "cik": 1562463,
+     "sec_names": [
+      "First Internet Bancorp",
+      "First Internet Bancorp"
+     ],
+     "top_13f_names": [
+      [
+       "FIRST INTERNET BANCORP",
+       5966
+      ],
+      [
+       "FIRST INTERNET BANCORP COM",
+       225
+      ],
+      [
+       "FIRST INTERNET BK IND",
+       93
+      ],
+      [
+       "FIRST INTERNET BANC",
+       51
+      ]
+     ],
+     "total": 6574
+    },
+    {
+     "cusip6": "17453B",
+     "status": "exact",
+     "cik": 20520,
+     "sec_names": [
+      "Frontier Communications Parent, Inc.",
+      "FRONTIER COMMUNICATIONS CORP",
+      "CITIZENS COMMUNICATIONS CO"
+     ],
+     "top_13f_names": [
+      [
+       "CITIZENS COMMUNICATIONS CO",
+       32
+      ],
+      [
+       "FRONTIER COMMUNICATIONS PARENT",
+       4
+      ]
+     ],
+     "total": 36
+    },
+    {
+     "cusip6": "302492",
+     "status": "exact",
+     "cik": 1580560,
+     "sec_names": [
+      "Flywire Corp",
+      "peerTransfer Corp"
+     ],
+     "top_13f_names": [
+      [
+       "FLYWIRE CORPORATION",
+       5422
+      ],
+      [
+       "FLYWIRE CORP-VOTING",
+       406
+      ],
+      [
+       "FLYWIRE CORP",
+       362
+      ],
+      [
+       "FLYWIRE CORPORATION COM VTG",
+       324
+      ]
+     ],
+     "total": 6826
+    },
+    {
+     "cusip6": "44915N",
+     "status": "exact",
+     "cik": 1386858,
+     "sec_names": [
+      "HYPERION THERAPEUTICS INC"
+     ],
+     "top_13f_names": [
+      [
+       "HYPERION THERAPEUTICS INC",
+       855
+      ],
+      [
+       "HYPERION THERAPEUTICS",
+       17
+      ],
+      [
+       "HYPERION THERAPEUTICS INC COM",
+       17
+      ],
+      [
+       "HYPERION",
+       11
+      ]
+     ],
+     "total": 939
+    },
+    {
+     "cusip6": "000361",
+     "status": "exact",
+     "cik": 1750,
+     "sec_names": [
+      "AAR CORP"
+     ],
+     "top_13f_names": [
+      [
+       "AAR CORP",
+       14927
+      ],
+      [
+       "AAR CORP COM",
+       980
+      ],
+      [
+       "AAR CORP.",
+       206
+      ],
+      [
+       "AAR CORPORATION",
+       167
+      ]
+     ],
+     "total": 16731
+    },
+    {
+     "cusip6": "59870L",
+     "status": "exact",
+     "cik": 1637913,
+     "sec_names": [
+      "Milacron Holdings Corp."
+     ],
+     "top_13f_names": [
+      [
+       "MILACRON HLDGS CORP",
+       2262
+      ],
+      [
+       "MILACRON HOLDINGS CORP",
+       570
+      ],
+      [
+       "MILACRON HLDGS CORP COM",
+       119
+      ],
+      [
+       "MILACRON HOLDINGS CORP.",
+       25
+      ]
+     ],
+     "total": 3037
+    },
+    {
+     "cusip6": "817337",
+     "status": "exact",
+     "cik": 1076481,
+     "sec_names": [
+      "SEQUENOM INC"
+     ],
+     "top_13f_names": [
+      [
+       "SEQUENOM INC",
+       1925
+      ],
+      [
+       "SEQUENOM INC COM NEW",
+       56
+      ],
+      [
+       "SEQUENOM INC COM",
+       28
+      ],
+      [
+       "*SEQUENOM INC",
+       26
+      ]
+     ],
+     "total": 2171
+    }
+   ],
+   "core": [
+    {
+     "cusip6": "001578",
+     "status": "core",
+     "cik": 1578732,
+     "sec_names": [
+      "Marcus & Millichap, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "MARCUS & MILLICHAP INC COM",
+       25
+      ]
+     ],
+     "total": 25
+    },
+    {
+     "cusip6": "096332",
+     "status": "core",
+     "cik": 106640,
+     "sec_names": [
+      "WHIRLPOOL CORP /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "WHIRLPOOL CORP",
+       44
+      ]
+     ],
+     "total": 44
+    },
+    {
+     "cusip6": "259465",
+     "status": "core",
+     "cik": 1835632,
+     "sec_names": [
+      "Marvell Technology, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "MARVELL TECHNOLOGY GROUP LTD",
+       28
+      ],
+      [
+       "MARVELL TECHNOLOGY GROU",
+       2
+      ]
+     ],
+     "total": 30
+    },
+    {
+     "cusip6": "685564",
+     "status": "core",
+     "cik": 820736,
+     "sec_names": [
+      "ORBITAL SCIENCES CORP /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "ORBITAL SCIENCES CORP",
+       1581
+      ],
+      [
+       "ORBITAL SCIENCES CORP.",
+       109
+      ],
+      [
+       "ORBITAL SCIENCES CORP COM",
+       81
+      ],
+      [
+       "ORBITAL SCIENCES CORPORATION",
+       36
+      ]
+     ],
+     "total": 1966
+    },
+    {
+     "cusip6": "001103",
+     "status": "core",
+     "cik": 69499,
+     "sec_names": [
+      "MYLAN INC.",
+      "MYLAN LABORATORIES INC"
+     ],
+     "top_13f_names": [
+      [
+       "MYLAN NV",
+       58
+      ],
+      [
+       "MYLAN",
+       15
+      ],
+      [
+       "MYLAN INC/PA",
+       3
+      ]
+     ],
+     "total": 76
+    },
+    {
+     "cusip6": "205826",
+     "status": "core",
+     "cik": 23197,
+     "sec_names": [
+      "COMTECH TELECOMMUNICATIONS CORP /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "COMTECH TELECOMMUNICATIONS C",
+       7146
+      ],
+      [
+       "COMTECH TELECOMMUNICATIONS",
+       1452
+      ],
+      [
+       "COMTECH TELECOMMUNICATIONS CORP",
+       483
+      ],
+      [
+       "COMTECH TELECOMMUNICATIONS COR",
+       245
+      ]
+     ],
+     "total": 10918
+    },
+    {
+     "cusip6": "67098H",
+     "status": "core",
+     "cik": 812074,
+     "sec_names": [
+      "O-I Glass, Inc. /DE/",
+      "OWENS ILLINOIS INC /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "O-I GLASS INC",
+       9494
+      ],
+      [
+       "O-I GLASS INC COM",
+       507
+      ],
+      [
+       "O I GLASS INC",
+       474
+      ],
+      [
+       "O I GLASS  INC",
+       101
+      ]
+     ],
+     "total": 11152
+    },
+    {
+     "cusip6": "001725",
+     "status": "core",
+     "cik": 1725872,
+     "sec_names": [
+      "BM Technologies, Inc.",
+      "Megalith Financial Acquisition Corp"
+     ],
+     "top_13f_names": [
+      [
+       "BM TECHNOLOGIES INC CL A",
+       60
+      ],
+      [
+       "ASCENT INDUSTRIES CORP",
+       13
+      ],
+      [
+       "BAYERISCHE MOTOREN WERKE A G ADR",
+       2
+      ]
+     ],
+     "total": 75
+    },
+    {
+     "cusip6": "320951",
+     "status": "core",
+     "cik": 820313,
+     "sec_names": [
+      "AMPHENOL CORP /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "AMPHENOL CORP NEW",
+       52
+      ],
+      [
+       "AMPHENOL CORP",
+       49
+      ],
+      [
+       "AMPHENOL CORP NEW CL A",
+       31
+      ],
+      [
+       "AMPHENOL CORP CL A",
+       24
+      ]
+     ],
+     "total": 217
+    },
+    {
+     "cusip6": "06051G",
+     "status": "core",
+     "cik": 70858,
+     "sec_names": [
+      "BANK OF AMERICA CORP /DE/",
+      "BANKAMERICA CORP/DE/",
+      "NATIONSBANK CORP"
+     ],
+     "top_13f_names": [
+      [
+       "BANK OF AMERICA",
+       55
+      ],
+      [
+       "BANK OF AMERICA COR",
+       28
+      ],
+      [
+       "BANK OF AMERICA C VAR 28",
+       10
+      ],
+      [
+       "BANK OF AMERICA CORP",
+       5
+      ]
+     ],
+     "total": 122
+    },
+    {
+     "cusip6": "209341",
+     "status": "core",
+     "cik": 921500,
+     "sec_names": [
+      "CONSOLIDATED GRAPHICS INC /TX/"
+     ],
+     "top_13f_names": [
+      [
+       "CONSOLIDATED GRAPHICS INC",
+       504
+      ],
+      [
+       "CONSOLIDATED GRAPHICS INC COM",
+       37
+      ],
+      [
+       "CONSOLIDATED GRAPHICS INC.",
+       17
+      ],
+      [
+       "CONSOLIDATED GRAPHIC INC",
+       14
+      ]
+     ],
+     "total": 640
+    },
+    {
+     "cusip6": "09075G",
+     "status": "core",
+     "cik": 1858685,
+     "sec_names": [
+      "Biofrontera Inc."
+     ],
+     "top_13f_names": [
+      [
+       "BIOFRONTERA AG",
+       74
+      ],
+      [
+       "BIOFRONTERA AG ADR",
+       4
+      ],
+      [
+       "BIOFRONTERA AG SPONSORED ADS",
+       4
+      ],
+      [
+       "BIOFRONTERA AG (GERMANY)",
+       3
+      ]
+     ],
+     "total": 86
+    },
+    {
+     "cusip6": "88224Q",
+     "status": "core",
+     "cik": 1077428,
+     "sec_names": [
+      "TEXAS CAPITAL BANCSHARES INC/TX"
+     ],
+     "top_13f_names": [
+      [
+       "TEXAS CAPITAL BANCSHARES INC",
+       10813
+      ],
+      [
+       "TEXAS CAP BANCSHARES INC",
+       7854
+      ],
+      [
+       "TEXAS CAP BANCSHARES INC COM",
+       527
+      ],
+      [
+       "TEXAS CAPITAL BANCSHARES",
+       514
+      ]
+     ],
+     "total": 21633
+    },
+    {
+     "cusip6": "584688",
+     "status": "core",
+     "cik": 1113481,
+     "sec_names": [
+      "MEDICINES CO /DE",
+      "MEDICINES CO/ MA"
+     ],
+     "top_13f_names": [
+      [
+       "MEDICINES CO",
+       5944
+      ],
+      [
+       "MEDICINES COMPANY",
+       1244
+      ],
+      [
+       "MEDICINES CO COM",
+       300
+      ],
+      [
+       "MEDICINES CO/THE",
+       300
+      ]
+     ],
+     "total": 8375
+    },
+    {
+     "cusip6": "553368",
+     "status": "core",
+     "cik": 1801368,
+     "sec_names": [
+      "MP Materials Corp. / DE",
+      "Fortress Value Acquisition Corp."
+     ],
+     "top_13f_names": [
+      [
+       "MP MATERIALS CORP",
+       12519
+      ],
+      [
+       "MP MATERIALS CORP COM CL A",
+       1035
+      ],
+      [
+       "MP MATERIALS",
+       159
+      ],
+      [
+       "MP MATLS CORP",
+       121
+      ]
+     ],
+     "total": 14473
+    },
+    {
+     "cusip6": "898697",
+     "status": "core",
+     "cik": 909494,
+     "sec_names": [
+      "TUCOWS INC /PA/",
+      "INFONAUTICS INC"
+     ],
+     "top_13f_names": [
+      [
+       "TUCOWS INC",
+       4967
+      ],
+      [
+       "TUCOWS INC-CLASS A",
+       260
+      ],
+      [
+       "TUCOWS INC COM NEW",
+       145
+      ],
+      [
+       "TUCOWS INC CLASS A",
+       99
+      ]
+     ],
+     "total": 5733
+    },
+    {
+     "cusip6": "92046N",
+     "status": "core",
+     "cik": 1080034,
+     "sec_names": [
+      "CONVERSANT, INC.",
+      "VALUECLICK INC/CA"
+     ],
+     "top_13f_names": [
+      [
+       "VALUECLICK INC",
+       900
+      ],
+      [
+       "VALUECLICK INC COM",
+       60
+      ],
+      [
+       "VALUECLICK, INC.",
+       20
+      ],
+      [
+       "VALUE CLICK INC",
+       14
+      ]
+     ],
+     "total": 1077
+    },
+    {
+     "cusip6": "892356",
+     "status": "core",
+     "cik": 916365,
+     "sec_names": [
+      "TRACTOR SUPPLY CO /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "TRACTOR SUPPLY CO",
+       50555
+      ],
+      [
+       "TRACTOR SUPPLY COMPANY",
+       7341
+      ],
+      [
+       "TRACTOR SUPPLY CO COM",
+       3772
+      ],
+      [
+       "TRACTOR SUPPLY",
+       1648
+      ]
+     ],
+     "total": 65590
+    },
+    {
+     "cusip6": "G4761A",
+     "status": "core",
+     "cik": 701869,
+     "sec_names": [
+      "INDEPENDENCE HOLDING CO"
+     ],
+     "top_13f_names": [
+      [
+       "INDEPENDENCE HOLDINGS CORP",
+       778
+      ],
+      [
+       "INDEPENDENCE HDS CORP-CL A",
+       47
+      ],
+      [
+       "INDEPENDENCE HDS CORP CL A",
+       16
+      ],
+      [
+       "INDEPEND",
+       9
+      ]
+     ],
+     "total": 922
+    },
+    {
+     "cusip6": "053499",
+     "status": "core",
+     "cik": 1418100,
+     "sec_names": [
+      "Avaya Holdings Corp.",
+      "Sierra Holdings Corp"
+     ],
+     "top_13f_names": [
+      [
+       "AVAYA INC",
+       36
+      ],
+      [
+       "AVAYA INC COM",
+       6
+      ],
+      [
+       "AVAYA",
+       4
+      ],
+      [
+       "AVIVA PLC",
+       1
+      ]
+     ],
+     "total": 47
+    },
+    {
+     "cusip6": "011539",
+     "status": "core",
+     "cik": 717605,
+     "sec_names": [
+      "HEXCEL CORP /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "HEXCEL CORPORATION",
+       27
+      ]
+     ],
+     "total": 27
+    },
+    {
+     "cusip6": "530610",
+     "status": "core",
+     "cik": 1355096,
+     "sec_names": [
+      "Old QVC Group, Inc.",
+      "QVC Group, Inc.",
+      "Qurate Retail, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "LIBERTY INTERACTIVE LLC",
+       44
+      ],
+      [
+       "LIBERTY INTERACTIVE(HSNI)CVT14",
+       8
+      ],
+      [
+       "LIBERTY INTERACTIVE LLC CVT 0.",
+       5
+      ],
+      [
+       "LIBERTY INTERACTIVE LLC DEB 1.750 9/3",
+       4
+      ]
+     ],
+     "total": 74
+    },
+    {
+     "cusip6": "22765Y",
+     "status": "core",
+     "cik": 1179060,
+     "sec_names": [
+      "EnLink Midstream Partners, LP",
+      "CROSSTEX ENERGY LP"
+     ],
+     "top_13f_names": [
+      [
+       "CROSSTEX ENERGY INC",
+       493
+      ],
+      [
+       "CROSSTEX ENERGY",
+       20
+      ],
+      [
+       "CROSSTEX ENERGY INC COM",
+       15
+      ],
+      [
+       "CROSSTEX ENERGY, INC.",
+       10
+      ]
+     ],
+     "total": 578
+    },
+    {
+     "cusip6": "915302",
+     "status": "core",
+     "cik": 1792044,
+     "sec_names": [
+      "Viatris Inc",
+      "Upjohn Inc"
+     ],
+     "top_13f_names": [
+      [
+       "UPJOHN CO",
+       31
+      ]
+     ],
+     "total": 31
+    },
+    {
+     "cusip6": "611662",
+     "status": "core",
+     "cik": 1110783,
+     "sec_names": [
+      "MONSANTO CO /NEW/"
+     ],
+     "top_13f_names": [
+      [
+       "MONSANTO CO",
+       31
+      ],
+      [
+       "MONSANTO",
+       7
+      ]
+     ],
+     "total": 38
+    },
+    {
+     "cusip6": "74838J",
+     "status": "core",
+     "cik": 353569,
+     "sec_names": [
+      "QUIDEL CORP /DE/"
+     ],
+     "top_13f_names": [
+      [
+       "QUIDEL CORP",
+       8791
+      ],
+      [
+       "QUIDEL CORP COM",
+       529
+      ],
+      [
+       "QUIDEL CORPORATION",
+       276
+      ],
+      [
+       "QUIDEL CORP.",
+       100
+      ]
+     ],
+     "total": 9953
+    },
+    {
+     "cusip6": "B8W67B",
+     "status": "core",
+     "cik": 1316631,
+     "sec_names": [
+      "Liberty Global, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "LIBERTY GLOBAL PLC CL C",
+       50
+      ],
+      [
+       "LIBERTY GLOBAL PLC CL C (NON-VOTING)",
+       12
+      ],
+      [
+       "LIBERTY GLOBAL PLC-SERIES C",
+       12
+      ],
+      [
+       "LIBERTY GLOBAL PLC COM USD0.01 C",
+       8
+      ]
+     ],
+     "total": 88
+    },
+    {
+     "cusip6": "727493",
+     "status": "core",
+     "cik": 914025,
+     "sec_names": [
+      "PLANTRONICS INC /CA/"
+     ],
+     "top_13f_names": [
+      [
+       "PLANTRONICS INC NEW",
+       7460
+      ],
+      [
+       "PLANTRONICS INC",
+       2773
+      ],
+      [
+       "PLANTRONICS INC NEW COM",
+       417
+      ],
+      [
+       "PLANTRONICS INC.",
+       210
+      ]
+     ],
+     "total": 11587
+    },
+    {
+     "cusip6": "749685",
+     "status": "core",
+     "cik": 110621,
+     "sec_names": [
+      "RPM INTERNATIONAL INC/DE/",
+      "RPM INC/OH/"
+     ],
+     "top_13f_names": [
+      [
+       "RPM INTL INC",
+       28887
+      ],
+      [
+       "RPM INTERNATIONAL INC",
+       6564
+      ],
+      [
+       "RPM INTL INC COM",
+       2145
+      ],
+      [
+       "RPM INTERNATIONAL",
+       851
+      ]
+     ],
+     "total": 42855
+    },
+    {
+     "cusip6": "747525",
+     "status": "core",
+     "cik": 804328,
+     "sec_names": [
+      "QUALCOMM INC/DE"
+     ],
+     "top_13f_names": [
+      [
+       "QUALCOMM INC",
+       133362
+      ],
+      [
+       "QUALCOMM INC COM",
+       9541
+      ],
+      [
+       "QUALCOMM",
+       4150
+      ],
+      [
+       "QUALCOMM INC.",
+       2790
+      ]
+     ],
+     "total": 156616
+    }
+   ],
+   "ambiguous": [
+    {
+     "cusip6": "246647",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "DELEK US HLDGS INC",
+       2891
+      ],
+      [
+       "DELEK US HOLDINGS INC",
+       1140
+      ],
+      [
+       "DELEK US HLDGS INC COM",
+       204
+      ],
+      [
+       "DELEK US HOLDINGS",
+       145
+      ]
+     ],
+     "total": 4727
+    },
+    {
+     "cusip6": "91201T",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "UNITED STS GASOLINE FD LP",
+       135
+      ],
+      [
+       "UNITED STATES GAS FUND LP",
+       122
+      ],
+      [
+       "UNITED STATES GASOLINE FUND LP",
+       78
+      ],
+      [
+       "UNITED STATES GASOLINE FUND, LP",
+       49
+      ]
+     ],
+     "total": 485
+    },
+    {
+     "cusip6": "531229",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "LIBERTY MEDIA CORP DEL",
+       47082
+      ],
+      [
+       "LIBERTY MEDIA CORP DELAWARE",
+       31432
+      ],
+      [
+       "LIBERTY MEDIA CORP",
+       3177
+      ],
+      [
+       "LIBERTY SIRIUSXM GROUP",
+       1167
+      ]
+     ],
+     "total": 113700
+    },
+    {
+     "cusip6": "98145W",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "WORLD ENERGY SOLUTIONS INC D",
+       110
+      ],
+      [
+       "WORLD ENERGY SOLUTIONS INC",
+       16
+      ],
+      [
+       "WORLD ENERGY SOLUTIONS INC.",
+       8
+      ],
+      [
+       "WORLD ENERGY SOLUTIONS, INC.",
+       8
+      ]
+     ],
+     "total": 161
+    },
+    {
+     "cusip6": "226372",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "CRESTWOOD MIDSTREAM PARTNERS",
+       59
+      ],
+      [
+       "CRESTWOOD MIDSTREAM PRTNERS",
+       23
+      ],
+      [
+       "CRESTWOOD MIDSTREAM PART",
+       20
+      ],
+      [
+       "CRESTWOOD MIDSTREAM PARTNERS L",
+       13
+      ]
+     ],
+     "total": 161
+    },
+    {
+     "cusip6": "57667L",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "MATCH GROUP INC NEW",
+       18384
+      ],
+      [
+       "MATCH GROUP INC",
+       3450
+      ],
+      [
+       "MATCH GROUP INC NEW COM",
+       1479
+      ],
+      [
+       "MATCH GROUP",
+       198
+      ]
+     ],
+     "total": 24472
+    },
+    {
+     "cusip6": "00BVVB",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "STERIS PLC",
+       17
+      ],
+      [
+       "STERIS",
+       12
+      ]
+     ],
+     "total": 29
+    },
+    {
+     "cusip6": "12674R",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "C&J ENERGY SVCS INC NEW",
+       1760
+      ],
+      [
+       "C&J ENERGY SERVICES INC",
+       333
+      ],
+      [
+       "C&J ENERGY SVCS INC NEW COM",
+       84
+      ],
+      [
+       "C&J ENERGY SVCS INC",
+       50
+      ]
+     ],
+     "total": 2543
+    },
+    {
+     "cusip6": "249908",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "DEPOMED INC",
+       4667
+      ],
+      [
+       "DEPOMED INC COM",
+       241
+      ],
+      [
+       "DEPOMED INC.",
+       71
+      ],
+      [
+       "DEPOMED, INC.",
+       54
+      ]
+     ],
+     "total": 5267
+    },
+    {
+     "cusip6": "SBGH1M",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "PERRIGO PLC",
+       36
+      ],
+      [
+       "PERRIGO CO PLC",
+       3
+      ]
+     ],
+     "total": 39
+    },
+    {
+     "cusip6": "08986R",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "BIGLARI HLDGS INC",
+       6379
+      ],
+      [
+       "BIGLARI HOLDINGS INC",
+       1094
+      ],
+      [
+       "BIGLARI HOLDINGS INC-B",
+       209
+      ],
+      [
+       "BIGLARI HLDGS INC COM",
+       183
+      ]
+     ],
+     "total": 9179
+    },
+    {
+     "cusip6": "78646V",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "SAFEHOLD INC",
+       4209
+      ],
+      [
+       "SAFEHOLD INC COM",
+       239
+      ],
+      [
+       "SAFEHOLD INC.",
+       32
+      ],
+      [
+       "ISTAR FIN INC",
+       25
+      ]
+     ],
+     "total": 4648
+    },
+    {
+     "cusip6": "91732J",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "US ECOLOGY INC",
+       5159
+      ],
+      [
+       "US ECOLOGY INC COM",
+       338
+      ],
+      [
+       "US ECOLOGY, INC.",
+       93
+      ],
+      [
+       "USECOLOGYINC.",
+       80
+      ]
+     ],
+     "total": 6050
+    },
+    {
+     "cusip6": "94106B",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "WASTE CONNECTIONS INC",
+       32328
+      ],
+      [
+       "WASTE CONNECTIONS INC COM",
+       1787
+      ],
+      [
+       "WASTE CONNECTIONS",
+       587
+      ],
+      [
+       "WASTE CONNECTIONS INC NEW COM",
+       276
+      ]
+     ],
+     "total": 37040
+    },
+    {
+     "cusip6": "G84720",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "STERIS PLC",
+       6024
+      ],
+      [
+       "STERIS PLC SHS USD",
+       309
+      ],
+      [
+       "STERIS CORP",
+       142
+      ],
+      [
+       "STERIS PLC SHARES",
+       82
+      ]
+     ],
+     "total": 7040
+    },
+    {
+     "cusip6": "12467B",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "C&J ENERGY SVCS INC",
+       1167
+      ],
+      [
+       "C&J ENERGY SERVICES INC",
+       350
+      ],
+      [
+       "C&J ENERGY SVCS INC COM",
+       115
+      ],
+      [
+       "C+J ENERGY SERVICES INC",
+       75
+      ]
+     ],
+     "total": 1999
+    },
+    {
+     "cusip6": "03212B",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "AMPLIFY ENERGY CORP NEW",
+       3562
+      ],
+      [
+       "AMPLIFY ENERGY CORP",
+       710
+      ],
+      [
+       "AMPLIFY ENERGY CORP NEW COM",
+       156
+      ],
+      [
+       "AMPLIFY ENERGY C",
+       25
+      ]
+     ],
+     "total": 4563
+    },
+    {
+     "cusip6": "085789",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "BERRY PETE CO",
+       304
+      ],
+      [
+       "BERRY PETROLEUM CO-CLASS A",
+       41
+      ],
+      [
+       "BERRY PETROLEUM CO",
+       29
+      ],
+      [
+       "BERRY PETE CO CL A",
+       27
+      ]
+     ],
+     "total": 537
+    },
+    {
+     "cusip6": "125013",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ALLERGAN PLC",
+       12
+      ],
+      [
+       "ALLERGAN INC COM USD0.01",
+       5
+      ],
+      [
+       "ALLERGAN INC",
+       3
+      ],
+      [
+       "ALLERGAN, INC.",
+       3
+      ]
+     ],
+     "total": 26
+    },
+    {
+     "cusip6": "57665R",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "MATCH GROUP INC",
+       6066
+      ],
+      [
+       "MATCH GROUP INC COM",
+       288
+      ],
+      [
+       "MATCH GROUP",
+       130
+      ],
+      [
+       "MATCH GROUP, INC.",
+       99
+      ]
+     ],
+     "total": 6835
+    }
+   ],
+   "minority": [
+    {
+     "cusip6": "33739E",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "FIRST TRUST PREFERRED SECURITIES AND INCOME ETF",
+       1349
+      ],
+      [
+       "FIRST TRUST PREFERRED SECURITIES AND  INCOME ETF",
+       724
+      ],
+      [
+       "FIRST TRUST",
+       612
+      ],
+      [
+       "FIRST TRUST PREFERRED SECURITIES & INCOME ETF",
+       544
+      ]
+     ],
+     "total": 5911
+    },
+    {
+     "cusip6": "72754H",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "PLASMATECH BIOPHARMACEUTICAL",
+       45
+      ],
+      [
+       "PLASMATECH  BIOPHARMACEUTICAL",
+       2
+      ],
+      [
+       "PLASMATECH BIOPHARMACEUTICALS",
+       2
+      ],
+      [
+       "PLASMATECH BIOPHARMACEU-CW19",
+       1
+      ]
+     ],
+     "total": 51
+    },
+    {
+     "cusip6": "G9600F",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "VERSIGENT PLC",
+       565
+      ],
+      [
+       "VERSIGENT PLC ORDINARY SHARES",
+       61
+      ],
+      [
+       "VERSIGENT LTD",
+       60
+      ],
+      [
+       "VERSIGENT LTD F",
+       6
+      ]
+     ],
+     "total": 723
+    },
+    {
+     "cusip6": "53228F",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "LIFESTANCE HEALTH GROUP INC",
+       4285
+      ],
+      [
+       "LIFESTANCE HEALTH GROUP INC COM",
+       243
+      ],
+      [
+       "LIFESTANCE HEALTH GROUP",
+       41
+      ],
+      [
+       "LIFESTANCE HEALTH GRP INC",
+       31
+      ]
+     ],
+     "total": 4760
+    },
+    {
+     "cusip6": "042744",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ARROW FINL CORP",
+       5732
+      ],
+      [
+       "ARROW FINANCIAL CORP",
+       1334
+      ],
+      [
+       "ARROW FINL CORP COM",
+       386
+      ],
+      [
+       "ARROW FINANCIAL CORPORATION",
+       255
+      ]
+     ],
+     "total": 8015
+    },
+    {
+     "cusip6": "87975F",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "TELOMIR PHARMACEUTICALS INC",
+       464
+      ],
+      [
+       "TELOMIR PHARMACEUTICALS INC COM",
+       16
+      ],
+      [
+       "TELOMIR PHARMACEUTICALS",
+       14
+      ],
+      [
+       "TELOMIR PHARMACE",
+       2
+      ]
+     ],
+     "total": 503
+    },
+    {
+     "cusip6": "25388B",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "DIGITAL RIV INC",
+       834
+      ],
+      [
+       "DIGITAL RIVER INC",
+       515
+      ],
+      [
+       "DIGITAL RIV INC COM",
+       76
+      ],
+      [
+       "DIGITAL RIVER",
+       55
+      ]
+     ],
+     "total": 1613
+    },
+    {
+     "cusip6": "71943U",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "PHYSICIANS RLTY TR",
+       11789
+      ],
+      [
+       "PHYSICIANS REALTY TRUST",
+       3433
+      ],
+      [
+       "PHYSICIANS RLTY TR COM",
+       846
+      ],
+      [
+       "PHYSICIANS REALTY",
+       271
+      ]
+     ],
+     "total": 17425
+    },
+    {
+     "cusip6": "00B11Z",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "LEGRAND SA",
+       46
+      ],
+      [
+       "FLUOR CORP",
+       1
+      ],
+      [
+       "FRONTIER COMMUNICATIONS PARENT INC",
+       1
+      ]
+     ],
+     "total": 48
+    },
+    {
+     "cusip6": "829242",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "SINCLAIR INC",
+       3110
+      ],
+      [
+       "SINCLAIR INC CL A",
+       150
+      ],
+      [
+       "SINCLAIR BROADCAST GROUP INC CL A",
+       20
+      ],
+      [
+       "SINCLAIR INC - CLASS A",
+       20
+      ]
+     ],
+     "total": 3425
+    },
+    {
+     "cusip6": "66285W",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "N TX TWY AUTH",
+       11
+      ],
+      [
+       "NORTH TX TWY AUTH REV,   SUB LIEN REV BDS, BUILD AMERICA BONDS DIRECT PAY",
+       4
+      ],
+      [
+       "NORTH TX TWY AUTH REV, SYS REF BDS",
+       4
+      ],
+      [
+       "NORTH TX TWY AUTH REV, FIRST TIER REF BDS",
+       2
+      ]
+     ],
+     "total": 26
+    },
+    {
+     "cusip6": "286202",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ELEPHANT TALK COMM CORP",
+       374
+      ],
+      [
+       "ELEPHANT TALK COMMUNICATIONS",
+       79
+      ],
+      [
+       "ELEPHANT TALK COMM INC",
+       27
+      ],
+      [
+       "ELEPHANT TALK COMMUNICATIONS I",
+       19
+      ]
+     ],
+     "total": 580
+    },
+    {
+     "cusip6": "74022D",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "PRECISION DRILLING CORP",
+       8589
+      ],
+      [
+       "PRECISION DRILLING CORP COM NEW",
+       172
+      ],
+      [
+       "PRECISION DRILLING CORPORATION",
+       141
+      ],
+      [
+       "PRECISION DRILLING CORP COM 2010",
+       131
+      ]
+     ],
+     "total": 9735
+    },
+    {
+     "cusip6": "G21082",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "CHINA YUCHAI INTL LTD",
+       3711
+      ],
+      [
+       "CHINA YUCHAI INTL LTD COM",
+       187
+      ],
+      [
+       "CHINA YUCHAI INTERNATIONAL LTD",
+       184
+      ],
+      [
+       "CHINA YUCHAI INTERNATIONAL",
+       68
+      ]
+     ],
+     "total": 4578
+    },
+    {
+     "cusip6": "124830",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "CBL & ASSOC PPTYS INC",
+       9542
+      ],
+      [
+       "CBL & ASSOCIATES PROPERTIES",
+       1234
+      ],
+      [
+       "CBL & ASSOC PPTYS INC COM",
+       469
+      ],
+      [
+       "CBL & ASSOCIATES PROPERTIES INC",
+       458
+      ]
+     ],
+     "total": 14610
+    }
+   ],
+   "unmapped_companies": [
+    {
+     "cik": 1347652,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "CorEnergy Infrastructure Trust, Inc.",
+      "TORTOISE CAPITAL RESOURCES CORP"
+     ],
+     "candidates": [
+      "204157",
+      "21870U"
+     ],
+     "candidate_status": {
+      "exact": 1,
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1440024,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Roadrunner Transportation Systems, Inc.",
+      "Roadrunner Transportation Services Holdings, Inc."
+     ],
+     "candidates": [
+      "76973Q"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1303330,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "China Housing & Land Development, Inc.",
+      "Pacific Northwest Productions Inc."
+     ],
+     "candidates": [
+      "16939V"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1556593,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Rithm Capital Corp.",
+      "New Residential Investment Corp.",
+      "Spinco Inc."
+     ],
+     "candidates": [
+      "629337",
+      "64135A",
+      "646025",
+      "647581",
+      "64828T"
+     ],
+     "candidate_status": {
+      "minority": 7,
+      "exact": 4
+     }
+    },
+    {
+     "cik": 64472,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "GENCOR INDUSTRIES INC"
+     ],
+     "candidates": [
+      "368678"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1724344,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Entasis Therapeutics Holdings Inc.",
+      "Entasis Therapeutics Ltd"
+     ],
+     "candidates": [
+      "293614",
+      "302130"
+     ],
+     "candidate_status": {
+      "minority": 2
+     }
+    },
+    {
+     "cik": 73020,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "NORTHWEST NATURAL GAS CO"
+     ],
+     "candidates": [
+      "66611T",
+      "667655",
+      "66765N",
+      "66987V"
+     ],
+     "candidate_status": {
+      "exact": 1,
+      "minority": 3
+     }
+    },
+    {
+     "cik": 1606745,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Liberty TripAdvisor Holdings, Inc."
+     ],
+     "candidates": [
+      "302445",
+      "531465",
+      "896945"
+     ],
+     "candidate_status": {
+      "exact": 1,
+      "minority": 2
+     }
+    },
+    {
+     "cik": 92416,
+     "reason": "multiple_possible_ciks",
+     "names": [
+      "SOUTHWEST GAS CORP"
+     ],
+     "candidates": [
+      "005983",
+      "006776",
+      "09255M",
+      "155923",
+      "254687"
+     ],
+     "candidate_status": {
+      "exact": 7,
+      "minority": 7,
+      "ambiguous": 1
+     }
+    },
+    {
+     "cik": 1062530,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "DIGITAL RIVER INC /DE"
+     ],
+     "candidates": [
+      "25388B"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1237831,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "GLOBUS MEDICAL INC"
+     ],
+     "candidates": [
+      "00448Q",
+      "006084",
+      "006569",
+      "345605",
+      "361448"
+     ],
+     "candidate_status": {
+      "exact": 4,
+      "minority": 10
+     }
+    },
+    {
+     "cik": 51644,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "INTERPUBLIC GROUP OF COMPANIES, INC.",
+      "INTERPUBLIC GROUP OF COMPANIES INC"
+     ],
+     "candidates": [
+      "005125",
+      "012653",
+      "460146",
+      "460690",
+      "464287"
+     ],
+     "candidate_status": {
+      "core": 1,
+      "minority": 4,
+      "exact": 3
+     }
+    },
+    {
+     "cik": 751364,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "NNN REIT, INC.",
+      "NATIONAL RETAIL PROPERTIES, INC.",
+      "COMMERCIAL NET LEASE REALTY INC"
+     ],
+     "candidates": [
+      "46138E",
+      "632347",
+      "637417",
+      "637870",
+      "63935N"
+     ],
+     "candidate_status": {
+      "minority": 3,
+      "exact": 3
+     }
+    },
+    {
+     "cik": 1692412,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Playa Hotels & Resorts N.V.",
+      "Porto Holdco B.V."
+     ],
+     "candidates": [
+      "N70544"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1394156,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Diversified Restaurant Holdings, Inc.",
+      "Diversified Restaurants Holding, Inc."
+     ],
+     "candidates": [
+      "25532M"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1084961,
+     "reason": "multiple_possible_ciks",
+     "names": [
+      "ENCORE CAPITAL GROUP INC",
+      "MCM CAPITAL GROUP INC"
+     ],
+     "candidates": [
+      "19766F",
+      "29089Q",
+      "292218",
+      "292554",
+      "292562"
+     ],
+     "candidate_status": {
+      "exact": 5,
+      "minority": 3,
+      "ambiguous": 1
+     }
+    },
+    {
+     "cik": 1656239,
+     "reason": "multiple_possible_ciks",
+     "names": [
+      "Pinnacle Entertainment, Inc.",
+      "PNK Entertainment, Inc."
+     ],
+     "candidates": [
+      "131193",
+      "723456",
+      "72348Y"
+     ],
+     "candidate_status": {
+      "exact": 1,
+      "minority": 1,
+      "ambiguous": 1
+     }
+    },
+    {
+     "cik": 1321268,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Eastern Insurance Holdings, Inc.",
+      "Lancaster Holdings Company, Inc."
+     ],
+     "candidates": [
+      "276534",
+      "513847"
+     ],
+     "candidate_status": {
+      "exact": 1,
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1111665,
+     "reason": "name_mismatch_partial",
+     "names": [
+      "TELECOMMUNICATION SYSTEMS INC /FA/"
+     ],
+     "candidates": [],
+     "candidate_status": {}
+    },
+    {
+     "cik": 1031316,
+     "reason": "name_mismatch_partial",
+     "names": [
+      "FRANKLIN STREET PROPERTIES CORP /MA/",
+      "FRANKLIN STREET PARTNERS LP"
+     ],
+     "candidates": [],
+     "candidate_status": {}
+    }
+   ]
+  },
+  "suspicious_rows": [
+   {
+    "cik": 16058,
+    "name": "CACI INTERNATIONAL INC /DE/",
+    "t": "2013-12-31",
+    "ratio": 4.0325,
+    "inst_shares": 94464669.0,
+    "shares_out": 23425631.0,
+    "shares_out_date": "2013-10-31",
+    "next_year_shares_ratio": 1.0315,
+    "per_cusip6": [
+     {
+      "cusip6": "127190",
+      "holders": 196,
+      "shares": 94464669,
+      "top_names": [
+       [
+        "CACI INTL INC",
+        21693
+       ],
+       [
+        "CACI INTERNATIONAL INC",
+        2475
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 17313,
+    "name": "CAPITAL SOUTHWEST CORP",
+    "t": "2013-12-31",
+    "ratio": 1.8716,
+    "inst_shares": 7129389.0,
+    "shares_out": 3809316.0,
+    "shares_out_date": "2013-05-30",
+    "next_year_shares_ratio": null,
+    "per_cusip6": [
+     {
+      "cusip6": "140501",
+      "holders": 72,
+      "shares": 7129389,
+      "top_names": [
+       [
+        "CAPITAL SOUTHWEST CORP",
+        5294
+       ],
+       [
+        "CAPITAL SOUTHWEST CORP COM",
+        280
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 74303,
+    "name": "OLIN Corp",
+    "t": "2013-12-31",
+    "ratio": 1.6708,
+    "inst_shares": 132944851.0,
+    "shares_out": 79570120.0,
+    "shares_out_date": "2013-09-30",
+    "next_year_shares_ratio": 0.9827,
+    "per_cusip6": [
+     {
+      "cusip6": "680665",
+      "holders": 243,
+      "shares": 132944851,
+      "top_names": [
+       [
+        "OLIN CORP",
+        24472
+       ],
+       [
+        "OLIN CORP COM PAR $1",
+        1289
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 707549,
+    "name": "LAM RESEARCH CORP",
+    "t": "2013-12-31",
+    "ratio": 1.5147,
+    "inst_shares": 245968808.0,
+    "shares_out": 162391905.0,
+    "shares_out_date": "2013-11-01",
+    "next_year_shares_ratio": 0.9811,
+    "per_cusip6": [
+     {
+      "cusip6": "512807",
+      "holders": 403,
+      "shares": 245968808,
+      "top_names": [
+       [
+        "LAM RESEARCH CORP",
+        77082
+       ],
+       [
+        "LAM RESEARCH CORP COM",
+        3238
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 887733,
+    "name": "CENTRAL GARDEN & PET CO",
+    "t": "2013-12-31",
+    "ratio": 2.9017,
+    "inst_shares": 35535812.0,
+    "shares_out": 12246751.0,
+    "shares_out_date": "2013-06-29",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "153527",
+      "holders": 133,
+      "shares": 35535812,
+      "top_names": [
+       [
+        "CENTRAL GARDEN & PET CO",
+        20260
+       ],
+       [
+        "CENTRAL GARDEN AND PET CO-A",
+        991
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 891532,
+    "name": "PERMA FIX ENVIRONMENTAL SERVICES INC",
+    "t": "2013-12-31",
+    "ratio": 1.643,
+    "inst_shares": 18728053.0,
+    "shares_out": 11398931.0,
+    "shares_out_date": "2013-12-09",
+    "next_year_shares_ratio": 1.0061,
+    "per_cusip6": [
+     {
+      "cusip6": "714157",
+      "holders": 26,
+      "shares": 18728053,
+      "top_names": [
+       [
+        "PERMA-FIX ENVIRONMENTAL SVCS",
+        2233
+       ],
+       [
+        "PERMA-FIX ENVIRONMENTAL SVCS COM NEW",
+        90
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 936395,
+    "name": "CIENA CORP",
+    "t": "2013-12-31",
+    "ratio": 1.7275,
+    "inst_shares": 179158232.0,
+    "shares_out": 103708240.0,
+    "shares_out_date": "2013-12-12",
+    "next_year_shares_ratio": 1.0316,
+    "per_cusip6": [
+     {
+      "cusip6": "171779",
+      "holders": 241,
+      "shares": 179158232,
+      "top_names": [
+       [
+        "CIENA CORP",
+        30860
+       ],
+       [
+        "CIENA CORP COM NEW",
+        1650
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 929008,
+    "name": "WESCO INTERNATIONAL INC",
+    "t": "2013-12-31",
+    "ratio": 2.1102,
+    "inst_shares": 93264470.0,
+    "shares_out": 44196606.0,
+    "shares_out_date": "2013-10-28",
+    "next_year_shares_ratio": 1.0064,
+    "per_cusip6": [
+     {
+      "cusip6": "95082P",
+      "holders": 210,
+      "shares": 93264470,
+      "top_names": [
+       [
+        "WESCO INTL INC",
+        19898
+       ],
+       [
+        "WESCO INTERNATIONAL INC",
+        4136
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1014473,
+    "name": "VERISIGN INC/CA",
+    "t": "2013-12-31",
+    "ratio": 1.8123,
+    "inst_shares": 248385488.0,
+    "shares_out": 137052343.0,
+    "shares_out_date": "2013-10-18",
+    "next_year_shares_ratio": 0.8835,
+    "per_cusip6": [
+     {
+      "cusip6": "92343E",
+      "holders": 357,
+      "shares": 248385488,
+      "top_names": [
+       [
+        "VERISIGN INC",
+        42795
+       ],
+       [
+        "VERISIGN INC COM",
+        2141
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1031203,
+    "name": "GROUP 1 AUTOMOTIVE INC",
+    "t": "2013-12-31",
+    "ratio": 1.544,
+    "inst_shares": 37628937.0,
+    "shares_out": 24371498.0,
+    "shares_out_date": "2013-10-29",
+    "next_year_shares_ratio": 0.9972,
+    "per_cusip6": [
+     {
+      "cusip6": "398905",
+      "holders": 180,
+      "shares": 37628937,
+      "top_names": [
+       [
+        "GROUP 1 AUTOMOTIVE INC",
+        18818
+       ],
+       [
+        "GROUP 1 AUTOMOTIVE INC COM",
+        916
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 707549,
+    "name": "LAM RESEARCH CORP",
+    "t": "2014-12-31",
+    "ratio": 1.8141,
+    "inst_shares": 288363697.0,
+    "shares_out": 158960476.0,
+    "shares_out_date": "2014-10-28",
+    "next_year_shares_ratio": 0.9996,
+    "per_cusip6": [
+     {
+      "cusip6": "512807",
+      "holders": 463,
+      "shares": 288363697,
+      "top_names": [
+       [
+        "LAM RESEARCH CORP",
+        77082
+       ],
+       [
+        "LAM RESEARCH CORP COM",
+        3238
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 887733,
+    "name": "CENTRAL GARDEN & PET CO",
+    "t": "2014-12-31",
+    "ratio": 3.0723,
+    "inst_shares": 37626007.0,
+    "shares_out": 12246751.0,
+    "shares_out_date": "2013-12-28",
+    "next_year_shares_ratio": null,
+    "per_cusip6": [
+     {
+      "cusip6": "153527",
+      "holders": 139,
+      "shares": 37626007,
+      "top_names": [
+       [
+        "CENTRAL GARDEN & PET CO",
+        20260
+       ],
+       [
+        "CENTRAL GARDEN AND PET CO-A",
+        991
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 929008,
+    "name": "WESCO INTERNATIONAL INC",
+    "t": "2014-12-31",
+    "ratio": 2.3465,
+    "inst_shares": 104375699.0,
+    "shares_out": 44481394.0,
+    "shares_out_date": "2014-10-30",
+    "next_year_shares_ratio": 0.9472,
+    "per_cusip6": [
+     {
+      "cusip6": "95082P",
+      "holders": 214,
+      "shares": 104375699,
+      "top_names": [
+       [
+        "WESCO INTL INC",
+        19898
+       ],
+       [
+        "WESCO INTERNATIONAL INC",
+        4136
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1075531,
+    "name": "Booking Holdings Inc.",
+    "t": "2014-12-31",
+    "ratio": 3.1836,
+    "inst_shares": 166680202.0,
+    "shares_out": 52356024.0,
+    "shares_out_date": "2014-10-27",
+    "next_year_shares_ratio": 0.9509,
+    "per_cusip6": [
+     {
+      "cusip6": "741503",
+      "holders": 739,
+      "shares": 166680202,
+      "top_names": [
+       [
+        "PRICELINE GRP INC",
+        12411
+       ],
+       [
+        "PRICELINE COM INC",
+        3312
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1137091,
+    "name": "POWER SOLUTIONS INTERNATIONAL, INC.",
+    "t": "2014-12-31",
+    "ratio": 1.8484,
+    "inst_shares": 19835288.0,
+    "shares_out": 10731191.0,
+    "shares_out_date": "2014-11-04",
+    "next_year_shares_ratio": 1.0019,
+    "per_cusip6": [
+     {
+      "cusip6": "73933G",
+      "holders": 91,
+      "shares": 19835288,
+      "top_names": [
+       [
+        "POWER SOLUTIONS INTL INC",
+        2164
+       ],
+       [
+        "POWER SOLUTIONS INTERNATIONAL",
+        202
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 929008,
+    "name": "WESCO INTERNATIONAL INC",
+    "t": "2015-12-31",
+    "ratio": 3.2538,
+    "inst_shares": 137085464.0,
+    "shares_out": 42131220.0,
+    "shares_out_date": "2015-10-29",
+    "next_year_shares_ratio": 1.1525,
+    "per_cusip6": [
+     {
+      "cusip6": "95082P",
+      "holders": 198,
+      "shares": 137085464,
+      "top_names": [
+       [
+        "WESCO INTL INC",
+        19898
+       ],
+       [
+        "WESCO INTERNATIONAL INC",
+        4136
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1014473,
+    "name": "VERISIGN INC/CA",
+    "t": "2015-12-31",
+    "ratio": 1.9994,
+    "inst_shares": 222943868.0,
+    "shares_out": 111507162.0,
+    "shares_out_date": "2015-10-16",
+    "next_year_shares_ratio": 0.9378,
+    "per_cusip6": [
+     {
+      "cusip6": "92343E",
+      "holders": 368,
+      "shares": 222943868,
+      "top_names": [
+       [
+        "VERISIGN INC",
+        42795
+       ],
+       [
+        "VERISIGN INC COM",
+        2141
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "93243E",
+      "holders": 1,
+      "shares": 410000,
+      "top_names": [
+       [
+        "VERISIGN INC",
+        11
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1075531,
+    "name": "Booking Holdings Inc.",
+    "t": "2015-12-31",
+    "ratio": 1.7512,
+    "inst_shares": 87182272.0,
+    "shares_out": 49783883.0,
+    "shares_out_date": "2015-11-02",
+    "next_year_shares_ratio": 0.9912,
+    "per_cusip6": [
+     {
+      "cusip6": "741503",
+      "holders": 850,
+      "shares": 87182272,
+      "top_names": [
+       [
+        "PRICELINE GRP INC",
+        12411
+       ],
+       [
+        "PRICELINE COM INC",
+        3312
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1433270,
+    "name": "ANTERO RESOURCES Corp",
+    "t": "2015-12-31",
+    "ratio": 1.8139,
+    "inst_shares": 502553211.0,
+    "shares_out": 277049261.0,
+    "shares_out_date": "2015-10-22",
+    "next_year_shares_ratio": 1.1331,
+    "per_cusip6": [
+     {
+      "cusip6": "03674X",
+      "holders": 194,
+      "shares": 502553211,
+      "top_names": [
+       [
+        "ANTERO RESOURCES CORP",
+        15637
+       ],
+       [
+        "ANTERO RES CORP",
+        7633
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1289848,
+    "name": "Huron Consulting Group Inc.",
+    "t": "2015-12-31",
+    "ratio": 2.0387,
+    "inst_shares": 46756172.0,
+    "shares_out": 22934318.0,
+    "shares_out_date": "2015-10-15",
+    "next_year_shares_ratio": 0.9472,
+    "per_cusip6": [
+     {
+      "cusip6": "447462",
+      "holders": 142,
+      "shares": 46756172,
+      "top_names": [
+       [
+        "HURON CONSULTING GROUP INC",
+        13324
+       ],
+       [
+        "HURON CONSULTING GROUP INC COM",
+        447
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 4281,
+    "name": "Howmet Aerospace Inc.",
+    "t": "2016-12-31",
+    "ratio": 1.9225,
+    "inst_shares": 842970707.0,
+    "shares_out": 438478283.0,
+    "shares_out_date": "2016-11-07",
+    "next_year_shares_ratio": 1.0977,
+    "per_cusip6": [
+     {
+      "cusip6": "013817",
+      "holders": 508,
+      "shares": 842970707,
+      "top_names": [
+       [
+        "ALCOA INC",
+        11841
+       ],
+       [
+        "ALCOA INC COM",
+        668
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "03965L",
+      "holders": 11,
+      "shares": 470876,
+      "top_names": [
+       [
+        "ARCONIC INC",
+        9978
+       ],
+       [
+        "ARCONIC INC COM",
+        716
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "138171",
+      "holders": 12,
+      "shares": 1622559,
+      "top_names": [
+       [
+        "ALCOA INC",
+        230
+       ],
+       [
+        "ALCOA INC COM",
+        50
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1075531,
+    "name": "Booking Holdings Inc.",
+    "t": "2016-12-31",
+    "ratio": 3.4133,
+    "inst_shares": 168429069.0,
+    "shares_out": 49345008.0,
+    "shares_out_date": "2016-10-31",
+    "next_year_shares_ratio": 0.9883,
+    "per_cusip6": [
+     {
+      "cusip6": "017097",
+      "holders": 1,
+      "shares": 17313,
+      "top_names": [
+       [
+        "PRICELINE GROUP INC",
+        16
+       ],
+       [
+        "PRICELINE GROUP INC.",
+        2
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "741503",
+      "holders": 919,
+      "shares": 168429069,
+      "top_names": [
+       [
+        "PRICELINE GRP INC",
+        12411
+       ],
+       [
+        "PRICELINE COM INC",
+        3312
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1070081,
+    "name": "PTC THERAPEUTICS, INC.",
+    "t": "2016-12-31",
+    "ratio": 1.9406,
+    "inst_shares": 66597848.0,
+    "shares_out": 34318169.0,
+    "shares_out_date": "2016-11-01",
+    "next_year_shares_ratio": 1.209,
+    "per_cusip6": [
+     {
+      "cusip6": "69366J",
+      "holders": 115,
+      "shares": 66597848,
+      "top_names": [
+       [
+        "PTC THERAPEUTICS INC",
+        13862
+       ],
+       [
+        "PTC THERAPEUTICS INC COM",
+        707
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1289848,
+    "name": "Huron Consulting Group Inc.",
+    "t": "2016-12-31",
+    "ratio": 2.1936,
+    "inst_shares": 47652969.0,
+    "shares_out": 21723935.0,
+    "shares_out_date": "2016-10-26",
+    "next_year_shares_ratio": 1.0187,
+    "per_cusip6": [
+     {
+      "cusip6": "447462",
+      "holders": 145,
+      "shares": 47652969,
+      "top_names": [
+       [
+        "HURON CONSULTING GROUP INC",
+        13324
+       ],
+       [
+        "HURON CONSULTING GROUP INC COM",
+        447
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1014473,
+    "name": "VERISIGN INC/CA",
+    "t": "2017-12-31",
+    "ratio": 1.6183,
+    "inst_shares": 159515207.0,
+    "shares_out": 98570102.0,
+    "shares_out_date": "2017-10-20",
+    "next_year_shares_ratio": 1.2264,
+    "per_cusip6": [
+     {
+      "cusip6": "92343E",
+      "holders": 406,
+      "shares": 159515207,
+      "top_names": [
+       [
+        "VERISIGN INC",
+        42795
+       ],
+       [
+        "VERISIGN INC COM",
+        2141
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1075531,
+    "name": "Booking Holdings Inc.",
+    "t": "2017-12-31",
+    "ratio": 2.9491,
+    "inst_shares": 143825618.0,
+    "shares_out": 48769546.0,
+    "shares_out_date": "2017-10-30",
+    "next_year_shares_ratio": 0.95,
+    "per_cusip6": [
+     {
+      "cusip6": "017097",
+      "holders": 1,
+      "shares": 6244,
+      "top_names": [
+       [
+        "PRICELINE GROUP INC",
+        16
+       ],
+       [
+        "PRICELINE GROUP INC.",
+        2
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "741503",
+      "holders": 1022,
+      "shares": 143825618,
+      "top_names": [
+       [
+        "PRICELINE GRP INC",
+        12411
+       ],
+       [
+        "PRICELINE COM INC",
+        3312
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1289848,
+    "name": "Huron Consulting Group Inc.",
+    "t": "2017-12-31",
+    "ratio": 2.1296,
+    "inst_shares": 47126205.0,
+    "shares_out": 22129393.0,
+    "shares_out_date": "2017-10-26",
+    "next_year_shares_ratio": 1.0192,
+    "per_cusip6": [
+     {
+      "cusip6": "447462",
+      "holders": 114,
+      "shares": 47126205,
+      "top_names": [
+       [
+        "HURON CONSULTING GROUP INC",
+        13324
+       ],
+       [
+        "HURON CONSULTING GROUP INC COM",
+        447
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1039065,
+    "name": "OSI SYSTEMS INC",
+    "t": "2018-12-31",
+    "ratio": 1.69,
+    "inst_shares": 30678076.0,
+    "shares_out": 18153123.0,
+    "shares_out_date": "2018-10-22",
+    "next_year_shares_ratio": 1.0084,
+    "per_cusip6": [
+     {
+      "cusip6": "671044",
+      "holders": 176,
+      "shares": 30678076,
+      "top_names": [
+       [
+        "OSI SYSTEMS INC",
+        15601
+       ],
+       [
+        "OSI SYSTEMS INC COM",
+        811
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1158895,
+    "name": "LEMAITRE VASCULAR INC",
+    "t": "2019-12-31",
+    "ratio": 7.947,
+    "inst_shares": 15825204.0,
+    "shares_out": 1991347.0,
+    "shares_out_date": "2019-10-31",
+    "next_year_shares_ratio": 10.2152,
+    "per_cusip6": [
+     {
+      "cusip6": "525558",
+      "holders": 144,
+      "shares": 15825204,
+      "top_names": [
+       [
+        "LEMAITRE VASCULAR INC",
+        12445
+       ],
+       [
+        "LEMAITRE VASCULAR INC COM",
+        691
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
+   },
+   {
+    "cik": 1528849,
+    "name": "RH",
+    "t": "2019-12-31",
+    "ratio": 1.6117,
+    "inst_shares": 30616547.0,
+    "shares_out": 18997010.0,
+    "shares_out_date": "2019-11-29",
+    "next_year_shares_ratio": 1.0739,
+    "per_cusip6": [
+     {
+      "cusip6": "74967X",
+      "holders": 271,
+      "shares": 30616547,
+      "top_names": [
+       [
+        "RH",
+        18387
+       ],
+       [
+        "RH COM",
+        1221
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1059556,
+    "name": "MOODYS CORP /DE/",
+    "t": "2020-12-31",
+    "ratio": 1.6342,
+    "inst_shares": 306895825.0,
+    "shares_out": 187800000.0,
+    "shares_out_date": "2020-09-30",
+    "next_year_shares_ratio": 0.9899,
+    "per_cusip6": [
+     {
+      "cusip6": "20775C",
+      "holders": 1,
+      "shares": 51950,
+      "top_names": [
+       [
+        "MOODYS CORPORATION",
+        18
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "264830",
+      "holders": 1,
+      "shares": 1,
+      "top_names": [
+       [
+        "DUN & BRADSTREET CORP",
+        30
+       ],
+       [
+        "DUN &AMP; BRADSTREET CORP",
+        1
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "26483B",
+      "holders": 1,
+      "shares": 2,
+      "top_names": [
+       [
+        "DUN & BRADSTREET CORP",
+        30
+       ],
+       [
+        "DUN & BRADSTREET CORP NEW",
+        13
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "26484T",
+      "holders": 111,
+      "shares": 306895825,
+      "top_names": [
+       [
+        "DUN & BRADSTREET HLDGS INC",
+        5271
+       ],
+       [
+        "DUN & BRADSTREET HOLDINGS IN",
+        285
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "615369",
+      "holders": 861,
+      "shares": 167784112,
+      "top_names": [
+       [
+        "MOODYS CORP",
+        52089
+       ],
+       [
+        "MOODY'S CORP",
+        6700
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "multiple_share_classes_or_cusips"
+   },
+   {
+    "cik": 1034760,
+    "name": "WIDEPOINT CORP",
+    "t": "2020-12-31",
+    "ratio": 1.5432,
+    "inst_shares": 13053376.0,
+    "shares_out": 8458734.0,
+    "shares_out_date": "2020-11-16",
+    "next_year_shares_ratio": 1.0803,
+    "per_cusip6": [
+     {
+      "cusip6": "967590",
+      "holders": 30,
+      "shares": 13053376,
+      "top_names": [
+       [
+        "WIDEPOINT CORP",
+        1906
+       ],
+       [
+        "WIDEPOINT CORP COM",
+        53
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1622229,
+    "name": "Cogent Biosciences, Inc.",
+    "t": "2020-12-31",
+    "ratio": 3.477,
+    "inst_shares": 39437772.0,
+    "shares_out": 11342400.0,
+    "shares_out_date": "2020-11-06",
+    "next_year_shares_ratio": 3.5135,
+    "per_cusip6": [
+     {
+      "cusip6": "19240Q",
+      "holders": 1,
+      "shares": 1103175,
+      "top_names": [
+       [
+        "COGENT BIOSCIENCES INC",
+        4923
+       ],
+       [
+        "COGENT BIOSCIENCES INC COM",
+        204
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "903214",
+      "holders": 34,
+      "shares": 39437772,
+      "top_names": [
+       [
+        "UNUM THERAPEUTICS INC",
+        555
+       ],
+       [
+        "UNUM THERAPEUTICS",
+        11
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
+   },
+   {
+    "cik": 1059556,
+    "name": "MOODYS CORP /DE/",
+    "t": "2021-12-31",
+    "ratio": 1.7496,
+    "inst_shares": 325241738.0,
+    "shares_out": 185900000.0,
+    "shares_out_date": "2021-09-30",
+    "next_year_shares_ratio": 0.9855,
+    "per_cusip6": [
+     {
+      "cusip6": "20775C",
+      "holders": 1,
+      "shares": 51950,
+      "top_names": [
+       [
+        "MOODYS CORPORATION",
+        18
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "264830",
+      "holders": 1,
+      "shares": 1,
+      "top_names": [
+       [
+        "DUN & BRADSTREET CORP",
+        30
+       ],
+       [
+        "DUN &AMP; BRADSTREET CORP",
+        1
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "26483B",
+      "holders": 1,
+      "shares": 2,
+      "top_names": [
+       [
+        "DUN & BRADSTREET CORP",
+        30
+       ],
+       [
+        "DUN & BRADSTREET CORP NEW",
+        13
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "26484T",
+      "holders": 160,
+      "shares": 325241738,
+      "top_names": [
+       [
+        "DUN & BRADSTREET HLDGS INC",
+        5271
+       ],
+       [
+        "DUN & BRADSTREET HOLDINGS IN",
+        285
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "615369",
+      "holders": 940,
+      "shares": 167791497,
+      "top_names": [
+       [
+        "MOODYS CORP",
+        52089
+       ],
+       [
+        "MOODY'S CORP",
+        6700
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "multiple_share_classes_or_cusips"
+   },
+   {
+    "cik": 1820953,
+    "name": "Affirm Holdings, Inc.",
+    "t": "2021-12-31",
+    "ratio": 1.9264,
+    "inst_shares": 114120982.0,
+    "shares_out": 59239370.0,
+    "shares_out_date": "2020-12-31",
+    "next_year_shares_ratio": null,
+    "per_cusip6": [
+     {
+      "cusip6": "008278",
+      "holders": 1,
+      "shares": 62670,
+      "top_names": [
+       [
+        "AFFIRM HOLDINGS, INC.",
+        1
+       ],
+       [
+        "AFFIRM HOLDINGS, INC. CLASS A",
+        1
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "00827B",
+      "holders": 326,
+      "shares": 114120982,
+      "top_names": [
+       [
+        "AFFIRM HLDGS INC",
+        11343
+       ],
+       [
+        "AFFIRM HOLDINGS INC",
+        1380
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 40888,
+    "name": "AEROJET ROCKETDYNE HOLDINGS, INC.",
+    "t": "2013-12-31",
+    "ratio": 1.6832,
+    "inst_shares": 102508331.0,
+    "shares_out": 60900000.0,
+    "shares_out_date": "2013-09-30",
+    "next_year_shares_ratio": 1.0279,
+    "per_cusip6": [
+     {
+      "cusip6": "368682",
+      "holders": 159,
+      "shares": 102508331,
+      "top_names": [
+       [
+        "GENCORP INC",
+        1516
+       ],
+       [
+        "GENCORP INC COM",
+        88
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 77776,
+    "name": "PHH CORP",
+    "t": "2013-12-31",
+    "ratio": 1.6148,
+    "inst_shares": 92462192.0,
+    "shares_out": 57260172.0,
+    "shares_out_date": "2013-10-31",
+    "next_year_shares_ratio": 0.8879,
+    "per_cusip6": [
+     {
+      "cusip6": "693320",
+      "holders": 165,
+      "shares": 92462192,
+      "top_names": [
+       [
+        "PHH CORP",
+        4377
+       ],
+       [
+        "PHH CORP COM NEW",
+        220
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 353230,
+    "name": "OMNICARE INC",
+    "t": "2013-12-31",
+    "ratio": 1.9545,
+    "inst_shares": 201274038.0,
+    "shares_out": 102980361.0,
+    "shares_out_date": "2013-09-30",
+    "next_year_shares_ratio": 0.9505,
+    "per_cusip6": [
+     {
+      "cusip6": "681904",
+      "holders": 337,
+      "shares": 201274038,
+      "top_names": [
+       [
+        "OMNICARE INC",
+        4653
+       ],
+       [
+        "OMNICARE INC COM",
+        291
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 857737,
+    "name": "ICONIX BRAND GROUP, INC.",
+    "t": "2013-12-31",
+    "ratio": 1.5562,
+    "inst_shares": 80263488.0,
+    "shares_out": 51575828.0,
+    "shares_out_date": "2013-11-01",
+    "next_year_shares_ratio": 0.9302,
+    "per_cusip6": [
+     {
+      "cusip6": "451055",
+      "holders": 208,
+      "shares": 80263488,
+      "top_names": [
+       [
+        "ICONIX BRAND GROUP INC",
+        5464
+       ],
+       [
+        "ICONIX BRAND GROUP INC COM",
+        238
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 859598,
+    "name": "SEACOR HOLDINGS INC /NEW/",
+    "t": "2013-12-31",
+    "ratio": 1.7523,
+    "inst_shares": 35628300.0,
+    "shares_out": 20331865.0,
+    "shares_out_date": "2013-10-25",
+    "next_year_shares_ratio": 0.9137,
+    "per_cusip6": [
+     {
+      "cusip6": "811904",
+      "holders": 147,
+      "shares": 35628300,
+      "top_names": [
+       [
+        "SEACOR HOLDINGS INC",
+        6441
+       ],
+       [
+        "SEACOR HOLDINGS INC COM",
+        175
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 884629,
+    "name": "Allergan Finance LLC",
+    "t": "2013-12-31",
+    "ratio": 994097.34,
+    "inst_shares": 99409734.0,
+    "shares_out": 100.0,
+    "shares_out_date": "2013-10-17",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "00507K",
+      "holders": 413,
+      "shares": 99409734,
+      "top_names": [
+       [
+        "ACTAVIS INC",
+        1537
+       ],
+       [
+        "ACTAVIS INC COM",
+        86
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "942683",
+      "holders": 3,
+      "shares": 35936,
+      "top_names": [
+       [
+        "WATSON PHARMACEUTICALS INC",
+        160
+       ],
+       [
+        "ACTAVIS PLC",
+        19
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 886035,
+    "name": "GENERAL CABLE CORP /DE/",
+    "t": "2013-12-31",
+    "ratio": 2.2222,
+    "inst_shares": 110575522.0,
+    "shares_out": 49759161.0,
+    "shares_out_date": "2013-05-03",
+    "next_year_shares_ratio": 0.9781,
+    "per_cusip6": [
+     {
+      "cusip6": "369300",
+      "holders": 202,
+      "shares": 110575522,
+      "top_names": [
+       [
+        "GENERAL CABLE CORP DEL NEW",
+        3422
+       ],
+       [
+        "GENERAL CABLE CORP",
+        1440
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 904080,
+    "name": "TALOS PETROLEUM LLC",
+    "t": "2013-12-31",
+    "ratio": 2.113,
+    "inst_shares": 105634480.0,
+    "shares_out": 49993835.0,
+    "shares_out_date": "2013-11-05",
+    "next_year_shares_ratio": 1.1236,
+    "per_cusip6": [
+     {
+      "cusip6": "861642",
+      "holders": 199,
+      "shares": 105634480,
+      "top_names": [
+       [
+        "STONE ENERGY CORP",
+        3789
+       ],
+       [
+        "STONE ENERGY CORP COM",
+        176
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 912183,
+    "name": "CUBIST PHARMACEUTICALS INC",
+    "t": "2013-12-31",
+    "ratio": 1.787,
+    "inst_shares": 132349540.0,
+    "shares_out": 74060500.0,
+    "shares_out_date": "2013-10-30",
+    "next_year_shares_ratio": 1.0302,
+    "per_cusip6": [
+     {
+      "cusip6": "229678",
+      "holders": 268,
+      "shares": 132349540,
+      "top_names": [
+       [
+        "CUBIST PHARMACEUTICALS INC",
+        2599
+       ],
+       [
+        "CUBIST PHARMACEUTICALS",
+        126
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1009356,
+    "name": "SALIX PHARMACEUTICALS LTD",
+    "t": "2013-12-31",
+    "ratio": 1.8546,
+    "inst_shares": 116650209.0,
+    "shares_out": 62897635.0,
+    "shares_out_date": "2013-11-05",
+    "next_year_shares_ratio": 1.0131,
+    "per_cusip6": [
+     {
+      "cusip6": "795435",
+      "holders": 247,
+      "shares": 116650209,
+      "top_names": [
+       [
+        "SALIX PHARMACEUTICALS INC",
+        2195
+       ],
+       [
+        "SALIX PHARMACEUTICALS LTD",
+        1019
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1068717,
+    "name": "RTI INTERNATIONAL METALS INC",
+    "t": "2013-12-31",
+    "ratio": 1.6227,
+    "inst_shares": 49585319.0,
+    "shares_out": 30557195.0,
+    "shares_out_date": "2013-11-01",
+    "next_year_shares_ratio": 1.0052,
+    "per_cusip6": [
+     {
+      "cusip6": "74973W",
+      "holders": 149,
+      "shares": 49585319,
+      "top_names": [
+       [
+        "RTI INTL METALS INC",
+        1307
+       ],
+       [
+        "RTI INTERNATIONAL METALS INC",
+        397
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1142596,
+    "name": "NUVASIVE INC",
+    "t": "2013-12-31",
+    "ratio": 1.6474,
+    "inst_shares": 73506836.0,
+    "shares_out": 44618891.0,
+    "shares_out_date": "2013-10-21",
+    "next_year_shares_ratio": 1.0543,
+    "per_cusip6": [
+     {
+      "cusip6": "670704",
+      "holders": 156,
+      "shares": 73506836,
+      "top_names": [
+       [
+        "NUVASIVE INC",
+        14358
+       ],
+       [
+        "NUVASIVE INC COM",
+        739
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1354217,
+    "name": "Volcano Corp",
+    "t": "2013-12-31",
+    "ratio": 2.2,
+    "inst_shares": 120753331.0,
+    "shares_out": 54887281.0,
+    "shares_out_date": "2013-10-31",
+    "next_year_shares_ratio": 0.9402,
+    "per_cusip6": [
+     {
+      "cusip6": "928645",
+      "holders": 150,
+      "shares": 120753331,
+      "top_names": [
+       [
+        "VOLCANO CORPORATION",
+        978
+       ],
+       [
+        "VOLCANO CORP",
+        367
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1389072,
+    "name": "HeartWare International, Inc.",
+    "t": "2013-12-31",
+    "ratio": 1.6282,
+    "inst_shares": 26803093.0,
+    "shares_out": 16462034.0,
+    "shares_out_date": "2013-11-01",
+    "next_year_shares_ratio": 1.0338,
+    "per_cusip6": [
+     {
+      "cusip6": "422368",
+      "holders": 141,
+      "shares": 26803093,
+      "top_names": [
+       [
+        "HEARTWARE INTL INC",
+        1753
+       ],
+       [
+        "HEARTWARE INTERNATIONAL INC",
+        580
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1392522,
+    "name": "Freescale Semiconductor, Ltd.",
+    "t": "2013-12-31",
+    "ratio": 2.5919,
+    "inst_shares": 668358717.0,
+    "shares_out": 257859501.0,
+    "shares_out_date": "2013-10-21",
+    "next_year_shares_ratio": 1.1788,
+    "per_cusip6": [
+     {
+      "cusip6": "B4349B",
+      "holders": 4,
+      "shares": 1210800,
+      "top_names": [
+       [
+        "FREESCALE SEMICONDUCTOR LTD",
+        45
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "G3727Q",
+      "holders": 126,
+      "shares": 668358717,
+      "top_names": [
+       [
+        "FREESCALE SEMICONDUCTOR LTD",
+        2334
+       ],
+       [
+        "FREESCALE SEMICONDUCTOR HOLD",
+        87
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 40888,
+    "name": "AEROJET ROCKETDYNE HOLDINGS, INC.",
+    "t": "2014-12-31",
+    "ratio": 1.7336,
+    "inst_shares": 101934725.0,
+    "shares_out": 58800000.0,
+    "shares_out_date": "2014-09-30",
+    "next_year_shares_ratio": 1.0918,
+    "per_cusip6": [
+     {
+      "cusip6": "368682",
+      "holders": 143,
+      "shares": 101934725,
+      "top_names": [
+       [
+        "GENCORP INC",
+        1516
+       ],
+       [
+        "GENCORP INC COM",
+        88
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 719209,
+    "name": "ISRAMCO INC",
+    "t": "2014-12-31",
+    "ratio": 37.9876,
+    "inst_shares": 103238643.0,
+    "shares_out": 2717691.0,
+    "shares_out_date": "2014-11-10",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "465141",
+      "holders": 36,
+      "shares": 103238643,
+      "top_names": [
+       [
+        "ISRAMCO INC",
+        1190
+       ],
+       [
+        "ISRAMCO INC COM NEW",
+        22
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 353230,
+    "name": "OMNICARE INC",
+    "t": "2014-12-31",
+    "ratio": 2.9414,
+    "inst_shares": 287917560.0,
+    "shares_out": 97883851.0,
+    "shares_out_date": "2014-09-30",
+    "next_year_shares_ratio": 0.9898,
+    "per_cusip6": [
+     {
+      "cusip6": "681904",
+      "holders": 347,
+      "shares": 287917560,
+      "top_names": [
+       [
+        "OMNICARE INC",
+        4653
+       ],
+       [
+        "OMNICARE INC COM",
+        291
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 789132,
+    "name": "SPECTRANETICS CORP",
+    "t": "2014-12-31",
+    "ratio": 1.6647,
+    "inst_shares": 69783650.0,
+    "shares_out": 41918645.0,
+    "shares_out_date": "2014-10-30",
+    "next_year_shares_ratio": 1.0171,
+    "per_cusip6": [
+     {
+      "cusip6": "84760C",
+      "holders": 150,
+      "shares": 69783650,
+      "top_names": [
+       [
+        "SPECTRANETICS CORP",
+        3070
+       ],
+       [
+        "SPECTRANETICS CORP COM",
+        151
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 857737,
+    "name": "ICONIX BRAND GROUP, INC.",
+    "t": "2014-12-31",
+    "ratio": 1.5928,
+    "inst_shares": 76413564.0,
+    "shares_out": 47975556.0,
+    "shares_out_date": "2014-11-04",
+    "next_year_shares_ratio": 1.0087,
+    "per_cusip6": [
+     {
+      "cusip6": "451055",
+      "holders": 233,
+      "shares": 76413564,
+      "top_names": [
+       [
+        "ICONIX BRAND GROUP INC",
+        5464
+       ],
+       [
+        "ICONIX BRAND GROUP INC COM",
+        238
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 867374,
+    "name": "ELECTRONICS FOR IMAGING INC",
+    "t": "2014-12-31",
+    "ratio": 1.5357,
+    "inst_shares": 72196408.0,
+    "shares_out": 47011619.0,
+    "shares_out_date": "2014-10-16",
+    "next_year_shares_ratio": 1.0147,
+    "per_cusip6": [
+     {
+      "cusip6": "286082",
+      "holders": 190,
+      "shares": 72196408,
+      "top_names": [
+       [
+        "ELECTRONICS FOR IMAGING INC",
+        5123
+       ],
+       [
+        "ELECTRONICS FOR IMAGING",
+        1111
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 877890,
+    "name": "CITRIX SYSTEMS INC",
+    "t": "2014-12-31",
+    "ratio": 1.7355,
+    "inst_shares": 279364099.0,
+    "shares_out": 160970724.0,
+    "shares_out_date": "2014-10-30",
+    "next_year_shares_ratio": 0.9556,
+    "per_cusip6": [
+     {
+      "cusip6": "177376",
+      "holders": 467,
+      "shares": 279364099,
+      "top_names": [
+       [
+        "CITRIX SYS INC",
+        23744
+       ],
+       [
+        "CITRIX SYSTEMS INC",
+        7299
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 886035,
+    "name": "GENERAL CABLE CORP /DE/",
+    "t": "2014-12-31",
+    "ratio": 3.3093,
+    "inst_shares": 161068115.0,
+    "shares_out": 48670829.0,
+    "shares_out_date": "2014-10-27",
+    "next_year_shares_ratio": 1.0045,
+    "per_cusip6": [
+     {
+      "cusip6": "369300",
+      "holders": 182,
+      "shares": 161068115,
+      "top_names": [
+       [
+        "GENERAL CABLE CORP DEL NEW",
+        3422
+       ],
+       [
+        "GENERAL CABLE CORP",
+        1440
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 904080,
+    "name": "TALOS PETROLEUM LLC",
+    "t": "2014-12-31",
+    "ratio": 1.8991,
+    "inst_shares": 106680846.0,
+    "shares_out": 56175414.0,
+    "shares_out_date": "2014-11-03",
+    "next_year_shares_ratio": 1.0164,
+    "per_cusip6": [
+     {
+      "cusip6": "861642",
+      "holders": 212,
+      "shares": 106680846,
+      "top_names": [
+       [
+        "STONE ENERGY CORP",
+        3789
+       ],
+       [
+        "STONE ENERGY CORP COM",
+        176
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 912183,
+    "name": "CUBIST PHARMACEUTICALS INC",
+    "t": "2014-12-31",
+    "ratio": 2.2813,
+    "inst_shares": 174054863.0,
+    "shares_out": 76295299.0,
+    "shares_out_date": "2014-11-03",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "229678",
+      "holders": 257,
+      "shares": 174054863,
+      "top_names": [
+       [
+        "CUBIST PHARMACEUTICALS INC",
+        2599
+       ],
+       [
+        "CUBIST PHARMACEUTICALS",
+        126
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1009356,
+    "name": "SALIX PHARMACEUTICALS LTD",
+    "t": "2014-12-31",
+    "ratio": 1.8914,
+    "inst_shares": 120528674.0,
+    "shares_out": 63723282.0,
+    "shares_out_date": "2014-11-05",
+    "next_year_shares_ratio": 1.0082,
+    "per_cusip6": [
+     {
+      "cusip6": "795435",
+      "holders": 347,
+      "shares": 120528674,
+      "top_names": [
+       [
+        "SALIX PHARMACEUTICALS INC",
+        2195
+       ],
+       [
+        "SALIX PHARMACEUTICALS LTD",
+        1019
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1068717,
+    "name": "RTI INTERNATIONAL METALS INC",
+    "t": "2014-12-31",
+    "ratio": 2.1235,
+    "inst_shares": 65228922.0,
+    "shares_out": 30717267.0,
+    "shares_out_date": "2014-10-31",
+    "next_year_shares_ratio": 1.0027,
+    "per_cusip6": [
+     {
+      "cusip6": "74973W",
+      "holders": 138,
+      "shares": 65228922,
+      "top_names": [
+       [
+        "RTI INTL METALS INC",
+        1307
+       ],
+       [
+        "RTI INTERNATIONAL METALS INC",
+        397
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1064728,
+    "name": "PEABODY ENERGY CORP",
+    "t": "2014-12-31",
+    "ratio": 1.5598,
+    "inst_shares": 423401699.0,
+    "shares_out": 271445649.0,
+    "shares_out_date": "2014-10-31",
+    "next_year_shares_ratio": 0.0682,
+    "per_cusip6": [
+     {
+      "cusip6": "704549",
+      "holders": 389,
+      "shares": 423401699,
+      "top_names": [
+       [
+        "PEABODY ENERGY CORP",
+        5715
+       ],
+       [
+        "PEABODY ENERGY CORP COM",
+        307
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
+   },
+   {
+    "cik": 1142596,
+    "name": "NUVASIVE INC",
+    "t": "2014-12-31",
+    "ratio": 1.9948,
+    "inst_shares": 93836938.0,
+    "shares_out": 47041259.0,
+    "shares_out_date": "2014-10-24",
+    "next_year_shares_ratio": 1.0437,
+    "per_cusip6": [
+     {
+      "cusip6": "670704",
+      "holders": 183,
+      "shares": 93836938,
+      "top_names": [
+       [
+        "NUVASIVE INC",
+        14358
+       ],
+       [
+        "NUVASIVE INC COM",
+        739
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1458891,
+    "name": "Noble Corp",
+    "t": "2014-12-31",
+    "ratio": 575.0019,
+    "inst_shares": 145049326890.0,
+    "shares_out": 252258871.0,
+    "shares_out_date": "2014-10-31",
+    "next_year_shares_ratio": 0.9592,
+    "per_cusip6": [
+     {
+      "cusip6": "00BFG3",
+      "holders": 3,
+      "shares": 185980,
+      "top_names": [
+       [
+        "NOBLE CORP PLC.",
+        22
+       ],
+       [
+        "NOBLE CORP",
+        7
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "997429",
+      "holders": 1,
+      "shares": 32390,
+      "top_names": [
+       [
+        "NOBLE CORP",
+        5
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "BFG3KF",
+      "holders": 2,
+      "shares": 56570,
+      "top_names": [
+       [
+        "NOBLE CORP",
+        19
+       ],
+       [
+        "NOBLE CORP PLC",
+        10
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "G65422",
+      "holders": 4,
+      "shares": 560913,
+      "top_names": [
+       [
+        "NOBLE CORP",
+        68
+       ],
+       [
+        "NOBLE CORPORATION",
+        18
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "G6542T",
+      "holders": 1,
+      "shares": 421400,
+      "top_names": [
+       [
+        "NOBLE GROUP LTD ORD",
+        13
+       ],
+       [
+        "NOBLE GROUP LTD",
+        2
+       ]
+      ],
+      "status": "core"
+     },
+     {
+      "cusip6": "G65431",
+      "holders": 406,
+      "shares": 145049326890,
+      "top_names": [
+       [
+        "NOBLE CORP PLC",
+        17288
+       ],
+       [
+        "NOBLE CORPORATION PLC",
+        596
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1277856,
+    "name": "CARDTRONICS PLC",
+    "t": "2014-12-31",
+    "ratio": 1.5578,
+    "inst_shares": 69357736.0,
+    "shares_out": 44523555.0,
+    "shares_out_date": "2014-10-27",
+    "next_year_shares_ratio": 1.0087,
+    "per_cusip6": [
+     {
+      "cusip6": "14161H",
+      "holders": 189,
+      "shares": 69357736,
+      "top_names": [
+       [
+        "CARDTRONICS INC",
+        3693
+       ],
+       [
+        "CARDTRONICS INC COM",
+        281
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1354217,
+    "name": "Volcano Corp",
+    "t": "2014-12-31",
+    "ratio": 2.4772,
+    "inst_shares": 127831482.0,
+    "shares_out": 51603468.0,
+    "shares_out_date": "2014-10-31",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "928645",
+      "holders": 118,
+      "shares": 127831482,
+      "top_names": [
+       [
+        "VOLCANO CORPORATION",
+        978
+       ],
+       [
+        "VOLCANO CORP",
+        367
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1378992,
+    "name": "BERRY GLOBAL GROUP, INC.",
+    "t": "2014-12-31",
+    "ratio": 982702.2758,
+    "inst_shares": 116155409.0,
+    "shares_out": 118.2,
+    "shares_out_date": "2014-11-21",
+    "next_year_shares_ratio": 1015228.4264,
+    "per_cusip6": [
+     {
+      "cusip6": "08579W",
+      "holders": 184,
+      "shares": 116155409,
+      "top_names": [
+       [
+        "BERRY GLOBAL GROUP INC",
+        16125
+       ],
+       [
+        "BERRY PLASTICS GROUP INC",
+        5319
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
+   },
+   {
+    "cik": 1386926,
+    "name": "KKR Financial Holdings LLC",
+    "t": "2014-12-31",
+    "ratio": 515.55,
+    "inst_shares": 51555.0,
+    "shares_out": 100.0,
+    "shares_out_date": "2014-10-31",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "48248A",
+      "holders": 4,
+      "shares": 51555,
+      "top_names": [
+       [
+        "KKR FINL HLDGS LLC",
+        449
+       ],
+       [
+        "KKR FINANCIAL HOLDINGS LLC",
+        146
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1389072,
+    "name": "HeartWare International, Inc.",
+    "t": "2014-12-31",
+    "ratio": 1.5446,
+    "inst_shares": 26287060.0,
+    "shares_out": 17018237.0,
+    "shares_out_date": "2014-10-24",
+    "next_year_shares_ratio": 1.0174,
+    "per_cusip6": [
+     {
+      "cusip6": "422368",
+      "holders": 119,
+      "shares": 26287060,
+      "top_names": [
+       [
+        "HEARTWARE INTL INC",
+        1753
+       ],
+       [
+        "HEARTWARE INTERNATIONAL INC",
+        580
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1392522,
+    "name": "Freescale Semiconductor, Ltd.",
+    "t": "2014-12-31",
+    "ratio": 2.3259,
+    "inst_shares": 707030217.0,
+    "shares_out": 303976599.0,
+    "shares_out_date": "2014-10-20",
+    "next_year_shares_ratio": 1.0242,
+    "per_cusip6": [
+     {
+      "cusip6": "B4349B",
+      "holders": 6,
+      "shares": 14127580,
+      "top_names": [
+       [
+        "FREESCALE SEMICONDUCTOR LTD",
+        45
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "G3727Q",
+      "holders": 143,
+      "shares": 707030217,
+      "top_names": [
+       [
+        "FREESCALE SEMICONDUCTOR LTD",
+        2334
+       ],
+       [
+        "FREESCALE SEMICONDUCTOR HOLD",
+        87
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 355429,
+    "name": "PROTECTIVE LIFE CORP",
+    "t": "2015-12-31",
+    "ratio": 11.3,
+    "inst_shares": 11300.0,
+    "shares_out": 1000.0,
+    "shares_out_date": "2015-10-29",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "743674",
+      "holders": 1,
+      "shares": 11300,
+      "top_names": [
+       [
+        "PROTECTIVE LIFE CORP",
+        2496
+       ],
+       [
+        "PROTECTIVE LIFE CORP COM",
+        182
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 877890,
+    "name": "CITRIX SYSTEMS INC",
+    "t": "2015-12-31",
+    "ratio": 1.8495,
+    "inst_shares": 284490956.0,
+    "shares_out": 153824447.0,
+    "shares_out_date": "2015-10-30",
+    "next_year_shares_ratio": 1.0139,
+    "per_cusip6": [
+     {
+      "cusip6": "177376",
+      "holders": 495,
+      "shares": 284490956,
+      "top_names": [
+       [
+        "CITRIX SYS INC",
+        23744
+       ],
+       [
+        "CITRIX SYSTEMS INC",
+        7299
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1064728,
+    "name": "PEABODY ENERGY CORP",
+    "t": "2015-12-31",
+    "ratio": 11.0414,
+    "inst_shares": 204265680.0,
+    "shares_out": 18500000.0,
+    "shares_out_date": "2015-09-30",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "704549",
+      "holders": 196,
+      "shares": 204265680,
+      "top_names": [
+       [
+        "PEABODY ENERGY CORP",
+        5715
+       ],
+       [
+        "PEABODY ENERGY CORP COM",
+        307
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1602367,
+    "name": "Adeptus Health Inc.",
+    "t": "2015-12-31",
+    "ratio": 3.0153,
+    "inst_shares": 14761456.0,
+    "shares_out": 4895521.0,
+    "shares_out_date": "2014-12-31",
+    "next_year_shares_ratio": null,
+    "per_cusip6": [
+     {
+      "cusip6": "006855",
+      "holders": 141,
+      "shares": 14761456,
+      "top_names": [
+       [
+        "ADEPTUS HEALTH INC",
+        1414
+       ],
+       [
+        "ADEPTUS HEALTH INC-CLASS A",
+        169
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "685510",
+      "holders": 3,
+      "shares": 208294,
+      "top_names": [
+       [
+        "ADEPTUS HEALTH INC",
+        6
+       ],
+       [
+        "ADEPTUS HEALTH INC-CLASS A",
+        2
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1463258,
+    "name": "Renewable Energy Group, Inc.",
+    "t": "2015-12-31",
+    "ratio": 1.579,
+    "inst_shares": 69215872.0,
+    "shares_out": 43834890.0,
+    "shares_out_date": "2015-10-31",
+    "next_year_shares_ratio": 0.8795,
+    "per_cusip6": [
+     {
+      "cusip6": "75972A",
+      "holders": 121,
+      "shares": 69215872,
+      "top_names": [
+       [
+        "RENEWABLE ENERGY GROUP INC",
+        8637
+       ],
+       [
+        "RENEWABLE ENERGY GROUP INC COM NEW",
+        349
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1528129,
+    "name": "Vital Energy, Inc.",
+    "t": "2015-12-31",
+    "ratio": 1.5376,
+    "inst_shares": 328753243.0,
+    "shares_out": 213804059.0,
+    "shares_out_date": "2015-11-02",
+    "next_year_shares_ratio": 1.1315,
+    "per_cusip6": [
+     {
+      "cusip6": "516806",
+      "holders": 163,
+      "shares": 328753243,
+      "top_names": [
+       [
+        "LAREDO PETROLEUM INC",
+        8198
+       ],
+       [
+        "VITAL ENERGY INC",
+        3340
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1581607,
+    "name": "ROI Acquisition Corp. II",
+    "t": "2015-12-31",
+    "ratio": 5.3269,
+    "inst_shares": 16646500.0,
+    "shares_out": 3125000.0,
+    "shares_out_date": "2015-11-06",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "74966G",
+      "holders": 27,
+      "shares": 16646500,
+      "top_names": [
+       [
+        "ROI ACQUISITION CORP II",
+        248
+       ],
+       [
+        "ROI ACQUISITION CORP",
+        16
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 808450,
+    "name": "NAVISTAR INTERNATIONAL CORP",
+    "t": "2016-12-31",
+    "ratio": 1.7167,
+    "inst_shares": 140165998.0,
+    "shares_out": 81648269.0,
+    "shares_out_date": "2016-11-30",
+    "next_year_shares_ratio": 1.2057,
+    "per_cusip6": [
+     {
+      "cusip6": "63934E",
+      "holders": 132,
+      "shares": 140165998,
+      "top_names": [
+       [
+        "NAVISTAR INTL CORP NEW",
+        6045
+       ],
+       [
+        "NAVISTAR INTERNATIONAL CORP",
+        1357
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 867374,
+    "name": "ELECTRONICS FOR IMAGING INC",
+    "t": "2016-12-31",
+    "ratio": 1.8115,
+    "inst_shares": 84718325.0,
+    "shares_out": 46767667.0,
+    "shares_out_date": "2016-10-18",
+    "next_year_shares_ratio": 0.977,
+    "per_cusip6": [
+     {
+      "cusip6": "286082",
+      "holders": 183,
+      "shares": 84718325,
+      "top_names": [
+       [
+        "ELECTRONICS FOR IMAGING INC",
+        5123
+       ],
+       [
+        "ELECTRONICS FOR IMAGING",
+        1111
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 877890,
+    "name": "CITRIX SYSTEMS INC",
+    "t": "2016-12-31",
+    "ratio": 1.68,
+    "inst_shares": 262028224.0,
+    "shares_out": 155966012.0,
+    "shares_out_date": "2016-10-28",
+    "next_year_shares_ratio": 0.9661,
+    "per_cusip6": [
+     {
+      "cusip6": "177376",
+      "holders": 554,
+      "shares": 262028224,
+      "top_names": [
+       [
+        "CITRIX SYS INC",
+        23744
+       ],
+       [
+        "CITRIX SYSTEMS INC",
+        7299
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1125920,
+    "name": "SHUTTERFLY INC",
+    "t": "2016-12-31",
+    "ratio": 2.0038,
+    "inst_shares": 68020406.0,
+    "shares_out": 33945139.0,
+    "shares_out_date": "2016-11-02",
+    "next_year_shares_ratio": 0.9672,
+    "per_cusip6": [
+     {
+      "cusip6": "82568P",
+      "holders": 166,
+      "shares": 68020406,
+      "top_names": [
+       [
+        "SHUTTERFLY INC",
+        6278
+       ],
+       [
+        "SHUTTERFLY INC COM",
+        379
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1463258,
+    "name": "Renewable Energy Group, Inc.",
+    "t": "2016-12-31",
+    "ratio": 1.6235,
+    "inst_shares": 62593249.0,
+    "shares_out": 38553413.0,
+    "shares_out_date": "2016-10-31",
+    "next_year_shares_ratio": 1.0072,
+    "per_cusip6": [
+     {
+      "cusip6": "75972A",
+      "holders": 129,
+      "shares": 62593249,
+      "top_names": [
+       [
+        "RENEWABLE ENERGY GROUP INC",
+        8637
+       ],
+       [
+        "RENEWABLE ENERGY GROUP INC COM NEW",
+        349
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 867374,
+    "name": "ELECTRONICS FOR IMAGING INC",
+    "t": "2017-12-31",
+    "ratio": 1.7907,
+    "inst_shares": 81818497.0,
+    "shares_out": 45690919.0,
+    "shares_out_date": "2017-11-17",
+    "next_year_shares_ratio": 0.9615,
+    "per_cusip6": [
+     {
+      "cusip6": "286082",
+      "holders": 183,
+      "shares": 81818497,
+      "top_names": [
+       [
+        "ELECTRONICS FOR IMAGING INC",
+        5123
+       ],
+       [
+        "ELECTRONICS FOR IMAGING",
+        1111
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 877890,
+    "name": "CITRIX SYSTEMS INC",
+    "t": "2017-12-31",
+    "ratio": 1.6494,
+    "inst_shares": 248521682.0,
+    "shares_out": 150675226.0,
+    "shares_out_date": "2017-10-27",
+    "next_year_shares_ratio": 0.8944,
+    "per_cusip6": [
+     {
+      "cusip6": "177376",
+      "holders": 513,
+      "shares": 248521682,
+      "top_names": [
+       [
+        "CITRIX SYS INC",
+        23744
+       ],
+       [
+        "CITRIX SYSTEMS INC",
+        7299
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1125920,
+    "name": "SHUTTERFLY INC",
+    "t": "2017-12-31",
+    "ratio": 2.1061,
+    "inst_shares": 69148723.0,
+    "shares_out": 32832644.0,
+    "shares_out_date": "2017-10-27",
+    "next_year_shares_ratio": 1.0235,
+    "per_cusip6": [
+     {
+      "cusip6": "82568P",
+      "holders": 174,
+      "shares": 69148723,
+      "top_names": [
+       [
+        "SHUTTERFLY INC",
+        6278
+       ],
+       [
+        "SHUTTERFLY INC COM",
+        379
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1463258,
+    "name": "Renewable Energy Group, Inc.",
+    "t": "2017-12-31",
+    "ratio": 1.6973,
+    "inst_shares": 65911857.0,
+    "shares_out": 38832605.0,
+    "shares_out_date": "2017-10-31",
+    "next_year_shares_ratio": 0.9605,
+    "per_cusip6": [
+     {
+      "cusip6": "75972A",
+      "holders": 155,
+      "shares": 65911857,
+      "top_names": [
+       [
+        "RENEWABLE ENERGY GROUP INC",
+        8637
+       ],
+       [
+        "RENEWABLE ENERGY GROUP INC COM NEW",
+        349
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1411488,
+    "name": "BLACKHAWK NETWORK HOLDINGS, INC",
+    "t": "2017-12-31",
+    "ratio": 1.5985,
+    "inst_shares": 90816185.0,
+    "shares_out": 56813300.0,
+    "shares_out_date": "2017-10-10",
+    "next_year_shares_ratio": 1.0053,
+    "per_cusip6": [
+     {
+      "cusip6": "09238E",
+      "holders": 208,
+      "shares": 90816185,
+      "top_names": [
+       [
+        "BLACKHAWK NETWORK HLDGS INC",
+        4010
+       ],
+       [
+        "BLACKHAWK NETWORK HOLDINGS INC",
+        530
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 933136,
+    "name": "Maverick Merger Sub 2, LLC",
+    "t": "2018-12-31",
+    "ratio": 9.0329,
+    "inst_shares": 820309576.0,
+    "shares_out": 90813598.0,
+    "shares_out_date": "2018-11-02",
+    "next_year_shares_ratio": 1.003,
+    "per_cusip6": [
+     {
+      "cusip6": "62482R",
+      "holders": 12,
+      "shares": 13596107,
+      "top_names": [
+       [
+        "MR COOPER GROUP INC",
+        10269
+       ],
+       [
+        "MR COOPER GROUP INC COM",
+        485
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "92936P",
+      "holders": 172,
+      "shares": 820309576,
+      "top_names": [
+       [
+        "WMIH CORP",
+        2131
+       ],
+       [
+        "WMIH CORP COM",
+        114
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "939322",
+      "holders": 2,
+      "shares": 2448,
+      "top_names": [
+       [
+        "WASHINGTON MUTUAL INC",
+        78
+       ],
+       [
+        "WASHINGTON MUT INC",
+        31
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1005757,
+    "name": "CSG SYSTEMS INTERNATIONAL INC",
+    "t": "2018-12-31",
+    "ratio": 1.6567,
+    "inst_shares": 55213766.0,
+    "shares_out": 33328416.0,
+    "shares_out_date": "2018-11-02",
+    "next_year_shares_ratio": 0.9885,
+    "per_cusip6": [
+     {
+      "cusip6": "126349",
+      "holders": 211,
+      "shares": 55213766,
+      "top_names": [
+       [
+        "CSG SYS INTL INC",
+        12575
+       ],
+       [
+        "CSG SYSTEMS INTL INC",
+        2295
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1505512,
+    "name": "Regulus Therapeutics Inc.",
+    "t": "2018-12-31",
+    "ratio": 4.3541,
+    "inst_shares": 38099616.0,
+    "shares_out": 8750343.0,
+    "shares_out_date": "2018-11-02",
+    "next_year_shares_ratio": 2.3916,
+    "per_cusip6": [
+     {
+      "cusip6": "75915K",
+      "holders": 36,
+      "shares": 38099616,
+      "top_names": [
+       [
+        "REGULUS THERAPEUTICS INC",
+        3182
+       ],
+       [
+        "REGULUS THERAPEUTICS INC COM",
+        62
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "denominator_or_units"
+   },
+   {
+    "cik": 1005757,
+    "name": "CSG SYSTEMS INTERNATIONAL INC",
+    "t": "2019-12-31",
+    "ratio": 1.6479,
+    "inst_shares": 54291638.0,
+    "shares_out": 32946549.0,
+    "shares_out_date": "2019-10-29",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "126349",
+      "holders": 223,
+      "shares": 54291638,
+      "top_names": [
+       [
+        "CSG SYS INTL INC",
+        12575
+       ],
+       [
+        "CSG SYSTEMS INTL INC",
+        2295
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1005757,
+    "name": "CSG SYSTEMS INTERNATIONAL INC",
+    "t": "2020-12-31",
+    "ratio": 1.6102,
+    "inst_shares": 53048025.0,
+    "shares_out": 32945906.0,
+    "shares_out_date": "2020-11-02",
+    "next_year_shares_ratio": 0.9909,
+    "per_cusip6": [
+     {
+      "cusip6": "126349",
+      "holders": 222,
+      "shares": 53048025,
+      "top_names": [
+       [
+        "CSG SYS INTL INC",
+        12575
+       ],
+       [
+        "CSG SYSTEMS INTL INC",
+        2295
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1089907,
+    "name": "SWK Holdings Corp",
+    "t": "2020-12-31",
+    "ratio": 1.5863,
+    "inst_shares": 20288123.0,
+    "shares_out": 12789493.0,
+    "shares_out_date": "2020-11-10",
+    "next_year_shares_ratio": 1.0016,
+    "per_cusip6": [
+     {
+      "cusip6": "78501P",
+      "holders": 30,
+      "shares": 20288123,
+      "top_names": [
+       [
+        "SWK HLDGS CORP",
+        1419
+       ],
+       [
+        "SWK HOLDINGS CORP",
+        222
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 701869,
+    "name": "INDEPENDENCE HOLDING CO",
+    "t": "2021-12-31",
+    "ratio": 2.527,
+    "inst_shares": 37084108.0,
+    "shares_out": 14674936.0,
+    "shares_out_date": "2021-11-09",
+    "next_year_shares_ratio": 1.0,
+    "per_cusip6": [
+     {
+      "cusip6": "453440",
+      "holders": 53,
+      "shares": 3171007,
+      "top_names": [
+       [
+        "INDEPENDENCE HLDG CO NEW",
+        1965
+       ],
+       [
+        "INDEPENDENCE HOLDING CO",
+        525
+       ]
+      ],
+      "status": "exact"
+     },
+     {
+      "cusip6": "G4761A",
+      "holders": 61,
+      "shares": 37084108,
+      "top_names": [
+       [
+        "INDEPENDENCE HOLDINGS CORP",
+        778
+       ],
+       [
+        "INDEPENDENCE HDS CORP-CL A",
+        47
+       ]
+      ],
+      "status": "core"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   },
+   {
+    "cik": 1705338,
+    "name": "Spark Networks SE",
+    "t": "2021-12-31",
+    "ratio": 2.7737,
+    "inst_shares": 7252928.0,
+    "shares_out": 2614914.0,
+    "shares_out_date": "2021-11-05",
+    "next_year_shares_ratio": 1.0009,
+    "per_cusip6": [
+     {
+      "cusip6": "846517",
+      "holders": 29,
+      "shares": 7252928,
+      "top_names": [
+       [
+        "SPARK NETWORKS SE",
+        499
+       ],
+       [
+        "SPARK NETWORKS SE-ADR",
+        17
+       ]
+      ],
+      "status": "exact"
+     }
+    ],
+    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+   }
+  ],
+  "suspicious_classes": {
+   "denominator_or_units": 16,
+   "unexplained (galimi dublikatai / duomenų anomalija)": 74,
+   "denominator_change (skaidymas / akcijų skaičiaus šuolis)": 4,
+   "multiple_share_classes_or_cusips": 2
+  },
+  "multi_cusip6": {
+   "rows_with_2plus_held_cusip6": 2385,
+   "share_of_rows_with_holders": 0.1231,
+   "sum_over_max_quantiles": {
+    "0.5": 1.008,
+    "0.75": 1.0207,
+    "0.9": 1.0417,
+    "0.99": 2.0
+   },
+   "share_ratio_le_1_05": 0.9199,
+   "share_ratio_gt_1_5": 0.0205,
+   "top_examples": [
+    {
+     "cik": 1163348,
+     "t": "2016-12-31",
+     "max": 1,
+     "sum": 4,
+     "n_c6_held": 4,
+     "ratio": 4.0
+    },
+    {
+     "cik": 70858,
+     "t": "2019-12-31",
+     "max": 2,
+     "sum": 7,
+     "n_c6_held": 5,
+     "ratio": 3.5
+    },
+    {
+     "cik": 70858,
+     "t": "2018-12-31",
+     "max": 2,
+     "sum": 6,
+     "n_c6_held": 4,
+     "ratio": 3.0
+    },
+    {
+     "cik": 1458891,
+     "t": "2013-12-31",
+     "max": 5,
+     "sum": 13,
+     "n_c6_held": 7,
+     "ratio": 2.6
+    },
+    {
+     "cik": 833444,
+     "t": "2016-12-31",
+     "max": 4,
+     "sum": 10,
+     "n_c6_held": 3,
+     "ratio": 2.5
+    },
+    {
+     "cik": 1140536,
+     "t": "2013-12-31",
+     "max": 5,
+     "sum": 11,
+     "n_c6_held": 5,
+     "ratio": 2.2
+    },
+    {
+     "cik": 38074,
+     "t": "2013-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
+    },
+    {
+     "cik": 1136893,
+     "t": "2019-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
+    },
+    {
+     "cik": 823768,
+     "t": "2018-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
+    },
+    {
+     "cik": 823768,
+     "t": "2013-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
+    }
+   ]
+  },
+  "_status": "ok",
+  "_seconds": 34
+ },
+ "sic_audit": {
+  "sic6324": {
+   "rows": 89,
+   "companies": 15,
+   "names": [
+    "AETNA INC /PA/",
+    "AMERIGROUP CORP",
+    "Alignment Healthcare, Inc.",
+    "CENTENE CORP",
+    "COVENTRY HEALTH CARE INC",
+    "Cigna Group",
+    "Cigna Holding Co",
+    "Elevance Health, Inc.",
+    "HEALTH NET INC",
+    "HUMANA INC",
+    "MOLINA HEALTHCARE, INC.",
+    "TRUPANION, INC.",
+    "UNITEDHEALTH GROUP INC",
+    "UNIVERSAL AMERICAN CORP.",
+    "WELLCARE HEALTH PLANS, INC."
+   ],
+   "priced_rows": 59,
+   "eligibility_effect": {
+    "hg_short": {
+     "as_insurer_excluded": {
+      "INELIGIBLE": 89
+     },
+     "if_included_as_non_financial": {
+      "INELIGIBLE": 53,
+      "ELIGIBLE": 6,
+      "INSUFFICIENT_EVIDENCE": 30
+     }
+    },
+    "hg_long": {
+     "as_insurer_excluded": {
+      "INELIGIBLE": 89
+     },
+     "if_included_as_non_financial": {
+      "INELIGIBLE": 51,
+      "ELIGIBLE": 8,
+      "INSUFFICIENT_EVIDENCE": 30
+     }
+    },
+    "qv_short": {
+     "as_insurer_excluded": {
+      "INELIGIBLE": 89
+     },
+     "if_included_as_non_financial": {
+      "ELIGIBLE": 57,
+      "INELIGIBLE": 2,
+      "INSUFFICIENT_EVIDENCE": 30
+     }
+    },
+    "qv_long": {
+     "as_insurer_excluded": {
+      "INELIGIBLE": 89
+     },
+     "if_included_as_non_financial": {
+      "ELIGIBLE": 57,
+      "INELIGIBLE": 2,
+      "INSUFFICIENT_EVIDENCE": 30
+     }
+    }
+   }
+  },
+  "bank_revenue_tags": {
+   "bank_ciks_in_listing_universe": 716,
+   "v3_revenue_tags": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "Revenues",
+    "SalesRevenueNet",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "SalesRevenueGoodsNet",
+    "RevenuesNetOfInterestExpense"
+   ],
+   "by_fiscal_year": {
+    "2012": {
+     "Revenues": 28,
+     "InterestAndDividendIncomeOperating": 439,
+     "InterestAndFeeIncomeLoansAndLeases": 403,
+     "NoninterestIncome": 452,
+     "InterestIncomeExpenseNet": 462,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 437,
+     "Assets": 466,
+     "InterestIncomeOperating": 39,
+     "RevenuesNetOfInterestExpense": 1,
+     "SalesRevenueNet": 1
+    },
+    "2013": {
+     "Revenues": 31,
+     "InterestAndDividendIncomeOperating": 427,
+     "InterestAndFeeIncomeLoansAndLeases": 394,
+     "NoninterestIncome": 445,
+     "InterestIncomeExpenseNet": 449,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 443,
+     "Assets": 453,
+     "InterestIncomeOperating": 36,
+     "SalesRevenueNet": 1
+    },
+    "2014": {
+     "Revenues": 31,
+     "InterestAndDividendIncomeOperating": 422,
+     "InterestAndFeeIncomeLoansAndLeases": 388,
+     "NoninterestIncome": 437,
+     "InterestIncomeExpenseNet": 441,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 439,
+     "Assets": 445,
+     "InterestIncomeOperating": 33,
+     "SalesRevenueNet": 1,
+     "RevenuesNetOfInterestExpense": 1
+    },
+    "2015": {
+     "Revenues": 33,
+     "InterestAndDividendIncomeOperating": 407,
+     "InterestAndFeeIncomeLoansAndLeases": 376,
+     "NoninterestIncome": 425,
+     "InterestIncomeExpenseNet": 426,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 423,
+     "Assets": 429,
+     "RevenuesNetOfInterestExpense": 3,
+     "InterestIncomeOperating": 37
+    },
+    "2016": {
+     "Revenues": 31,
+     "InterestAndDividendIncomeOperating": 394,
+     "InterestAndFeeIncomeLoansAndLeases": 363,
+     "NoninterestIncome": 408,
+     "InterestIncomeExpenseNet": 411,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 407,
+     "Assets": 412,
+     "RevenuesNetOfInterestExpense": 3,
+     "InterestIncomeOperating": 36,
+     "SalesRevenueNet": 1
+    },
+    "2017": {
+     "Revenues": 34,
+     "InterestAndDividendIncomeOperating": 379,
+     "InterestAndFeeIncomeLoansAndLeases": 346,
+     "NoninterestIncome": 393,
+     "InterestIncomeExpenseNet": 395,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 390,
+     "Assets": 396,
+     "RevenuesNetOfInterestExpense": 3,
+     "InterestIncomeOperating": 32,
+     "SalesRevenueNet": 1
+    },
+    "2018": {
+     "Revenues": 41,
+     "InterestAndDividendIncomeOperating": 385,
+     "InterestAndFeeIncomeLoansAndLeases": 353,
+     "NoninterestIncome": 400,
+     "InterestIncomeExpenseNet": 401,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 398,
+     "Assets": 402,
+     "RevenuesNetOfInterestExpense": 3,
+     "InterestIncomeOperating": 32,
+     "RevenueFromContractWithCustomerExcludingAssessedTax": 46
+    },
+    "2019": {
+     "Revenues": 44,
+     "InterestAndDividendIncomeOperating": 371,
+     "InterestAndFeeIncomeLoansAndLeases": 331,
+     "NoninterestIncome": 387,
+     "InterestIncomeExpenseNet": 388,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 383,
+     "Assets": 389,
+     "RevenuesNetOfInterestExpense": 3,
+     "InterestIncomeOperating": 32,
+     "RevenueFromContractWithCustomerExcludingAssessedTax": 63
+    },
+    "2020": {
+     "Revenues": 41,
+     "InterestAndDividendIncomeOperating": 361,
+     "InterestAndFeeIncomeLoansAndLeases": 320,
+     "NoninterestIncome": 376,
+     "InterestIncomeExpenseNet": 377,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 373,
+     "Assets": 379,
+     "RevenuesNetOfInterestExpense": 5,
+     "InterestIncomeOperating": 30,
+     "RevenueFromContractWithCustomerExcludingAssessedTax": 69
+    },
+    "2021": {
+     "Revenues": 38,
+     "InterestAndDividendIncomeOperating": 350,
+     "InterestAndFeeIncomeLoansAndLeases": 310,
+     "NoninterestIncome": 364,
+     "InterestIncomeExpenseNet": 363,
+     "InterestIncomeExpenseAfterProvisionForLoanLoss": 362,
+     "Assets": 367,
+     "RevenuesNetOfInterestExpense": 5,
+     "InterestIncomeOperating": 24,
+     "RevenueFromContractWithCustomerExcludingAssessedTax": 67
+    }
+   },
+   "bank_rows_in_v5_universe": {
+    "2012": 17,
+    "2013": 23,
+    "2014": 29,
+    "2015": 30,
+    "2016": 32,
+    "2017": 29,
+    "2018": 83,
+    "2019": 124,
+    "2020": 125,
+    "2021": 118
+   },
+   "note": "fy – pateikimo finansiniai metai (companyfacts), skaičius – bankų su ≥ 1 10-K faktu šia žyma"
+  },
+  "sic_list_companies": 5017,
+  "_status": "ok",
+  "_seconds": 28
+ },
+ "guards": [
+  {
+   "name": "duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša)",
+   "ok": true,
+   "detail": {
+    "companyfacts": "ebcf4d3e32db",
+    "submissions": "e6966b07d991",
+    "company_tickers_exchange": "a64333df6113",
+    "yahoo_prices": "6f6909bc80de",
+    "prices": "6f6909bc80debee6"
+   }
+  },
+  {
+   "name": "skaidymai atstatyti (faktinė kaina) ir dividendai įskaičiuoti tik į grąžą",
+   "ok": true,
+   "detail": {
+    "as_traded_2016_12": {
+     "AAPL": 115.82,
+     "NVDA": 106.74,
+     "KO": 41.46
+    },
+    "ko_total_return_gt_price_return": true
+   }
+  },
+  {
+   "name": "13F: nesusieta niekada nelaikoma 0",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "finished": "2026-12-05T21:34:00.105141+00:00",
+ "status": "ok"
+}

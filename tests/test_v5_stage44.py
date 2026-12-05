@@ -182,3 +182,37 @@ def test_tenk_nested_table_heading_cells_html():
             + "<p>Item 2. Properties</p><p>We lease an office.</p></body></html>")
     it = EV.split_items(EV.html_to_paragraphs(html))
     assert "widgets" in " ".join(it.get("1", [])) and "adversely" in " ".join(it.get("1a", [])) and "adversely" not in " ".join(it.get("1", []))
+
+
+# ---------------------------------------------------------------- 3. 13F: skolos emisijos su emitento CUSIP6, susiejimas
+def test_13f_drops_debt_issue_codes_under_issuer_cusip6(tmp_path):
+    import zipfile
+    from v5 import f13 as F
+
+    def tsv(cols, rows):
+        return "\t".join(cols) + "\n" + "".join("\t".join(map(str, r)) + "\n" for r in rows)
+    p = tmp_path / "x.zip"
+    with zipfile.ZipFile(p, "w") as z:
+        z.writestr("SUBMISSION.tsv", tsv(["ACCESSION_NUMBER", "FILING_DATE", "SUBMISSIONTYPE", "CIK", "PERIODOFREPORT"],
+                                         [("A1", "14-NOV-2014", "13F-HR", 5, "30-SEP-2014")]))
+        z.writestr("COVERPAGE.tsv", tsv(["ACCESSION_NUMBER", "ISAMENDMENT", "AMENDMENTTYPE", "REPORTTYPE"], [("A1", "N", "", "13F HOLDINGS REPORT")]))
+        z.writestr("INFOTABLE.tsv", tsv(["ACCESSION_NUMBER", "NAMEOFISSUER", "TITLEOFCLASS", "CUSIP", "VALUE", "SSHPRNAMT", "SSHPRNAMTTYPE", "PUTCALL"],
+                                        [("A1", "PRICELINE GRP INC", "COM NEW", "741503403", 5, 100, "SH", ""),
+                                         ("A1", "PRICELINE GRP INC", "DBCV 1.000% 3/1", "741503AQ9", 9, 5000000, "SH", "")]))
+    sub, hold, nm = F.process_zip(str(p), "t")
+    assert hold.shares.sum() == 100 and hold.attrs["dropped_non_equity_issue_code"] == 1     # obligacijos nelaikomos akcijomis
+
+
+def test_13f_cusips_by_company_prefers_exact_and_abbreviations():
+    from v5 import f13 as F
+    mp = {"453440": (701869, "exact"), "G4761A": (701869, "core"), "001103": (69499, "core")}
+    c = F.cusips_by_company(mp)
+    assert c[701869] == {"453440"} and c[69499] == {"001103"}                   # core – tik jei tikslaus nėra
+    assert F.norm("DIGITAL RIV INC") == F.norm("Digital River Inc") and F.norm("PHYSICIANS RLTY TR") == F.norm("Physicians Realty Trust")
+    assert F.core("CBL & ASSOC PPTYS INC") == F.core("CBL & Associates Properties, Inc.")
+
+
+def test_exit_detail_v2_transfer_registered_before_delisting():
+    end = D(2016, 6, 30)
+    fl = [(D(2016, 6, 10), "8-A12B", ""), (D(2016, 6, 30), "25-NSE", "")]
+    assert XS.detail(fl, end)[0] == "exchange_transfer" and XS.VERSION == "exit_detail_v2"

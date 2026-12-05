@@ -107,13 +107,19 @@ def process_zip(path, tag):
                             "report_type": sub.REPORTTYPE.fillna(""), "zip": tag})
         keep = set(sub.accession)
         old_units = {a for a, f in zip(sub.accession, sub.filed) if f < VALUE_DOLLARS_FROM.isoformat()}
-        parts, nparts = [], []
+        parts, nparts, dropped_issue = [], [], [0]
         for ch in _read(z, "INFOTABLE", {"ACCESSION_NUMBER", "NAMEOFISSUER", "TITLEOFCLASS", "CUSIP", "VALUE", "SSHPRNAMT", "SSHPRNAMTTYPE",
                                          "PUTCALL"}, chunksize=500_000):
             ch = ch[ch.ACCESSION_NUMBER.isin(keep)]
             ch = ch[(ch.PUTCALL.str.strip() == "") & (ch.SSHPRNAMTTYPE.str.upper().str.strip() == "SH")]
             ch = ch[~ch.TITLEOFCLASS.str.contains(NON_EQUITY, na=False)]
             cus = ch.CUSIP.str.upper().str.strip()
+            # 4.4: CUSIP 7–8 simboliai – emisijos kodas; raidės = skolos / kiti ne nuosavybės vertybiniai popieriai (konvertuojamos
+            # obligacijos su tuo pačiu emitento CUSIP6 – pvz., „DBCV“, „SDCV“ pavadinimai, kurių NON_EQUITY nepagauna)
+            iss = cus.str[6:8]
+            debt = (cus.str.len() >= 8) & ~iss.str.fullmatch(r"\d\d", na=False)
+            dropped_issue[0] += int((debt & (cus.str.len() >= 6)).sum())
+            ch, cus = ch[~debt], cus[~debt]
             ch = ch[cus.str.len() >= 6].assign(cusip6=cus.str[:6])
             ch = ch.assign(shares=pd.to_numeric(ch.SSHPRNAMT, errors="coerce").fillna(0),
                            value_usd=pd.to_numeric(ch.VALUE, errors="coerce").fillna(0) * ch.ACCESSION_NUMBER.isin(old_units).map({True: 1000.0, False: 1.0}))
@@ -122,6 +128,7 @@ def process_zip(path, tag):
     hold = (pd.concat(parts).groupby(["ACCESSION_NUMBER", "cusip6"], as_index=False)[["shares", "value_usd"]].sum()
             .rename(columns={"ACCESSION_NUMBER": "accession"}) if parts else pd.DataFrame(columns=["accession", "cusip6", "shares", "value_usd"]))
     nm = pd.concat(nparts).groupby(["cusip6", "name"], as_index=False)["count"].sum() if nparts else pd.DataFrame(columns=["cusip6", "name", "count"])
+    hold.attrs["dropped_non_equity_issue_code"] = dropped_issue[0]
     return sub, hold, nm
 
 
@@ -168,7 +175,12 @@ def holders_at(subs, load_holdings, t, delay=DELAY_DAYS):
 # ------------------------------------------------------------------ CUSIP6 ↔ CIK (pagal pavadinimą)
 ABBR = {"CORPORATION": "CORP", "INCORPORATED": "INC", "COMPANY": "CO", "LIMITED": "LTD", "HOLDINGS": "HLDGS", "HOLDING": "HLDG",
         "INTERNATIONAL": "INTL", "MANUFACTURING": "MFG", "SYSTEMS": "SYS", "SERVICES": "SVCS", "FINANCIAL": "FINL",
-        "TECHNOLOGIES": "TECHNOLOGIES", "AND": "&"}
+        "TECHNOLOGIES": "TECHNOLOGIES", "AND": "&",
+        # 4.4 (rankinė 13F peržiūra: „DIGITAL RIV“, „PHYSICIANS RLTY TR“, „CBL & ASSOC PPTYS“, „ELEPHANT TALK COMM“, „BERRY PETE“)
+        "PROPERTIES": "PPTYS", "PPTY": "PPTYS", "REALTY": "RLTY", "TRUST": "TR", "COMMUNICATIONS": "COMM", "COMMUNICATION": "COMM",
+        "RIVER": "RIV", "PETROLEUM": "PETE", "ASSOCIATES": "ASSOC", "PHARMACEUTICALS": "PHARMACEUTICAL", "BANCORPORATION": "BANCORP",
+        "MANAGEMENT": "MGMT", "RESOURCES": "RES", "ENTERPRISES": "ENTERPRISE", "INDUSTRIES": "INDS", "LABORATORIES": "LABS",
+        "ENTERTAINMENT": "ENTMT", "SOLUTIONS": "SOLUTIONS", "AMERICA": "AMER", "AMERICAN": "AMERN"}
 SUFFIX = {"INC", "CORP", "CO", "LTD", "PLC", "LP", "LLC", "LLP", "SA", "NV", "AG", "SE", "HLDGS", "HLDG", "GROUP", "GRP", "THE", "CL", "CLASS",
           "A", "B", "C", "COM", "SHS", "ORD", "NEW", "DEL", "DE", "MD", "NJ", "NY", "PA", "OH", "TX", "CA", "NEV", "&"}
 
@@ -226,6 +238,20 @@ def build_mapping(cusip_names, cik_names, dominance=DOMINANCE):
         else:
             out[c6] = (cik, "exact" if cik in exact_ciks else "core")
     return out
+
+
+MAPPING_VERSION = "f13-mapping-v3 (4.4: santrumpos, branduolio atitikmenys ignoruojami, jei įmonė turi tikslų)"
+
+
+def cusips_by_company(mp):
+    """{cik: CUSIP6 aibė}. 4.4: jei įmonė turi bent vieną tikslų (exact) atitikmenį, „core“ atitikmenys neimami – rankinėje
+    peržiūroje 7 iš 30 „core“ atitikmenų buvo kitas juridinis asmuo (pirmtakas / patronuojanti / SPAC su panašiu vardu)."""
+    exact, core_ = defaultdict(set), defaultdict(set)
+    for c6, (cik, st) in mp.items():
+        if cik is None:
+            continue
+        (exact if st == "exact" else core_)[cik].add(c6)
+    return {cik: (exact[cik] if exact.get(cik) else core_[cik]) for cik in set(exact) | set(core_)}
 
 
 def company_features(cik, t, grid_by_t, cusips_of, shares_out=None):

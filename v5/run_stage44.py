@@ -210,6 +210,15 @@ def main():
         flag_rates = {k: {int(p): r4(fl.loc[pos.index][k].fillna(False).astype(bool)[pos.priced == p].mean()) for p in (0, 1)}
                       for k in fl.columns} if len(fl.columns) else {}
         ex_all = allu[allu.exit_end.notna()]
+        fp = fl.loc[pos.index]
+        still = {int(p): {"n": int((pos.priced == p).sum()),
+                          "listed_today": int(fp.get("listed_today", pd.Series(False, index=fp.index)).fillna(False).astype(bool)[pos.priced == p].sum()),
+                          "relisted_later": int(fp.get("relisted_later", pd.Series(False, index=fp.index)).fillna(False).astype(bool)[pos.priced == p].sum()),
+                          "by_detail_listed_today": {str(k): int(v) for k, v in pos[(pos.priced == p) & fp.get("listed_today", pd.Series(False, index=fp.index))
+                                                                                    .fillna(False).astype(bool)].exit_detail_v1.value_counts().items()}}
+                 for p in (0, 1)}
+        szp = allu[(allu.priced == 1)].groupby("year").mcap.transform(lambda m: pd.qcut(m.rank(method="first"), 5, labels=False))
+        pos_sz = pd.crosstab(szp.loc[pos[pos.priced == 1].index], pos[pos.priced == 1].exit_detail_v1)
         return {"version": XS.VERSION, "categories": list(XS.CATEGORIES),
                 "S2_positive_by_v2_type_and_detail": {r: {c: int(v) for c, v in row.items() if v} for r, row in x.iterrows()},
                 "S2_positive_detail_by_priced": {int(p): z.exit_detail_v1.value_counts().to_dict() for p, z in pos.groupby("priced")},
@@ -220,6 +229,8 @@ def main():
                                        "pos": int((allu.distress36_v2_desc == 1).sum()), "neg": int((allu.distress36_v2_desc == 0).sum()),
                                        "excluded_ambiguous": int(((allu.distress36 == 1) & allu.distress36_v2_desc.isna()).sum()),
                                        "pos_by_priced": {int(p): int((z.distress36_v2_desc == 1).sum()) for p, z in allu.groupby("priced")}},
+                "S2_positive_company_status_today": still,
+                "S2_positive_priced_detail_by_mcap_quintile": {int(q): {c: int(v) for c, v in row.items() if v} for q, row in pos_sz.iterrows()},
                 "companies_checked": len(det), "errors": sum(1 for v in det.values() if "_error" in v)}
     section(res, "s2_semantics", semantics)
 
@@ -288,6 +299,13 @@ def main():
                 rows[f"baseline_{bl}"] = {"all": sub_metrics(base, f"p_{bl}", "distress36"),
                                           "priced": sub_metrics(base[base.priced == 1], f"p_{bl}", "distress36"),
                                           "unpriced": sub_metrics(base[base.priced == 0], f"p_{bl}", "distress36")}
+        if base is not None and len(base):
+            rs = []
+            for sd in range(20):
+                rr = base.assign(_r=np.random.default_rng(1000 + sd).random(len(base)))
+                rs.append(M.auc(rr.distress36.astype(int), rr._r))
+            rows["baseline_random_20_seeds"] = {"mean": r4(np.mean(rs)), "min": r4(min(rs)), "max": r4(max(rs)),
+                                                "note": "atsitiktinio balo AUC pasiskirstymas (20 sėklų); vienos sėklos 0,47 – atsitiktinis nuokrypis"}
         # F7: mokoma ir vertinama tik įmonėse su kainomis (ta pati walk-forward schema)
         dp = d[d.priced == 1]
         oos7, info7 = M.walk_forward(dp, "distress36", feats, TEST_YEARS, EMB, {})
@@ -337,15 +355,13 @@ def main():
     # ---------------- 3. 13F susiejimo auditas
     def f13_audit():
         grid = pd.read_csv(os.path.join(W13, "grid_13f.csv.gz"), dtype={"cusip6": str})
+        diag13 = json.load(open(os.path.join(W13, "diag_13f.json")))
         names = pd.read_csv(os.path.join(W13, "names_13f.csv.gz"), dtype={"cusip6": str, "name": str}, keep_default_na=False)
         cn = {c: dict(zip(x.name, x["count"])) for c, x in names.groupby("cusip6") if x["count"].sum() >= 2}
         ciks = sorted(set(allu.cik.astype(int)))
         cik_names = names_from_submissions(sub_zip, ciks)
         mp = F13.build_mapping(cn, cik_names)
-        cusips_of = defaultdict(set)
-        for c6, (cik, st) in mp.items():
-            if cik is not None:
-                cusips_of[cik].add(c6)
+        cusips_of = defaultdict(set, F13.cusips_by_company(mp))
         # vardų indeksas: norm / core → cusip6
         by_norm, by_core = defaultdict(set), defaultdict(set)
         for c6, nm in cn.items():
@@ -478,7 +494,8 @@ def main():
                     "sum_over_max_quantiles": {q: r4(mdf.ratio.quantile(q)) for q in (.5, .75, .9, .99)},
                     "share_ratio_le_1_05": r4((mdf.ratio <= 1.05).mean()), "share_ratio_gt_1_5": r4((mdf.ratio > 1.5).mean()),
                     "top_examples": mdf.sort_values("ratio", ascending=False).head(10).to_dict("records")}
-        return {"mapping_status": dict(Counter(st for _, st in mp.values())), "companies_mapped": len(cusips_of),
+        return {"mapping_version": F13.MAPPING_VERSION, "dropped_non_equity_issue_code": diag13.get("dropped_non_equity_issue_code"),
+                "mapping_status": dict(Counter(st for _, st in mp.values())), "companies_mapped": len(cusips_of),
                 "empty_issuer_name_rows": empty_names, "invariants": inv,
                 "unmapped_rows": int((ok.inst_status == "unmapped").sum()), "unmapped_companies": len(reason),
                 "unmapped_reasons_companies": dict(rc), "unmapped_reasons_rows": dict(rows_by_reason),

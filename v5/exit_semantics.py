@@ -6,7 +6,8 @@ kategorija `exit_detail_v1`, nustatoma iš tų pačių SEC submissions įrašų 
   bankruptcy            8-K 1.03 lange [pabaiga − 540 d.; pabaiga + 180 d.] (kaip V2)
   acquisition           8-K 5.01 arba susijungimo dokumentai (kaip V2)
   going_private         SC 13E3 (kaip V2)
-  exchange_transfer     per 90 d. po pabaigos – nauja 8-A12B registracija (tas pats emitentas lieka nacionalinėje biržoje)
+  exchange_transfer     per ±90 d. nuo pabaigos – nauja 8-A12B registracija (tas pats emitentas lieka nacionalinėje biržoje).
+                        v2: ir 8-A12B, pateikta iki 90 d. PRIEŠ pabaigą (perkėlimai dažnai registruojami prieš senosios biržos Form 25)
   distress_delisting    8-K 3.01 (pranešimas apie išbraukimą / listingo taisyklių neatitikimą) per 540 d. iki pabaigos
   voluntary_delisting   emitento Form 25 (ne 25-NSE) be 8-K 3.01
   exchange_removal      biržos Form 25-NSE be 8-K 3.01 ir be įsigijimo įrodymų (priežastis nežinoma)
@@ -20,7 +21,7 @@ import datetime as dt
 
 from v2 import universe as UV
 
-VERSION = "exit_detail_v1"
+VERSION = "exit_detail_v2"
 CATEGORIES = ("bankruptcy", "acquisition", "going_private", "exchange_transfer", "distress_delisting", "voluntary_delisting",
               "exchange_removal", "unknown")
 DISTRESS_V2 = ("bankruptcy", "distress_delisting")          # aprašomasis griežtesnis žlugimas (versija distress36_v2_desc)
@@ -44,7 +45,8 @@ def detail(fl, end, next_start=None):
         "form25_issuer": any(f == "25" and abs((d - end).days) <= 60 for d, f, it in win),
         "form25_nse": any(f == "25-NSE" and abs((d - end).days) <= 60 for d, f, it in win),
         "new_8a12b_90d": bool(next_start and 0 <= (next_start - end).days <= 90)
-                         or any(f == "8-A12B" and 0 <= (d - end).days <= 90 for d, f, it in fl),
+                         or any(f == "8-A12B" and -90 <= (d - end).days <= 90 for d, f, it in fl),
+        "relisted_later": any(f == "8-A12B" and (d - end).days > 90 for d, f, it in fl),
         "otc_or_continued_reporting": any(f in UV.PERIODIC and d >= end + dt.timedelta(days=180) for d, f, it in fl),
         "deregistered": any(f in UV.DEREG and end <= d <= end + dt.timedelta(days=365) for d, f, it in fl),
         "later_bankruptcy": any(f.startswith("8-K") and "1.03" in _items(it) and hi < d <= hi + dt.timedelta(days=1095) for d, f, it in fl),
@@ -69,6 +71,14 @@ def detail(fl, end, next_start=None):
 
 
 def for_company(main, extras, info):
+    """+ požymis listed_today (įmonė šiandien listinguota nacionalinėje biržoje pagal SEC submissions)."""
+    out = _for_company(main, extras, info)
+    for k, (cat, fl) in out.items():
+        fl["listed_today"] = bool(info.get("listed_now"))
+    return out
+
+
+def _for_company(main, extras, info):
     """{intervalo pabaiga (iso): (kategorija, požymiai)} visiems uždarytiems vienos įmonės listingo intervalams."""
     fl = UV._filings(main, extras)
     ivs = info.get("intervals") or []
