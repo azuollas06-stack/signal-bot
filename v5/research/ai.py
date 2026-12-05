@@ -157,10 +157,10 @@ def call(provider, model, pack, max_usd=0.25, max_output_tokens=25000, mock_resp
 
 
 def _call_anthropic(requests, key, model, pack, max_output_tokens, est, month):
-    """Claude Messages API. JSON gaunamas per privalomą įrankį (tool_choice) su ta pačia schema kaip OpenAI."""
+    """Claude Messages API su struktūrine išvestimi (output_config.format = json_schema; ta pati schema kaip OpenAI).
+    Pirma versija naudojo įrankį (tool_choice) – Claude grąžino įdėtą objektą kaip tekstą, scenarijai buvo prarasti."""
     body = {"model": model, "max_tokens": min(max_output_tokens, 32000), "system": SYSTEM,
-            "tools": [{"name": "research", "description": "Struktūrinis tyrimo rezultatas pagal schemą.", "input_schema": output_schema()}],
-            "tool_choice": {"type": "tool", "name": "research"},
+            "output_config": {"format": {"type": "json_schema", "schema": output_schema()}},
             "messages": [{"role": "user", "content": pack}]}
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=600, json=body,
                       headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -176,10 +176,12 @@ def _call_anthropic(requests, key, model, pack, max_output_tokens, est, month):
     record_usage(usage)
     if j.get("stop_reason") == "max_tokens":
         raise RuntimeError("AI atsakymas nutrūko (pasiektas išvesties žetonų limitas) – ataskaita neužšaldoma")
-    blocks = [b for b in j.get("content") or [] if b.get("type") == "tool_use" and b.get("name") == "research"]
-    if not blocks:
-        raise RuntimeError("Anthropic atsakyme nėra struktūrinio rezultato (tool_use)")
-    return json.dumps(blocks[0]["input"], ensure_ascii=False), usage
+    if j.get("stop_reason") == "refusal":
+        raise RuntimeError("AI atsisakė atsakyti (refusal) – ataskaita neužšaldoma")
+    text = "".join(b.get("text", "") for b in j.get("content") or [] if b.get("type") == "text")
+    if not text.strip():
+        raise RuntimeError("Anthropic atsakyme nėra teksto (JSON)")
+    return text, usage
 
 
 # ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas

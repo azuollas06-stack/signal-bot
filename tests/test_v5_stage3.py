@@ -427,8 +427,8 @@ def test_anthropic_provider_parses_tool_output_and_records_cost(monkeypatch, tmp
     class R:
         ok = True
         def json(self):
-            return {"model": "claude-haiku-5-5", "stop_reason": "tool_use", "usage": {"input_tokens": 20000, "output_tokens": 5000},
-                    "content": [{"type": "tool_use", "name": "research", "input": resp}]}
+            return {"model": "claude-haiku-5-5", "stop_reason": "end_turn", "usage": {"input_tokens": 20000, "output_tokens": 5000},
+                    "content": [{"type": "text", "text": json.dumps(resp)}]}
 
     def post(url, **kw):
         sent.update(url=url, body=kw["json"], headers=kw["headers"])
@@ -436,7 +436,7 @@ def test_anthropic_provider_parses_tool_output_and_records_cost(monkeypatch, tmp
     monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(post=post))
     txt, usage = AI.call("anthropic", "claude-haiku-5-5", "paketas")
     assert set(json.loads(txt)["sections"]) == set(AI.AI_SECTIONS)
-    assert sent["url"].endswith("/v1/messages") and sent["body"]["tool_choice"]["name"] == "research"
+    assert sent["url"].endswith("/v1/messages") and sent["body"]["output_config"]["format"]["type"] == "json_schema"
     assert usage["cost_usd"] == pytest.approx(20000 / 1e6 * 0.10 + 5000 / 1e6 * 0.50)
     assert "test-not-real" not in json.dumps(usage)
     assert AI.price_for("claude-haiku-5-5", 150_000) == (0.50, 2.50)        # > 100 tūkst. – brangesnė pakopa

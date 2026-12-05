@@ -122,6 +122,8 @@ def main(argv=None):
         ai_result = AI.validate_ai(txt, draft)
     rep = RP.assemble(company, rd, reg, B, snapshot, a.provider, model, ai_result, usage)
     rep["stage2_features"] = stage2_features(cf, rd, price)
+    if ai_result is not None:                     # neapdorotas AI atsakymas užšaldomas kartu (kilmei ir auditui)
+        rep["ai_raw_response"] = {"sha256": hashlib.sha256(txt.encode()).hexdigest(), "chars": len(txt), "text": txt}
     rep["meta"]["raw_ids"] = [x for x in (sub_m["raw_id"], cf_m["raw_id"]) if x]
     errs = SC.validate_report(rep)
     if errs:
