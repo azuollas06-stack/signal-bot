@@ -414,3 +414,32 @@ def test_ai_interpretation_numbers_must_exist_in_evidence_or_deterministic_claim
 def test_year_abbreviation_is_not_millions():
     ev = ['{"value": 3710000000.0}']
     assert AI.numbers_supported("2025 m. pabaigoje trumpalaikis turtas buvo 3,71 mlrd. USD.", ev)
+
+
+def test_anthropic_provider_parses_tool_output_and_records_cost(monkeypatch, tmp_path):
+    import types
+    rep, _, _ = build()
+    resp = json.loads(_ai_resp(rep, []))
+    monkeypatch.setattr(AI, "LEDGER", str(tmp_path / "u.json"))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-not-real")
+    sent = {}
+
+    class R:
+        ok = True
+        def json(self):
+            return {"model": "claude-haiku-5-5", "stop_reason": "tool_use", "usage": {"input_tokens": 20000, "output_tokens": 5000},
+                    "content": [{"type": "tool_use", "name": "research", "input": resp}]}
+
+    def post(url, **kw):
+        sent.update(url=url, body=kw["json"], headers=kw["headers"])
+        return R()
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(post=post))
+    txt, usage = AI.call("anthropic", "claude-haiku-5-5", "paketas")
+    assert set(json.loads(txt)["sections"]) == set(AI.AI_SECTIONS)
+    assert sent["url"].endswith("/v1/messages") and sent["body"]["tool_choice"]["name"] == "research"
+    assert usage["cost_usd"] == pytest.approx(20000 / 1e6 * 0.10 + 5000 / 1e6 * 0.50)
+    assert "test-not-real" not in json.dumps(usage)
+    assert AI.price_for("claude-haiku-5-5", 150_000) == (0.50, 2.50)        # > 100 tūkst. – brangesnė pakopa
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
+        AI.call("anthropic", "claude-haiku-5-5", "x")

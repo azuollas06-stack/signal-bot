@@ -1,6 +1,6 @@
 """V5 3 etapas – vienos įmonės tyrimas.
 
-  python -m v5.research.run --ticker AXON [--date 2026-12-05] [--provider none|openai] [--model gpt-6-luna] [--max-usd 0.25]
+  python -m v5.research.run --ticker AXON [--date 2026-12-05] [--provider none|openai|anthropic] [--model claude-haiku-5-5] [--max-usd 0.25]
 
 Gaunami tik tos įmonės SEC failai (submissions, companyfacts, naujausias 10-K iki datos) ir mėnesio kaina.
 Rezultatas užšaldomas research_registry/. Jokių rekomendacijų, reitingų ar bendro balo.
@@ -88,7 +88,7 @@ def main(argv=None):
     ap.add_argument("--cik", type=int)
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--provider", default="none", choices=sorted(AI.PROVIDERS - {"mock"}))
-    ap.add_argument("--model", default="gpt-6-luna")
+    ap.add_argument("--model", default=None, help="numatytasis pagal tiekėją: openai → gpt-6-luna, anthropic → claude-haiku-5-5")
     ap.add_argument("--max-usd", type=float, default=0.25)
     a = ap.parse_args(argv)
     rd = a.date
@@ -115,7 +115,7 @@ def main(argv=None):
     snap_parts = [sub_m["sha256"], cf_m["sha256"], tenk["sha256"] if tenk else "-", json.dumps(price, sort_keys=True, default=str) if price else "-"]
     snapshot = "snap-" + hashlib.sha256("|".join(snap_parts + [rd]).encode()).hexdigest()[:16]
     ai_result = usage = None
-    model = a.model if a.provider != "none" else None
+    model = (a.model or AI.DEFAULT_MODEL.get(a.provider)) if a.provider != "none" else None
     if a.provider != "none":
         draft = RP.assemble(company, rd, reg, B, snapshot, a.provider, model)
         txt, usage = AI.call(a.provider, model, AI.evidence_pack(draft), max_usd=a.max_usd)

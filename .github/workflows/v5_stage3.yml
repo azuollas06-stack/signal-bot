@@ -15,7 +15,7 @@ on:
         description: "Tyrimo datos (YYYY-MM-DD), atskirtos kableliais; tuščia = šiandien"
         default: ""
       provider:
-        description: "none | openai"
+        description: "none | openai | anthropic"
         default: "none"
       max_usd:
         description: "Vieno AI kvietimo limitas, USD"
@@ -49,6 +49,7 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.V5_ANTHROPIC_API_KEY }}
           TICKERS: ${{ github.event.inputs.tickers }}
           DATES: ${{ github.event.inputs.dates }}
           PROVIDER: ${{ github.event.inputs.provider }}
@@ -56,6 +57,7 @@ jobs:
         run: |
           set -e
           if [ "$PROVIDER" = "openai" ] && [ -z "$OPENAI_API_KEY" ]; then echo "OPENAI_API_KEY nenustatytas – AI žingsnis negalimas"; exit 1; fi
+          if [ "$PROVIDER" = "anthropic" ] && [ -z "$ANTHROPIC_API_KEY" ]; then echo "V5_ANTHROPIC_API_KEY nenustatytas – AI žingsnis negalimas"; exit 1; fi
           IFS=',' read -ra T <<< "$TICKERS"
           IFS=',' read -ra D <<< "${DATES:-$(date -u +%F)}"
           for t in "${T[@]}"; do for d in "${D[@]}"; do

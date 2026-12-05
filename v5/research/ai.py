@@ -16,9 +16,13 @@ import re
 from . import schema as SC
 
 PROMPT_VERSION = "research-prompt-1.0"
-PROVIDERS = {"none", "mock", "openai"}
+PROVIDERS = {"none", "mock", "openai", "anthropic"}
+DEFAULT_MODEL = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "mock": "gpt-6-luna"}
 # kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
-PRICES = {"gpt-6-luna": (0.10, 0.50)}
+PRICES = {"gpt-6-luna": (0.10, 0.50),
+          "claude-haiku-5-5": (0.10, 0.50),          # užklausa ≤ 100 tūkst. žetonų (Anthropic kainų puslapis, 2026-12-05)
+          "claude-sonnet-5-5": (2.00, 10.00)}
+LONG_PRICES = {"claude-haiku-5-5": (100_000, 0.50, 2.50)}   # > 100 tūkst. įvesties žetonų – brangesnė pakopa visai užklausai
 MODEL_KNOWLEDGE_CUTOFF = {"gpt-6-luna": "2026-05-18"}     # trečiųjų šalių šaltinis – laikoma apytiksle
 MONTHLY_CAP_USD = float(os.getenv("V5_AI_MONTHLY_CAP_USD", "10"))
 LEDGER = os.getenv("V5_AI_LEDGER", "data_v5/ai_usage.json")
@@ -85,8 +89,15 @@ def month_spend(month):
     return sum(x.get("cost_usd", 0) for x in _ledger() if x.get("month") == month)
 
 
-def estimate_cost(model, prompt_chars, max_output_tokens):
+def price_for(model, prompt_tokens):
     pin, pout = PRICES.get(model, (None, None))
+    if model in LONG_PRICES and prompt_tokens > LONG_PRICES[model][0]:
+        pin, pout = LONG_PRICES[model][1:]
+    return pin, pout
+
+
+def estimate_cost(model, prompt_chars, max_output_tokens):
+    pin, pout = price_for(model, prompt_chars / 3.5)
     if pin is None:
         return None
     return prompt_chars / 3.5 / 1e6 * pin + max_output_tokens / 1e6 * pout
@@ -105,11 +116,12 @@ def call(provider, model, pack, max_usd=0.25, max_output_tokens=25000, mock_resp
     """Grąžina (atsakymo tekstas, naudojimo įrašas). provider: mock (testams) | openai."""
     if provider == "mock":
         return mock_response, {"provider": "mock", "model": model, "cost_usd": 0.0}
-    if provider != "openai":
+    if provider not in ("openai", "anthropic"):
         raise ValueError(f"nežinomas tiekėjas {provider}")
-    key = os.getenv("OPENAI_API_KEY")
+    env = "OPENAI_API_KEY" if provider == "openai" else "ANTHROPIC_API_KEY"
+    key = os.getenv(env)
     if not key:
-        raise RuntimeError("OPENAI_API_KEY nenustatytas – AI žingsnis negalimas (raktas niekada nespausdinamas)")
+        raise RuntimeError(f"{env} nenustatytas – AI žingsnis negalimas (raktas niekada nespausdinamas)")
     est = estimate_cost(model, len(SYSTEM) + len(pack), max_output_tokens)
     month = dt.date.today().strftime("%Y-%m")
     if est is None:
@@ -119,6 +131,8 @@ def call(provider, model, pack, max_usd=0.25, max_output_tokens=25000, mock_resp
     if month_spend(month) + est > MONTHLY_CAP_USD:
         raise RuntimeError(f"mėnesio AI biudžetas ({MONTHLY_CAP_USD} $) būtų viršytas")
     import requests
+    if provider == "anthropic":
+        return _call_anthropic(requests, key, model, pack, max_output_tokens, est, month)
     body = {"model": model, "reasoning_effort": "medium", "max_completion_tokens": max_output_tokens,
             "response_format": {"type": "json_schema", "json_schema": {"name": "research", "strict": True, "schema": output_schema()}},
             "messages": [{"role": "developer", "content": SYSTEM}, {"role": "user", "content": pack}]}
@@ -140,6 +154,32 @@ def call(provider, model, pack, max_usd=0.25, max_output_tokens=25000, mock_resp
     if (ch.get("message") or {}).get("refusal"):
         raise RuntimeError("AI atsisakė atsakyti: " + str(ch["message"]["refusal"])[:200])
     return ch["message"]["content"], usage
+
+
+def _call_anthropic(requests, key, model, pack, max_output_tokens, est, month):
+    """Claude Messages API. JSON gaunamas per privalomą įrankį (tool_choice) su ta pačia schema kaip OpenAI."""
+    body = {"model": model, "max_tokens": min(max_output_tokens, 32000), "system": SYSTEM,
+            "tools": [{"name": "research", "description": "Struktūrinis tyrimo rezultatas pagal schemą.", "input_schema": output_schema()}],
+            "tool_choice": {"type": "tool", "name": "research"},
+            "messages": [{"role": "user", "content": pack}]}
+    r = requests.post("https://api.anthropic.com/v1/messages", timeout=600, json=body,
+                      headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    if not r.ok:
+        raise RuntimeError(f"Anthropic {r.status_code}: {r.text[:200]}")
+    j = r.json()
+    u = j.get("usage") or {}
+    pin, pout = price_for(model, u.get("input_tokens", 0))
+    cost = u.get("input_tokens", 0) / 1e6 * pin + u.get("output_tokens", 0) / 1e6 * pout
+    usage = {"provider": "anthropic", "model": j.get("model", model), "month": month, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+             "prompt_tokens": u.get("input_tokens"), "completion_tokens": u.get("output_tokens"), "cost_usd": round(cost, 6), "estimate_usd": round(est, 6),
+             "finish_reason": j.get("stop_reason")}
+    record_usage(usage)
+    if j.get("stop_reason") == "max_tokens":
+        raise RuntimeError("AI atsakymas nutrūko (pasiektas išvesties žetonų limitas) – ataskaita neužšaldoma")
+    blocks = [b for b in j.get("content") or [] if b.get("type") == "tool_use" and b.get("name") == "research"]
+    if not blocks:
+        raise RuntimeError("Anthropic atsakyme nėra struktūrinio rezultato (tool_use)")
+    return json.dumps(blocks[0]["input"], ensure_ascii=False), usage
 
 
 # ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas

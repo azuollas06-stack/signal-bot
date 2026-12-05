@@ -6,7 +6,7 @@ import json
 from . import ai as AI
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.5"
+ENGINE_VERSION = "v5-research-engine-1.6"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -111,7 +111,8 @@ def assemble(company, research_date, reg, B, snapshot, provider="none", model_id
             "prompt_hash": AI.prompt_hash() if provider != "none" else None,
             "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "historical_mode": research_date < (today - dt.timedelta(days=7)).isoformat(),
-            "historical_ai_contamination_risk": bool(provider != "none" and model_cut and research_date < model_cut),
+            "historical_ai_contamination_risk": bool(provider != "none" and (research_date < model_cut if model_cut else
+                                                                               research_date < (today - dt.timedelta(days=7)).isoformat())),
             "web_search": False, "ai_usage": ai_usage, "label": LABEL,
             "rejected_future_sources": reg.rejected}
     meta["report_id"] = f"{company['ticker']}-{int(company['cik'])}-{research_date}-" + hashlib.sha256(
