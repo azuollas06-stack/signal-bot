@@ -335,7 +335,9 @@ def text_claims(B, reg, rd, tenk):
         B.claim("B", f"Bendrovės teiginys apie rinką (nepatikrintas nepriklausomai; TAM nėra skaičiuojamas): „{p[:420]}{'…' if len(p) > 420 else ''}“",
                 "MANAGEMENT_CLAIM", [eid])
     FWD = r"\bwe (expect|plan|intend|anticipate|aim|will continue to|are investing|continue to invest)\b"
-    for i, p in _pick(it1 + it7, lambda p: re.search(FWD, p, re.I) and not re.search(r"non-GAAP|forward-looking statements|debt securities|ATM", p), 2):
+    GROW = r"(new (product|market|customer|offering)s?|launch|international|expan|growth|adoption|roadmap)"
+    ACCT = r"non-GAAP|forward-looking statements|debt securities|\bATM\b|ASC \d|performance obligation|recogni[sz]e revenue|fair value|tax"
+    for i, p in _pick(it1 + it7, lambda p: re.search(FWD, p, re.I) and re.search(GROW, p, re.I) and not re.search(ACCT, p, re.I), 2):
         eid = reg.add_evidence(sid, "text_excerpt", p, locator=f"Item 7, pastraipa {i + 1}")
         B.claim("G", f"Vadovybės ateities planai (prognozinis teiginys, nepatvirtintas): „{p[:420]}{'…' if len(p) > 420 else ''}“", "MANAGEMENT_CLAIM", [eid])
     heads = [(i, p) for i, p in enumerate(it1a) if 40 <= len(p) <= 300 and p[0].isupper() and p.rstrip().endswith(".")

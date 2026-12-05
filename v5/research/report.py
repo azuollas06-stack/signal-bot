@@ -6,7 +6,7 @@ import json
 from . import ai as AI
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.2"
+ENGINE_VERSION = "v5-research-engine-1.3"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
