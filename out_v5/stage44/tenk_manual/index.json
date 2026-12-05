@@ -1,0 +1,581 @@
+{
+ "documents": [
+  {
+   "ticker": "CHCI",
+   "accession": "0001628280-26-018409",
+   "filing_date": "2026-03-17",
+   "agent": "0001628280",
+   "sic": "6500",
+   "division": "H",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "missing",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "missing",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 1312,
+   "file": "CHCI_0001628280-26-018409.json.gz"
+  },
+  {
+   "ticker": "GLRE",
+   "accession": "0001385613-26-000010",
+   "filing_date": "2026-03-09",
+   "agent": "0001385613",
+   "sic": "6331",
+   "division": "H",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "contaminated",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "contaminated",
+    "8": "ok"
+   },
+   "n_paragraphs": 3717,
+   "file": "GLRE_0001385613-26-000010.json.gz"
+  },
+  {
+   "ticker": "BCTX",
+   "accession": "0001493152-26-049041",
+   "filing_date": "2026-10-28",
+   "agent": "0001493152",
+   "sic": "2834",
+   "division": "D",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "cross_reference"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "cross_reference"
+   },
+   "n_paragraphs": 8540,
+   "file": "BCTX_0001493152-26-049041.json.gz"
+  },
+  {
+   "ticker": "CDNL",
+   "accession": "0001193125-26-120014",
+   "filing_date": "2026-03-23",
+   "agent": "0001193125",
+   "sic": "1600",
+   "division": "C",
+   "status_4_3": {
+    "1": "missing",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "missing",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "n_paragraphs": 3083,
+   "file": "CDNL_0001193125-26-120014.json.gz"
+  },
+  {
+   "ticker": "NB",
+   "accession": "0001193125-26-402806",
+   "filing_date": "2026-09-25",
+   "agent": "0001193125",
+   "sic": "1000",
+   "division": "B",
+   "status_4_3": {
+    "1": "short",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "short",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "n_paragraphs": 3725,
+   "file": "NB_0001193125-26-402806.json.gz"
+  },
+  {
+   "ticker": "CXW",
+   "accession": "0001193125-26-060669",
+   "filing_date": "2026-02-20",
+   "agent": "0001193125",
+   "sic": "6798",
+   "division": "H",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "suspect_assignment",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "suspect_assignment",
+    "8": "ok"
+   },
+   "n_paragraphs": 4401,
+   "file": "CXW_0001193125-26-060669.json.gz"
+  },
+  {
+   "ticker": "HCSG",
+   "accession": "0000731012-26-000009",
+   "filing_date": "2026-02-13",
+   "agent": "0000731012",
+   "sic": "8050",
+   "division": "I",
+   "status_4_3": {
+    "1": "missing",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "missing",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 1773,
+   "file": "HCSG_0000731012-26-000009.json.gz"
+  },
+  {
+   "ticker": "RCKT",
+   "accession": "0001193125-26-076551",
+   "filing_date": "2026-02-26",
+   "agent": "0001193125",
+   "sic": "2834",
+   "division": "D",
+   "status_4_3": {
+    "1": "missing",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "missing",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "n_paragraphs": 2651,
+   "file": "RCKT_0001193125-26-076551.json.gz"
+  },
+  {
+   "ticker": "GJH",
+   "accession": "0001999371-26-007173",
+   "filing_date": "2026-03-30",
+   "agent": "0001999371",
+   "sic": "6189",
+   "division": "H",
+   "status_4_3": {
+    "1": "short",
+    "1a": "short",
+    "7": "short",
+    "8": "short"
+   },
+   "status_now": {
+    "1": "short",
+    "1a": "short",
+    "7": "short",
+    "8": "short"
+   },
+   "n_paragraphs": 293,
+   "file": "GJH_0001999371-26-007173.json.gz"
+  },
+  {
+   "ticker": "OSW",
+   "accession": "0001193125-26-062456",
+   "filing_date": "2026-02-23",
+   "agent": "0001193125",
+   "sic": "7997",
+   "division": "I",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "short",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "short",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 3170,
+   "file": "OSW_0001193125-26-062456.json.gz"
+  },
+  {
+   "ticker": "TIPT",
+   "accession": "0001393726-26-000009",
+   "filing_date": "2026-03-09",
+   "agent": "0001393726",
+   "sic": "6331",
+   "division": "H",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "short",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "short",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 3565,
+   "file": "TIPT_0001393726-26-000009.json.gz"
+  },
+  {
+   "ticker": "ALIS",
+   "accession": "0001493152-26-012686",
+   "filing_date": "2026-03-25",
+   "agent": "0001493152",
+   "sic": "7374",
+   "division": "I",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 5311,
+   "file": "ALIS_0001493152-26-012686.json.gz"
+  },
+  {
+   "ticker": "HOUR",
+   "accession": "0001493152-26-012278",
+   "filing_date": "2026-03-24",
+   "agent": "0001493152",
+   "sic": "5961",
+   "division": "G",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 5366,
+   "file": "HOUR_0001493152-26-012278.json.gz"
+  },
+  {
+   "ticker": "GNLN",
+   "accession": "0001493152-26-014263",
+   "filing_date": "2026-03-31",
+   "agent": "0001493152",
+   "sic": "5099",
+   "division": "F",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 8101,
+   "file": "GNLN_0001493152-26-014263.json.gz"
+  },
+  {
+   "ticker": "VNOM",
+   "accession": "0002074176-26-000010",
+   "filing_date": "2026-02-25",
+   "agent": "0002074176",
+   "sic": "1311",
+   "division": "B",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 2100,
+   "file": "VNOM_0002074176-26-000010.json.gz"
+  },
+  {
+   "ticker": "IVF",
+   "accession": "0001493152-26-026775",
+   "filing_date": "2026-06-02",
+   "agent": "0001493152",
+   "sic": "3841",
+   "division": "D",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 9864,
+   "file": "IVF_0001493152-26-026775.json.gz"
+  },
+  {
+   "ticker": "JCAP",
+   "accession": "0001104659-26-027199",
+   "filing_date": "2026-03-13",
+   "agent": "0001104659",
+   "sic": "6153",
+   "division": "H",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 5601,
+   "file": "JCAP_0001104659-26-027199.json.gz"
+  },
+  {
+   "ticker": "CWCO",
+   "accession": "0001104659-26-028587",
+   "filing_date": "2026-03-16",
+   "agent": "0001104659",
+   "sic": "4941",
+   "division": "E",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 3675,
+   "file": "CWCO_0001104659-26-028587.json.gz"
+  },
+  {
+   "ticker": "DWSN",
+   "accession": "0001104659-26-037886",
+   "filing_date": "2026-03-31",
+   "agent": "0001104659",
+   "sic": "1382",
+   "division": "B",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 2095,
+   "file": "DWSN_0001104659-26-037886.json.gz"
+  },
+  {
+   "ticker": "TLF",
+   "accession": "0001140361-26-006550",
+   "filing_date": "2026-02-24",
+   "agent": "0001140361",
+   "sic": "3100",
+   "division": "D",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 2577,
+   "file": "TLF_0001140361-26-006550.json.gz"
+  },
+  {
+   "ticker": "PLUS",
+   "accession": "0001140361-26-023171",
+   "filing_date": "2026-05-28",
+   "agent": "0001140361",
+   "sic": "5045",
+   "division": "F",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 5289,
+   "file": "PLUS_0001140361-26-023171.json.gz"
+  },
+  {
+   "ticker": "HCC",
+   "accession": "0001193125-26-048914",
+   "filing_date": "2026-02-12",
+   "agent": "0001193125",
+   "sic": "1220",
+   "division": "B",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 3174,
+   "file": "HCC_0001193125-26-048914.json.gz"
+  },
+  {
+   "ticker": "MGEE",
+   "accession": "0001193125-26-067036",
+   "filing_date": "2026-02-24",
+   "agent": "0001193125",
+   "sic": "4900",
+   "division": "E",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 6823,
+   "file": "MGEE_0001193125-26-067036.json.gz"
+  },
+  {
+   "ticker": "PSNL",
+   "accession": "0001193125-26-076615",
+   "filing_date": "2026-02-26",
+   "agent": "0001193125",
+   "sic": "8071",
+   "division": "I",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 3243,
+   "file": "PSNL_0001193125-26-076615.json.gz"
+  },
+  {
+   "ticker": "SNX",
+   "accession": "0001628280-26-003598",
+   "filing_date": "2026-01-27",
+   "agent": "0001628280",
+   "sic": "5045",
+   "division": "F",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 2288,
+   "file": "SNX_0001628280-26-003598.json.gz"
+  },
+  {
+   "ticker": "FND",
+   "accession": "0001628280-26-009770",
+   "filing_date": "2026-02-19",
+   "agent": "0001628280",
+   "sic": "5211",
+   "division": "G",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "status_now": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "n_paragraphs": 1820,
+   "file": "FND_0001628280-26-009770.json.gz"
+  }
+ ],
+ "client_stats": {
+  "requests": 26,
+  "cache_hits": 0,
+  "retries": 0
+ }
+}
