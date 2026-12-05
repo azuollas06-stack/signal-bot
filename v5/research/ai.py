@@ -101,7 +101,7 @@ def record_usage(entry):
 
 
 # ------------------------------------------------------------------ tiekėjai
-def call(provider, model, pack, max_usd=0.25, max_output_tokens=12000, mock_response=None):
+def call(provider, model, pack, max_usd=0.25, max_output_tokens=25000, mock_response=None):
     """Grąžina (atsakymo tekstas, naudojimo įrašas). provider: mock (testams) | openai."""
     if provider == "mock":
         return mock_response, {"provider": "mock", "model": model, "cost_usd": 0.0}
@@ -133,7 +133,13 @@ def call(provider, model, pack, max_usd=0.25, max_output_tokens=12000, mock_resp
     usage = {"provider": "openai", "model": j.get("model", model), "month": month, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
              "prompt_tokens": u.get("prompt_tokens"), "completion_tokens": u.get("completion_tokens"), "cost_usd": round(cost, 6), "estimate_usd": round(est, 6)}
     record_usage(usage)
-    return j["choices"][0]["message"]["content"], usage
+    ch = j["choices"][0]
+    usage["finish_reason"] = ch.get("finish_reason")
+    if ch.get("finish_reason") == "length":
+        raise RuntimeError("AI atsakymas nutrūko (pasiektas išvesties žetonų limitas) – ataskaita neužšaldoma")
+    if (ch.get("message") or {}).get("refusal"):
+        raise RuntimeError("AI atsisakė atsakyti: " + str(ch["message"]["refusal"])[:200])
+    return ch["message"]["content"], usage
 
 
 # ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas
