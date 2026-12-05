@@ -869,6 +869,36 @@
   "source": "sec_fsn",
   "url": "https://www.sec.gov/files/dera/data/financial-statement-notes-data-sets/2026_10_notes.zip"
  },
+ "sec_research/CIK0000764180.json@2c194634e017": {
+  "bytes": 3819070,
+  "encrypted": false,
+  "id": "sec_research/CIK0000764180.json@2c194634e017",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "CIK0000764180.json",
+  "note": null,
+  "path": "work_v5/raw/sec_research/CIK0000764180@2c194634e017.json",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:35:34+00:00",
+  "sha256": "2c194634e0179023c99350e13ead15781d92091708f1886a3755f1eea70a01ad",
+  "source": "sec_research",
+  "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000764180.json"
+ },
+ "sec_research/CIK0000764180.json@ce1d28a4ddc4": {
+  "bytes": 161324,
+  "encrypted": false,
+  "id": "sec_research/CIK0000764180.json@ce1d28a4ddc4",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "CIK0000764180.json",
+  "note": null,
+  "path": "work_v5/raw/sec_research/CIK0000764180@ce1d28a4ddc4.json",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:35:33+00:00",
+  "sha256": "ce1d28a4ddc4a073634bd9c1d22d1218da46a58f4491baf2f9590b4a48007fc1",
+  "source": "sec_research",
+  "url": "https://data.sec.gov/submissions/CIK0000764180.json"
+ },
  "sec_research/CIK0001069183.json@26c59c6d23e3": {
   "bytes": 3444635,
   "encrypted": false,
@@ -943,6 +973,21 @@
   "sha256": "28df77f049ca1dc84b6d2d90cc7e3de9475d5429965ba9804f1c860bbd2cc1cc",
   "source": "sec_research",
   "url": "https://www.sec.gov/files/company_tickers.json"
+ },
+ "sec_research/mo-20251231.htm@ef73eec5ab8c": {
+  "bytes": 48441,
+  "encrypted": false,
+  "id": "sec_research/mo-20251231.htm@ef73eec5ab8c",
+  "identifier": null,
+  "license": "SEC EDGAR – vieši duomenys",
+  "name": "mo-20251231.htm",
+  "note": null,
+  "path": "work_v5/raw/sec_research/mo-20251231@ef73eec5ab8c.htm",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T15:35:34+00:00",
+  "sha256": "ef73eec5ab8c40bfe01fd35562a47961baa75993abcd3eb9fcc441990f538ff2",
+  "source": "sec_research",
+  "url": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000077/mo-20251231.htm"
  },
  "sec_submissions/submissions.zip@d111d7c2786d": {
   "bytes": 1579582423,

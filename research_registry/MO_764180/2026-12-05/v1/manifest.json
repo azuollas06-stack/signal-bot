@@ -1,0 +1,11 @@
+{
+ "frozen_at": "2026-12-05T15:36:57+00:00",
+ "previous_versions": [],
+ "report_id": "MO-764180-2026-12-05-696f654d",
+ "sha256": {
+  "report.json": "da52c07137537f5c4f1dc136b710dd10031cf29af0de56d82d371f2dcd94f9aa",
+  "report.md": "62419a76f94bf1a8b6978413362388d207c943b910a0b643eb222d39d785d4ad",
+  "sources.json": "69f63cde3f73920dc019a047d80863930742bca4aad019097f5c5d6cf8e5e4f4"
+ },
+ "version": 1
+}

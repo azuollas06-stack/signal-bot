@@ -141,5 +141,18 @@
   "model_id": "claude-haiku-5-5",
   "prompt_version": "research-prompt-1.0",
   "confidence": "medium"
+ },
+ {
+  "path": "MO_764180/2026-12-05/v1",
+  "report_id": "MO-764180-2026-12-05-696f654d",
+  "ticker": "MO",
+  "cik": 764180,
+  "research_date": "2026-12-05",
+  "version": 1,
+  "report_sha256": "da52c07137537f5c4f1dc136b710dd10031cf29af0de56d82d371f2dcd94f9aa",
+  "ai_provider": "anthropic",
+  "model_id": "claude-haiku-5-5",
+  "prompt_version": "research-prompt-1.1",
+  "confidence": "medium"
  }
 ]

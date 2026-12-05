@@ -1,0 +1,2895 @@
+{
+ "ai_dropped_unresolved": [
+  "Verslo modelis, produktai, klientai ir pajamų šaltiniai nėra aprašyti: 10-K tekstas su verslo skyriais nepateiktas, nors annual_report_text pažymėtas kaip prieinamas"
+ ],
+ "ai_raw_response": {
+  "chars": 11148,
+  "sha256": "b9eb633db13ad2c4910f61ebc2fd86984faf2f822145bfbfb65e09063f8dcc24",
+  "text": "{\"section_status\":[{\"section\":\"A\",\"status\":\"insufficient_evidence\"},{\"section\":\"B\",\"status\":\"insufficient_evidence\"},{\"section\":\"C\",\"status\":\"insufficient_evidence\"},{\"section\":\"D\",\"status\":\"partial\"},{\"section\":\"E\",\"status\":\"supported\"},{\"section\":\"F\",\"status\":\"partial\"},{\"section\":\"G\",\"status\":\"partial\"},{\"section\":\"H\",\"status\":\"partial\"},{\"section\":\"I\",\"status\":\"insufficient_evidence\"},{\"section\":\"L\",\"status\":\"supported\"}],\"claims\":[{\"section\":\"A\",\"text\":\"Turima medžiaga neapibūdina verslo modelio, produktų, klientų ar pajamų modelio. 10-K/A įrašai yra tik pateikiamų dokumentų sąrašas ir vadovų sertifikatų tekstai, todėl verslo aprašymas negali būti grindžiamas šiais įrodymais.\",\"category\":\"VERIFIED_FACT\",\"evidence_ids\":[\"Eabb3bfe978\",\"E1214ce4a74\",\"Eb295cdd136\"]},{\"section\":\"D\",\"text\":\"2025-12-11, 2026-01-29, 2026-05-18 ir 2026-08-28 bendrovė pateikė 8-K pranešimus su punktu 5.02 (vadovų ar direktorių pokyčiai).\",\"category\":\"VERIFIED_FACT\",\"evidence_ids\":[\"Ee082013224\",\"Ef2db1b5a59\",\"Eeea0694ba0\",\"Ed87a839f22\"]},{\"section\":\"D\",\"text\":\"Keturi 5.02 pranešimai per apie 9 mėnesius (2025-12-11 – 2026-08-28) rodo didelį vadovybės pokyčių dažnį. Paketas nenurodo, kas keitėsi ir kodėl, todėl negalima atskirti, ar tai struktūrinis valdysenos signalas, ar įprasta rotacija. Reikia patikrinti 8-K tekstus.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ee082013224\",\"Ef2db1b5a59\",\"Eeea0694ba0\",\"Ed87a839f22\"]},{\"section\":\"D\",\"text\":\"Kapitalo grąžinimo struktūra 2025 m. pasikeitė: supirkimai buvo gerokai mažesni nei 2024 m., o dividendai išliko panašūs. 2024 m. išmokos akcininkams viršijo laisvąjį pinigų srautą (apie 8,6 mlrd. $), o 2025 m. buvo padengtos. Ilgalaikė skola per tą patį laikotarpį padidėjo, tad negalima nustatyti, ar 2024 m. spraga buvo finansuota skolos sąskaita. Supirkimų sumažėjimas gali būti lankstus kapitalo valdymo sprendimas, bet tai nėra patvirtinta.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ea4cddc0da7\",\"E9a7cfc9662\",\"E4c808e20e6\",\"E8245671259\",\"E9fd2493994\",\"E0cdda5611c\",\"Ea3d4d3f133\",\"E6f053fc052\"]},{\"section\":\"E\",\"text\":\"Grynasis pelnas sumažėjo proporcingai daug labiau nei veiklos pelnas, todėl pelnas nėra vien pagrindinės veiklos rezultato funkcija. Paketas neturi nepagrindinės veiklos, finansinių išlaidų ar mokesčių eilučių, todėl priežasties nustatyti negalima. Tai svarbiausias neišspręstas klausimas, vertinant P/E ir pelno kokybę.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E2e42e822e3\",\"Ef243d6f549\",\"E83f4aad2f9\",\"Edf352dcab8\"]},{\"section\":\"E\",\"text\":\"Pinigų srautai iš veiklos išaugo, nors pajamos ir veiklos pelnas krito. Pinigų konversijos pagerėjimas todėl daugiausia atsiranda dėl mažesnio grynojo pelno, o ne vien dėl stipresnių pinigų srautų. Darbo kapitalo ir nepiniginių eilučių duomenų nėra, todėl negalima nustatyti, ar tai laikina.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ea4cddc0da7\",\"E620a35beb9\",\"Ef243d6f549\",\"Efc17b6fb6b\"]},{\"section\":\"G\",\"text\":\"Bendrasis pelnas padidėjo, nors pajamos krito, nes pardavimo savikaina sumažėjo. Veiklos pelnas krito dar stipriau, todėl kaštai tarp bendrojo pelno ir veiklos pelno išaugo apie 1,5 mlrd. $. Paketas nepaaiškina šių kaštų sudėties. Tai gali būti laikinas kaštų šuolis arba struktūrinis veiklos sąnaudų augimas, o paketas to nenustato.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ef8a93f1717\",\"Ef984990b84\",\"Ee4b19f459c\",\"E1c4af4d270\",\"Edf352dcab8\",\"E83f4aad2f9\"]},{\"section\":\"G\",\"text\":\"Paketas apima tik FY2024 ir FY2025 XBRL duomenis. Pajamų augimo varikliai, produktų, segmentų ar rinkų skilimas nepateikti, todėl ilgesnės tendencijos ir augimo šaltinių vertinti negalima.\",\"category\":\"VERIFIED_FACT\",\"evidence_ids\":[\"Ef2c5bbc61f\",\"Efc17b6fb6b\"]},{\"section\":\"G\",\"text\":\"Kapitalo investicijos 2025 m. išaugo, o nusidėvėjimas ir amortizacija sumažėjo. Tai gali rodyti didesnį investicijų intensyvumą arba atnaujinimą, bet projektų, tikslų ar jų paskirties paketas neturi, todėl tai nėra patvirtintas augimo signalas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E9a7cfc9662\",\"E02e8f7a624\",\"E2740ac8e6c\",\"Ef075931f0b\"]},{\"section\":\"F\",\"text\":\"Trumpalaikė skola padengiama pinigais, tačiau bendri trumpalaikiai įsipareigojimai viršija pinigus ir trumpalaikį turtą. Kitų trumpalaikių įsipareigojimų sudėtis paketo nepateikia, todėl likvidumo rizikos dydis negali būti įvertintas. Neigiamas nuosavas kapitalas riboja finansinį buferį, bet pats savaime nereiškia nemokumo.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"Ee44367c1a2\",\"Ef4d1dbefed\",\"E941e8b684f\",\"Ecc6f9ff9df\",\"E158b9e6a7a\"]},{\"section\":\"F\",\"text\":\"Akcijų skaičius per metus mažėjo, todėl išleidimo per akcijas rizika šiuo metu neatrodo pagrindinė. Tendencija pagrįsta tik dviem dei įrašais, todėl ji tinka tik trumpam laikotarpiui.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E6125b4efe2\",\"Efec2a382f6\"]},{\"section\":\"H\",\"text\":\"Vertinimo daugikliai remiasi FY2025 finansiniais duomenimis, o kaina yra 2026-11 mėnesio uždarymo kaina. Tarpinių 2026 m. finansinių ataskaitų turinys paketе nepateiktas, nors 8-K su punktu 2.02 yra pateikti. Todėl daugiklių aktualumas gali būti pasenęs. Jei pelnas tęstų kritimą esant tai pačiai kainai, P/E ir EV/EBITDA būtų aukštesni nei dabar.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E033caf47b6\",\"Efc17b6fb6b\",\"Ef243d6f549\",\"Ede09502f32\",\"Ef2db1b5a59\"]},{\"section\":\"H\",\"text\":\"Santykinai aukštas P/E kartu su 7,1 % FCF pajamingumu rodo, kad pinigų srautai atrodo stipresni nei apskaitinis pelnas. Ar tai tęstinumas ar vienkartinis efektas, paketas nenustato, todėl vertinimas be tolesnių ataskaitų yra neužbaigtas.\",\"category\":\"ANALYST_INTERPRETATION\",\"evidence_ids\":[\"E033caf47b6\",\"E620a35beb9\",\"E02e8f7a624\",\"Ef243d6f549\"]},{\"section\":\"I\",\"text\":\"Turimi 8-K įvykiai yra praeities įvykiai. Dienos su būsimais datuotais įvykiais paketas nepateikia, o per 12 mėn. langą pagal paketo skaičiavimą sunkių (severe) 8-K pranešimų nėra.\",\"category\":\"VERIFIED_FACT\",\"evidence_ids\":[\"E1f8e63b16b\",\"Ed87a839f22\"]}],\"scenarios\":[{\"name\":\"bear\",\"assumptions\":[\"Pajamų kritimas tęsiasi ir veiklos pelno kritimas platėja\",\"Kaštai tarp bendrojo pelno ir veiklos pelno toliau auga\",\"Pinigų srautai nebepadengia išmokų akcininkams\"],\"required_developments\":[\"2026 m. ataskaitos (8-K su 2.02) rodo tęstinį pelno ir pajamų silpnėjimą\",\"Vadovybės pokyčiai tampa nuolatiniais ir susiję su strategijos pasikeitimu\"],\"key_risks\":[\"Likvidumo spaudimas dėl trumpalaikių įsipareigojimų viršijimo\",\"Neigiamas nuosavas kapitalas ribojantis manevravimą\"],\"supporting_evidence_ids\":[\"Ef2c5bbc61f\",\"Efc17b6fb6b\",\"Edf352dcab8\",\"Ef984990b84\",\"Ee082013224\",\"Ef2db1b5a59\"],\"invalidated_if\":[\"Pajamų metinis pokytis viršija -8,1 %\",\"Veiklos marža krenta daugiau nei 5 p. p. nuo 42,5 %\"]},{\"name\":\"base\",\"assumptions\":[\"Pajamos stabilizuojasi arba lėtai mažėja\",\"Išmokos akcininkams artimos laisvajam pinigų srautui\",\"Kaštų struktūra išlieka panaši į 2025 m.\"],\"required_developments\":[\"Paaiškinama pelno ir veiklos pelno atotrūkio priežastis\",\"Pateikiamos tarpinės finansinės ataskaitos su kaštų detalėmis\"],\"key_risks\":[\"Likvidumo koeficientas išlieka žemiau 1\",\"Pelno kritimas gali tęstis nepaisant pinigų srautų\"],\"supporting_evidence_ids\":[\"E620a35beb9\",\"E02e8f7a624\",\"Efc17b6fb6b\",\"E1f8e63b16b\"],\"invalidated_if\":[\"Laisvasis pinigų srautas tampa neigiamas du metus iš eilės\",\"Grynoji skola / EBITDA viršija 3\"]},{\"name\":\"bull\",\"assumptions\":[\"Pelno kritimas yra laikinas ir susijęs su vienkartiniais ar nepagrindinės veiklos elementais\",\"Veiklos kaštai stabilizuojasi, o bendrasis pelnas toliau auga\"],\"required_developments\":[\"Paaiškinamas grynojo pelno atotrūkis nuo veiklos pelno\",\"Pajamų dugnas patvirtinamas tarpinėmis ataskaitomis\"],\"key_risks\":[\"Pelno atsigavimas gali būti nepakankamas kompensuoti skolos ir neigiamo kapitalo rizikas\",\"Gali būti, kad bendrasis pelnas auga tik dėl mažesnės savikainos\"],\"supporting_evidence_ids\":[\"E83f4aad2f9\",\"Ef243d6f549\",\"E620a35beb9\",\"Ef984990b84\"],\"invalidated_if\":[\"Veiklos marža krenta daugiau nei 5 p. p. nuo 42,5 %\",\"Akcijų skaičius per metus išauga daugiau nei 5 %\"]}],\"invalidation\":[{\"condition\":\"Pajamų kitų finansinių metų pokytis mažesnis nei -8,1 %\",\"evidence_ids\":[\"Ef2c5bbc61f\",\"Efc17b6fb6b\"]},{\"condition\":\"Veiklos marža sumažėja daugiau nei 5 p. p. nuo 42,5 %\",\"evidence_ids\":[\"E83f4aad2f9\",\"Efc17b6fb6b\"]},{\"condition\":\"Laisvasis pinigų srautas tampa neigiamas du metus iš eilės\",\"evidence_ids\":[\"E02e8f7a624\",\"E620a35beb9\"]},{\"condition\":\"Grynoji skola / EBITDA viršija 3\",\"evidence_ids\":[\"E83f4aad2f9\",\"Ea3d4d3f133\",\"Ee44367c1a2\",\"Ef075931f0b\",\"Ef4d1dbefed\"]},{\"condition\":\"Akcijų skaičius per metus išauga daugiau nei 5 %\",\"evidence_ids\":[\"E6125b4efe2\",\"Efec2a382f6\"]},{\"condition\":\"Pateikiamas 8-K su punktu 1.03, 2.04, 3.01 arba 4.02\",\"evidence_ids\":[\"E1f8e63b16b\"]}],\"unresolved\":[\"Verslo modelis, produktai, klientai ir pajamų šaltiniai nėra aprašyti: 10-K tekstas su verslo skyriais nepateiktas, nors annual_report_text pažymėtas kaip prieinamas\",\"Pramonės, rinkos dydžio, reguliavimo ir konkurencijos duomenys nepateikti, todėl B ir C skyriai negali būti įvertinti\",\"Konkurenciniai pranašumai nepagrįsti įrodymais\",\"Pelno (grynasis) ir veiklos pelno atotrūkio priežastis: nepagrindinė veikla, finansinės išlaidos, mokesčiai\",\"Pardavimo, administracinių ir kitų kaštų sudėtis bei jų kaita\",\"Trumpalaikių įsipareigojimų sudėtis (be skolos)\",\"Skolos grąžinimo grafikas, palūkanų sąnaudos ir skolos finansavimo sąlygos\",\"Sbc (akcijomis mokamas atlygis) ir klientų koncentracija: duomenų nėra\",\"Tarpinių 2026 m. finansinių ataskaitų turinys (8-K su 2.02 punktu) nepateiktas\",\"Turinys 8-K pranešimų su 5.02 punktu: kas keitėsi vadovybėje\",\"Ar 10-K/A (2026-05-27) pakeitė FY2025 skaičius, nes jame nurodomi ABI finansiniai pranešimai, ir kodėl jie pateikti\",\"Santykis su subjektu ABI, kurio finansiniai pranešimai įtraukti per nuorodą, nėra paaiškintas\",\"Ar 2025 m. pinigų srautų ir kapitalo grąžinimo sprendimai yra tęstiniai ar vienkartiniai\"],\"conflicts\":[{\"description\":\"Deterministinis teiginys C0052 nurodo tik 8.01 punktą 2026-10-29 8-K, tačiau įrodymas Ede09502f32 nurodo punktus 2.02, 8.01 ir 9.01. Punktas 2.02 (rezultatų pranešimas) nėra įtrauktas.\",\"evidence_ids\":[\"Ede09502f32\"]},{\"description\":\"Deterministinis teiginys C0057 nurodo tik 5.02 punktą 2026-01-29 8-K, tačiau įrodymas Ef2db1b5a59 nurodo punktus 2.02, 5.02 ir 9.01. Punktas 2.02 nėra įtrauktas; atskiras 8.01 pranešimas tą pačią dieną yra įrodymas Efee71f74a7.\",\"evidence_ids\":[\"Ef2db1b5a59\",\"Efee71f74a7\"]},{\"description\":\"Deterministiniai teiginiai C0049–C0051 pateikia 10-K/A eksponatų sąrašo ir vadovų sertifikatų tekstus kaip veiklos aprašymą. Tai nėra verslo aprašymas, todėl šie teiginiai turėtų būti priskirti ne A skyriui, o įrodymų trūkumui.\",\"evidence_ids\":[\"Eabb3bfe978\",\"E1214ce4a74\",\"Eb295cdd136\"]},{\"description\":\"Finansiniai XBRL duomenys remiasi pirminiu 10-K (0000764180-26-000017), o paketas taip pat turi 10-K/A (0000764180-26-000077). Paketas nenurodo, ar 10-K/A pakeitė FY2025 skaičius, todėl dviejų dokumentų santykis lieka neišspręstas.\",\"evidence_ids\":[\"E02e8f7a624\",\"Ef243d6f549\",\"Eabb3bfe978\"]}]}"
+ },
+ "ai_rejected_claims": [
+  {
+   "category": "VERIFIED_FACT",
+   "evidence_ids": [
+    "Ee082013224",
+    "Ef2db1b5a59",
+    "Eeea0694ba0",
+    "Ed87a839f22"
+   ],
+   "origin": "ai",
+   "problems": [
+    "VERIFIED_FACT skaičiai nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)"
+   ],
+   "section": "D",
+   "text": "2025-12-11, 2026-01-29, 2026-05-18 ir 2026-08-28 bendrovė pateikė 8-K pranešimus su punktu 5.02 (vadovų ar direktorių pokyčiai)."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "Ea4cddc0da7",
+    "E9a7cfc9662",
+    "E4c808e20e6",
+    "E8245671259",
+    "E9fd2493994",
+    "E0cdda5611c",
+    "Ea3d4d3f133",
+    "E6f053fc052"
+   ],
+   "origin": "ai",
+   "problems": [
+    "skaičiai nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta"
+   ],
+   "section": "D",
+   "text": "Kapitalo grąžinimo struktūra 2025 m. pasikeitė: supirkimai buvo gerokai mažesni nei 2024 m., o dividendai išliko panašūs. 2024 m. išmokos akcininkams viršijo laisvąjį pinigų srautą (apie 8,6 mlrd. $), o 2025 m. buvo padengtos. Ilgalaikė skola per tą patį laikotarpį padidėjo, tad negalima nustatyti, ar 2024 m. spraga buvo finansuota skolos sąskaita. Supirkimų sumažėjimas gali būti lankstus kapitalo valdymo sprendimas, bet tai nėra patvirtinta."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "E2e42e822e3",
+    "Ef243d6f549",
+    "E83f4aad2f9",
+    "Edf352dcab8"
+   ],
+   "origin": "ai",
+   "problems": [
+    "prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra"
+   ],
+   "section": "E",
+   "text": "Grynasis pelnas sumažėjo proporcingai daug labiau nei veiklos pelnas, todėl pelnas nėra vien pagrindinės veiklos rezultato funkcija. Paketas neturi nepagrindinės veiklos, finansinių išlaidų ar mokesčių eilučių, todėl priežasties nustatyti negalima. Tai svarbiausias neišspręstas klausimas, vertinant P/E ir pelno kokybę."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "Ef8a93f1717",
+    "Ef984990b84",
+    "Ee4b19f459c",
+    "E1c4af4d270",
+    "Edf352dcab8",
+    "E83f4aad2f9"
+   ],
+   "origin": "ai",
+   "problems": [
+    "skaičiai nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta"
+   ],
+   "section": "G",
+   "text": "Bendrasis pelnas padidėjo, nors pajamos krito, nes pardavimo savikaina sumažėjo. Veiklos pelnas krito dar stipriau, todėl kaštai tarp bendrojo pelno ir veiklos pelno išaugo apie 1,5 mlrd. $. Paketas nepaaiškina šių kaštų sudėties. Tai gali būti laikinas kaštų šuolis arba struktūrinis veiklos sąnaudų augimas, o paketas to nenustato."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "evidence_ids": [
+    "E033caf47b6",
+    "Efc17b6fb6b",
+    "Ef243d6f549",
+    "Ede09502f32",
+    "Ef2db1b5a59"
+   ],
+   "origin": "ai",
+   "problems": [
+    "prieštarauja turimiems duomenims: teigiama, kad duomenų nėra, nors jie pakete yra"
+   ],
+   "section": "H",
+   "text": "Vertinimo daugikliai remiasi FY2025 finansiniais duomenimis, o kaina yra 2026-11 mėnesio uždarymo kaina. Tarpinių 2026 m. finansinių ataskaitų turinys paketе nepateiktas, nors 8-K su punktu 2.02 yra pateikti. Todėl daugiklių aktualumas gali būti pasenęs. Jei pelnas tęstų kritimą esant tai pačiai kainai, P/E ir EV/EBITDA būtų aukštesni nei dabar."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "evidence_ids": [
+    "E1f8e63b16b",
+    "Ed87a839f22"
+   ],
+   "origin": "ai",
+   "problems": [
+    "dublikatas: tik pakartoja deterministinius rodiklius (nepridedama analitinės vertės)"
+   ],
+   "section": "I",
+   "text": "Turimi 8-K įvykiai yra praeities įvykiai. Dienos su būsimais datuotais įvykiais paketas nepateikia, o per 12 mėn. langą pagal paketo skaičiavimą sunkių (severe) 8-K pranešimų nėra."
+  }
+ ],
+ "claims": [
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0001",
+   "evidence_ids": [
+    "Efc17b6fb6b"
+   ],
+   "metric": "revenue",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Pajamos (FY iki 2025-12-31): 23,28 mlrd. $ (XBRL `RevenueFromContractWithCustomerExcludingAssessedTax`).",
+   "value": 23279000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0002",
+   "evidence_ids": [
+    "Ef2c5bbc61f"
+   ],
+   "metric": "revenue_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Pajamos (FY iki 2024-12-31): 24,02 mlrd. $ (XBRL `RevenueFromContractWithCustomerExcludingAssessedTax`).",
+   "value": 24018000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0003",
+   "evidence_ids": [
+    "Ef984990b84"
+   ],
+   "metric": "gross_profit",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Bendrasis pelnas (FY iki 2025-12-31): 14,54 mlrd. $ (XBRL `GrossProfit`).",
+   "value": 14542000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0004",
+   "evidence_ids": [
+    "Ef8a93f1717"
+   ],
+   "metric": "gross_profit_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Bendrasis pelnas (FY iki 2024-12-31): 14,37 mlrd. $ (XBRL `GrossProfit`).",
+   "value": 14367000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0005",
+   "evidence_ids": [
+    "Ee4b19f459c"
+   ],
+   "metric": "cogs",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Pardavimų savikaina (FY iki 2025-12-31): 5,60 mlrd. $ (XBRL `CostOfGoodsAndServicesSold`).",
+   "value": 5597000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0006",
+   "evidence_ids": [
+    "E1c4af4d270"
+   ],
+   "metric": "cogs_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Pardavimų savikaina (FY iki 2024-12-31): 6,08 mlrd. $ (XBRL `CostOfGoodsAndServicesSold`).",
+   "value": 6077000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0007",
+   "evidence_ids": [
+    "E83f4aad2f9"
+   ],
+   "metric": "operating_income",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Veiklos pelnas (FY iki 2025-12-31): 9,90 mlrd. $ (XBRL `OperatingIncomeLoss`).",
+   "value": 9899000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0008",
+   "evidence_ids": [
+    "Edf352dcab8"
+   ],
+   "metric": "operating_income_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Veiklos pelnas (FY iki 2024-12-31): 11,24 mlrd. $ (XBRL `OperatingIncomeLoss`).",
+   "value": 11241000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0009",
+   "evidence_ids": [
+    "Ef243d6f549"
+   ],
+   "metric": "net_income",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Grynasis pelnas (FY iki 2025-12-31): 6,95 mlrd. $ (XBRL `NetIncomeLoss`).",
+   "value": 6947000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0010",
+   "evidence_ids": [
+    "E2e42e822e3"
+   ],
+   "metric": "net_income_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Grynasis pelnas (FY iki 2024-12-31): 11,26 mlrd. $ (XBRL `NetIncomeLoss`).",
+   "value": 11264000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0011",
+   "evidence_ids": [
+    "E620a35beb9"
+   ],
+   "metric": "cfo",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Pinigų srautai iš veiklos (FY iki 2025-12-31): 9,29 mlrd. $ (XBRL `NetCashProvidedByUsedInOperatingActivities`).",
+   "value": 9290000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0012",
+   "evidence_ids": [
+    "Ea4cddc0da7"
+   ],
+   "metric": "cfo_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Pinigų srautai iš veiklos (FY iki 2024-12-31): 8,75 mlrd. $ (XBRL `NetCashProvidedByUsedInOperatingActivities`).",
+   "value": 8753000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0013",
+   "evidence_ids": [
+    "E02e8f7a624"
+   ],
+   "metric": "capex",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Kapitalo investicijos (FY iki 2025-12-31): 216,0 mln. $ (XBRL `PaymentsToAcquirePropertyPlantAndEquipment`).",
+   "value": 216000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0014",
+   "evidence_ids": [
+    "E9a7cfc9662"
+   ],
+   "metric": "capex_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Kapitalo investicijos (FY iki 2024-12-31): 142,0 mln. $ (XBRL `PaymentsToAcquirePropertyPlantAndEquipment`).",
+   "value": 142000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0015",
+   "evidence_ids": [
+    "Ef075931f0b"
+   ],
+   "metric": "da",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Nusidėvėjimas ir amortizacija (FY iki 2025-12-31): 266,0 mln. $ (XBRL `DepreciationDepletionAndAmortization`).",
+   "value": 266000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0016",
+   "evidence_ids": [
+    "E2740ac8e6c"
+   ],
+   "metric": "da_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Nusidėvėjimas ir amortizacija (FY iki 2024-12-31): 286,0 mln. $ (XBRL `DepreciationDepletionAndAmortization`).",
+   "value": 286000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0017",
+   "evidence_ids": [
+    "Ee44367c1a2"
+   ],
+   "metric": "cash",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Pinigai (2025-12-31): 4,47 mlrd. $ (XBRL `CashAndCashEquivalentsAtCarryingValue`).",
+   "value": 4474000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0018",
+   "evidence_ids": [
+    "E7f1d0aa23a"
+   ],
+   "metric": "cash_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Pinigai (2024-12-31): 3,13 mlrd. $ (XBRL `CashAndCashEquivalentsAtCarryingValue`).",
+   "value": 3127000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0019",
+   "evidence_ids": [
+    "Ea3d4d3f133"
+   ],
+   "metric": "lt_debt",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Ilgalaikė skola (2025-12-31): 24,14 mlrd. $ (XBRL `LongTermDebtNoncurrent`).",
+   "value": 24140000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0020",
+   "evidence_ids": [
+    "E6f053fc052"
+   ],
+   "metric": "lt_debt_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Ilgalaikė skola (2024-12-31): 23,40 mlrd. $ (XBRL `LongTermDebtNoncurrent`).",
+   "value": 23399000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0021",
+   "evidence_ids": [
+    "Ef4d1dbefed"
+   ],
+   "metric": "cur_debt",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Trumpalaikė skola (2025-12-31): 1,57 mlrd. $ (XBRL `LongTermDebtCurrent`).",
+   "value": 1569000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0022",
+   "evidence_ids": [
+    "Ef904d25be1"
+   ],
+   "metric": "cur_debt_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Trumpalaikė skola (2024-12-31): 1,53 mlrd. $ (XBRL `LongTermDebtCurrent`).",
+   "value": 1527000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0023",
+   "evidence_ids": [
+    "E158b9e6a7a"
+   ],
+   "metric": "assets_cur",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Trumpalaikis turtas (2025-12-31): 5,93 mlrd. $ (XBRL `AssetsCurrent`).",
+   "value": 5932000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0024",
+   "evidence_ids": [
+    "E3aad259205"
+   ],
+   "metric": "assets_cur_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Trumpalaikis turtas (2024-12-31): 4,51 mlrd. $ (XBRL `AssetsCurrent`).",
+   "value": 4513000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0025",
+   "evidence_ids": [
+    "E941e8b684f"
+   ],
+   "metric": "liab_cur",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Trumpalaikiai įsipareigojimai (2025-12-31): 9,15 mlrd. $ (XBRL `LiabilitiesCurrent`).",
+   "value": 9154000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0026",
+   "evidence_ids": [
+    "E3de2fe9aa6"
+   ],
+   "metric": "liab_cur_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Trumpalaikiai įsipareigojimai (2024-12-31): 8,78 mlrd. $ (XBRL `LiabilitiesCurrent`).",
+   "value": 8781000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0027",
+   "evidence_ids": [
+    "Ecc6f9ff9df"
+   ],
+   "metric": "equity",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "E",
+   "text": "Nuosavas kapitalas (2025-12-31): -3,50 mlrd. $ (XBRL `StockholdersEquity`).",
+   "value": -3502000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0028",
+   "evidence_ids": [
+    "E0ebc426d79"
+   ],
+   "metric": "equity_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "E",
+   "text": "Nuosavas kapitalas (2024-12-31): -2,24 mlrd. $ (XBRL `StockholdersEquity`).",
+   "value": -2238000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0029",
+   "evidence_ids": [
+    "E0cdda5611c"
+   ],
+   "metric": "buybacks",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "D",
+   "text": "Akcijų supirkimas (FY iki 2025-12-31): 1,00 mlrd. $ (XBRL `PaymentsForRepurchaseOfCommonStock`).",
+   "value": 1000000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0030",
+   "evidence_ids": [
+    "E8245671259"
+   ],
+   "metric": "buybacks_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "D",
+   "text": "Akcijų supirkimas (FY iki 2024-12-31): 3,40 mlrd. $ (XBRL `PaymentsForRepurchaseOfCommonStock`).",
+   "value": 3400000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0031",
+   "evidence_ids": [
+    "E9fd2493994"
+   ],
+   "metric": "dividends",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "D",
+   "text": "Išmokėti dividendai (FY iki 2025-12-31): 6,96 mlrd. $ (XBRL `PaymentsOfDividendsCommonStock`).",
+   "value": 6960000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0032",
+   "evidence_ids": [
+    "E4c808e20e6"
+   ],
+   "metric": "dividends_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "D",
+   "text": "Išmokėti dividendai (FY iki 2024-12-31): 6,84 mlrd. $ (XBRL `PaymentsOfDividendsCommonStock`).",
+   "value": 6845000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0033",
+   "evidence_ids": [
+    "E4ee8e76413"
+   ],
+   "metric": "acquisitions",
+   "origin": "deterministic",
+   "period": "2025-12-31",
+   "section": "D",
+   "text": "Įsigijimai (FY iki 2025-12-31): 0 $ (XBRL `PaymentsToAcquireBusinessesNetOfCashAcquired`).",
+   "value": 0
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0034",
+   "evidence_ids": [
+    "Eebb44a6a96"
+   ],
+   "metric": "acquisitions_prev",
+   "origin": "deterministic",
+   "period": "2024-12-31",
+   "section": "D",
+   "text": "Įsigijimai (FY iki 2024-12-31): 0 $ (XBRL `PaymentsToAcquireBusinessesNetOfCashAcquired`).",
+   "value": 0
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0035",
+   "derivation": {
+    "inputs": [
+     "C0001",
+     "C0002"
+    ]
+   },
+   "evidence_ids": [
+    "Ef2c5bbc61f",
+    "Efc17b6fb6b"
+   ],
+   "metric": "revenue_growth",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Pajamų pokytis per metus: -3,1 % (24,02 mlrd. $ → 23,28 mlrd. $).",
+   "value": -0.030768590223998693
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0036",
+   "evidence_ids": [
+    "Ef2c5bbc61f",
+    "Efc17b6fb6b"
+   ],
+   "origin": "deterministic",
+   "rule": "revenue_decline",
+   "rule_text": "Pajamos sumažėjo, palyginti su ankstesniais metais",
+   "section": "F",
+   "text": "Raudona vėliava: pajamos sumažėjo 3,1 %."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0037",
+   "derivation": {
+    "inputs": [
+     "C0003",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "Ef984990b84",
+    "Efc17b6fb6b"
+   ],
+   "metric": "gross_margin",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Bendroji marža: 62,5 %.",
+   "value": 0.6246831908587138
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0038",
+   "derivation": {
+    "inputs": [
+     "C0007",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E83f4aad2f9",
+    "Efc17b6fb6b"
+   ],
+   "metric": "operating_margin",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Veiklos marža: 42,5 %.",
+   "value": 0.4252330426564715
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0039",
+   "derivation": {
+    "inputs": [
+     "C0011",
+     "C0013"
+    ]
+   },
+   "evidence_ids": [
+    "E02e8f7a624",
+    "E620a35beb9"
+   ],
+   "metric": "fcf",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Laisvasis pinigų srautas (CFO − capex): 9,07 mlrd. $.",
+   "value": 9074000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0040",
+   "derivation": {
+    "inputs": [
+     "C0011",
+     "C0013",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E02e8f7a624",
+    "E620a35beb9",
+    "Efc17b6fb6b"
+   ],
+   "metric": "fcf_margin",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "FCF marža: 39,0 %.",
+   "value": 0.3897933760041239
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0041",
+   "derivation": {
+    "inputs": [
+     "C0011",
+     "C0009"
+    ]
+   },
+   "evidence_ids": [
+    "E620a35beb9",
+    "Ef243d6f549"
+   ],
+   "metric": "cash_conversion",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Pinigų konversija (CFO / grynasis pelnas): 1,34.",
+   "value": 1.337267885418166
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0042",
+   "derivation": {
+    "inputs": [
+     "C0019",
+     "C0021"
+    ]
+   },
+   "evidence_ids": [
+    "Ea3d4d3f133",
+    "Ef4d1dbefed"
+   ],
+   "metric": "total_debt",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Finansinė skola (ilgalaikė + trumpalaikė, kiek pateikta XBRL): 25,71 mlrd. $.",
+   "value": 25709000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0043",
+   "derivation": {
+    "inputs": [
+     "C0019",
+     "C0021",
+     "C0017"
+    ]
+   },
+   "evidence_ids": [
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef4d1dbefed"
+   ],
+   "metric": "net_debt",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Grynoji skola (skola − pinigai): 21,23 mlrd. $.",
+   "value": 21235000000
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0044",
+   "derivation": {
+    "inputs": [
+     "C0019",
+     "C0021",
+     "C0017",
+     "C0007",
+     "C0015"
+    ]
+   },
+   "evidence_ids": [
+    "E83f4aad2f9",
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef075931f0b",
+    "Ef4d1dbefed"
+   ],
+   "metric": "net_debt_to_ebitda",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Grynoji skola / EBITDA (veiklos pelnas + D&A): 2,09.",
+   "value": 2.08903098868667
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0045",
+   "derivation": {
+    "inputs": [
+     "C0023",
+     "C0025"
+    ]
+   },
+   "evidence_ids": [
+    "E158b9e6a7a",
+    "E941e8b684f"
+   ],
+   "metric": "current_ratio",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Einamojo likvidumo koeficientas: 0,65.",
+   "value": 0.6480227223071882
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0046",
+   "evidence_ids": [
+    "E158b9e6a7a",
+    "E941e8b684f"
+   ],
+   "origin": "deterministic",
+   "rule": "current_ratio_low",
+   "rule_text": "Trumpalaikis turtas / trumpalaikiai įsipareigojimai < 1",
+   "section": "F",
+   "text": "Raudona vėliava: einamojo likvidumo koeficientas 0,65 (< 1)."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0047",
+   "evidence_ids": [
+    "Efec2a382f6"
+   ],
+   "metric": "shares",
+   "origin": "deterministic",
+   "period": "2026-10-21",
+   "section": "E",
+   "text": "Apyvartinių akcijų: 1 663 436 915 (būklė 2026-10-21).",
+   "value": 1663436915
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0048",
+   "derivation": {
+    "inputs": [
+     "C0047"
+    ]
+   },
+   "evidence_ids": [
+    "E6125b4efe2",
+    "Efec2a382f6"
+   ],
+   "metric": "dilution_1y",
+   "origin": "deterministic",
+   "section": "E",
+   "text": "Akcijų skaičiaus pokytis per ~1 m.: -0,9 % (2025-10-22 → 2026-10-21).",
+   "value": -0.009075412627234436
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0049",
+   "evidence_ids": [
+    "Eabb3bfe978"
+   ],
+   "origin": "deterministic",
+   "section": "A",
+   "text": "Bendrovė (10-K) savo veiklą apibūdina taip: „(a) The ABI Financial Statements and report of PwC Bedrijfsrevisoren BV / Reviseurs d’Entreprises SRL ( Diegem, Belgium ) (PCAOB ID: 1350 ) found on pages F-1 to F-85 in Exhibit 99.3 are incorporated by reference in response to the requirements of this Item 15(a).“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0050",
+   "evidence_ids": [
+    "E1214ce4a74"
+   ],
+   "origin": "deterministic",
+   "section": "A",
+   "text": "Bendrovė (10-K) savo veiklą apibūdina taip: „31.3 Certification of Chief Executive Officer pursuant to Rule 13a-14(a)/15d-14(a) of the Securities Exchange Act of 1934, as amended, as adopted pursuant to Section 302 of the Sarbanes-Oxley Act of 2002.“"
+  },
+  {
+   "category": "MANAGEMENT_CLAIM",
+   "claim_id": "C0051",
+   "evidence_ids": [
+    "Eb295cdd136"
+   ],
+   "origin": "deterministic",
+   "section": "A",
+   "text": "Bendrovė (10-K) savo veiklą apibūdina taip: „31.4 Certification of Chief Financial Officer pursuant to Rule 13a-14(a)/15d-14(a) of the Securities Exchange Act of 1934, as amended, as adopted pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 .“"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0052",
+   "evidence_ids": [
+    "Ede09502f32"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-10-29",
+   "section": "I",
+   "text": "2026-10-29 pateiktas 8-K su punktais: 8.01 – kiti įvykiai. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0053",
+   "evidence_ids": [
+    "E6783a810d7"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-10-09",
+   "section": "I",
+   "text": "2026-10-09 pateiktas 8-K su punktais: 1.01 – reikšminga sutartis. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0054",
+   "evidence_ids": [
+    "Ed87a839f22"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-08-28",
+   "section": "I",
+   "text": "2026-08-28 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai, 7.01 – FD informacija. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0055",
+   "evidence_ids": [
+    "Eeea0694ba0"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-05-18",
+   "section": "D",
+   "text": "2026-05-18 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai. (Punktas rodo tik įvykio tipą, ne turinį.)"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0056",
+   "evidence_ids": [
+    "Efee71f74a7"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-01-29",
+   "section": "I",
+   "text": "2026-01-29 pateiktas 8-K su punktais: 8.01 – kiti įvykiai. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0057",
+   "evidence_ids": [
+    "Ef2db1b5a59"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2026-01-29",
+   "section": "D",
+   "text": "2026-01-29 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai. (Punktas rodo tik įvykio tipą, ne turinį.)"
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0058",
+   "evidence_ids": [
+    "Ee082013224"
+   ],
+   "metric": "8k_event",
+   "origin": "deterministic",
+   "period": "2025-12-11",
+   "section": "I",
+   "text": "2025-12-11 pateiktas 8-K su punktais: 5.02 – vadovų / direktorių pokyčiai, 7.01 – FD informacija. (Punktas rodo tik įvykio tipą, ne turinį.) Tai praeities įvykis (galimo katalizatoriaus kontekstas), ne būsimas katalizatorius."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0059",
+   "evidence_ids": [
+    "E033caf47b6"
+   ],
+   "metric": "price",
+   "origin": "deterministic",
+   "period": "2026-11",
+   "section": "H",
+   "text": "Akcijos kaina (2026-11 mėn. uždarymas, Yahoo Finance): 76,43 $.",
+   "value": 76.43
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0060",
+   "derivation": {
+    "inputs": [
+     "C0059",
+     "C0047"
+    ]
+   },
+   "evidence_ids": [
+    "E033caf47b6",
+    "Efec2a382f6"
+   ],
+   "metric": "market_cap",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "Rinkos kapitalizacija (kaina × akcijos): 127,14 mlrd. $.",
+   "value": 127136483413.45001
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0061",
+   "derivation": {
+    "inputs": [
+     "C0060",
+     "C0001",
+     "C0047"
+    ]
+   },
+   "evidence_ids": [
+    "E033caf47b6",
+    "Efc17b6fb6b",
+    "Efec2a382f6"
+   ],
+   "metric": "ps",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "P/S: 5,5.",
+   "value": 5.46142374730229
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0062",
+   "derivation": {
+    "inputs": [
+     "C0060",
+     "C0009"
+    ]
+   },
+   "evidence_ids": [
+    "E033caf47b6",
+    "Ef243d6f549",
+    "Efec2a382f6"
+   ],
+   "metric": "pe",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "P/E: 18,3.",
+   "value": 18.300918873391392
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0063",
+   "derivation": {
+    "inputs": [
+     "C0060",
+     "C0043"
+    ]
+   },
+   "evidence_ids": [
+    "E033caf47b6",
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef4d1dbefed",
+    "Efec2a382f6"
+   ],
+   "metric": "ev",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "Įmonės vertė (EV = kapitalizacija + grynoji skola): 148,37 mlrd. $.",
+   "value": 148371483413.45
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0064",
+   "derivation": {
+    "inputs": [
+     "C0063",
+     "C0001"
+    ]
+   },
+   "evidence_ids": [
+    "E033caf47b6",
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef4d1dbefed",
+    "Efc17b6fb6b",
+    "Efec2a382f6"
+   ],
+   "metric": "ev_sales",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "EV/Sales: 6,4.",
+   "value": 6.373619288347868
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0065",
+   "derivation": {
+    "inputs": [
+     "C0063",
+     "C0007",
+     "C0015"
+    ]
+   },
+   "evidence_ids": [
+    "E033caf47b6",
+    "E83f4aad2f9",
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef075931f0b",
+    "Ef4d1dbefed",
+    "Efec2a382f6"
+   ],
+   "metric": "ev_ebitda",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "EV/EBITDA: 14,6.",
+   "value": 14.5963092389031
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0066",
+   "derivation": {
+    "inputs": [
+     "C0039",
+     "C0060"
+    ]
+   },
+   "evidence_ids": [
+    "E02e8f7a624",
+    "E033caf47b6",
+    "E620a35beb9",
+    "Efec2a382f6"
+   ],
+   "metric": "fcf_yield",
+   "origin": "deterministic",
+   "section": "H",
+   "text": "FCF pajamingumas (FCF / kapitalizacija): 7,1 %.",
+   "value": 0.07137211724262656
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0067",
+   "evidence_ids": [
+    "E033caf47b6"
+   ],
+   "origin": "deterministic",
+   "section": "H",
+   "text": "Konkreti akcijos vertė (kaina) nesudaroma: nėra skaidrios metodikos ir palyginamų įmonių duomenų šiame etape. Puiki įmonė gali būti bloga investicija, jei vertinimas per didelis."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0068",
+   "evidence_ids": [
+    "Ef2c5bbc61f",
+    "Efc17b6fb6b"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:revenue_growth",
+   "section": "K",
+   "text": "Kitų finansinių metų pajamų pokytis < -8,1 % (dabar -3,1 %) – augimo prielaida paneigta."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0069",
+   "evidence_ids": [
+    "E83f4aad2f9",
+    "Efc17b6fb6b"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:operating_margin",
+   "section": "K",
+   "text": "Veiklos marža sumažėja daugiau nei 5 p. p. nuo 42,5 % – pelningumo prielaida paneigta."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0070",
+   "evidence_ids": [
+    "E02e8f7a624",
+    "E620a35beb9"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:fcf",
+   "section": "K",
+   "text": "FCF tampa neigiamas du metus iš eilės."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0071",
+   "evidence_ids": [
+    "E83f4aad2f9",
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef075931f0b",
+    "Ef4d1dbefed"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:leverage",
+   "section": "K",
+   "text": "Grynoji skola / EBITDA viršija 3 (dabar 2,1)."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0072",
+   "evidence_ids": [
+    "E6125b4efe2",
+    "Efec2a382f6"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:dilution",
+   "section": "K",
+   "text": "Akcijų skaičius per metus išauga > 5 % (dabar -0,9 %)."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0073",
+   "evidence_ids": [
+    "E1f8e63b16b"
+   ],
+   "observable": true,
+   "origin": "deterministic",
+   "rule": "invalidation:severe_8k",
+   "section": "K",
+   "text": "Pateikiamas 8-K su punktu 1.03, 2.04, 3.01 arba 4.02 (bankrotas, įsipareigojimų pagreitinimas, biržos reikalavimų neatitikimas, ankstesnių ataskaitų nepatikimumas)."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0074",
+   "evidence_ids": [
+    "Eabb3bfe978",
+    "E1214ce4a74",
+    "Eb295cdd136"
+   ],
+   "origin": "ai",
+   "section": "A",
+   "text": "Turima medžiaga neapibūdina verslo modelio, produktų, klientų ar pajamų modelio. 10-K/A įrašai yra tik pateikiamų dokumentų sąrašas ir vadovų sertifikatų tekstai, todėl verslo aprašymas negali būti grindžiamas šiais įrodymais."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0075",
+   "evidence_ids": [
+    "Ee082013224",
+    "Ef2db1b5a59",
+    "Eeea0694ba0",
+    "Ed87a839f22"
+   ],
+   "origin": "ai",
+   "section": "D",
+   "text": "Keturi 5.02 pranešimai per apie 9 mėnesius (2025-12-11 – 2026-08-28) rodo didelį vadovybės pokyčių dažnį. Paketas nenurodo, kas keitėsi ir kodėl, todėl negalima atskirti, ar tai struktūrinis valdysenos signalas, ar įprasta rotacija. Reikia patikrinti 8-K tekstus."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0076",
+   "evidence_ids": [
+    "Ea4cddc0da7",
+    "E620a35beb9",
+    "Ef243d6f549",
+    "Efc17b6fb6b"
+   ],
+   "origin": "ai",
+   "section": "E",
+   "text": "Pinigų srautai iš veiklos išaugo, nors pajamos ir veiklos pelnas krito. Pinigų konversijos pagerėjimas todėl daugiausia atsiranda dėl mažesnio grynojo pelno, o ne vien dėl stipresnių pinigų srautų. Darbo kapitalo ir nepiniginių eilučių duomenų nėra, todėl negalima nustatyti, ar tai laikina."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0077",
+   "evidence_ids": [
+    "Ee44367c1a2",
+    "Ef4d1dbefed",
+    "E941e8b684f",
+    "Ecc6f9ff9df",
+    "E158b9e6a7a"
+   ],
+   "origin": "ai",
+   "section": "F",
+   "text": "Trumpalaikė skola padengiama pinigais, tačiau bendri trumpalaikiai įsipareigojimai viršija pinigus ir trumpalaikį turtą. Kitų trumpalaikių įsipareigojimų sudėtis paketo nepateikia, todėl likvidumo rizikos dydis negali būti įvertintas. Neigiamas nuosavas kapitalas riboja finansinį buferį, bet pats savaime nereiškia nemokumo."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0078",
+   "evidence_ids": [
+    "E6125b4efe2",
+    "Efec2a382f6"
+   ],
+   "origin": "ai",
+   "section": "F",
+   "text": "Akcijų skaičius per metus mažėjo, todėl išleidimo per akcijas rizika šiuo metu neatrodo pagrindinė. Tendencija pagrįsta tik dviem dei įrašais, todėl ji tinka tik trumpam laikotarpiui."
+  },
+  {
+   "category": "VERIFIED_FACT",
+   "claim_id": "C0079",
+   "evidence_ids": [
+    "Ef2c5bbc61f",
+    "Efc17b6fb6b"
+   ],
+   "origin": "ai",
+   "section": "G",
+   "text": "Paketas apima tik FY2024 ir FY2025 XBRL duomenis. Pajamų augimo varikliai, produktų, segmentų ar rinkų skilimas nepateikti, todėl ilgesnės tendencijos ir augimo šaltinių vertinti negalima."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0080",
+   "evidence_ids": [
+    "E9a7cfc9662",
+    "E02e8f7a624",
+    "E2740ac8e6c",
+    "Ef075931f0b"
+   ],
+   "origin": "ai",
+   "section": "G",
+   "text": "Kapitalo investicijos 2025 m. išaugo, o nusidėvėjimas ir amortizacija sumažėjo. Tai gali rodyti didesnį investicijų intensyvumą arba atnaujinimą, bet projektų, tikslų ar jų paskirties paketas neturi, todėl tai nėra patvirtintas augimo signalas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0081",
+   "evidence_ids": [
+    "E033caf47b6",
+    "E620a35beb9",
+    "E02e8f7a624",
+    "Ef243d6f549"
+   ],
+   "origin": "ai",
+   "section": "H",
+   "text": "Santykinai aukštas P/E kartu su 7,1 % FCF pajamingumu rodo, kad pinigų srautai atrodo stipresni nei apskaitinis pelnas. Ar tai tęstinumas ar vienkartinis efektas, paketas nenustato, todėl vertinimas be tolesnių ataskaitų yra neužbaigtas."
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0082",
+   "evidence_ids": [
+    "Ef2c5bbc61f",
+    "Efc17b6fb6b"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Pajamų kitų finansinių metų pokytis mažesnis nei -8,1 %"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0083",
+   "evidence_ids": [
+    "E83f4aad2f9",
+    "Efc17b6fb6b"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Veiklos marža sumažėja daugiau nei 5 p. p. nuo 42,5 %"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0084",
+   "evidence_ids": [
+    "E02e8f7a624",
+    "E620a35beb9"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Laisvasis pinigų srautas tampa neigiamas du metus iš eilės"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0085",
+   "evidence_ids": [
+    "E83f4aad2f9",
+    "Ea3d4d3f133",
+    "Ee44367c1a2",
+    "Ef075931f0b",
+    "Ef4d1dbefed"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Grynoji skola / EBITDA viršija 3"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0086",
+   "evidence_ids": [
+    "E6125b4efe2",
+    "Efec2a382f6"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Akcijų skaičius per metus išauga daugiau nei 5 %"
+  },
+  {
+   "category": "ANALYST_INTERPRETATION",
+   "claim_id": "C0087",
+   "evidence_ids": [
+    "E1f8e63b16b"
+   ],
+   "origin": "ai",
+   "section": "K",
+   "text": "Pateikiamas 8-K su punktu 1.03, 2.04, 3.01 arba 4.02"
+  }
+ ],
+ "confidence": {
+  "basis": [
+   "„high“ reikalauja ≥ 8 pagrįstų skyrių ir nė vieno be įrodymų (dabar pagrįstų 5, be įrodymų 2)",
+   "naujausias 10-K pateiktas prieš 192 d.",
+   "skyriai: 5 pagrįsti, 5 iš dalies, 0 negeneruoti, 2 be pakankamų įrodymų"
+  ],
+  "counts": {
+   "claims_by_category": {
+    "AI_HYPOTHESIS": 0,
+    "ANALYST_INTERPRETATION": 21,
+    "MANAGEMENT_CLAIM": 3,
+    "VERIFIED_FACT": 63
+   },
+   "latest_10k_age_days": 192,
+   "section_status": {
+    "A": "supported",
+    "B": "insufficient_evidence",
+    "C": "insufficient_evidence",
+    "D": "supported",
+    "E": "supported",
+    "F": "partial",
+    "G": "partial",
+    "H": "supported",
+    "I": "partial",
+    "J": "partial",
+    "K": "partial",
+    "L": "supported"
+   },
+   "sources_by_tier": {
+    "1": 13,
+    "6": 1
+   },
+   "uncertain_date_sources": 0
+  },
+  "interpretation": "Aprašo tik įrodymų kiekį, šviežumą ir patikimumą. Tai nėra jokios investicijos sėkmės ar akcijos kilimo įvertis.",
+  "level": "medium",
+  "not_a_return_probability": true
+ },
+ "conflicts": [
+  {
+   "claim_ids": [
+    "C0056",
+    "C0057",
+    "C0075"
+   ],
+   "conflict_id": "KA02",
+   "description": "Deterministinis teiginys C0057 nurodo tik 5.02 punktą 2026-01-29 8-K, tačiau įrodymas Ef2db1b5a59 nurodo punktus 2.02, 5.02 ir 9.01. Punktas 2.02 nėra įtrauktas; atskiras 8.01 pranešimas tą pačią dieną yra įrodymas Efee71f74a7.",
+   "resolution": "neišspręsta (AI pažymėta)"
+  },
+  {
+   "claim_ids": [
+    "C0049",
+    "C0050",
+    "C0051",
+    "C0074"
+   ],
+   "conflict_id": "KA03",
+   "description": "Deterministiniai teiginiai C0049–C0051 pateikia 10-K/A eksponatų sąrašo ir vadovų sertifikatų tekstus kaip veiklos aprašymą. Tai nėra verslo aprašymas, todėl šie teiginiai turėtų būti priskirti ne A skyriui, o įrodymų trūkumui.",
+   "resolution": "neišspręsta (AI pažymėta)"
+  },
+  {
+   "claim_ids": [
+    "C0009",
+    "C0013",
+    "C0039",
+    "C0040"
+   ],
+   "conflict_id": "KA04",
+   "description": "Finansiniai XBRL duomenys remiasi pirminiu 10-K (0000764180-26-000017), o paketas taip pat turi 10-K/A (0000764180-26-000077). Paketas nenurodo, ar 10-K/A pakeitė FY2025 skaičius, todėl dviejų dokumentų santykis lieka neišspręstas.",
+   "resolution": "neišspręsta (AI pažymėta)"
+  }
+ ],
+ "evaluation_schedule": [
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2027-03-05",
+   "months": 3,
+   "status": "pending"
+  },
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2027-06-05",
+   "months": 6,
+   "status": "pending"
+  },
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2027-12-05",
+   "months": 12,
+   "status": "pending"
+  },
+  {
+   "checks": [
+    "ar faktiniai teiginiai buvo teisingi",
+    "ar įvardytos rizikos pasireiškė",
+    "ar augimo prielaidos pasitvirtino",
+    "ar tezė liko galioti (paneigimo sąlygos)",
+    "ar praleisti svarbūs įvykiai"
+   ],
+   "due": "2028-12-05",
+   "months": 24,
+   "status": "pending"
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "E02e8f7a624",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 216000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "02e8f7a62410e3bdde0a6bf85518f8a9f3255b0e40410e6ddf8e7ca3f9bfcf7f",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E033caf47b6",
+   "excerpt_or_data": {
+    "close": 76.43,
+    "month": "2026-11",
+    "ticker": "MO"
+   },
+   "kind": "market_price",
+   "locator": null,
+   "sha256": "033caf47b62366c60d756c19ed85edcc5abbe7233b2170a97fa121b31306cb78",
+   "source_id": "Se1f3cb4069"
+  },
+  {
+   "evidence_id": "E0cdda5611c",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 1000000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "0cdda5611c2b190e2ca0d4863abdcea935ee6f8cf5900f2ed05c6eaf714b64f1",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E0ebc426d79",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": -2238000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "0ebc426d795e85319516d124e2dfa34ce5decae56dd7ed86b127f3efd809d468",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E1214ce4a74",
+   "excerpt_or_data": "31.3 Certification of Chief Executive Officer pursuant to Rule 13a-14(a)/15d-14(a) of the Securities Exchange Act of 1934, as amended, as adopted pursuant to Section 302 of the Sarbanes-Oxley Act of 2002.",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 4",
+   "sha256": "1214ce4a740da7405a8062b6880ce0f2d75a906c2b0862da7b2fc5f4dff6b32b",
+   "source_id": "Sfc3fd836e9"
+  },
+  {
+   "evidence_id": "E158b9e6a7a",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 5932000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "158b9e6a7a30a7faed2f989eca2f06c8bce92be4a7869145d7f5a9ee73bc0740",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E1c4af4d270",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 6077000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "1c4af4d270d09a86097494858353d16e93d0e2a84d66bc0b4babe6d6e83b0387",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E1f8e63b16b",
+   "excerpt_or_data": {
+    "filings": 62,
+    "latest_filing": "2026-10-29",
+    "severe_8k": 0,
+    "window": [
+     "2025-12-05",
+     "2026-12-05"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "1f8e63b16b34b7b07740328a8d42148c3c7bbbbb9f8090fdb5355b9a7ea5635b",
+   "source_id": "S70a77bb4a3"
+  },
+  {
+   "evidence_id": "E2740ac8e6c",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 286000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "2740ac8e6c1e9cfb81d9fff2aca79a529530390c6c706d4372ddb30e3c56b5ac",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E2e42e822e3",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": 11264000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "2e42e822e3d94bcdaccabefa30c2a2b75e71cf33c0b14c163212c9897bbbe01a",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E3aad259205",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "AssetsCurrent",
+    "unit": "USD",
+    "value": 4513000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/AssetsCurrent",
+   "sha256": "3aad259205addaecb598777601e0add08e92004d48dc34fd1b349a8b61e39f43",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E3de2fe9aa6",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 8781000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "3de2fe9aa69b092daf9d61acc2562c8650f136fe0b0fc402f19982345f7c1e9b",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E4c808e20e6",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsOfDividendsCommonStock",
+    "unit": "USD",
+    "value": 6845000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsOfDividendsCommonStock",
+   "sha256": "4c808e20e610b613d39d5a250336361b6a093182ac83546fc4f0608aee079519",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E4ee8e76413",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "4ee8e7641356150743aff426022811171b6a8b7aaefb56f0a6563efe7a8bc32e",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E6125b4efe2",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000130",
+    "end": "2025-10-22",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 1678671552
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "6125b4efe2e05826773349c6152c8537c48818062428355552cdf287498a0d91",
+   "source_id": "Sc728a78a1a"
+  },
+  {
+   "evidence_id": "E620a35beb9",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 9290000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "620a35beb966bba1a37da7e02b3eb1a71daa7f0653e93d5373fba8441a44dc50",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E6783a810d7",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000105",
+    "filing_date": "2026-10-09",
+    "form": "8-K",
+    "items": [
+     "1.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "6783a810d70c8377e9f3337779945fdc139744fe34cb93df5afd1a6ebd54e1aa",
+   "source_id": "Sea2861a4d7"
+  },
+  {
+   "evidence_id": "E6f053fc052",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LongTermDebtNoncurrent",
+    "unit": "USD",
+    "value": 23399000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtNoncurrent",
+   "sha256": "6f053fc05282cbb268685ce6aa77bae316aa76ebff22ee4dd8c034494ee9fbfe",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E7f1d0aa23a",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 3127000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "7f1d0aa23a61007d35ba5489bc938052d3378c89264bcbca7a3797072e9c1648",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E8245671259",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsForRepurchaseOfCommonStock",
+    "unit": "USD",
+    "value": 3400000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsForRepurchaseOfCommonStock",
+   "sha256": "8245671259600308519b0058a4111d8310934b31a4f53442685a2875dd318e0d",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E83f4aad2f9",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": 9899000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "83f4aad2f9e0a9a4f52fd7b0c27139767c33d0d1f511016c73142d336ff0c7e9",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E941e8b684f",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LiabilitiesCurrent",
+    "unit": "USD",
+    "value": 9154000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LiabilitiesCurrent",
+   "sha256": "941e8b684f38a7926ac012c0bffc80334aef31977e8335dcffbd3ae53b8f46c0",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "E9a7cfc9662",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+    "unit": "USD",
+    "value": 142000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment",
+   "sha256": "9a7cfc96622b1e4d26db547722bcfc5816003d76567a3173ee424a1badb8480e",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "E9fd2493994",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "PaymentsOfDividendsCommonStock",
+    "unit": "USD",
+    "value": 6960000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsOfDividendsCommonStock",
+   "sha256": "9fd24939947f0c971c2a02daf22443c7efdd383a5835eebc5197a05273362912",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ea3d4d3f133",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LongTermDebtNoncurrent",
+    "unit": "USD",
+    "value": 24140000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtNoncurrent",
+   "sha256": "a3d4d3f133942b5d72ff88065f522cfb9fa83215a4bedc53dccfc98790a5ca44",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ea4cddc0da7",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "value": 8753000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetCashProvidedByUsedInOperatingActivities",
+   "sha256": "a4cddc0da704f5649716b538d9ce2805bc93fb1132350d42342b21af1f180288",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Eabb3bfe978",
+   "excerpt_or_data": "(a) The ABI Financial Statements and report of PwC Bedrijfsrevisoren BV / Reviseurs d’Entreprises SRL ( Diegem, Belgium ) (PCAOB ID: 1350 ) found on pages F-1 to F-85 in Exhibit 99.3 are incorporated by reference in response to the requirements of this Item 15(a).",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 1",
+   "sha256": "abb3bfe97842431385f9467b10033c87baa879dc7fbcb5fb42afce169fdbb851",
+   "source_id": "Sfc3fd836e9"
+  },
+  {
+   "evidence_id": "Eb295cdd136",
+   "excerpt_or_data": "31.4 Certification of Chief Financial Officer pursuant to Rule 13a-14(a)/15d-14(a) of the Securities Exchange Act of 1934, as amended, as adopted pursuant to Section 302 of the Sarbanes-Oxley Act of 2002 .",
+   "kind": "text_excerpt",
+   "locator": "Item 1, pastraipa 5",
+   "sha256": "b295cdd13635d809300b88f89a9d47bc0fb69a2bfbec001d697afd24f0007a14",
+   "source_id": "Sfc3fd836e9"
+  },
+  {
+   "evidence_id": "Ecc6f9ff9df",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "value": -3502000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/StockholdersEquity",
+   "sha256": "cc6f9ff9df0556a56b0783975822106fdcf2dec16b5851b26bdd1779b399ddfa",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ed87a839f22",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000098",
+    "filing_date": "2026-08-28",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "d87a839f22423035d34d37c4b04d34783a060dcccda2d1f6f0dc81d01fb4e275",
+   "source_id": "S96e43d4e05"
+  },
+  {
+   "evidence_id": "Ede09502f32",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000112",
+    "filing_date": "2026-10-29",
+    "form": "8-K",
+    "items": [
+     "2.02",
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "de09502f32ad6ba211c2a4fc451f6ee6eee5a0ad825a41085cf5c6fe66dc8e3c",
+   "source_id": "S2cc824ccfa"
+  },
+  {
+   "evidence_id": "Edf352dcab8",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "value": 11241000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/OperatingIncomeLoss",
+   "sha256": "df352dcab88917834188a7c0bcb977bea5ce2b19b0d6be8056369b5d38619492",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ee082013224",
+   "excerpt_or_data": {
+    "accession": "0000764180-25-000133",
+    "filing_date": "2025-12-11",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "7.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "e08201322455f32781c6e82c9e6449af1de936987862559d60cbe52072b99a67",
+   "source_id": "S066ae5d68f"
+  },
+  {
+   "evidence_id": "Ee44367c1a2",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "value": 4474000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CashAndCashEquivalentsAtCarryingValue",
+   "sha256": "e44367c1a2e147e0c88e2c4512d08c8e4a16452bd2877f8fbb599df2ce87787d",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ee4b19f459c",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "CostOfGoodsAndServicesSold",
+    "unit": "USD",
+    "value": 5597000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/CostOfGoodsAndServicesSold",
+   "sha256": "e4b19f459ce76cec5863409e94b125b6dc7b63fc66051012e1f75155d791195a",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Eebb44a6a96",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "unit": "USD",
+    "value": 0
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired",
+   "sha256": "ebb44a6a96b852ac7c4a0c72e440087427679922eab8d419da65c981bc210a59",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Eeea0694ba0",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000073",
+    "filing_date": "2026-05-18",
+    "form": "8-K",
+    "items": [
+     "5.02",
+     "5.07",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "eea0694ba0561a37e19996a4358fc0d408921bb60b2d198df1a647262930a01d",
+   "source_id": "S29b318301b"
+  },
+  {
+   "evidence_id": "Ef075931f0b",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "DepreciationDepletionAndAmortization",
+    "unit": "USD",
+    "value": 266000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/DepreciationDepletionAndAmortization",
+   "sha256": "f075931f0b14264b7729c32e041d7ff9603eadd568026525bc6120170aa7c405",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ef243d6f549",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "value": 6947000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/NetIncomeLoss",
+   "sha256": "f243d6f5495944e9a5711be80f31b7bab2176c7d405744d2ccb552c82d00ea37",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ef2c5bbc61f",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 24018000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "f2c5bbc61f6679abefba9374413c8c7ec8cb6cafc001d60dadfda40d08537a82",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ef2db1b5a59",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000007",
+    "filing_date": "2026-01-29",
+    "form": "8-K",
+    "items": [
+     "2.02",
+     "5.02",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "f2db1b5a59795abff476e769a22249b562e0298adc2a066d178ae6a4ca6960f8",
+   "source_id": "S1615bf09c1"
+  },
+  {
+   "evidence_id": "Ef4d1dbefed",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": null,
+    "tag": "LongTermDebtCurrent",
+    "unit": "USD",
+    "value": 1569000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtCurrent",
+   "sha256": "f4d1dbefed0fb5755905cc1e4cf725328b6cdcfeb57ffcbc171bae6adb68ef01",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Ef8a93f1717",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": "2024-01-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 14367000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "f8a93f1717ffe6f19706dee7e1a7ce9db55a5eeb53105735b6d50841d74c9207",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ef904d25be1",
+   "excerpt_or_data": {
+    "accn": "0000764180-25-000019",
+    "end": "2024-12-31",
+    "filed": "2025-02-26",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2024,
+    "start": null,
+    "tag": "LongTermDebtCurrent",
+    "unit": "USD",
+    "value": 1527000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/LongTermDebtCurrent",
+   "sha256": "f904d25be11f1adaa89a6fa168b2b2054155b43bf8f4f44459b08c4b8639b92c",
+   "source_id": "S1411516366"
+  },
+  {
+   "evidence_id": "Ef984990b84",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "GrossProfit",
+    "unit": "USD",
+    "value": 14542000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/GrossProfit",
+   "sha256": "f984990b84b0ef91d661b7afe55c458c1b5053c43da1a97c3b9264666e5bd904",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Efc17b6fb6b",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000017",
+    "end": "2025-12-31",
+    "filed": "2026-02-25",
+    "form": "10-K",
+    "fp": "FY",
+    "fy": 2025,
+    "start": "2025-01-01",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "value": 23279000000
+   },
+   "kind": "xbrl_fact",
+   "locator": "companyfacts/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax",
+   "sha256": "fc17b6fb6bbecedb174ffa34ab5266b21c6e88a8f1b2bf118277227398e76d44",
+   "source_id": "S83a8b57d83"
+  },
+  {
+   "evidence_id": "Efec2a382f6",
+   "excerpt_or_data": {
+    "accn": "0000764180-26-000114",
+    "end": "2026-10-21",
+    "tag": "dei:EntityCommonStockSharesOutstanding",
+    "value": 1663436915
+   },
+   "kind": "xbrl_fact",
+   "locator": null,
+   "sha256": "fec2a382f664cf06a88d3450d61e315d9b97a3f0593edc76e8fc28bb963af033",
+   "source_id": "S0e78fa6bb8"
+  },
+  {
+   "evidence_id": "Efee71f74a7",
+   "excerpt_or_data": {
+    "accession": "0000764180-26-000009",
+    "filing_date": "2026-01-29",
+    "form": "8-K",
+    "items": [
+     "8.01",
+     "9.01"
+    ]
+   },
+   "kind": "filing_index",
+   "locator": null,
+   "sha256": "fee71f74a7b36fd338d30e492b86e7cc058fe86bfcf6fae95486e29d463f7c67",
+   "source_id": "S909f1f6770"
+  }
+ ],
+ "meta": {
+  "ai_provider": "anthropic",
+  "ai_usage": {
+   "at": "2026-12-05T15:36:57+00:00",
+   "completion_tokens": 15750,
+   "cost_usd": 0.010156,
+   "estimate_usd": 0.013647,
+   "finish_reason": "end_turn",
+   "model": "claude-haiku-5-5",
+   "month": "2026-12",
+   "prompt_tokens": 22806,
+   "provider": "anthropic"
+  },
+  "cik": 764180,
+  "company_name": "ALTRIA GROUP, INC.",
+  "data_snapshot_version": "snap-c668f8ee65bcdf40",
+  "engine_version": "v5-research-engine-1.8",
+  "generated_at": "2026-12-05T15:36:57+00:00",
+  "historical_ai_contamination_risk": false,
+  "historical_mode": false,
+  "label": "AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.",
+  "model_id": "claude-haiku-5-5",
+  "prompt_hash": "9ef9d18039495b19",
+  "prompt_version": "research-prompt-1.1",
+  "raw_ids": [
+   "sec_research/CIK0000764180.json@ce1d28a4ddc4",
+   "sec_research/CIK0000764180.json@2c194634e017"
+  ],
+  "rejected_future_sources": [],
+  "report_id": "MO-764180-2026-12-05-696f654d",
+  "research_date": "2026-12-05",
+  "schema_version": "v5-research-1.0",
+  "ticker": "MO",
+  "web_search": false
+ },
+ "sections": {
+  "A": {
+   "claim_ids": [
+    "C0049",
+    "C0050",
+    "C0051",
+    "C0074"
+   ],
+   "status": "supported",
+   "title": "Verslo modelis"
+  },
+  "B": {
+   "claim_ids": [],
+   "status": "insufficient_evidence",
+   "title": "Pramonė ir rinka"
+  },
+  "C": {
+   "claim_ids": [],
+   "status": "insufficient_evidence",
+   "title": "Konkurencinė padėtis"
+  },
+  "D": {
+   "claim_ids": [
+    "C0029",
+    "C0030",
+    "C0031",
+    "C0032",
+    "C0033",
+    "C0034",
+    "C0055",
+    "C0057",
+    "C0075"
+   ],
+   "status": "supported",
+   "title": "Vadovybė ir kapitalo paskirstymas"
+  },
+  "E": {
+   "claim_ids": [
+    "C0001",
+    "C0002",
+    "C0003",
+    "C0004",
+    "C0005",
+    "C0006",
+    "C0007",
+    "C0008",
+    "C0009",
+    "C0010",
+    "C0011",
+    "C0012",
+    "C0013",
+    "C0014",
+    "C0015",
+    "C0016",
+    "C0017",
+    "C0018",
+    "C0019",
+    "C0020",
+    "C0021",
+    "C0022",
+    "C0023",
+    "C0024",
+    "C0025",
+    "C0026",
+    "C0027",
+    "C0028",
+    "C0035",
+    "C0037",
+    "C0038",
+    "C0039",
+    "C0040",
+    "C0041",
+    "C0042",
+    "C0043",
+    "C0044",
+    "C0045",
+    "C0047",
+    "C0048",
+    "C0076"
+   ],
+   "missing_data": [
+    {
+     "metric": "sbc",
+     "note": "XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+     "section": "E"
+    },
+    {
+     "metric": "customer_concentration",
+     "note": "10-K tekste automatiškai nerasta klientų koncentracijos sakinio – tai NEreiškia, kad koncentracijos nėra",
+     "section": "E"
+    }
+   ],
+   "status": "supported",
+   "title": "Pajamų ir finansų kokybė"
+  },
+  "F": {
+   "claim_ids": [
+    "C0036",
+    "C0046",
+    "C0077",
+    "C0078"
+   ],
+   "status": "partial",
+   "title": "Rizikos ir raudonos vėliavos"
+  },
+  "G": {
+   "claim_ids": [
+    "C0079",
+    "C0080"
+   ],
+   "status": "partial",
+   "title": "Augimo galimybės"
+  },
+  "H": {
+   "claim_ids": [
+    "C0059",
+    "C0060",
+    "C0061",
+    "C0062",
+    "C0063",
+    "C0064",
+    "C0065",
+    "C0066",
+    "C0067",
+    "C0081"
+   ],
+   "status": "supported",
+   "title": "Vertinimo kontekstas"
+  },
+  "I": {
+   "claim_ids": [
+    "C0052",
+    "C0053",
+    "C0054",
+    "C0056",
+    "C0058"
+   ],
+   "status": "partial",
+   "title": "Katalizatoriai"
+  },
+  "J": {
+   "claim_ids": [],
+   "scenarios": {
+    "base": {
+     "assumptions": [
+      "Pajamos stabilizuojasi arba lėtai mažėja",
+      "Išmokos akcininkams artimos laisvajam pinigų srautui",
+      "Kaštų struktūra išlieka panaši į 2025 m."
+     ],
+     "category": "AI_HYPOTHESIS",
+     "dropped_evidence_ids": [],
+     "invalidated_if": [
+      "Laisvasis pinigų srautas tampa neigiamas du metus iš eilės",
+      "Grynoji skola / EBITDA viršija 3"
+     ],
+     "key_risks": [
+      "Likvidumo koeficientas išlieka žemiau 1",
+      "Pelno kritimas gali tęstis nepaisant pinigų srautų"
+     ],
+     "required_developments": [
+      "Paaiškinama pelno ir veiklos pelno atotrūkio priežastis",
+      "Pateikiamos tarpinės finansinės ataskaitos su kaštų detalėmis"
+     ],
+     "supporting_evidence_ids": [
+      "E620a35beb9",
+      "E02e8f7a624",
+      "Efc17b6fb6b",
+      "E1f8e63b16b"
+     ]
+    },
+    "bear": {
+     "assumptions": [
+      "Pajamų kritimas tęsiasi ir veiklos pelno kritimas platėja",
+      "Kaštai tarp bendrojo pelno ir veiklos pelno toliau auga",
+      "Pinigų srautai nebepadengia išmokų akcininkams"
+     ],
+     "category": "AI_HYPOTHESIS",
+     "dropped_evidence_ids": [],
+     "invalidated_if": [
+      "Pajamų metinis pokytis viršija -8,1 %",
+      "Veiklos marža krenta daugiau nei 5 p. p. nuo 42,5 %"
+     ],
+     "key_risks": [
+      "Likvidumo spaudimas dėl trumpalaikių įsipareigojimų viršijimo",
+      "Neigiamas nuosavas kapitalas ribojantis manevravimą"
+     ],
+     "required_developments": [
+      "2026 m. ataskaitos (8-K su 2.02) rodo tęstinį pelno ir pajamų silpnėjimą",
+      "Vadovybės pokyčiai tampa nuolatiniais ir susiję su strategijos pasikeitimu"
+     ],
+     "supporting_evidence_ids": [
+      "Ef2c5bbc61f",
+      "Efc17b6fb6b",
+      "Edf352dcab8",
+      "Ef984990b84",
+      "Ee082013224",
+      "Ef2db1b5a59"
+     ]
+    },
+    "bull": {
+     "assumptions": [
+      "Pelno kritimas yra laikinas ir susijęs su vienkartiniais ar nepagrindinės veiklos elementais",
+      "Veiklos kaštai stabilizuojasi, o bendrasis pelnas toliau auga"
+     ],
+     "category": "AI_HYPOTHESIS",
+     "dropped_evidence_ids": [],
+     "invalidated_if": [
+      "Veiklos marža krenta daugiau nei 5 p. p. nuo 42,5 %",
+      "Akcijų skaičius per metus išauga daugiau nei 5 %"
+     ],
+     "key_risks": [
+      "Pelno atsigavimas gali būti nepakankamas kompensuoti skolos ir neigiamo kapitalo rizikas",
+      "Gali būti, kad bendrasis pelnas auga tik dėl mažesnės savikainos"
+     ],
+     "required_developments": [
+      "Paaiškinamas grynojo pelno atotrūkis nuo veiklos pelno",
+      "Pajamų dugnas patvirtinamas tarpinėmis ataskaitomis"
+     ],
+     "supporting_evidence_ids": [
+      "E83f4aad2f9",
+      "Ef243d6f549",
+      "E620a35beb9",
+      "Ef984990b84"
+     ]
+    }
+   },
+   "status": "partial",
+   "title": "Bear / base / bull scenarijai"
+  },
+  "K": {
+   "claim_ids": [
+    "C0068",
+    "C0069",
+    "C0070",
+    "C0071",
+    "C0072",
+    "C0073",
+    "C0082",
+    "C0083",
+    "C0084",
+    "C0085",
+    "C0086",
+    "C0087"
+   ],
+   "status": "partial",
+   "title": "Tezės paneigimas"
+  },
+  "L": {
+   "claim_ids": [],
+   "status": "supported",
+   "title": "Neatsakyti klausimai"
+  }
+ },
+ "sources": [
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-25-000133)",
+   "period_covered": "2025-12-08",
+   "publication_date": "2025-12-11",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "df304fb2219f687fa65486aadbb54f91561de1bbc2039df12025ce75852a6464",
+   "source_id": "S066ae5d68f",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418025000133/mo-20251208.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0000764180-26-000114)",
+   "period_covered": "2026-10-21",
+   "publication_date": "2026-10-29",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "f2d9c60282f4ff5a7834ddc018739327fdedc420c51e16a62b8158f42f04aec1",
+   "source_id": "S0e78fa6bb8",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-26-000114"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0000764180-25-000019)",
+   "period_covered": "2024-01-01–2024-12-31",
+   "publication_date": "2025-02-26",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "562840a40137c7e3781872b6b2a9b0bb234c038d672c3e177eceeb8a9edca152",
+   "source_id": "S1411516366",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-25-000019"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000007)",
+   "period_covered": "2026-01-28",
+   "publication_date": "2026-01-29",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "e1d57cdb0a4e8144cdb46f9fb59af9216e96a280e08bf108aff1394c47610025",
+   "source_id": "S1615bf09c1",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000007/mo-20260128.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000073)",
+   "period_covered": "2026-05-13",
+   "publication_date": "2026-05-18",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "6c538a842df3e19828f4da8e231e2f3020f954d2716fcddbfb4bd49eb464bd5b",
+   "source_id": "S29b318301b",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000073/mo-20260513.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000112)",
+   "period_covered": "2026-10-28",
+   "publication_date": "2026-10-29",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "461acebfd450c936f6bba3b2b4f37ef4707a8eefab4d6d854590586640330e76",
+   "source_id": "S2cc824ccfa",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000112/mo-20261028.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC EDGAR pateikimų sąrašas (submissions), atfiltruotas iki tyrimo datos",
+   "period_covered": "2025-12-05–2026-12-05",
+   "publication_date": "2026-10-29",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "621666c1ad66767f866279d7d7655616eadc03c47887bab46c065e531b4f6b3a",
+   "source_id": "S70a77bb4a3",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://data.sec.gov/submissions/CIK0000764180.json#iki=2026-12-05"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL (10-K 0000764180-26-000017)",
+   "period_covered": "2025-01-01–2025-12-31",
+   "publication_date": "2026-02-25",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "22ca5fdfc0ff20e38080b2f098302af2dba6ada7b8749d28c5d1f54a759435ef",
+   "source_id": "S83a8b57d83",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-26-000017"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000009)",
+   "period_covered": "2026-01-29",
+   "publication_date": "2026-01-29",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "d5e461213798e7f92f315d571ebfdb907642a74d0cc5abdbd789956c35998c72",
+   "source_id": "S909f1f6770",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000009/mo-20260129.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000098)",
+   "period_covered": "2026-08-27",
+   "publication_date": "2026-08-28",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "3c30878919dc1ce538ebcaa09df3fadd68216fd00f8a94f716d14f2ffeb4d654",
+   "source_id": "S96e43d4e05",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000098/mo-20260827.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC XBRL dei (10-Q 0000764180-25-000130)",
+   "period_covered": "2025-10-22",
+   "publication_date": "2025-10-30",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "a2fd0635b5e15769b83661f193b19612f519bd6678cf84dad2db8b74e6e99072",
+   "source_id": "Sc728a78a1a",
+   "source_type": "sec_structured_data",
+   "tier": 1,
+   "url_or_identifier": "sec:accession:0000764180-25-000130"
+  },
+  {
+   "date_status": "known",
+   "name": "Yahoo Finance mėnesio uždarymo kaina",
+   "period_covered": "2026-11",
+   "publication_date": "2026-11-30",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "e81ff8bfba486d7880f84bedb5801c1687b8c90f6f7ad4bd0d7b3fbed5f1bd5e",
+   "source_id": "Se1f3cb4069",
+   "source_type": "market_data",
+   "tier": 6,
+   "url_or_identifier": "Yahoo Finance:MO:2026-11"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 8-K (0000764180-26-000105)",
+   "period_covered": "2026-10-07",
+   "publication_date": "2026-10-09",
+   "retrieved_at": "2026-12-05T15:35:35+00:00",
+   "sha256": "5eec3c3aae34ea5bd61357b010d8f63cfd8a1147ba5a4472ccce77005d9c5769",
+   "source_id": "Sea2861a4d7",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000105/mo-20261007.htm"
+  },
+  {
+   "date_status": "known",
+   "name": "SEC 10-K/A (0000764180-26-000077), periodas 2025-12-31",
+   "period_covered": "2025-12-31",
+   "publication_date": "2026-05-27",
+   "retrieved_at": "2026-12-05T15:35:34+00:00",
+   "sha256": "ef73eec5ab8c40bfe01fd35562a47961baa75993abcd3eb9fcc441990f538ff2",
+   "source_id": "Sfc3fd836e9",
+   "source_type": "sec_filing",
+   "tier": 1,
+   "url_or_identifier": "https://www.sec.gov/Archives/edgar/data/764180/000076418026000077/mo-20251231.htm"
+  }
+ ],
+ "stage2_features": {
+  "as_of": "2026-12-05",
+  "note": "Apskaičiuota 2 etapo kodu (PIT). 2 etapo modeliai neišsaugoti, todėl jų balai NEGENERUOJAMI; 2 etapo validacija: žlugimo / bankroto / kokybės modeliai lenkė paprastas taisykles, grąžos modeliai – ne.",
+  "status": "ok",
+  "values": {
+   "cash_conv": 1.1609,
+   "cash_runway_y": 10.0,
+   "cfo_pos_share": 1.0,
+   "debt_due12_to_cash": 0.5818,
+   "dilution": -0.0091,
+   "fcf_margin": null,
+   "g0": 0.0099,
+   "gm": 0.6335,
+   "gm_stab": 0.0128,
+   "int_cov": null,
+   "lease_to_assets": null,
+   "netdebt_ebitda": 1.9978,
+   "ni_g": -0.0849,
+   "op_consistency": 1.0,
+   "rev_cagr3": -0.0151,
+   "rev_g": 0.0047,
+   "roa": 0.2354,
+   "roic": 0.43,
+   "sbc_rev": null
+  }
+ },
+ "unresolved_questions": [
+  {
+   "question": "Nepavyko automatiškai atskirti 10-K 1A punkto (Risk Factors).",
+   "section": "F"
+  },
+  {
+   "question": "Pajamų segmentai, klientų tipai ir geografinis pasiskirstymas (reikia dimensinių XBRL duomenų arba AI ištraukos iš 10-K pastabų).",
+   "section": "A"
+  },
+  {
+   "question": "Kokia pajamų dalis pasikartojanti (prenumeratos, sutartys) ir kokia – vienkartinė?",
+   "section": "A"
+  },
+  {
+   "question": "Nepriklausomi rinkos dydžio (TAM / SAM) įverčiai – šiame etape nenaudojami jokie išoriniai šaltiniai.",
+   "section": "B"
+  },
+  {
+   "question": "Pagrindiniai konkurentai ir jų rodikliai (palyginamų įmonių duomenys nesurinkti).",
+   "section": "C"
+  },
+  {
+   "question": "Ar konkurenciniai pranašumai (perjungimo kaštai, tinklo efektai, prekės ženklas) patvirtinti duomenimis?",
+   "section": "C"
+  },
+  {
+   "question": "Vadovų patirtis, atlygis ir vidinių asmenų nuosavybė (DEF 14A ir Form 4 duomenys nesurinkti).",
+   "section": "D"
+  },
+  {
+   "question": "Būsimų įvykių datos (rezultatų paskelbimas, produktų paleidimai, reguliavimo sprendimai) – patvirtintų datų nėra.",
+   "section": "I"
+  },
+  {
+   "question": "Trūksta duomenų: sbc – XBRL žymos nėra iki tyrimo datos – reikšmė nežinoma (≠ 0)",
+   "section": "E"
+  },
+  {
+   "question": "Trūksta duomenų: customer_concentration – 10-K tekste automatiškai nerasta klientų koncentracijos sakinio – tai NEreiškia, kad koncentracijos nėra",
+   "section": "E"
+  },
+  {
+   "origin": "ai",
+   "question": "Pramonės, rinkos dydžio, reguliavimo ir konkurencijos duomenys nepateikti, todėl B ir C skyriai negali būti įvertinti",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Konkurenciniai pranašumai nepagrįsti įrodymais",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Pelno (grynasis) ir veiklos pelno atotrūkio priežastis: nepagrindinė veikla, finansinės išlaidos, mokesčiai",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Pardavimo, administracinių ir kitų kaštų sudėtis bei jų kaita",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Trumpalaikių įsipareigojimų sudėtis (be skolos)",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Skolos grąžinimo grafikas, palūkanų sąnaudos ir skolos finansavimo sąlygos",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Sbc (akcijomis mokamas atlygis) ir klientų koncentracija: duomenų nėra",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Tarpinių 2026 m. finansinių ataskaitų turinys (8-K su 2.02 punktu) nepateiktas",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Turinys 8-K pranešimų su 5.02 punktu: kas keitėsi vadovybėje",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Ar 10-K/A (2026-05-27) pakeitė FY2025 skaičius, nes jame nurodomi ABI finansiniai pranešimai, ir kodėl jie pateikti",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Santykis su subjektu ABI, kurio finansiniai pranešimai įtraukti per nuorodą, nėra paaiškintas",
+   "section": "L"
+  },
+  {
+   "origin": "ai",
+   "question": "Ar 2025 m. pinigų srautų ir kapitalo grąžinimo sprendimai yra tęstiniai ar vienkartiniai",
+   "section": "L"
+  }
+ ]
+}
