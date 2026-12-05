@@ -208,7 +208,9 @@ def split_items(paras):
         cands.setdefault(item, []).append((ok, size, i + 1, j))
     out = {}
     for item, cs in cands.items():
-        ok, size, a, b = max(cs, key=lambda c: (c[0], c[1]))
+        biggest = max(c[1] for c in cs)
+        # pavadinimas teikia pirmenybę tik jei skyrius nėra vien trumpa nuoroda (JPM: „Item 1A“ santrauka, o tikras tekstas kitur)
+        ok, size, a, b = max(cs, key=lambda c: (c[0] and c[1] >= 0.3 * biggest, c[1]))
         if size > 0:
             out[item] = paras[a:b]
     if sum(map(len, out.get("8", []))) < 2000:          # 8 punktas tik nuoroda („žr. F puslapius“) – imami F puslapiai nuo auditoriaus išvados

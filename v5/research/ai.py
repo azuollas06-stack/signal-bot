@@ -384,6 +384,7 @@ TOPIC_RE = {"market_price": re.compile(r"(akcijos kain|rinkos kain|kainos duomen
                                        r"price data|kapitalizacij|market cap|vertinimo (rodikl|daugikl)|valuation (data|metric|multiple)|"
                                        r"\bP/S\b|\bP/E\b|\bEV/)", re.I),
             "annual_report_text": re.compile(r"(10-K tekst|metinės ataskaitos tekst|annual report text)", re.I)}
+NERA_MISSING = re.compile(r"\s*($|[.,;:)!?]|(įtraukt|pateikt|prieinam|pakete|šiame|duomen|informacij|nurodyt|apskaičiuot)\w*)", re.I)
 SENT_SPLIT = re.compile(r"(?<=[.!?;])\s+")
 NEAR = 30        # „duomenų nėra“ turi būti šalia temos frazės (simbolių), ne bet kur sakinyje
 
@@ -395,7 +396,9 @@ def contradicts_availability(text, avail):
             "annual_report_text": bool(any((avail.get("annual_report_text") or {}).values())
                                        if isinstance(avail.get("annual_report_text"), dict) else avail.get("annual_report_text"))}
     for sent in SENT_SPLIT.split(text or ""):
-        miss = [m.span() for m in MISSING_RE.finditer(sent)]
+        # „nėra“ – trūkumas tik kai po jo skyryba/pabaiga arba žodis apie duomenis; „P/E nėra prasmingas“ – ne trūkumas
+        miss = [m.span() for m in MISSING_RE.finditer(sent)
+                if m.group(1).lower() != "nėra" or NERA_MISSING.match(sent[m.end():])]
         if not miss:
             continue
         for key, rx in TOPIC_RE.items():

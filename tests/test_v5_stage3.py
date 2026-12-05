@@ -563,11 +563,13 @@ def test_availability_check_is_sentence_level_and_specific():
     rep, _, _ = build()
     av = AI.available_data(rep)
     bad = ["Vertinimo rodikliai (kaina, rinkos kapitalizacija, EV/Sales, P/E) nėra įtraukti į analizę.",
-           "Kainos duomenys nepateikti, todėl vertinimas negalimas.", "Vertinimo rodiklių pateikti negalima, nes kainos duomenų nėra."]
+           "Kainos duomenys nepateikti, todėl vertinimas negalimas.", "Vertinimo rodiklių pateikti negalima, nes kainos duomenų nėra.",
+           "P/E šiame pakete nėra."]
     ok = ["Bruto pelnas, pardavimo savikaina ir veiklos pelnas nepateikti, todėl maržų analizė neįmanoma.",
           "Nėra konkurentų rinkos dalių ar kainodaros duomenų, todėl pranašumo patvirtinti negalima.",
           "Vertinimas remiasi viena mėnesio uždarymo kaina ir nėra prognozių ar konsensuso duomenų.",
-          "Paketas neturi mokesčių eilučių, todėl priežasties nustatyti negalima. Tai svarbu vertinant P/E ir pelno kokybę."]
+          "Paketas neturi mokesčių eilučių, todėl priežasties nustatyti negalima. Tai svarbu vertinant P/E ir pelno kokybę.",
+          "Kadangi pelno rodikliai neigiami, P/E nėra prasmingas.", "P/S vertinimas be palyginimo nėra interpretuojamas."]
     assert all(AI.contradicts_availability(t, av) for t in bad)
     assert not any(AI.contradicts_availability(t, av) for t in ok)
 
@@ -654,3 +656,10 @@ def test_split_items_takes_f_pages_when_item8_is_only_a_reference():
     it = EV.split_items(paras)
     assert any(p.startswith("We have audited") for p in it["8"]) and any("23%" in p for p in it["8"])
     assert all("Name Title" != p for p in it["8"]) and all("audited" not in p for p in it.get("15", []))
+
+
+def test_split_items_titled_crossref_does_not_hide_real_text():
+    long = "Risk could hurt us. " * 400
+    paras = ["Item 1A. Risk Factors", "See the Risk Factors section on pages 9-33. " * 3, "Item 1B. Unresolved Staff Comments", "None.",
+             "Item 1A", long, "Item 2. Properties", "We lease offices. " * 20]
+    assert EV.split_items(paras)["1a"][0] == long
