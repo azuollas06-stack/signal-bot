@@ -50,5 +50,31 @@
   "model_id": null,
   "prompt_version": null,
   "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2026-12-05/v3",
+  "report_id": "AXON-1069183-2026-12-05-c9538256",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2026-12-05",
+  "version": 3,
+  "report_sha256": "ad8bdef97d2c102c7c988aaf32302c99b07cab1188f59e0538ebf9199123ad85",
+  "ai_provider": "none",
+  "model_id": null,
+  "prompt_version": null,
+  "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2023-06-30/v3",
+  "report_id": "AXON-1069183-2023-06-30-78c10ec9",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2023-06-30",
+  "version": 3,
+  "report_sha256": "6a9ff5efd528f368edea2e9ba6329d56e29b794e743a5804d06026acb0a976f3",
+  "ai_provider": "none",
+  "model_id": null,
+  "prompt_version": null,
+  "confidence": "medium"
  }
 ]
