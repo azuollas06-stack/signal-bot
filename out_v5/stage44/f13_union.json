@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T21:37:06.571827+00:00",
+ "generated": "2026-12-05T23:26:31.718110+00:00",
  "dates": {
   "2013-12-31": {
    "ref_quarter": "2013-09-30",
@@ -66,68 +66,41 @@
   }
  },
  "summary": {
-  "rows": 2385,
+  "rows": 2106,
   "union_over_max_quantiles": {
-   "0.5": 1.007,
-   "0.75": 1.0192,
-   "0.9": 1.0401,
-   "0.99": 1.8091
+   "0.5": 1.0069,
+   "0.75": 1.0183,
+   "0.9": 1.0386,
+   "0.99": 1.4422
   },
-  "share_union_eq_max": 0.0746,
-  "share_union_gt_max_by_10pct": 0.0386,
+  "share_union_eq_max": 0.0693,
+  "share_union_gt_max_by_10pct": 0.0252,
   "sum_over_union_quantiles": {
    "0.5": 1.0,
-   "0.9": 1.0031,
-   "0.99": 1.1879
+   "0.9": 1.0027,
+   "0.99": 1.0952
   },
   "largest_gaps": [
    {
     "cik": 1163348,
     "t": "2016-12-31",
-    "union": 4,
+    "union": 3,
     "max": 1,
-    "sum": 4,
-    "union_over_max": 4.0,
-    "sum_over_union": 1.0
-   },
-   {
-    "cik": 1458891,
-    "t": "2013-12-31",
-    "union": 13,
-    "max": 5,
-    "sum": 13,
-    "union_over_max": 2.6,
+    "sum": 3,
+    "union_over_max": 3.0,
     "sum_over_union": 1.0
    },
    {
     "cik": 833444,
-    "t": "2016-12-31",
-    "union": 10,
-    "max": 4,
-    "sum": 10,
-    "union_over_max": 2.5,
-    "sum_over_union": 1.0
+    "t": "2019-12-31",
+    "union": 2,
+    "max": 1,
+    "sum": 3,
+    "union_over_max": 2.0,
+    "sum_over_union": 1.5
    },
    {
-    "cik": 70858,
-    "t": "2018-12-31",
-    "union": 5,
-    "max": 2,
-    "sum": 6,
-    "union_over_max": 2.5,
-    "sum_over_union": 1.2
-   },
-   {
-    "cik": 1140536,
-    "t": "2013-12-31",
-    "union": 11,
-    "max": 5,
-    "sum": 11,
-    "union_over_max": 2.2,
-    "sum_over_union": 1.0
-   },
-   {
-    "cik": 1424182,
+    "cik": 1136893,
     "t": "2019-12-31",
     "union": 2,
     "max": 1,
@@ -136,8 +109,8 @@
     "sum_over_union": 1.0
    },
    {
-    "cik": 1267395,
-    "t": "2019-12-31",
+    "cik": 1410636,
+    "t": "2014-12-31",
     "union": 2,
     "max": 1,
     "sum": 2,
@@ -154,6 +127,33 @@
     "sum_over_union": 1.0
    },
    {
+    "cik": 1140536,
+    "t": "2013-12-31",
+    "union": 10,
+    "max": 5,
+    "sum": 10,
+    "union_over_max": 2.0,
+    "sum_over_union": 1.0
+   },
+   {
+    "cik": 25793,
+    "t": "2013-12-31",
+    "union": 28,
+    "max": 14,
+    "sum": 28,
+    "union_over_max": 2.0,
+    "sum_over_union": 1.0
+   },
+   {
+    "cik": 1179755,
+    "t": "2016-12-31",
+    "union": 2,
+    "max": 1,
+    "sum": 2,
+    "union_over_max": 2.0,
+    "sum_over_union": 1.0
+   },
+   {
     "cik": 1136893,
     "t": "2020-12-31",
     "union": 2,
@@ -163,57 +163,57 @@
     "sum_over_union": 1.0
    },
    {
-    "cik": 1136893,
-    "t": "2019-12-31",
-    "union": 2,
-    "max": 1,
-    "sum": 2,
-    "union_over_max": 2.0,
+    "cik": 1458891,
+    "t": "2013-12-31",
+    "union": 9,
+    "max": 5,
+    "sum": 9,
+    "union_over_max": 1.8,
     "sum_over_union": 1.0
    },
    {
-    "cik": 1163348,
+    "cik": 1336920,
+    "t": "2013-12-31",
+    "union": 156,
+    "max": 88,
+    "sum": 159,
+    "union_over_max": 1.7727272727272727,
+    "sum_over_union": 1.0192307692307692
+   },
+   {
+    "cik": 1567892,
     "t": "2014-12-31",
-    "union": 6,
+    "union": 7,
+    "max": 4,
+    "sum": 7,
+    "union_over_max": 1.75,
+    "sum_over_union": 1.0
+   },
+   {
+    "cik": 833444,
+    "t": "2016-12-31",
+    "union": 7,
+    "max": 4,
+    "sum": 7,
+    "union_over_max": 1.75,
+    "sum_over_union": 1.0
+   },
+   {
+    "cik": 1567892,
+    "t": "2015-12-31",
+    "union": 5,
     "max": 3,
-    "sum": 6,
-    "union_over_max": 2.0,
+    "sum": 5,
+    "union_over_max": 1.6666666666666667,
     "sum_over_union": 1.0
    },
    {
-    "cik": 203527,
-    "t": "2013-12-31",
-    "union": 2,
-    "max": 1,
-    "sum": 2,
-    "union_over_max": 2.0,
-    "sum_over_union": 1.0
-   },
-   {
-    "cik": 203527,
-    "t": "2014-12-31",
-    "union": 2,
-    "max": 1,
-    "sum": 2,
-    "union_over_max": 2.0,
-    "sum_over_union": 1.0
-   },
-   {
-    "cik": 38074,
-    "t": "2013-12-31",
-    "union": 2,
-    "max": 1,
-    "sum": 2,
-    "union_over_max": 2.0,
-    "sum_over_union": 1.0
-   },
-   {
-    "cik": 1163348,
-    "t": "2013-12-31",
-    "union": 6,
+    "cik": 1567892,
+    "t": "2016-12-31",
+    "union": 5,
     "max": 3,
-    "sum": 6,
-    "union_over_max": 2.0,
+    "sum": 5,
+    "union_over_max": 1.6666666666666667,
     "sum_over_union": 1.0
    }
   ]
