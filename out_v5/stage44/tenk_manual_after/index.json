@@ -38,7 +38,7 @@
    "status_now": {
     "1": "ok",
     "1a": "ok",
-    "7": "contaminated",
+    "7": "ok",
     "8": "ok"
    },
    "n_paragraphs": 3717,
@@ -63,7 +63,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 8540,
+   "n_paragraphs": 8537,
    "file": "BCTX_0001493152-26-049041.json.gz"
   },
   {
@@ -85,7 +85,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 3083,
+   "n_paragraphs": 3082,
    "file": "CDNL_0001193125-26-120014.json.gz"
   },
   {
@@ -107,7 +107,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 3744,
+   "n_paragraphs": 3743,
    "file": "NB_0001193125-26-402806.json.gz"
   },
   {
@@ -151,7 +151,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 1773,
+   "n_paragraphs": 1772,
    "file": "HCSG_0000731012-26-000009.json.gz"
   },
   {
@@ -173,7 +173,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 2670,
+   "n_paragraphs": 2669,
    "file": "RCKT_0001193125-26-076551.json.gz"
   },
   {
@@ -195,7 +195,7 @@
     "7": "not_applicable",
     "8": "not_applicable"
    },
-   "n_paragraphs": 293,
+   "n_paragraphs": 292,
    "file": "GJH_0001999371-26-007173.json.gz"
   },
   {
@@ -215,7 +215,7 @@
     "1": "ok",
     "1a": "ok",
     "7": "ok",
-    "8": "boundary_leak"
+    "8": "ok"
    },
    "n_paragraphs": 3170,
    "file": "OSW_0001193125-26-062456.json.gz"
@@ -261,7 +261,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 5312,
+   "n_paragraphs": 5309,
    "file": "ALIS_0001493152-26-012686.json.gz"
   },
   {
@@ -283,7 +283,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 5366,
+   "n_paragraphs": 5363,
    "file": "HOUR_0001493152-26-012278.json.gz"
   },
   {
@@ -305,7 +305,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 8101,
+   "n_paragraphs": 8098,
    "file": "GNLN_0001493152-26-014263.json.gz"
   },
   {
@@ -349,7 +349,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 9864,
+   "n_paragraphs": 9863,
    "file": "IVF_0001493152-26-026775.json.gz"
   },
   {
@@ -371,7 +371,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 5601,
+   "n_paragraphs": 5600,
    "file": "JCAP_0001104659-26-027199.json.gz"
   },
   {
@@ -437,7 +437,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 2588,
+   "n_paragraphs": 2587,
    "file": "TLF_0001140361-26-006550.json.gz"
   },
   {
@@ -459,7 +459,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 5289,
+   "n_paragraphs": 5287,
    "file": "PLUS_0001140361-26-023171.json.gz"
   },
   {
@@ -481,7 +481,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 3174,
+   "n_paragraphs": 3173,
    "file": "HCC_0001193125-26-048914.json.gz"
   },
   {
@@ -525,7 +525,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 3243,
+   "n_paragraphs": 3242,
    "file": "PSNL_0001193125-26-076615.json.gz"
   },
   {
@@ -547,7 +547,7 @@
     "7": "ok",
     "8": "ok"
    },
-   "n_paragraphs": 2288,
+   "n_paragraphs": 2287,
    "file": "SNX_0001628280-26-003598.json.gz"
   },
   {
