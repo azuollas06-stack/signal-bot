@@ -1,6 +1,6 @@
 {
  "stage": "4.4",
- "started": "2026-12-05T21:21:09.476253+00:00",
+ "started": "2026-12-05T23:06:28.376377+00:00",
  "years": [
   2012,
   2013,
@@ -23,7 +23,7 @@
   2021
  ],
  "embargo": 3,
- "data_version": "v5s44-v4-d01cd16b41ff42ff-6f6909bc",
+ "data_version": "v5s44-v4-d01cd16b41ff42ff-740ed45b",
  "reconciliation": {
   "total_rows": 26068,
   "companies": 5017,
@@ -180,7 +180,7 @@
   "_seconds": 0
  },
  "s2_semantics": {
-  "version": "exit_detail_v1",
+  "version": "exit_detail_v2",
   "categories": [
    "bankruptcy",
    "acquisition",
@@ -196,28 +196,28 @@
     "bankruptcy": 609
    },
    "delisted_other": {
-    "distress_delisting": 379,
-    "exchange_removal": 361,
-    "exchange_transfer": 129,
-    "unknown": 35,
+    "distress_delisting": 351,
+    "exchange_removal": 293,
+    "exchange_transfer": 231,
+    "unknown": 29,
     "voluntary_delisting": 11
    }
   },
   "S2_positive_detail_by_priced": {
    "0": {
     "bankruptcy": 601,
-    "distress_delisting": 308,
-    "exchange_removal": 60,
-    "unknown": 26,
-    "exchange_transfer": 12,
+    "distress_delisting": 293,
+    "exchange_removal": 50,
+    "exchange_transfer": 40,
+    "unknown": 23,
     "voluntary_delisting": 6
    },
    "1": {
-    "exchange_removal": 301,
-    "exchange_transfer": 117,
-    "distress_delisting": 71,
-    "unknown": 9,
+    "exchange_removal": 243,
+    "exchange_transfer": 191,
+    "distress_delisting": 58,
     "bankruptcy": 8,
+    "unknown": 6,
     "voluntary_delisting": 5
    }
   },
@@ -225,20 +225,20 @@
    "0": {
     "acquisition": 3418,
     "bankruptcy": 601,
-    "distress_delisting": 311,
     "going_private": 296,
-    "exchange_removal": 60,
-    "unknown": 32,
-    "exchange_transfer": 12,
+    "distress_delisting": 296,
+    "exchange_removal": 50,
+    "exchange_transfer": 40,
+    "unknown": 29,
     "voluntary_delisting": 6
    },
    "1": {
-    "exchange_removal": 301,
-    "exchange_transfer": 117,
-    "distress_delisting": 71,
+    "exchange_removal": 243,
+    "exchange_transfer": 191,
+    "distress_delisting": 58,
     "acquisition": 54,
-    "unknown": 9,
     "bankruptcy": 8,
+    "unknown": 6,
     "voluntary_delisting": 5,
     "going_private": 5
    }
@@ -273,8 +273,12 @@
     "1": 0.8474
    },
    "new_8a12b_90d": {
-    "0": 0.0296,
-    "1": 0.2329
+    "0": 0.0602,
+    "1": 0.3796
+   },
+   "relisted_later": {
+    "0": 0.1461,
+    "1": 0.9119
    },
    "otc_or_continued_reporting": {
     "0": 0.2725,
@@ -287,22 +291,87 @@
    "later_bankruptcy": {
     "0": 0.1046,
     "1": 0.0078
+   },
+   "listed_today": {
+    "0": 0.0395,
+    "1": 0.9491
    }
   },
   "distress36_v2_desc": {
    "definition": "1 – bankrotas arba 8-K 3.01 prieš išbraukimą per 36 mėn.; 0 – S2 = 0; S2 = 1 su kita / nežinoma priežastimi – neįtraukiama",
-   "pos": 988,
+   "pos": 960,
    "neg": 24535,
-   "excluded_ambiguous": 536,
+   "excluded_ambiguous": 564,
    "pos_by_priced": {
-    "0": 909,
-    "1": 79
+    "0": 894,
+    "1": 66
+   }
+  },
+  "S2_positive_company_status_today": {
+   "0": {
+    "n": 1013,
+    "listed_today": 40,
+    "relisted_later": 148,
+    "by_detail_listed_today": {
+     "bankruptcy": 29,
+     "exchange_removal": 4,
+     "exchange_transfer": 4,
+     "distress_delisting": 3
+    }
+   },
+   "1": {
+    "n": 511,
+    "listed_today": 485,
+    "relisted_later": 466,
+    "by_detail_listed_today": {
+     "exchange_removal": 243,
+     "exchange_transfer": 191,
+     "distress_delisting": 32,
+     "bankruptcy": 8,
+     "unknown": 6,
+     "voluntary_delisting": 5
+    }
+   }
+  },
+  "S2_positive_priced_detail_by_mcap_quintile": {
+   "0": {
+    "bankruptcy": 2,
+    "distress_delisting": 39,
+    "exchange_removal": 7,
+    "exchange_transfer": 19
+   },
+   "1": {
+    "bankruptcy": 5,
+    "distress_delisting": 9,
+    "exchange_removal": 27,
+    "exchange_transfer": 11,
+    "unknown": 1
+   },
+   "2": {
+    "bankruptcy": 1,
+    "distress_delisting": 6,
+    "exchange_removal": 17,
+    "exchange_transfer": 6,
+    "unknown": 3
+   },
+   "3": {
+    "distress_delisting": 1,
+    "exchange_removal": 35,
+    "exchange_transfer": 14,
+    "unknown": 2,
+    "voluntary_delisting": 3
+   },
+   "4": {
+    "distress_delisting": 3,
+    "exchange_removal": 157,
+    "exchange_transfer": 141,
+    "voluntary_delisting": 2
    }
   },
   "companies_checked": 5017,
   "errors": 0,
   "_status": "ok",
-  "_seconds": 21
+  "_seconds": 30
  },
  "survival_subgroups": {
   "features": [
@@ -1448,193 +1517,196 @@
     },
     "distress_delisting": {
      "all": {
-      "n": 17916,
-      "pos": 273,
-      "prevalence": 0.0152,
+      "n": 17897,
+      "pos": 254,
+      "prevalence": 0.0142,
       "reliability": "ok",
-      "auc": 0.647,
-      "pr_auc": 0.0292,
+      "auc": 0.6581,
+      "pr_auc": 0.0285,
       "auc_ci95": [
-       0.6117,
-       0.6815
+       0.6253,
+       0.6936
       ],
-      "precision": 0.0457,
-      "recall": 0.3004,
-      "f1": 0.0793,
+      "precision": 0.0441,
+      "recall": 0.311,
+      "f1": 0.0772,
       "confusion": {
-       "tp": 82,
+       "tp": 79,
        "fp": 1713,
-       "fn": 191,
+       "fn": 175,
        "tn": 15930
       }
      },
      "priced": {
-      "n": 11584,
-      "pos": 53,
-      "prevalence": 0.0046,
+      "n": 11575,
+      "pos": 44,
+      "prevalence": 0.0038,
       "reliability": "ok",
-      "auc": 0.5007,
-      "pr_auc": 0.0062,
+      "auc": 0.5207,
+      "pr_auc": 0.0058,
       "auc_ci95": [
-       0.4136,
-       0.5796
+       0.4281,
+       0.6171
       ],
-      "precision": 0.0095,
-      "recall": 0.2075,
-      "f1": 0.0181,
+      "precision": 0.0078,
+      "recall": 0.2045,
+      "f1": 0.015,
       "confusion": {
-       "tp": 11,
-       "fp": 1150,
-       "fn": 42,
-       "tn": 10381
+       "tp": 9,
+       "fp": 1151,
+       "fn": 35,
+       "tn": 10380
       }
      },
      "unpriced": {
-      "n": 6332,
-      "pos": 220,
-      "prevalence": 0.0347,
+      "n": 6322,
+      "pos": 210,
+      "prevalence": 0.0332,
       "reliability": "ok",
-      "auc": 0.6782,
-      "pr_auc": 0.0643,
+      "auc": 0.6829,
+      "pr_auc": 0.0629,
       "auc_ci95": [
-       0.6462,
-       0.7109
+       0.6491,
+       0.7162
       ],
-      "precision": 0.0943,
-      "recall": 0.2727,
-      "f1": 0.1402,
+      "precision": 0.0929,
+      "recall": 0.281,
+      "f1": 0.1396,
       "confusion": {
-       "tp": 60,
+       "tp": 59,
        "fp": 576,
-       "fn": 160,
+       "fn": 151,
        "tn": 5536
       }
      }
     },
     "exchange_removal": {
      "all": {
-      "n": 17899,
-      "pos": 256,
-      "prevalence": 0.0143,
+      "n": 17845,
+      "pos": 202,
+      "prevalence": 0.0113,
       "reliability": "ok",
-      "auc": 0.6323,
-      "pr_auc": 0.0242,
+      "auc": 0.6388,
+      "pr_auc": 0.0204,
       "auc_ci95": [
-       0.6012,
-       0.6656
+       0.6021,
+       0.6743
       ],
-      "precision": 0.0307,
-      "recall": 0.2148,
-      "f1": 0.0537,
+      "precision": 0.0252,
+      "recall": 0.2228,
+      "f1": 0.0452,
       "confusion": {
-       "tp": 55,
-       "fp": 1739,
-       "fn": 201,
-       "tn": 15904
+       "tp": 45,
+       "fp": 1742,
+       "fn": 157,
+       "tn": 15901
       }
      },
      "priced": {
-      "n": 11746,
-      "pos": 215,
-      "prevalence": 0.0183,
+      "n": 11700,
+      "pos": 169,
+      "prevalence": 0.0144,
       "reliability": "ok",
       "auc": 0.6237,
-      "pr_auc": 0.0271,
+      "pr_auc": 0.0211,
       "auc_ci95": [
-       0.5846,
-       0.6625
+       0.5792,
+       0.6654
       ],
-      "precision": 0.0399,
-      "recall": 0.2186,
-      "f1": 0.0675,
+      "precision": 0.0315,
+      "recall": 0.2189,
+      "f1": 0.0551,
       "confusion": {
-       "tp": 47,
-       "fp": 1130,
-       "fn": 168,
-       "tn": 10401
+       "tp": 37,
+       "fp": 1136,
+       "fn": 132,
+       "tn": 10395
       }
      },
      "unpriced": {
-      "n": 6153,
-      "pos": 41,
-      "prevalence": 0.0067,
+      "n": 6145,
+      "pos": 33,
+      "prevalence": 0.0054,
       "reliability": "ok",
-      "auc": 0.6801,
-      "pr_auc": 0.0283,
+      "auc": 0.7193,
+      "pr_auc": 0.0307,
       "auc_ci95": [
-       0.5867,
-       0.7628
+       0.6096,
+       0.8104
       ],
-      "precision": 0.0194,
-      "recall": 0.2927,
-      "f1": 0.0364,
+      "precision": 0.0178,
+      "recall": 0.3333,
+      "f1": 0.0338,
       "confusion": {
-       "tp": 12,
-       "fp": 606,
-       "fn": 29,
-       "tn": 5506
+       "tp": 11,
+       "fp": 607,
+       "fn": 22,
+       "tn": 5505
       }
      }
     },
     "exchange_transfer": {
      "all": {
-      "n": 17748,
-      "pos": 105,
-      "prevalence": 0.0059,
+      "n": 17821,
+      "pos": 178,
+      "prevalence": 0.01,
       "reliability": "ok",
-      "auc": 0.6443,
-      "pr_auc": 0.0122,
+      "auc": 0.6177,
+      "pr_auc": 0.0171,
       "auc_ci95": [
-       0.5858,
-       0.7021
+       0.5677,
+       0.6627
       ],
-      "precision": 0.0191,
-      "recall": 0.3238,
-      "f1": 0.0361,
+      "precision": 0.0263,
+      "recall": 0.264,
+      "f1": 0.0479,
       "confusion": {
-       "tp": 34,
-       "fp": 1744,
-       "fn": 71,
-       "tn": 15899
+       "tp": 47,
+       "fp": 1739,
+       "fn": 131,
+       "tn": 15904
       }
      },
      "priced": {
-      "n": 11630,
-      "pos": 99,
-      "prevalence": 0.0085,
+      "n": 11685,
+      "pos": 154,
+      "prevalence": 0.0132,
       "reliability": "ok",
-      "auc": 0.6439,
-      "pr_auc": 0.0184,
+      "auc": 0.6237,
+      "pr_auc": 0.0242,
       "auc_ci95": [
-       0.5826,
-       0.7011
+       0.5716,
+       0.6733
       ],
-      "precision": 0.0283,
-      "recall": 0.3333,
-      "f1": 0.0522,
+      "precision": 0.0375,
+      "recall": 0.2857,
+      "f1": 0.0663,
       "confusion": {
-       "tp": 33,
-       "fp": 1133,
-       "fn": 66,
-       "tn": 10398
+       "tp": 44,
+       "fp": 1129,
+       "fn": 110,
+       "tn": 10402
       }
      },
      "unpriced": {
-      "n": 6118,
-      "pos": 6,
-      "prevalence": 0.001,
-      "reliability": "too_small",
-      "auc": 0.6558,
-      "pr_auc": 0.0047,
-      "auc_ci95": null,
-      "precision": 0.0049,
-      "recall": 0.5,
-      "f1": 0.0097,
+      "n": 6136,
+      "pos": 24,
+      "prevalence": 0.0039,
+      "reliability": "limited",
+      "auc": 0.5779,
+      "pr_auc": 0.0067,
+      "auc_ci95": [
+       0.4445,
+       0.7107
+      ],
+      "precision": 0.0081,
+      "recall": 0.2083,
+      "f1": 0.0156,
       "confusion": {
-       "tp": 3,
-       "fp": 612,
-       "fn": 3,
-       "tn": 5500
+       "tp": 5,
+       "fp": 611,
+       "fn": 19,
+       "tn": 5501
       }
      }
     },
@@ -1744,65 +1816,65 @@
    },
    "v2_desc_with_existing_scores": {
     "all": {
-     "n": 18368,
-     "pos": 725,
-     "prevalence": 0.0395,
+     "n": 18349,
+     "pos": 706,
+     "prevalence": 0.0385,
      "reliability": "ok",
-     "auc": 0.7265,
-     "pr_auc": 0.118,
+     "auc": 0.7326,
+     "pr_auc": 0.1183,
      "auc_ci95": [
-      0.7079,
-      0.7461
+      0.7128,
+      0.7521
      ],
-     "precision": 0.1505,
-     "recall": 0.3821,
-     "f1": 0.2159,
+     "precision": 0.1492,
+     "recall": 0.3881,
+     "f1": 0.2155,
      "confusion": {
-      "tp": 277,
-      "fp": 1564,
-      "fn": 448,
-      "tn": 16079
+      "tp": 274,
+      "fp": 1563,
+      "fn": 432,
+      "tn": 16080
      }
     },
     "unpriced": {
-     "n": 6779,
-     "pos": 667,
-     "prevalence": 0.0984,
+     "n": 6769,
+     "pos": 657,
+     "prevalence": 0.0971,
      "reliability": "ok",
-     "auc": 0.7392,
-     "pr_auc": 0.2355,
+     "auc": 0.7416,
+     "pr_auc": 0.2352,
      "auc_ci95": [
-      0.7199,
-      0.7586
+      0.7193,
+      0.7614
      ],
-     "precision": 0.2966,
-     "recall": 0.3028,
-     "f1": 0.2997,
+     "precision": 0.2946,
+     "recall": 0.3044,
+     "f1": 0.2994,
      "confusion": {
-      "tp": 202,
+      "tp": 200,
       "fp": 479,
-      "fn": 465,
+      "fn": 457,
       "tn": 5633
      }
     },
     "priced": {
-     "n": 11589,
-     "pos": 58,
-     "prevalence": 0.005,
+     "n": 11580,
+     "pos": 49,
+     "prevalence": 0.0042,
      "reliability": "ok",
-     "auc": 0.5212,
-     "pr_auc": 0.007,
+     "auc": 0.5429,
+     "pr_auc": 0.0066,
      "auc_ci95": [
-      0.4339,
-      0.6081
+      0.4465,
+      0.6305
      ],
-     "precision": 0.0103,
-     "recall": 0.2069,
-     "f1": 0.0197,
+     "precision": 0.0086,
+     "recall": 0.2041,
+     "f1": 0.0165,
      "confusion": {
-      "tp": 12,
+      "tp": 10,
       "fp": 1151,
-      "fn": 46,
+      "fn": 39,
       "tn": 10380
      }
     }
@@ -2757,7 +2829,7 @@
    }
   },
   "_status": "ok",
-  "_seconds": 75
+  "_seconds": 109
  },
  "survival_ablation": {
   "feature_sets": {
@@ -3377,6 +3449,12 @@
      }
     }
    },
+   "baseline_random_20_seeds": {
+    "mean": 0.501,
+    "min": 0.4875,
+    "max": 0.5147,
+    "note": "atsitiktinio balo AUC pasiskirstymas (20 sėklų); vienos sėklos 0,47 – atsitiktinis nuokrypis"
+   },
    "F7_full_trained_priced_only": {
     "priced": {
      "n": 11908,
@@ -3403,7 +3481,7 @@
    }
   },
   "_status": "ok",
-  "_seconds": 69
+  "_seconds": 107
  },
  "selection_bias": {
   "univariate_auc_for_price_availability": {
@@ -3598,798 +3676,809 @@
   "size_measure_note": "su kainomis – rinkos kapitalizacija; be kainų – public float (sistemingai mažesnis matas)",
   "probe_full_features": 0.7074,
   "_status": "ok",
-  "_seconds": 2
+  "_seconds": 4
  },
  "f13_audit": {
+  "mapping_version": "f13-mapping-v3 (4.4: santrumpos, branduolio atitikmenys ignoruojami, jei įmonė turi tikslų)",
+  "dropped_non_equity_issue_code": 155336,
   "mapping_status": {
-   "minority": 5266,
-   "none": 28461,
-   "core": 619,
-   "ambiguous": 172,
-   "exact": 6318
+   "minority": 4531,
+   "none": 24081,
+   "ambiguous": 146,
+   "exact": 6221,
+   "core": 585
   },
-  "companies_mapped": 4133,
+  "companies_mapped": 4298,
   "empty_issuer_name_rows": 0,
   "invariants": {
    "zero_only_when_mapped": true,
    "unmapped_is_missing": true,
    "before_data_is_missing": true,
    "status_counts": {
-    "ok": 19282,
-    "unmapped": 4313,
-    "suspicious_ownership_gt_150pct": 96
+    "ok": 20225,
+    "unmapped": 3433,
+    "suspicious_ownership_gt_150pct": 33
    },
-   "zero_rows": 1314,
-   "missing_rows": 4313
+   "zero_rows": 1090,
+   "missing_rows": 3433
   },
-  "unmapped_rows": 4313,
-  "unmapped_companies": 846,
+  "unmapped_rows": 3433,
+  "unmapped_companies": 688,
   "unmapped_reasons_companies": {
-   "name_only_minority_in_cusip": 708,
-   "multiple_possible_ciks": 92,
-   "name_mismatch_partial": 33,
+   "name_only_minority_in_cusip": 558,
+   "multiple_possible_ciks": 84,
+   "name_mismatch_partial": 32,
    "no_13f_name_match (galimai nelaikoma 13F valdytojų arba kitas pavadinimas)": 10,
-   "other": 3
+   "other": 4
   },
   "unmapped_reasons_rows": {
-   "name_only_minority_in_cusip": 3643,
-   "multiple_possible_ciks": 479,
-   "name_mismatch_partial": 159,
-   "other": 6,
+   "name_only_minority_in_cusip": 2832,
+   "multiple_possible_ciks": 409,
+   "name_mismatch_partial": 152,
+   "other": 14,
    "no_13f_name_match (galimai nelaikoma 13F valdytojų arba kitas pavadinimas)": 26
   },
-  "mapped_via_former_name_only_companies": 191,
+  "mapped_via_former_name_only_companies": 192,
   "cusip_reuse": "netestuojama: 13F pavadinimai agreguoti be datų; CUSIP pakartotinis naudojimas aptinkamas tik kaip „ambiguous“",
   "review_sample": {
    "exact": [
     {
-     "cusip6": "85236P",
+     "cusip6": "816645",
      "status": "exact",
-     "cik": 1043186,
+     "cik": 1333822,
      "sec_names": [
-      "Stabilis Solutions, Inc.",
-      "Stabilis Energy, Inc.",
-      "American Electric Technologies Inc"
+      "SemiLEDs Corp"
      ],
      "top_13f_names": [
       [
-       "STABILIS SOLUTIONS INC",
-       371
+       "SEMILEDS CORP",
+       386
       ],
       [
-       "STABILIS ENERGY INC",
-       27
+       "SEMILEDS CORP/TW",
+       41
       ],
       [
-       "STABILIS SOLUTIONS",
-       19
-      ],
-      [
-       "STABILIS SOLUTIONS  INC",
+       "SEMILEDS CORP/TAIWAN",
        12
+      ],
+      [
+       "COM NEW ADDED",
+       10
       ]
      ],
-     "total": 434
+     "total": 465
     },
     {
-     "cusip6": "771049",
+     "cusip6": "749063",
      "status": "exact",
-     "cik": 1315098,
+     "cik": 892482,
      "sec_names": [
-      "Roblox Corp"
+      "Qumu Corp",
+      "RIMAGE CORP"
      ],
      "top_13f_names": [
       [
-       "ROBLOX CORP",
-       18351
+       "QUMU CORP",
+       1213
       ],
       [
-       "ROBLOX CORP CL A",
-       1650
+       "QUMU CORP COM",
+       58
       ],
       [
-       "ROBLOX CORP -CLASS A",
-       658
+       "QUMU CORPORATION",
+       43
       ],
       [
-       "ROBLOX CORPORATION",
-       305
+       "QUMU CORP.",
+       19
       ]
      ],
-     "total": 22424
+     "total": 1376
     },
     {
-     "cusip6": "03969F",
+     "cusip6": "04247X",
      "status": "exact",
-     "cik": 1724521,
+     "cik": 7431,
      "sec_names": [
-      "Arcus Biosciences, Inc."
+      "ARMSTRONG WORLD INDUSTRIES INC"
      ],
      "top_13f_names": [
       [
-       "ARCUS BIOSCIENCES INC",
-       7524
+       "ARMSTRONG WORLD INDS INC NEW",
+       13849
       ],
       [
-       "ARCUS BIOSCIENCES INC COM",
-       271
+       "ARMSTRONG WORLD INDUSTRIES",
+       2171
       ],
       [
-       "ARCUS BIOSCIENCES",
-       52
+       "ARMSTRONG WORLD INDS INC",
+       1415
       ],
       [
-       "ARCUS BIOSCIENCES  INC",
-       44
+       "ARMSTRONG WORLD INDUSTRIES INC",
+       1189
       ]
      ],
-     "total": 8111
+     "total": 21225
     },
     {
-     "cusip6": "525558",
+     "cusip6": "496904",
      "status": "exact",
-     "cik": 1158895,
+     "cik": 1072627,
      "sec_names": [
-      "LEMAITRE VASCULAR INC"
+      "KINGSWAY Corp",
+      "KINGSWAY FINANCIAL SERVICES INC"
      ],
      "top_13f_names": [
       [
-       "LEMAITRE VASCULAR INC",
-       12445
+       "KINGSWAY FINL SVCS INC",
+       1699
       ],
       [
-       "LEMAITRE VASCULAR INC COM",
-       691
+       "KINGSWAY FINANCIAL SERVICES",
+       110
       ],
       [
-       "LEMAITRE VASCULAR",
-       189
+       "KINGSWAY CORP",
+       95
       ],
       [
-       "LEMAITRE VASCULAR INC.",
-       184
+       "KINGSWAY FINL SVCS INC COM NEW",
+       64
       ]
      ],
-     "total": 14122
+     "total": 2160
     },
     {
-     "cusip6": "26622P",
+     "cusip6": "25848T",
      "status": "exact",
-     "cik": 1516513,
+     "cik": 1042783,
      "sec_names": [
-      "Doximity, Inc."
+      "DOT HILL SYSTEMS CORP",
+      "BOX HILL SYSTEMS CORP"
      ],
      "top_13f_names": [
       [
-       "DOXIMITY INC",
-       9202
+       "DOT HILL SYS CORP",
+       730
       ],
       [
-       "DOXIMITY INC CL A",
-       746
+       "DOT HILL SYSTEMS CORP",
+       196
       ],
       [
-       "DOXIMITY INC-CLASS A",
-       592
+       "DOT HILL SYS CORP COM",
+       71
       ],
       [
-       "DOXIMITY INC CLASS A",
-       128
+       "DOT HILL SYSTEMS CORP.",
+       24
       ]
      ],
-     "total": 11054
+     "total": 1096
     },
     {
-     "cusip6": "834251",
+     "cusip6": "803062",
      "status": "exact",
-     "cik": 1548187,
+     "cik": 1008817,
      "sec_names": [
-      "Soliton, Inc."
+      "SAPIENT CORP"
      ],
      "top_13f_names": [
       [
-       "SOLITON INC",
-       760
+       "SAPIENT CORP",
+       1320
       ],
       [
-       "SOLITON INC COM",
-       29
+       "SAPIENT CORPORATION",
+       322
       ],
       [
-       "SOLITON  INC",
+       "SAPIENT CORP COM",
+       74
+      ],
+      [
+       "SAPIENT CORP.",
+       32
+      ]
+     ],
+     "total": 1852
+    },
+    {
+     "cusip6": "46113M",
+     "status": "exact",
+     "cik": 1434620,
+     "sec_names": [
+      "ILG, LLC",
+      "ILG, Inc.",
+      "Interval Leisure Group, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "INTERVAL LEISURE GROUP INC",
+       2588
+      ],
+      [
+       "INTERVAL LEISURE GROUP",
+       734
+      ],
+      [
+       "INTERVAL LEISURE GROUP INC COM",
+       191
+      ],
+      [
+       "INTERVAL LEISURE GROUP, INC.",
+       46
+      ]
+     ],
+     "total": 3926
+    },
+    {
+     "cusip6": "883203",
+     "status": "exact",
+     "cik": 217346,
+     "sec_names": [
+      "TEXTRON INC"
+     ],
+     "top_13f_names": [
+      [
+       "TEXTRON INC",
+       38619
+      ],
+      [
+       "TEXTRON INC COM",
+       2361
+      ],
+      [
+       "TEXTRON INC.",
+       644
+      ],
+      [
+       "TEXTRON",
+       417
+      ]
+     ],
+     "total": 43286
+    },
+    {
+     "cusip6": "768573",
+     "status": "exact",
+     "cik": 1357326,
+     "sec_names": [
+      "Riverbed Technology, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "RIVERBED TECHNOLOGY INC",
+       2483
+      ],
+      [
+       "RIVERBED TECHNOLOGY INC COM",
+       176
+      ],
+      [
+       "RIVERBED TECHNOLOGY",
+       72
+      ],
+      [
+       "RIVERBED TECHNOLOGY, INC.",
+       35
+      ]
+     ],
+     "total": 3011
+    },
+    {
+     "cusip6": "604059",
+     "status": "exact",
+     "cik": 66740,
+     "sec_names": [
+      "3M CO",
+      "MINNESOTA MINING & MANUFACTURING CO"
+     ],
+     "top_13f_names": [
+      [
+       "3M COMPANY",
+       199
+      ],
+      [
+       "3M",
+       25
+      ],
+      [
+       "MINN MNG & MFG CO",
+       25
+      ],
+      [
+       "MINNESOTA MINING",
+       22
+      ]
+     ],
+     "total": 321
+    },
+    {
+     "cusip6": "871565",
+     "status": "exact",
+     "cik": 95953,
+     "sec_names": [
+      "ASCENT INDUSTRIES CO.",
+      "SYNALLOY CORP"
+     ],
+     "top_13f_names": [
+      [
+       "SYNALLOY CP DEL",
+       1258
+      ],
+      [
+       "ASCENT INDUSTRIES CO",
+       1095
+      ],
+      [
+       "SYNALLOY CORP",
+       602
+      ],
+      [
+       "SYNALLOY CORPORATION",
+       77
+      ]
+     ],
+     "total": 3276
+    },
+    {
+     "cusip6": "886029",
+     "status": "exact",
+     "cik": 1556739,
+     "sec_names": [
+      "Thryv Holdings, Inc.",
+      "DEX MEDIA, INC.",
+      "NEWDEX, INC."
+     ],
+     "top_13f_names": [
+      [
+       "THRYV HLDGS INC",
+       3761
+      ],
+      [
+       "THRYV HOLDINGS INC",
+       676
+      ],
+      [
+       "THRYV HLDGS INC COM NEW",
+       172
+      ],
+      [
+       "THRYV HOLDINGS  INC",
+       39
+      ]
+     ],
+     "total": 4906
+    },
+    {
+     "cusip6": "433539",
+     "status": "exact",
+     "cik": 1828105,
+     "sec_names": [
+      "Hippo Holdings Inc.",
+      "Reinvent Technology Partners Z",
+      "Reinvent Technology Partners B"
+     ],
+     "top_13f_names": [
+      [
+       "HIPPO HLDGS INC",
+       2812
+      ],
+      [
+       "HIPPO HOLDINGS INC",
+       458
+      ],
+      [
+       "HIPPO HLDGS INC COM NEW",
+       109
+      ],
+      [
+       "HIPPO HLDGS INC WT EXP 080226",
+       15
+      ]
+     ],
+     "total": 3465
+    },
+    {
+     "cusip6": "109043",
+     "status": "exact",
+     "cik": 14195,
+     "sec_names": [
+      "BRIGGS & STRATTON CORP"
+     ],
+     "top_13f_names": [
+      [
+       "BRIGGS & STRATTON CORP",
+       5879
+      ],
+      [
+       "BRIGGS & STRATTON",
+       835
+      ],
+      [
+       "BRIGGS & STRATTON CORP COM",
+       411
+      ],
+      [
+       "BRIGGS & STRATTON CORPORATION",
+       176
+      ]
+     ],
+     "total": 8358
+    },
+    {
+     "cusip6": "09061G",
+     "status": "exact",
+     "cik": 1048477,
+     "sec_names": [
+      "BIOMARIN PHARMACEUTICAL INC"
+     ],
+     "top_13f_names": [
+      [
+       "BIOMARIN PHARMACEUTICAL INC",
+       35464
+      ],
+      [
+       "BIOMARIN PHARMACEUTICAL INC COM",
+       1362
+      ],
+      [
+       "BIOMARIN PHARMACEUTICAL",
+       1009
+      ],
+      [
+       "BIOMARIN PHARMACEUTICAL INC.",
+       487
+      ]
+     ],
+     "total": 41473
+    },
+    {
+     "cusip6": "15708Q",
+     "status": "exact",
+     "cik": 1401914,
+     "sec_names": [
+      "Dare Bioscience, Inc.",
+      "Cerulean Pharma Inc.",
+      "Tempo Pharmaceuticals Inc"
+     ],
+     "top_13f_names": [
+      [
+       "CERULEAN PHARMA INC",
+       423
+      ],
+      [
+       "CERULEAN PHARMA",
+       8
+      ],
+      [
+       "CERULEAN PHARMACEUTICALS (CERU",
+       6
+      ],
+      [
+       "CERULEAN PHARMA INCORPORATED",
+       3
+      ]
+     ],
+     "total": 451
+    },
+    {
+     "cusip6": "45824Q",
+     "status": "exact",
+     "cik": 1506983,
+     "sec_names": [
+      "Glucotrack, Inc.",
+      "Integrity Applications, Inc."
+     ],
+     "top_13f_names": [
+      [
+       "GLUCOTRACK INC",
+       156
+      ],
+      [
+       "INTEGRITY APPLICATIONS INC",
+       15
+      ],
+      [
+       "GLUCOTRACK INC COM",
+       3
+      ],
+      [
+       "GLUCOTRACK INC COM NEW",
        2
-      ],
-      [
-       "SOLITON     INC",
-       1
       ]
      ],
-     "total": 794
+     "total": 178
     },
     {
-     "cusip6": "48129G",
+     "cusip6": "803111",
      "status": "exact",
-     "cik": 1665650,
+     "cik": 23666,
      "sec_names": [
-      "JPMorgan Chase Financial Co. LLC",
-      "JPMorgan Chase Financial Co. LLC"
+      "Hillshire Brands Co",
+      "Sara Lee Corp",
+      "LEE SARA CORP"
      ],
      "top_13f_names": [
       [
-       "JPMORGAN CHASE FINL CO LLC",
-       55
+       "HILLSHIRE BRANDS CO",
+       95
       ],
       [
-       "JPMORGAN CUSHING 30 MLP INDEX ETNS DUE JUNE 15, 2037",
+       "SARA LEE CORP",
+       66
+      ],
+      [
+       "SARA LEE CORP COM",
+       6
+      ],
+      [
+       "SARA LEE CORP.",
        5
+      ]
+     ],
+     "total": 176
+    },
+    {
+     "cusip6": "200497",
+     "status": "exact",
+     "cik": 1140102,
+     "sec_names": [
+      "HireQuest, Inc.",
+      "Command Center, Inc.",
+      "TEMPORARY FINANCIAL SERVICES INC"
+     ],
+     "top_13f_names": [
+      [
+       "COMMAND CENTER INC",
+       75
       ],
       [
-       "CUSHING 30 MLP INDEX ETNS",
+       "COMMAND   CENTER    INC",
        2
       ],
       [
-       "J.P. MORGAN CUSHING 30 MLP INDEX ETN",
+       "COMMAND   CENTER   INC",
        2
+      ],
+      [
+       "COMMAND CENTER INC COM",
+       2
+      ]
+     ],
+     "total": 83
+    },
+    {
+     "cusip6": "905399",
+     "status": "exact",
+     "cik": 1096343,
+     "sec_names": [
+      "MARKEL GROUP INC.",
+      "MARKEL CORP",
+      "MARKEL HOLDINGS INC"
+     ],
+     "top_13f_names": [
+      [
+       "MARKEL CORP HOLDING CO",
+       30
+      ],
+      [
+       "MKL",
+       17
+      ],
+      [
+       "MARKEL CORPORATION",
+       6
+      ],
+      [
+       "MARKEL CORP.",
+       4
       ]
      ],
      "total": 64
     },
     {
-     "cusip6": "91324T",
+     "cusip6": "24823R",
      "status": "exact",
-     "cik": 826773,
+     "cik": 1714899,
      "sec_names": [
-      "UniTek Global Services, Inc.",
-      "BERLINER COMMUNICATIONS INC",
-      "NOVO NETWORKS INC"
+      "Denali Therapeutics Inc."
      ],
      "top_13f_names": [
       [
-       "UNITEK GLOBAL SVCS INC",
-       75
+       "DENALI THERAPEUTICS INC",
+       9386
       ],
       [
-       "UNITEK GLOBAL SERVICES INC",
-       29
+       "DENALI THERAPEUTICS INC COM",
+       407
       ],
       [
-       "UNITEK GLOBAL SERVICES INC.",
-       9
+       "DENALI THERAPEUTICS",
+       295
       ],
       [
-       "UNITEK GLOBAL SERVIC",
-       5
+       "DENALI THERAPT",
+       134
       ]
      ],
-     "total": 150
+     "total": 10613
     },
     {
-     "cusip6": "81616X",
+     "cusip6": "05348P",
      "status": "exact",
-     "cik": 827187,
+     "cik": 858803,
      "sec_names": [
-      "Sleep Number Corp",
-      "SELECT COMFORT CORP"
+      "AVANIR PHARMACEUTICALS, INC.",
+      "AVANIR PHARMACEUTICALS",
+      "LIDAK PHARMACEUTICALS"
      ],
      "top_13f_names": [
       [
-       "SELECT COMFORT CORP",
-       3444
+       "AVANIR PHARMACEUTICALS INC",
+       954
       ],
       [
-       "SELECT COMFORT CORPORATION",
-       858
+       "AVANIR PHARMACEUTICALS INC-A",
+       54
       ],
       [
-       "SELECT COMFORT CORP COM",
-       237
-      ],
-      [
-       "SELECT COMFORT CORP OC-CAP STK",
-       95
-      ]
-     ],
-     "total": 5075
-    },
-    {
-     "cusip6": "63910B",
-     "status": "exact",
-     "cik": 1078207,
-     "sec_names": [
-      "BOWFLEX INC.",
-      "NAUTILUS, INC.",
-      "NAUTILUS GROUP INC"
-     ],
-     "top_13f_names": [
-      [
-       "NAUTILUS INC",
-       6656
-      ],
-      [
-       "NAUTILUS INC COM",
-       293
-      ],
-      [
-       "NAUTILUS GROUP INC",
-       130
-      ],
-      [
-       "BOWFLEX INC",
-       71
-      ]
-     ],
-     "total": 7649
-    },
-    {
-     "cusip6": "893641",
-     "status": "exact",
-     "cik": 1260221,
-     "sec_names": [
-      "TransDigm Group INC",
-      "TD HOLDING CORP"
-     ],
-     "top_13f_names": [
-      [
-       "TRANSDIGM GROUP INC",
-       43504
-      ],
-      [
-       "TRANSDIGM GROUP INC COM",
-       2844
-      ],
-      [
-       "TRANSDIGM GROUP",
-       896
-      ],
-      [
-       "TRANSDIGM GROUP INCORPORATED",
-       528
-      ]
-     ],
-     "total": 49719
-    },
-    {
-     "cusip6": "918204",
-     "status": "exact",
-     "cik": 103379,
-     "sec_names": [
-      "V F CORP",
-      "V F CORP/NC",
-      "V F CORP /PA/"
-     ],
-     "top_13f_names": [
-      [
-       "V F CORP",
-       43418
-      ],
-      [
-       "VF CORP",
-       9452
-      ],
-      [
-       "V F CORP COM",
-       3852
-      ],
-      [
-       "V F CORPORATION",
-       1700
-      ]
-     ],
-     "total": 64228
-    },
-    {
-     "cusip6": "45170X",
-     "status": "exact",
-     "cik": 1036044,
-     "sec_names": [
-      "INVE Technologies, Inc.",
-      "Identiv, Inc.",
-      "IDENTIVE GROUP, INC."
-     ],
-     "top_13f_names": [
-      [
-       "IDENTIV INC",
-       2854
-      ],
-      [
-       "IDENTIVE GROUP INC",
-       155
-      ],
-      [
-       "IDENTIV INC COM NEW",
-       110
-      ],
-      [
-       "IDENTIVE INC",
-       67
-      ]
-     ],
-     "total": 3320
-    },
-    {
-     "cusip6": "106764",
-     "status": "exact",
-     "cik": 99359,
-     "sec_names": [
-      "BREEZE-EASTERN LLC",
-      "BREEZE-EASTERN CORP",
-      "TRANSTECHNOLOGY CORP."
-     ],
-     "top_13f_names": [
-      [
-       "BREEZE EASTERN CORP",
-       256
-      ],
-      [
-       "BREEZE-EASTERN CORP",
+       "AVANIR PHARMACEUTICALS",
        49
       ],
       [
-       "BREEZE EASTERN",
-       19
-      ],
-      [
-       "BREEZE EASTERN CORP COM",
-       3
-      ]
-     ],
-     "total": 330
-    },
-    {
-     "cusip6": "088786",
-     "status": "exact",
-     "cik": 1761612,
-     "sec_names": [
-      "BICYCLE THERAPEUTICS PLC",
-      "BICYCLE THERAPEUTICS Ltd"
-     ],
-     "top_13f_names": [
-      [
-       "BICYCLE THERAPEUTICS PLC",
-       2421
-      ],
-      [
-       "BICYCLE THERAPEUTICS PLC SPONSORED ADS",
-       84
-      ],
-      [
-       "BICYCLE THERAPEUTICS PLC-ADR",
-       80
-      ],
-      [
-       "BICYCLE THER-ADR",
-       26
-      ]
-     ],
-     "total": 2814
-    },
-    {
-     "cusip6": "15930P",
-     "status": "exact",
-     "cik": 1106838,
-     "sec_names": [
-      "Sonnet BioTherapeutics Holdings, Inc.",
-      "Chanticleer Holdings, Inc.",
-      "TULVINE SYSTEMS INC"
-     ],
-     "top_13f_names": [
-      [
-       "CHANTICLEER HLDGS INC",
-       424
-      ],
-      [
-       "CHANTICLEER HLDGS INCORPORATED UNIT EXP 122923",
+       "AVANIR PHARMACEUTICALS CL A",
        32
-      ],
-      [
-       "CHANTICLEER HLDGS INCORPORATED COM PAR",
-       24
-      ],
-      [
-       "CHANTICLEER HOLDINGS INC",
-       19
       ]
      ],
-     "total": 578
+     "total": 1286
     },
     {
-     "cusip6": "47009K",
+     "cusip6": "55939A",
      "status": "exact",
-     "cik": 1685715,
+     "cik": 41719,
      "sec_names": [
-      "Jagged Peak Energy Inc."
+      "Magnera Corp",
+      "Glatfelter Corp",
+      "GLATFELTER P H CO"
      ],
      "top_13f_names": [
       [
-       "JAGGED PEAK ENERGY INC",
-       1858
+       "MAGNERA CORP",
+       1911
       ],
       [
-       "JAGGED PEAK ENERGY INC COM",
-       31
+       "MAGNERA CORP COM SHS",
+       145
       ],
       [
-       "JAGGED PEAK ENERGY, INC.",
-       14
+       "MAGNERA CORPORATION",
+       57
       ],
       [
-       "JAGGED PEAK ENER",
-       13
+       "MAGNERA",
+       21
       ]
      ],
-     "total": 1971
+     "total": 2194
     },
     {
-     "cusip6": "835431",
+     "cusip6": "302941",
      "status": "exact",
-     "cik": 1407973,
+     "cik": 887936,
      "sec_names": [
-      "Sonendo, Inc.",
-      "Dentatek CORP"
+      "FTI CONSULTING, INC",
+      "FTI CONSULTING INC",
+      "FORENSIC TECHNOLOGIES INTERNATIONAL CORP"
      ],
      "top_13f_names": [
       [
-       "SONENDO INC",
-       360
+       "FTI CONSULTING INC",
+       20929
       ],
       [
-       "SONENDO INC COM",
-       16
+       "FTI CONSULTING INC COM",
+       968
       ],
       [
-       "SONENDO",
-       8
+       "FTI CONSULTING",
+       365
       ],
       [
-       "SONENDO     INC",
-       7
+       "FTI CONSULTING INC.",
+       350
       ]
      ],
-     "total": 401
+     "total": 23619
     },
     {
-     "cusip6": "205477",
+     "cusip6": "17273K",
      "status": "exact",
-     "cik": 23111,
+     "cik": 1091883,
      "sec_names": [
-      "COMPUTER TASK GROUP INC"
+      "CIRCOR INTERNATIONAL INC"
      ],
      "top_13f_names": [
       [
-       "COMPUTER TASK GROUP INC",
-       2854
+       "CIRCOR INTL INC",
+       5787
       ],
       [
-       "COMPUTER TASK GROUP INC COM",
-       133
+       "CIRCOR INTERNATIONAL INC",
+       1730
       ],
       [
-       "COMPUTER TASK GROUP",
-       112
+       "CIRCOR INTL INC COM",
+       635
       ],
       [
-       "COMPUTER TASK",
-       38
+       "CIRCOR INTL",
+       68
       ]
      ],
-     "total": 3294
+     "total": 8699
     },
     {
-     "cusip6": "931422",
+     "cusip6": "30034T",
      "status": "exact",
-     "cik": 104207,
+     "cik": 1318568,
      "sec_names": [
-      "WALGREEN CO"
+      "Everi Holdings Inc.",
+      "Global Cash Access Holdings, Inc.",
+      "GCA Holdings, Inc."
      ],
      "top_13f_names": [
       [
-       "WALGREEN CO",
-       8078
+       "EVERI HLDGS INC",
+       8206
       ],
       [
-       "WALGREEN COMPANY",
-       966
+       "EVERI HOLDINGS INC",
+       1811
       ],
       [
-       "WALGREEN CO.",
-       549
+       "EVERI HLDGS INC COM",
+       308
       ],
       [
-       "WALGREEN CO COM",
-       463
+       "EVERI HOLDINGS",
+       78
       ]
      ],
-     "total": 11151
+     "total": 10809
     },
     {
-     "cusip6": "25382K",
+     "cusip6": "42704L",
      "status": "exact",
-     "cik": 1438231,
+     "cik": 1364479,
      "sec_names": [
-      "Old Digimarc CORP",
-      "Digimarc CORP",
-      "DMRC CORP"
+      "HERC HOLDINGS INC",
+      "HERTZ GLOBAL HOLDINGS INC"
      ],
      "top_13f_names": [
       [
-       "DIGIMARC CORP",
-       131
+       "HERC HLDGS INC",
+       11097
       ],
       [
-       "DIGIMARC CORP COM",
-       7
+       "HERC HOLDINGS INC",
+       2363
       ],
       [
-       "DIGIMARC CORPORATION",
-       3
+       "HERC HLDGS INC COM",
+       876
       ],
       [
-       "DIGIMARC PARENT INC",
-       3
+       "HERC HOLDINGS",
+       164
       ]
      ],
-     "total": 147
-    },
-    {
-     "cusip6": "052800",
-     "status": "exact",
-     "cik": 1034670,
-     "sec_names": [
-      "AUTOLIV INC",
-      "AUTOLIV INC"
-     ],
-     "top_13f_names": [
-      [
-       "AUTOLIV INC",
-       22151
-      ],
-      [
-       "AUTOLIV INC COM",
-       946
-      ],
-      [
-       "AUTOLIV INC.",
-       229
-      ],
-      [
-       "AUTOLIV",
-       199
-      ]
-     ],
-     "total": 24569
-    },
-    {
-     "cusip6": "59001K",
-     "status": "exact",
-     "cik": 1113256,
-     "sec_names": [
-      "MERITOR, INC.",
-      "MERITOR INC",
-      "ARVINMERITOR INC"
-     ],
-     "top_13f_names": [
-      [
-       "MERITOR INC",
-       10562
-      ],
-      [
-       "MERITOR INC COM",
-       452
-      ],
-      [
-       "MERITOR INC.",
-       158
-      ],
-      [
-       "MERITOR, INC.",
-       124
-      ]
-     ],
-     "total": 11649
-    },
-    {
-     "cusip6": "320557",
-     "status": "exact",
-     "cik": 1562463,
-     "sec_names": [
-      "First Internet Bancorp",
-      "First Internet Bancorp"
-     ],
-     "top_13f_names": [
-      [
-       "FIRST INTERNET BANCORP",
-       5966
-      ],
-      [
-       "FIRST INTERNET BANCORP COM",
-       225
-      ],
-      [
-       "FIRST INTERNET BK IND",
-       93
-      ],
-      [
-       "FIRST INTERNET BANC",
-       51
-      ]
-     ],
-     "total": 6574
-    },
-    {
-     "cusip6": "17453B",
-     "status": "exact",
-     "cik": 20520,
-     "sec_names": [
-      "Frontier Communications Parent, Inc.",
-      "FRONTIER COMMUNICATIONS CORP",
-      "CITIZENS COMMUNICATIONS CO"
-     ],
-     "top_13f_names": [
-      [
-       "CITIZENS COMMUNICATIONS CO",
-       32
-      ],
-      [
-       "FRONTIER COMMUNICATIONS PARENT",
-       4
-      ]
-     ],
-     "total": 36
-    },
-    {
-     "cusip6": "302492",
-     "status": "exact",
-     "cik": 1580560,
-     "sec_names": [
-      "Flywire Corp",
-      "peerTransfer Corp"
-     ],
-     "top_13f_names": [
-      [
-       "FLYWIRE CORPORATION",
-       5422
-      ],
-      [
-       "FLYWIRE CORP-VOTING",
-       406
-      ],
-      [
-       "FLYWIRE CORP",
-       362
-      ],
-      [
-       "FLYWIRE CORPORATION COM VTG",
-       324
-      ]
-     ],
-     "total": 6826
-    },
-    {
-     "cusip6": "44915N",
-     "status": "exact",
-     "cik": 1386858,
-     "sec_names": [
-      "HYPERION THERAPEUTICS INC"
-     ],
-     "top_13f_names": [
-      [
-       "HYPERION THERAPEUTICS INC",
-       855
-      ],
-      [
-       "HYPERION THERAPEUTICS",
-       17
-      ],
-      [
-       "HYPERION THERAPEUTICS INC COM",
-       17
-      ],
-      [
-       "HYPERION",
-       11
-      ]
-     ],
-     "total": 939
+     "total": 15020
     },
     {
      "cusip6": "000361",
@@ -4416,61 +4505,62 @@
        167
       ]
      ],
-     "total": 16731
+     "total": 16718
     },
     {
-     "cusip6": "59870L",
+     "cusip6": "567908",
      "status": "exact",
-     "cik": 1637913,
+     "cik": 1057060,
      "sec_names": [
-      "Milacron Holdings Corp."
+      "MARINEMAX INC"
      ],
      "top_13f_names": [
       [
-       "MILACRON HLDGS CORP",
-       2262
+       "MARINEMAX INC",
+       12230
       ],
       [
-       "MILACRON HOLDINGS CORP",
-       570
+       "MARINEMAX INC COM",
+       587
       ],
       [
-       "MILACRON HLDGS CORP COM",
-       119
+       "MARINEMAX INC.",
+       87
       ],
       [
-       "MILACRON HOLDINGS CORP.",
-       25
+       "MARINEMAX, INC.",
+       70
       ]
      ],
-     "total": 3037
+     "total": 13278
     },
     {
-     "cusip6": "817337",
+     "cusip6": "77543R",
      "status": "exact",
-     "cik": 1076481,
+     "cik": 1428439,
      "sec_names": [
-      "SEQUENOM INC"
+      "ROKU, INC",
+      "ROKU INC"
      ],
      "top_13f_names": [
       [
-       "SEQUENOM INC",
-       1925
+       "ROKU INC",
+       24786
       ],
       [
-       "SEQUENOM INC COM NEW",
-       56
+       "ROKU INC COM CL A",
+       1981
       ],
       [
-       "SEQUENOM INC COM",
-       28
+       "ROKU",
+       200
       ],
       [
-       "*SEQUENOM INC",
-       26
+       "ROKU  INC",
+       194
       ]
      ],
-     "total": 2171
+     "total": 28467
     }
    ],
    "core": [
@@ -4490,65 +4580,77 @@
      "total": 25
     },
     {
-     "cusip6": "096332",
+     "cusip6": "108410",
      "status": "core",
-     "cik": 106640,
+     "cik": 880266,
      "sec_names": [
-      "WHIRLPOOL CORP /DE/"
+      "AGCO CORP /DE"
      ],
      "top_13f_names": [
       [
-       "WHIRLPOOL CORP",
-       44
+       "AGCO CORP",
+       86
+      ],
+      [
+       "AGCO CORPORATION",
+       15
+      ],
+      [
+       "A G C O CORP",
+       14
+      ],
+      [
+       "AGCO CORP COM",
+       8
       ]
      ],
-     "total": 44
+     "total": 127
     },
     {
-     "cusip6": "259465",
+     "cusip6": "25388B",
      "status": "core",
-     "cik": 1835632,
+     "cik": 1062530,
      "sec_names": [
-      "Marvell Technology, Inc."
+      "DIGITAL RIVER INC /DE"
      ],
      "top_13f_names": [
       [
-       "MARVELL TECHNOLOGY GROUP LTD",
-       28
+       "DIGITAL RIV INC",
+       834
       ],
       [
-       "MARVELL TECHNOLOGY GROU",
-       2
+       "DIGITAL RIVER INC",
+       515
+      ],
+      [
+       "DIGITAL RIV INC COM",
+       76
+      ],
+      [
+       "DIGITAL RIVER",
+       55
       ]
      ],
-     "total": 30
+     "total": 1611
     },
     {
-     "cusip6": "685564",
+     "cusip6": "611662",
      "status": "core",
-     "cik": 820736,
+     "cik": 1110783,
      "sec_names": [
-      "ORBITAL SCIENCES CORP /DE/"
+      "MONSANTO CO /NEW/"
      ],
      "top_13f_names": [
       [
-       "ORBITAL SCIENCES CORP",
-       1581
+       "MONSANTO CO",
+       31
       ],
       [
-       "ORBITAL SCIENCES CORP.",
-       109
-      ],
-      [
-       "ORBITAL SCIENCES CORP COM",
-       81
-      ],
-      [
-       "ORBITAL SCIENCES CORPORATION",
-       36
+       "MONSANTO",
+       7
       ]
      ],
-     "total": 1966
+     "total": 38
     },
     {
      "cusip6": "001103",
@@ -4599,35 +4701,26 @@
        245
       ]
      ],
-     "total": 10918
+     "total": 10906
     },
     {
-     "cusip6": "67098H",
+     "cusip6": "598709",
      "status": "core",
-     "cik": 812074,
+     "cik": 1637913,
      "sec_names": [
-      "O-I Glass, Inc. /DE/",
-      "OWENS ILLINOIS INC /DE/"
+      "Milacron Holdings Corp."
      ],
      "top_13f_names": [
       [
-       "O-I GLASS INC",
-       9494
+       "MILACRON INC",
+       29
       ],
       [
-       "O-I GLASS INC COM",
-       507
-      ],
-      [
-       "O I GLASS INC",
-       474
-      ],
-      [
-       "O I GLASS  INC",
-       101
+       "MILACRON INCORPORATED COM NEW",
+       7
       ]
      ],
-     "total": 11152
+     "total": 36
     },
     {
      "cusip6": "001725",
@@ -4654,34 +4747,35 @@
      "total": 75
     },
     {
-     "cusip6": "320951",
+     "cusip6": "318457",
      "status": "core",
-     "cik": 820313,
+     "cik": 1017907,
      "sec_names": [
-      "AMPHENOL CORP /DE/"
+      "FIRST ACCEPTANCE CORP /DE/",
+      "LIBERTE INVESTORS INC"
      ],
      "top_13f_names": [
       [
-       "AMPHENOL CORP NEW",
-       52
+       "FIRST ACCEPTANCE CORP",
+       634
       ],
       [
-       "AMPHENOL CORP",
-       49
+       "FIRST ACCEPTANCE CORP COM",
+       12
       ],
       [
-       "AMPHENOL CORP NEW CL A",
-       31
+       "FIRST ACCEP CORP COM",
+       8
       ],
       [
-       "AMPHENOL CORP CL A",
-       24
+       "FIRST ACCEPTANCE CORPORATION",
+       8
       ]
      ],
-     "total": 217
+     "total": 675
     },
     {
-     "cusip6": "06051G",
+     "cusip6": "066050",
      "status": "core",
      "cik": 70858,
      "sec_names": [
@@ -4691,23 +4785,19 @@
      ],
      "top_13f_names": [
       [
-       "BANK OF AMERICA",
-       55
-      ],
-      [
-       "BANK OF AMERICA COR",
-       28
-      ],
-      [
-       "BANK OF AMERICA C VAR 28",
-       10
-      ],
-      [
        "BANK OF AMERICA CORP",
-       5
+       40
+      ],
+      [
+       "BANK OF AMERICA CORP.",
+       23
+      ],
+      [
+       "BANK OF AMERICA",
+       11
       ]
      ],
-     "total": 122
+     "total": 74
     },
     {
      "cusip6": "209341",
@@ -4737,197 +4827,214 @@
      "total": 640
     },
     {
-     "cusip6": "09075G",
+     "cusip6": "09202D",
      "status": "core",
-     "cik": 1858685,
+     "cik": 913277,
      "sec_names": [
-      "Biofrontera Inc."
+      "Clarus Corp",
+      "Black Diamond, Inc.",
+      "SQL FINANCIALS INTERNATIONAL INC /DE"
      ],
      "top_13f_names": [
       [
-       "BIOFRONTERA AG",
-       74
+       "BLACK DIAMOND GROUP LIMITED CO",
+       14
       ],
       [
-       "BIOFRONTERA AG ADR",
-       4
+       "BLACK DIAMOND GROUP LTD",
+       7
       ],
       [
-       "BIOFRONTERA AG SPONSORED ADS",
-       4
-      ],
-      [
-       "BIOFRONTERA AG (GERMANY)",
+       "BLACK DIAMOND GRP",
        3
       ]
      ],
-     "total": 86
+     "total": 24
     },
     {
-     "cusip6": "88224Q",
+     "cusip6": "811543",
      "status": "core",
-     "cik": 1077428,
+     "cik": 88121,
      "sec_names": [
-      "TEXAS CAPITAL BANCSHARES INC/TX"
+      "SEABOARD CORP /DE/"
      ],
      "top_13f_names": [
       [
-       "TEXAS CAPITAL BANCSHARES INC",
-       10813
+       "SEABOARD CORP",
+       4922
       ],
       [
-       "TEXAS CAP BANCSHARES INC",
-       7854
+       "SEABOARD CORP DEL",
+       4369
       ],
       [
-       "TEXAS CAP BANCSHARES INC COM",
-       527
+       "SEABOARD CORP DEL COM",
+       388
       ],
       [
-       "TEXAS CAPITAL BANCSHARES",
-       514
+       "SEABOARD CORP COM",
+       143
       ]
      ],
-     "total": 21633
+     "total": 10334
     },
     {
-     "cusip6": "584688",
+     "cusip6": "559091",
      "status": "core",
-     "cik": 1113481,
+     "cik": 61398,
      "sec_names": [
-      "MEDICINES CO /DE",
-      "MEDICINES CO/ MA"
+      "TELLURIAN INC. /DE/",
+      "MAGELLAN PETROLEUM CORP /DE/"
      ],
      "top_13f_names": [
       [
-       "MEDICINES CO",
-       5944
+       "MAGELLAN PETE CORP",
+       429
       ],
       [
-       "MEDICINES COMPANY",
-       1244
+       "MAGELLAN PETROLEUM CORP",
+       113
       ],
       [
-       "MEDICINES CO COM",
-       300
+       "MAGELLAN PETE CORP COM",
+       11
       ],
       [
-       "MEDICINES CO/THE",
-       300
+       "MAGELLAN PETRO CORP  DEL",
+       10
       ]
      ],
-     "total": 8375
+     "total": 593
     },
     {
-     "cusip6": "553368",
+     "cusip6": "536252",
      "status": "core",
-     "cik": 1801368,
+     "cik": 1058299,
      "sec_names": [
-      "MP Materials Corp. / DE",
-      "Fortress Value Acquisition Corp."
+      "LIONBRIDGE TECHNOLOGIES INC /DE/"
      ],
      "top_13f_names": [
       [
-       "MP MATERIALS CORP",
-       12519
+       "LIONBRIDGE TECHNOLOGIES INC",
+       2027
       ],
       [
-       "MP MATERIALS CORP COM CL A",
-       1035
+       "LIONBRIDGE TECHNOLOGIES INC COM",
+       68
       ],
       [
-       "MP MATERIALS",
-       159
+       "LIONBRIDGE TECHNOLOGIES INC CO",
+       67
       ],
       [
-       "MP MATLS CORP",
-       121
+       "LIONBRIDGE TECHNOLOGIES, INC.",
+       37
       ]
      ],
-     "total": 14473
+     "total": 2440
     },
     {
-     "cusip6": "898697",
+     "cusip6": "854231",
      "status": "core",
-     "cik": 909494,
+     "cik": 310354,
      "sec_names": [
-      "TUCOWS INC /PA/",
-      "INFONAUTICS INC"
+      "STANDEX INTERNATIONAL CORP/DE/"
      ],
      "top_13f_names": [
       [
-       "TUCOWS INC",
-       4967
+       "STANDEX INTL CORP",
+       11600
       ],
       [
-       "TUCOWS INC-CLASS A",
-       260
+       "STANDEX INTERNATIONAL CORP",
+       2649
       ],
       [
-       "TUCOWS INC COM NEW",
-       145
+       "STANDEX INTL CORP COM",
+       795
       ],
       [
-       "TUCOWS INC CLASS A",
-       99
+       "STANDEX INTERNATIONAL CORPORATION",
+       228
       ]
      ],
-     "total": 5733
+     "total": 16247
     },
     {
-     "cusip6": "92046N",
+     "cusip6": "89546P",
      "status": "core",
-     "cik": 1080034,
+     "cik": 855874,
      "sec_names": [
-      "CONVERSANT, INC.",
-      "VALUECLICK INC/CA"
+      "COMMUNITY FINANCIAL CORP /MD/",
+      "TRI COUNTY FINANCIAL CORP /MD/"
      ],
      "top_13f_names": [
       [
-       "VALUECLICK INC",
-       900
+       "TRI-COUNTY FINANCIAL GROUP INC",
+       32
       ],
       [
-       "VALUECLICK INC COM",
-       60
-      ],
-      [
-       "VALUECLICK, INC.",
-       20
-      ],
-      [
-       "VALUE CLICK INC",
-       14
+       "TRI-COUNTY FINANCIAL GROUP, INC.",
+       5
       ]
      ],
-     "total": 1077
+     "total": 37
     },
     {
-     "cusip6": "892356",
+     "cusip6": "929297",
      "status": "core",
-     "cik": 916365,
+     "cik": 350077,
      "sec_names": [
-      "TRACTOR SUPPLY CO /DE/"
+      "WMS INDUSTRIES INC /DE/"
      ],
      "top_13f_names": [
       [
-       "TRACTOR SUPPLY CO",
-       50555
+       "WMS INDS INC",
+       310
       ],
       [
-       "TRACTOR SUPPLY COMPANY",
-       7341
+       "WMS INDUSTRIES INC",
+       162
       ],
       [
-       "TRACTOR SUPPLY CO COM",
-       3772
+       "WMS INDS INC COM",
+       26
       ],
       [
-       "TRACTOR SUPPLY",
-       1648
+       "WMS INDUSTRIES",
+       26
       ]
      ],
-     "total": 65590
+     "total": 588
+    },
+    {
+     "cusip6": "81211K",
+     "status": "core",
+     "cik": 1012100,
+     "sec_names": [
+      "SEALED AIR CORP/DE",
+      "WR GRACE & CO/DE",
+      "GRACE HOLDING INC"
+     ],
+     "top_13f_names": [
+      [
+       "SEALED AIR CORP NEW",
+       26919
+      ],
+      [
+       "SEALED AIR CORP",
+       6815
+      ],
+      [
+       "SEALED AIR CORP NEW COM",
+       1999
+      ],
+      [
+       "SEALED AIR CORPORATION",
+       627
+      ]
+     ],
+     "total": 38180
     },
     {
      "cusip6": "G4761A",
@@ -5000,33 +5107,32 @@
      "total": 27
     },
     {
-     "cusip6": "530610",
+     "cusip6": "490792",
      "status": "core",
-     "cik": 1355096,
+     "cik": 879585,
      "sec_names": [
-      "Old QVC Group, Inc.",
-      "QVC Group, Inc.",
-      "Qurate Retail, Inc."
+      "ATN International, Inc.",
+      "ATLANTIC TELE NETWORK INC /DE"
      ],
      "top_13f_names": [
       [
-       "LIBERTY INTERACTIVE LLC",
-       44
+       "ATLANTIC TELE-NETWORK INC",
+       13
       ],
       [
-       "LIBERTY INTERACTIVE(HSNI)CVT14",
-       8
+       "ATLANTIC TELE NETWRK N",
+       10
       ],
       [
-       "LIBERTY INTERACTIVE LLC CVT 0.",
-       5
-      ],
-      [
-       "LIBERTY INTERACTIVE LLC DEB 1.750 9/3",
+       "ATLANTIC TELE NETWORK",
        4
+      ],
+      [
+       "ATLANTIC TELE NETWORK INC COM",
+       2
       ]
      ],
-     "total": 74
+     "total": 33
     },
     {
      "cusip6": "22765Y",
@@ -5057,66 +5163,74 @@
      "total": 578
     },
     {
-     "cusip6": "915302",
+     "cusip6": "88224Q",
      "status": "core",
-     "cik": 1792044,
+     "cik": 1077428,
      "sec_names": [
-      "Viatris Inc",
-      "Upjohn Inc"
+      "TEXAS CAPITAL BANCSHARES INC/TX"
      ],
      "top_13f_names": [
       [
-       "UPJOHN CO",
-       31
+       "TEXAS CAPITAL BANCSHARES INC",
+       10813
+      ],
+      [
+       "TEXAS CAP BANCSHARES INC",
+       7854
+      ],
+      [
+       "TEXAS CAP BANCSHARES INC COM",
+       527
+      ],
+      [
+       "TEXAS CAPITAL BANCSHARES",
+       514
       ]
      ],
-     "total": 31
+     "total": 21633
     },
     {
-     "cusip6": "611662",
+     "cusip6": "574599",
      "status": "core",
-     "cik": 1110783,
+     "cik": 62996,
      "sec_names": [
-      "MONSANTO CO /NEW/"
+      "MASCO CORP /DE/"
      ],
      "top_13f_names": [
       [
-       "MONSANTO CO",
-       31
+       "MASCO CORP",
+       49392
       ],
       [
-       "MONSANTO",
-       7
+       "MASCO CORP COM",
+       3277
+      ],
+      [
+       "MASCO CORPORATION",
+       1275
+      ],
+      [
+       "MASCO CORP.",
+       871
       ]
      ],
-     "total": 38
+     "total": 56475
     },
     {
-     "cusip6": "74838J",
+     "cusip6": "740163",
      "status": "core",
-     "cik": 353569,
+     "cik": 1423869,
      "sec_names": [
-      "QUIDEL CORP /DE/"
+      "PCB BANCORP",
+      "PACIFIC CITY FINANCIAL CORP"
      ],
      "top_13f_names": [
       [
-       "QUIDEL CORP",
-       8791
-      ],
-      [
-       "QUIDEL CORP COM",
-       529
-      ],
-      [
-       "QUIDEL CORPORATION",
-       276
-      ],
-      [
-       "QUIDEL CORP.",
-       100
+       "PCB BANCORP COM",
+       64
       ]
      ],
-     "total": 9953
+     "total": 64
     },
     {
      "cusip6": "B8W67B",
@@ -5146,372 +5260,99 @@
      "total": 88
     },
     {
-     "cusip6": "727493",
+     "cusip6": "67098H",
      "status": "core",
-     "cik": 914025,
+     "cik": 812074,
      "sec_names": [
-      "PLANTRONICS INC /CA/"
+      "O-I Glass, Inc. /DE/",
+      "OWENS ILLINOIS INC /DE/"
      ],
      "top_13f_names": [
       [
-       "PLANTRONICS INC NEW",
-       7460
+       "O-I GLASS INC",
+       9494
       ],
       [
-       "PLANTRONICS INC",
-       2773
+       "O-I GLASS INC COM",
+       507
       ],
       [
-       "PLANTRONICS INC NEW COM",
-       417
+       "O I GLASS INC",
+       474
       ],
       [
-       "PLANTRONICS INC.",
-       210
+       "O I GLASS  INC",
+       101
       ]
      ],
-     "total": 11587
+     "total": 11152
     },
     {
-     "cusip6": "749685",
+     "cusip6": "740459",
      "status": "core",
-     "cik": 110621,
+     "cik": 49826,
      "sec_names": [
-      "RPM INTERNATIONAL INC/DE/",
-      "RPM INC/OH/"
+      "ILLINOIS TOOL WORKS INC"
      ],
      "top_13f_names": [
       [
-       "RPM INTL INC",
-       28887
-      ],
-      [
-       "RPM INTERNATIONAL INC",
-       6564
-      ],
-      [
-       "RPM INTL INC COM",
-       2145
-      ],
-      [
-       "RPM INTERNATIONAL",
-       851
+       "ILLINOIS TOOL WORKS",
+       31
       ]
      ],
-     "total": 42855
-    },
-    {
-     "cusip6": "747525",
-     "status": "core",
-     "cik": 804328,
-     "sec_names": [
-      "QUALCOMM INC/DE"
-     ],
-     "top_13f_names": [
-      [
-       "QUALCOMM INC",
-       133362
-      ],
-      [
-       "QUALCOMM INC COM",
-       9541
-      ],
-      [
-       "QUALCOMM",
-       4150
-      ],
-      [
-       "QUALCOMM INC.",
-       2790
-      ]
-     ],
-     "total": 156616
+     "total": 31
     }
    ],
    "ambiguous": [
     {
-     "cusip6": "246647",
+     "cusip6": "85917A",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "DELEK US HLDGS INC",
-       2891
+       "STERLING BANCORP DEL",
+       8150
       ],
       [
-       "DELEK US HOLDINGS INC",
-       1140
+       "STERLING BANCORP/DE",
+       1512
       ],
       [
-       "DELEK US HLDGS INC COM",
-       204
+       "STERLING BANCORP",
+       1180
       ],
       [
-       "DELEK US HOLDINGS",
-       145
+       "STERLING BANCORP DEL COM",
+       588
       ]
      ],
-     "total": 4727
+     "total": 12155
     },
     {
-     "cusip6": "91201T",
+     "cusip6": "26433B",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "UNITED STS GASOLINE FD LP",
-       135
-      ],
-      [
-       "UNITED STATES GAS FUND LP",
-       122
-      ],
-      [
-       "UNITED STATES GASOLINE FUND LP",
-       78
-      ],
-      [
-       "UNITED STATES GASOLINE FUND, LP",
-       49
-      ]
-     ],
-     "total": 485
-    },
-    {
-     "cusip6": "531229",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "LIBERTY MEDIA CORP DEL",
-       47082
-      ],
-      [
-       "LIBERTY MEDIA CORP DELAWARE",
-       31432
-      ],
-      [
-       "LIBERTY MEDIA CORP",
-       3177
-      ],
-      [
-       "LIBERTY SIRIUSXM GROUP",
-       1167
-      ]
-     ],
-     "total": 113700
-    },
-    {
-     "cusip6": "98145W",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "WORLD ENERGY SOLUTIONS INC D",
-       110
-      ],
-      [
-       "WORLD ENERGY SOLUTIONS INC",
+       "DUFF & PHELPS CORP NEW",
        16
       ],
       [
-       "WORLD ENERGY SOLUTIONS INC.",
-       8
-      ],
-      [
-       "WORLD ENERGY SOLUTIONS, INC.",
-       8
-      ]
-     ],
-     "total": 161
-    },
-    {
-     "cusip6": "226372",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "CRESTWOOD MIDSTREAM PARTNERS",
-       59
-      ],
-      [
-       "CRESTWOOD MIDSTREAM PRTNERS",
-       23
-      ],
-      [
-       "CRESTWOOD MIDSTREAM PART",
-       20
-      ],
-      [
-       "CRESTWOOD MIDSTREAM PARTNERS L",
-       13
-      ]
-     ],
-     "total": 161
-    },
-    {
-     "cusip6": "57667L",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "MATCH GROUP INC NEW",
-       18384
-      ],
-      [
-       "MATCH GROUP INC",
-       3450
-      ],
-      [
-       "MATCH GROUP INC NEW COM",
-       1479
-      ],
-      [
-       "MATCH GROUP",
-       198
-      ]
-     ],
-     "total": 24472
-    },
-    {
-     "cusip6": "00BVVB",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "STERIS PLC",
-       17
-      ],
-      [
-       "STERIS",
-       12
-      ]
-     ],
-     "total": 29
-    },
-    {
-     "cusip6": "12674R",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "C&J ENERGY SVCS INC NEW",
-       1760
-      ],
-      [
-       "C&J ENERGY SERVICES INC",
-       333
-      ],
-      [
-       "C&J ENERGY SVCS INC NEW COM",
-       84
-      ],
-      [
-       "C&J ENERGY SVCS INC",
-       50
-      ]
-     ],
-     "total": 2543
-    },
-    {
-     "cusip6": "249908",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "DEPOMED INC",
-       4667
-      ],
-      [
-       "DEPOMED INC COM",
-       241
-      ],
-      [
-       "DEPOMED INC.",
-       71
-      ],
-      [
-       "DEPOMED, INC.",
-       54
-      ]
-     ],
-     "total": 5267
-    },
-    {
-     "cusip6": "SBGH1M",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "PERRIGO PLC",
-       36
-      ],
-      [
-       "PERRIGO CO PLC",
+       "DUFF & PHELPS CORP-CLASS A",
        3
+      ],
+      [
+       "DUFF &AMP; PHELPS CORP NEW",
+       1
+      ],
+      [
+       "DUFF + PHELPS CORP CLASS A",
+       1
       ]
      ],
-     "total": 39
-    },
-    {
-     "cusip6": "08986R",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "BIGLARI HLDGS INC",
-       6379
-      ],
-      [
-       "BIGLARI HOLDINGS INC",
-       1094
-      ],
-      [
-       "BIGLARI HOLDINGS INC-B",
-       209
-      ],
-      [
-       "BIGLARI HLDGS INC COM",
-       183
-      ]
-     ],
-     "total": 9179
-    },
-    {
-     "cusip6": "78646V",
-     "status": "ambiguous",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "SAFEHOLD INC",
-       4209
-      ],
-      [
-       "SAFEHOLD INC COM",
-       239
-      ],
-      [
-       "SAFEHOLD INC.",
-       32
-      ],
-      [
-       "ISTAR FIN INC",
-       25
-      ]
-     ],
-     "total": 4648
+     "total": 21
     },
     {
      "cusip6": "91732J",
@@ -5539,54 +5380,200 @@
      "total": 6050
     },
     {
-     "cusip6": "94106B",
+     "cusip6": "574081",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "WASTE CONNECTIONS INC",
-       32328
+       "LINDE AG",
+       20
       ],
       [
-       "WASTE CONNECTIONS INC COM",
-       1787
+       "LINDE AG MARKET-FOREIGN",
+       3
       ],
       [
-       "WASTE CONNECTIONS",
-       587
-      ],
-      [
-       "WASTE CONNECTIONS INC NEW COM",
-       276
+       "LINDE",
+       1
       ]
      ],
-     "total": 37040
+     "total": 24
     },
     {
-     "cusip6": "G84720",
+     "cusip6": "98423J",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "STERIS PLC",
-       6024
+       "XPERI INC",
+       3617
       ],
       [
-       "STERIS PLC SHS USD",
-       309
+       "XPERI INC COMMON STOCK",
+       154
       ],
       [
-       "STERIS CORP",
-       142
+       "ADEIA INC",
+       43
       ],
       [
-       "STERIS PLC SHARES",
-       82
+       "XPERI INC W I",
+       32
       ]
      ],
-     "total": 7040
+     "total": 3975
+    },
+    {
+     "cusip6": "24665A",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "DELEK US HLDGS INC NEW",
+       9863
+      ],
+      [
+       "DELEK US HOLDINGS INC",
+       2014
+      ],
+      [
+       "DELEK US HLDGS INC NEW COM",
+       512
+      ],
+      [
+       "DELEK US HLDGS INC",
+       173
+      ]
+     ],
+     "total": 13413
+    },
+    {
+     "cusip6": "70338W",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "PATRIOT TRANSN HLDG INC",
+       893
+      ],
+      [
+       "PATRIOT TRANSPORTATION HOLDING",
+       144
+      ],
+      [
+       "PATRIOT TRANSPORTATION HOLDING INC",
+       87
+      ],
+      [
+       "PATRIOT TRANSPORTATION",
+       32
+      ]
+     ],
+     "total": 1298
+    },
+    {
+     "cusip6": "014482",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ALEXANDER & BALDWIN INC",
+       126
+      ],
+      [
+       "ALEXANDER  BALDWIN INC COM",
+       6
+      ],
+      [
+       "ALEXANDER & BALDWIN INC.",
+       2
+      ],
+      [
+       "ALEXANDER & BALDWIN",
+       1
+      ]
+     ],
+     "total": 137
+    },
+    {
+     "cusip6": "144911",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ALEXANDER & BALDWIN INC",
+       12
+      ],
+      [
+       "ALEXANDER & BALDWIN INC NEW",
+       10
+      ],
+      [
+       "ALEXANDER & BALDWIN IN",
+       6
+      ],
+      [
+       "ALEXANDER & BALDWIN INC CO",
+       2
+      ]
+     ],
+     "total": 38
+    },
+    {
+     "cusip6": "29272W",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ENERGIZER HLDGS INC NEW",
+       14438
+      ],
+      [
+       "ENERGIZER HOLDINGS INC",
+       3072
+      ],
+      [
+       "ENERGIZER HLDGS INC NEW COM",
+       1237
+      ],
+      [
+       "ENERGIZER HLDGS INC",
+       995
+      ]
+     ],
+     "total": 21150
+    },
+    {
+     "cusip6": "Y09827",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "BROADCOM LTD",
+       10769
+      ],
+      [
+       "BROADCOM LTD SHS",
+       701
+      ],
+      [
+       "BROADCOM LIMITED",
+       479
+      ],
+      [
+       "BROADCOM LTD.",
+       153
+      ]
+     ],
+     "total": 13199
     },
     {
      "cusip6": "12467B",
@@ -5614,828 +5601,927 @@
      "total": 1999
     },
     {
-     "cusip6": "03212B",
+     "cusip6": "817340",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "AMPLIFY ENERGY CORP NEW",
-       3562
+       "SEQUENTIAL BRANDS GROUP INC",
+       510
       ],
       [
-       "AMPLIFY ENERGY CORP",
-       710
+       "SEQUENTIAL BRANDS GROUP INC COM NEW",
+       19
       ],
       [
-       "AMPLIFY ENERGY CORP NEW COM",
-       156
+       "SEQUENTIAL BRANDS GP",
+       14
       ],
       [
-       "AMPLIFY ENERGY C",
-       25
+       "SEQUENTIAL BRANDS GROUP, INC.",
+       14
       ]
      ],
-     "total": 4563
+     "total": 614
     },
     {
-     "cusip6": "085789",
+     "cusip6": "91734M",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "BERRY PETE CO",
-       304
+       "US ECOLOGY INC",
+       2560
       ],
       [
-       "BERRY PETROLEUM CO-CLASS A",
+       "US ECOLOGY INC COM",
+       144
+      ],
+      [
+       "US ECOLOGY INC.",
        41
       ],
       [
-       "BERRY PETROLEUM CO",
-       29
-      ],
-      [
-       "BERRY PETE CO CL A",
-       27
+       "US ECOLOGY",
+       36
       ]
      ],
-     "total": 537
+     "total": 2942
     },
     {
-     "cusip6": "125013",
+     "cusip6": "96145D",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "ALLERGAN PLC",
-       12
+       "WESTROCK CO",
+       28441
       ],
       [
-       "ALLERGAN INC COM USD0.01",
-       5
+       "WESTROCK CO COM",
+       1956
       ],
       [
-       "ALLERGAN INC",
-       3
+       "WESTROCK COMPANY",
+       1202
       ],
       [
-       "ALLERGAN, INC.",
-       3
+       "WESTROCK",
+       357
       ]
      ],
-     "total": 26
+     "total": 33309
     },
     {
-     "cusip6": "57665R",
+     "cusip6": "G8473T",
      "status": "ambiguous",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "MATCH GROUP INC",
-       6066
+       "STERIS PLC",
+       28357
       ],
       [
-       "MATCH GROUP INC COM",
-       288
+       "STERIS PLC SHS USD",
+       2112
       ],
       [
-       "MATCH GROUP",
-       130
+       "STERIS CORP",
+       244
       ],
       [
-       "MATCH GROUP, INC.",
-       99
+       "STERIS PUBLIC LIMITED COMPANY",
+       204
       ]
      ],
-     "total": 6835
+     "total": 32329
+    },
+    {
+     "cusip6": "12674R",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "C&J ENERGY SVCS INC NEW",
+       1760
+      ],
+      [
+       "C&J ENERGY SERVICES INC",
+       333
+      ],
+      [
+       "C&J ENERGY SVCS INC NEW COM",
+       84
+      ],
+      [
+       "C&J ENERGY SVCS INC",
+       50
+      ]
+     ],
+     "total": 2543
+    },
+    {
+     "cusip6": "04545L",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ASSERTIO THERAPEUTICS INC",
+       1364
+      ],
+      [
+       "ASSERTIO THERAPEUTICS INC COM",
+       34
+      ],
+      [
+       "ASSERTIO THERAPEUTICS",
+       26
+      ],
+      [
+       "DEPOMED INC",
+       14
+      ]
+     ],
+     "total": 1498
+    },
+    {
+     "cusip6": "11040G",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "BRISTOW GROUP INC",
+       5344
+      ],
+      [
+       "BRISTOW GROUP INC COM",
+       242
+      ],
+      [
+       "ERA GROUP INC",
+       48
+      ],
+      [
+       "BRISTOW GROUP INC.",
+       35
+      ]
+     ],
+     "total": 5764
+    },
+    {
+     "cusip6": "12802T",
+     "status": "ambiguous",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "CAL DIVE INTL INC DEL",
+       474
+      ],
+      [
+       "CAL DIVE INTERNATIONAL INC",
+       245
+      ],
+      [
+       "CAL DIVE INTL INC",
+       26
+      ],
+      [
+       "CAL DIVE INTERNATIONAL INC.",
+       22
+      ]
+     ],
+     "total": 857
     }
    ],
    "minority": [
     {
-     "cusip6": "33739E",
+     "cusip6": "30069T",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "FIRST TRUST PREFERRED SECURITIES AND INCOME ETF",
-       1349
+       "EXCELERATE ENERGY INC",
+       3368
       ],
       [
-       "FIRST TRUST PREFERRED SECURITIES AND  INCOME ETF",
-       724
+       "EXCELERATE ENERGY INC CL A COM",
+       217
       ],
       [
-       "FIRST TRUST",
-       612
+       "EXCELERATE ENERGY INC-A",
+       212
       ],
       [
-       "FIRST TRUST PREFERRED SECURITIES & INCOME ETF",
-       544
+       "EXCELERATE ENERGY INC A",
+       70
       ]
      ],
-     "total": 5911
+     "total": 4194
     },
     {
-     "cusip6": "72754H",
+     "cusip6": "G7127P",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "PLASMATECH BIOPHARMACEUTICAL",
-       45
+       "PLATINUM UNDERWRITER HLDGS L",
+       881
       ],
       [
-       "PLASMATECH  BIOPHARMACEUTICAL",
-       2
+       "PLATINUM UNDERWRITERS HLDGS",
+       353
       ],
       [
-       "PLASMATECH BIOPHARMACEUTICALS",
-       2
+       "PLATINUM UNDERWRITER HLDGS LTD",
+       77
       ],
       [
-       "PLASMATECH BIOPHARMACEU-CW19",
-       1
+       "PLATINUM UNDERWRITERS HOLDINGS",
+       67
       ]
      ],
-     "total": 51
+     "total": 1719
     },
     {
-     "cusip6": "G9600F",
+     "cusip6": "41135V",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "VERSIGENT PLC",
-       565
+       "HANWHA Q CELL CO LTD",
+       362
       ],
       [
-       "VERSIGENT PLC ORDINARY SHARES",
-       61
+       "HANWHA SOLARONE CO LTD",
+       257
       ],
       [
-       "VERSIGENT LTD",
-       60
+       "HANWHA SOLARONE CO -SPON ADR",
+       15
       ],
       [
-       "VERSIGENT LTD F",
-       6
+       "HANWHA SOLARONE",
+       10
       ]
      ],
-     "total": 723
+     "total": 718
     },
     {
-     "cusip6": "53228F",
+     "cusip6": "838884",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "LIFESTANCE HEALTH GROUP INC",
-       4285
+       "SOUTH MTN MERGER CORP",
+       290
       ],
       [
-       "LIFESTANCE HEALTH GROUP INC COM",
-       243
+       "SOUTH MOUNTAIN MERGER CORP",
+       19
       ],
       [
-       "LIFESTANCE HEALTH GROUP",
-       41
+       "SOUTH MOUNTAIN MERGER CORP-A",
+       17
       ],
       [
-       "LIFESTANCE HEALTH GRP INC",
-       31
+       "SOUTH MOUNTAIN MERGER UNT",
+       7
       ]
      ],
-     "total": 4760
+     "total": 364
     },
     {
-     "cusip6": "042744",
+     "cusip6": "65481N",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "ARROW FINL CORP",
-       5732
+       "NIU TECHNOLOGIES",
+       2444
       ],
       [
-       "ARROW FINANCIAL CORP",
-       1334
+       "NIU TECHNOLOGIES-SPONS ADR",
+       102
       ],
       [
-       "ARROW FINL CORP COM",
-       386
+       "NIU TECHNOLOGIES ADS",
+       63
       ],
       [
-       "ARROW FINANCIAL CORPORATION",
-       255
+       "NIU TECHNOLO-ADR",
+       28
       ]
      ],
-     "total": 8015
+     "total": 2746
     },
     {
-     "cusip6": "87975F",
+     "cusip6": "09247F",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "TELOMIR PHARMACEUTICALS INC",
-       464
+       "BLACKROCK INCOME TR INC",
+       3541
       ],
       [
-       "TELOMIR PHARMACEUTICALS INC COM",
-       16
+       "BLACKROCK INCOME TRUST",
+       287
       ],
       [
-       "TELOMIR PHARMACEUTICALS",
-       14
+       "BLACKROCK INCOME TR INC COM",
+       161
       ],
       [
-       "TELOMIR PHARMACE",
-       2
+       "BLACKROCK INCOME TRUST INC",
+       115
       ]
      ],
-     "total": 503
+     "total": 4544
     },
     {
-     "cusip6": "25388B",
+     "cusip6": "D3015J",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "DIGITAL RIV INC",
-       834
-      ],
-      [
-       "DIGITAL RIVER INC",
-       515
-      ],
-      [
-       "DIGITAL RIV INC COM",
-       76
-      ],
-      [
-       "DIGITAL RIVER",
-       55
-      ]
-     ],
-     "total": 1613
-    },
-    {
-     "cusip6": "71943U",
-     "status": "minority",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "PHYSICIANS RLTY TR",
-       11789
-      ],
-      [
-       "PHYSICIANS REALTY TRUST",
-       3433
-      ],
-      [
-       "PHYSICIANS RLTY TR COM",
-       846
-      ],
-      [
-       "PHYSICIANS REALTY",
-       271
-      ]
-     ],
-     "total": 17425
-    },
-    {
-     "cusip6": "00B11Z",
-     "status": "minority",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "LEGRAND SA",
-       46
-      ],
-      [
-       "FLUOR CORP",
-       1
-      ],
-      [
-       "FRONTIER COMMUNICATIONS PARENT INC",
-       1
-      ]
-     ],
-     "total": 48
-    },
-    {
-     "cusip6": "829242",
-     "status": "minority",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "SINCLAIR INC",
-       3110
-      ],
-      [
-       "SINCLAIR INC CL A",
-       150
-      ],
-      [
-       "SINCLAIR BROADCAST GROUP INC CL A",
-       20
-      ],
-      [
-       "SINCLAIR INC - CLASS A",
-       20
-      ]
-     ],
-     "total": 3425
-    },
-    {
-     "cusip6": "66285W",
-     "status": "minority",
-     "cik": null,
-     "sec_names": null,
-     "top_13f_names": [
-      [
-       "N TX TWY AUTH",
+       "HANNOVER RUECKVERSICHERUNGS -",
        11
       ],
       [
-       "NORTH TX TWY AUTH REV,   SUB LIEN REV BDS, BUILD AMERICA BONDS DIRECT PAY",
+       "HANNOVER RUECK SE",
+       10
+      ],
+      [
+       "HANNOVER RUECK SE ORD",
+       9
+      ],
+      [
+       "HANNOVER RUECKVERSICHERUNGS AG",
+       9
+      ]
+     ],
+     "total": 40
+    },
+    {
+     "cusip6": "302301",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "EZCORP INC",
+       10292
+      ],
+      [
+       "EZCORP INC-CL A",
+       891
+      ],
+      [
+       "EZCORP INC CL A NON VTG",
+       647
+      ],
+      [
+       "EZCORP INC CL A",
+       361
+      ]
+     ],
+     "total": 13393
+    },
+    {
+     "cusip6": "82982T",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "SITIME CORP",
+       9191
+      ],
+      [
+       "SITIME CORP COM",
+       537
+      ],
+      [
+       "SITIME CORPORATION",
+       263
+      ],
+      [
+       "SITIME CORP.",
+       35
+      ]
+     ],
+     "total": 10161
+    },
+    {
+     "cusip6": "020039",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "ALLTEL CORP",
+       56
+      ],
+      [
+       "ALLTEL",
        4
       ],
       [
-       "NORTH TX TWY AUTH REV, SYS REF BDS",
-       4
-      ],
-      [
-       "NORTH TX TWY AUTH REV, FIRST TIER REF BDS",
+       "ATLANTIC POWER CORPORATION",
        2
       ]
      ],
-     "total": 26
+     "total": 62
     },
     {
-     "cusip6": "286202",
+     "cusip6": "91829B",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "ELEPHANT TALK COMM CORP",
-       374
+       "VOC ENERGY TRUST",
+       159
       ],
       [
-       "ELEPHANT TALK COMMUNICATIONS",
-       79
+       "VOC ENERGY TR",
+       139
       ],
       [
-       "ELEPHANT TALK COMM INC",
-       27
+       "VOC ENERGY TR TR UNIT",
+       57
       ],
       [
-       "ELEPHANT TALK COMMUNICATIONS I",
-       19
+       "VOC ENERGY TR UNIT",
+       21
       ]
      ],
-     "total": 580
+     "total": 395
     },
     {
-     "cusip6": "74022D",
+     "cusip6": "74433A",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "PRECISION DRILLING CORP",
-       8589
+       "PRUDENTIAL GLB SHT DUR HG YL",
+       975
       ],
       [
-       "PRECISION DRILLING CORP COM NEW",
-       172
+       "PRUDENTIAL GL SH DUR HI YLD",
+       44
       ],
       [
-       "PRECISION DRILLING CORPORATION",
-       141
+       "PRUDENTIAL GLOBAL SHORT DURATI",
+       44
       ],
       [
-       "PRECISION DRILLING CORP COM 2010",
-       131
+       "PRUDENTIAL GLB SHT DUR HG YLD COM",
+       32
       ]
      ],
-     "total": 9735
+     "total": 1343
     },
     {
-     "cusip6": "G21082",
+     "cusip6": "345550",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "CHINA YUCHAI INTL LTD",
-       3711
+       "FOREST CITY ENTERPRISES INC",
+       2636
       ],
       [
-       "CHINA YUCHAI INTL LTD COM",
-       187
+       "FOREST CITY ENTERPRISES-CL A",
+       322
       ],
       [
-       "CHINA YUCHAI INTERNATIONAL LTD",
-       184
+       "FOREST CITY ENTERPRISES INC CL A",
+       171
       ],
       [
-       "CHINA YUCHAI INTERNATIONAL",
-       68
+       "FOREST CITY ENTERPRISES CL A",
+       99
       ]
      ],
-     "total": 4578
+     "total": 4123
     },
     {
-     "cusip6": "124830",
+     "cusip6": "85208R",
      "status": "minority",
      "cik": null,
      "sec_names": null,
      "top_13f_names": [
       [
-       "CBL & ASSOC PPTYS INC",
-       9542
+       "SPROTT ASSET MANAGEMENT LP",
+       1542
       ],
       [
-       "CBL & ASSOCIATES PROPERTIES",
-       1234
+       "SPROTT PHYSICAL GOLD & SILVER TR UNIT",
+       392
       ],
       [
-       "CBL & ASSOC PPTYS INC COM",
-       469
+       "SPROTT PHYSICAL GOLD AND SIL",
+       337
       ],
       [
-       "CBL & ASSOCIATES PROPERTIES INC",
-       458
+       "SPROTT PHYSICAL GOLD & SILVER",
+       220
       ]
      ],
-     "total": 14610
+     "total": 4347
+    },
+    {
+     "cusip6": "186873",
+     "status": "minority",
+     "cik": null,
+     "sec_names": null,
+     "top_13f_names": [
+      [
+       "CLIFTON BANCORP INC",
+       1659
+      ],
+      [
+       "CLIFTON BANCORP INC COM",
+       86
+      ],
+      [
+       "CLIFTON BANCORP, INC.",
+       22
+      ],
+      [
+       "CLIFTON BANCORP INC.",
+       20
+      ]
+     ],
+     "total": 1903
     }
    ],
    "unmapped_companies": [
     {
-     "cik": 1347652,
-     "reason": "name_only_minority_in_cusip",
+     "cik": 1521847,
+     "reason": "multiple_possible_ciks",
      "names": [
-      "CorEnergy Infrastructure Trust, Inc.",
-      "TORTOISE CAPITAL RESOURCES CORP"
+      "Amplify Energy Holdings LLC",
+      "Amplify Energy Corp",
+      "Memorial Production Partners LP"
      ],
      "candidates": [
-      "204157",
-      "21870U"
+      "032113",
+      "03212B",
+      "032654",
+      "321131",
+      "586048"
      ],
      "candidate_status": {
+      "ambiguous": 3,
       "exact": 1,
       "minority": 1
      }
     },
     {
-     "cik": 1440024,
+     "cik": 1599947,
      "reason": "name_only_minority_in_cusip",
      "names": [
-      "Roadrunner Transportation Systems, Inc.",
-      "Roadrunner Transportation Services Holdings, Inc."
+      "TerraForm Power NY Holdings, Inc.",
+      "TerraForm Power, Inc.",
+      "SUNEDISON YIELDCO, INC."
      ],
      "candidates": [
-      "76973Q"
+      "69478X",
+      "69888T",
+      "88104R"
      ],
      "candidate_status": {
-      "minority": 1
-     }
-    },
-    {
-     "cik": 1303330,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "China Housing & Land Development, Inc.",
-      "Pacific Northwest Productions Inc."
-     ],
-     "candidates": [
-      "16939V"
-     ],
-     "candidate_status": {
-      "minority": 1
-     }
-    },
-    {
-     "cik": 1556593,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "Rithm Capital Corp.",
-      "New Residential Investment Corp.",
-      "Spinco Inc."
-     ],
-     "candidates": [
-      "629337",
-      "64135A",
-      "646025",
-      "647581",
-      "64828T"
-     ],
-     "candidate_status": {
-      "minority": 7,
-      "exact": 4
-     }
-    },
-    {
-     "cik": 64472,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "GENCOR INDUSTRIES INC"
-     ],
-     "candidates": [
-      "368678"
-     ],
-     "candidate_status": {
-      "minority": 1
-     }
-    },
-    {
-     "cik": 1724344,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "Entasis Therapeutics Holdings Inc.",
-      "Entasis Therapeutics Ltd"
-     ],
-     "candidates": [
-      "293614",
-      "302130"
-     ],
-     "candidate_status": {
-      "minority": 2
-     }
-    },
-    {
-     "cik": 73020,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "NORTHWEST NATURAL GAS CO"
-     ],
-     "candidates": [
-      "66611T",
-      "667655",
-      "66765N",
-      "66987V"
-     ],
-     "candidate_status": {
-      "exact": 1,
       "minority": 3
      }
     },
     {
-     "cik": 1606745,
+     "cik": 1478320,
      "reason": "name_only_minority_in_cusip",
      "names": [
-      "Liberty TripAdvisor Holdings, Inc."
+      "Adaptive Biotechnologies Corp",
+      "Adaptive TCR Corp"
      ],
      "candidates": [
-      "302445",
-      "531465",
-      "896945"
+      "00101B",
+      "00650F",
+      "00737L"
      ],
      "candidate_status": {
-      "exact": 1,
-      "minority": 2
+      "minority": 3
      }
     },
     {
-     "cik": 92416,
+     "cik": 1748824,
      "reason": "multiple_possible_ciks",
      "names": [
-      "SOUTHWEST GAS CORP"
+      "Acadian Asset Management Inc.",
+      "BrightSphere Investment Group Inc."
      ],
      "candidates": [
-      "005983",
-      "006776",
-      "09255M",
-      "155923",
-      "254687"
+      "10948W",
+      "G16445",
+      "G1644T",
+      "G67506"
      ],
      "candidate_status": {
-      "exact": 7,
-      "minority": 7,
-      "ambiguous": 1
+      "ambiguous": 1,
+      "minority": 2,
+      "exact": 1
      }
     },
     {
-     "cik": 1062530,
+     "cik": 80035,
      "reason": "name_only_minority_in_cusip",
      "names": [
-      "DIGITAL RIVER INC /DE"
+      "PREFORMED LINE PRODUCTS CO"
      ],
      "candidates": [
-      "25388B"
+      "733245",
+      "740444",
+      "74051N"
      ],
      "candidate_status": {
+      "exact": 2,
       "minority": 1
      }
     },
     {
-     "cik": 1237831,
+     "cik": 100517,
      "reason": "name_only_minority_in_cusip",
      "names": [
-      "GLOBUS MEDICAL INC"
+      "United Airlines Holdings, Inc.",
+      "United Continental Holdings, Inc.",
+      "UAL CORP /DE/"
      ],
      "candidates": [
-      "00448Q",
-      "006084",
-      "006569",
-      "345605",
-      "361448"
+      "000000",
+      "032511",
+      "464288",
+      "526107",
+      "73935X"
      ],
      "candidate_status": {
-      "exact": 4,
-      "minority": 10
+      "minority": 10,
+      "exact": 7
      }
     },
     {
-     "cik": 51644,
+     "cik": 317540,
      "reason": "name_only_minority_in_cusip",
      "names": [
-      "INTERPUBLIC GROUP OF COMPANIES, INC.",
-      "INTERPUBLIC GROUP OF COMPANIES INC"
+      "Coca-Cola Consolidated, Inc.",
+      "COCA COLA BOTTLING CO CONSOLIDATED /DE/"
      ],
      "candidates": [
-      "005125",
-      "012653",
-      "460146",
-      "460690",
-      "464287"
+      "006356",
+      "191098",
+      "191216",
+      "19248A",
+      "361448"
      ],
      "candidate_status": {
-      "core": 1,
       "minority": 4,
       "exact": 3
      }
     },
     {
-     "cik": 751364,
+     "cik": 1280452,
      "reason": "name_only_minority_in_cusip",
      "names": [
-      "NNN REIT, INC.",
-      "NATIONAL RETAIL PROPERTIES, INC.",
-      "COMMERCIAL NET LEASE REALTY INC"
+      "MONOLITHIC POWER SYSTEMS, INC.",
+      "MONOLITHIC POWER SYSTEMS INC"
      ],
      "candidates": [
-      "46138E",
-      "632347",
-      "637417",
-      "637870",
-      "63935N"
+      "005671",
+      "03062T",
+      "553777",
+      "58471A",
+      "60740F"
+     ],
+     "candidate_status": {
+      "exact": 7,
+      "minority": 4
+     }
+    },
+    {
+     "cik": 1420811,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "On Deck Capital, Inc.",
+      "On Deck Capital Inc"
+     ],
+     "candidates": [
+      "19459J",
+      "682163"
+     ],
+     "candidate_status": {
+      "minority": 1,
+      "exact": 1
+     }
+    },
+    {
+     "cik": 64996,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "MERCURY GENERAL CORP"
+     ],
+     "candidates": [
+      "00434H",
+      "58502B",
+      "58506Q",
+      "58733R",
+      "589400"
+     ],
+     "candidate_status": {
+      "exact": 6,
+      "minority": 2
+     }
+    },
+    {
+     "cik": 866273,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "MATRIX SERVICE CO"
+     ],
+     "candidates": [
+      "02361E",
+      "57164Y",
+      "576690",
+      "576853",
+      "57686G"
      ],
      "candidate_status": {
       "minority": 3,
+      "exact": 4
+     }
+    },
+    {
+     "cik": 1571776,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Cherry Hill Mortgage Investment Corp"
+     ],
+     "candidates": [
+      "164651"
+     ],
+     "candidate_status": {
+      "minority": 1
+     }
+    },
+    {
+     "cik": 1320461,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Cooper-Standard Holdings Inc."
+     ],
+     "candidates": [
+      "205826",
+      "216648",
+      "21676P",
+      "405024",
+      "521865"
+     ],
+     "candidate_status": {
+      "minority": 3,
+      "exact": 1,
+      "core": 1
+     }
+    },
+    {
+     "cik": 1487730,
+     "reason": "multiple_possible_ciks",
+     "names": [
+      "Spectrum Brands Legacy, Inc.",
+      "Spectrum Brands Holdings, Inc."
+     ],
+     "candidates": [
+      "005497",
+      "006472",
+      "40434J",
+      "539830",
+      "58933Y"
+     ],
+     "candidate_status": {
+      "ambiguous": 2,
+      "minority": 5,
+      "exact": 7
+     }
+    },
+    {
+     "cik": 1353615,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Invesco CurrencyShares Swiss Franc Trust",
+      "CURRENCYSHARES SWISS FRANC TRUST"
+     ],
+     "candidates": [
+      "23129V",
+      "46138R"
+     ],
+     "candidate_status": {
+      "minority": 2
+     }
+    },
+    {
+     "cik": 1144945,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "PVR PARTNERS, L. P.",
+      "PVR PARTNERS, L P",
+      "PENN VIRGINIA RESOURCE PARTNERS L P"
+     ],
+     "candidates": [
+      "693665",
+      "85590A"
+     ],
+     "candidate_status": {
+      "minority": 2
+     }
+    },
+    {
+     "cik": 1576940,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "Century Communities, Inc."
+     ],
+     "candidates": [
+      "15643U",
+      "156504",
+      "156727",
+      "20030N",
+      "294628"
+     ],
+     "candidate_status": {
+      "minority": 3,
+      "exact": 2
+     }
+    },
+    {
+     "cik": 275053,
+     "reason": "name_only_minority_in_cusip",
+     "names": [
+      "NATURES SUNSHINE PRODUCTS INC"
+     ],
+     "candidates": [
+      "62855J",
+      "639027"
+     ],
+     "candidate_status": {
+      "exact": 1,
+      "minority": 1
+     }
+    },
+    {
+     "cik": 876167,
+     "reason": "name_mismatch_partial",
+     "names": [
+      "PROGRESS SOFTWARE CORP /MA"
+     ],
+     "candidates": [],
+     "candidate_status": {}
+    },
+    {
+     "cik": 1039828,
+     "reason": "multiple_possible_ciks",
+     "names": [
+      "American National Group Inc.",
+      "AMERICAN EQUITY INVESTMENT LIFE HOLDING CO"
+     ],
+     "candidates": [
+      "025676",
+      "025816",
+      "025932",
+      "02772A",
+      "027745"
+     ],
+     "candidate_status": {
+      "ambiguous": 2,
+      "minority": 5,
       "exact": 3
      }
-    },
-    {
-     "cik": 1692412,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "Playa Hotels & Resorts N.V.",
-      "Porto Holdco B.V."
-     ],
-     "candidates": [
-      "N70544"
-     ],
-     "candidate_status": {
-      "minority": 1
-     }
-    },
-    {
-     "cik": 1394156,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "Diversified Restaurant Holdings, Inc.",
-      "Diversified Restaurants Holding, Inc."
-     ],
-     "candidates": [
-      "25532M"
-     ],
-     "candidate_status": {
-      "minority": 1
-     }
-    },
-    {
-     "cik": 1084961,
-     "reason": "multiple_possible_ciks",
-     "names": [
-      "ENCORE CAPITAL GROUP INC",
-      "MCM CAPITAL GROUP INC"
-     ],
-     "candidates": [
-      "19766F",
-      "29089Q",
-      "292218",
-      "292554",
-      "292562"
-     ],
-     "candidate_status": {
-      "exact": 5,
-      "minority": 3,
-      "ambiguous": 1
-     }
-    },
-    {
-     "cik": 1656239,
-     "reason": "multiple_possible_ciks",
-     "names": [
-      "Pinnacle Entertainment, Inc.",
-      "PNK Entertainment, Inc."
-     ],
-     "candidates": [
-      "131193",
-      "723456",
-      "72348Y"
-     ],
-     "candidate_status": {
-      "exact": 1,
-      "minority": 1,
-      "ambiguous": 1
-     }
-    },
-    {
-     "cik": 1321268,
-     "reason": "name_only_minority_in_cusip",
-     "names": [
-      "Eastern Insurance Holdings, Inc.",
-      "Lancaster Holdings Company, Inc."
-     ],
-     "candidates": [
-      "276534",
-      "513847"
-     ],
-     "candidate_status": {
-      "exact": 1,
-      "minority": 1
-     }
-    },
-    {
-     "cik": 1111665,
-     "reason": "name_mismatch_partial",
-     "names": [
-      "TELECOMMUNICATION SYSTEMS INC /FA/"
-     ],
-     "candidates": [],
-     "candidate_status": {}
-    },
-    {
-     "cik": 1031316,
-     "reason": "name_mismatch_partial",
-     "names": [
-      "FRANKLIN STREET PROPERTIES CORP /MA/",
-      "FRANKLIN STREET PARTNERS LP"
-     ],
-     "candidates": [],
-     "candidate_status": {}
     }
    ]
   },
   "suspicious_rows": [
-   {
-    "cik": 16058,
-    "name": "CACI INTERNATIONAL INC /DE/",
-    "t": "2013-12-31",
-    "ratio": 4.0325,
-    "inst_shares": 94464669.0,
-    "shares_out": 23425631.0,
-    "shares_out_date": "2013-10-31",
-    "next_year_shares_ratio": 1.0315,
-    "per_cusip6": [
-     {
-      "cusip6": "127190",
-      "holders": 196,
-      "shares": 94464669,
-      "top_names": [
-       [
-        "CACI INTL INC",
-        21693
-       ],
-       [
-        "CACI INTERNATIONAL INC",
-        2475
-       ]
-      ],
-      "status": "core"
-     }
-    ],
-    "class": "denominator_or_units"
-   },
    {
     "cik": 17313,
     "name": "CAPITAL SOUTHWEST CORP",
@@ -6453,7 +6539,7 @@
       "top_names": [
        [
         "CAPITAL SOUTHWEST CORP",
-        5294
+        5289
        ],
        [
         "CAPITAL SOUTHWEST CORP COM",
@@ -6487,35 +6573,6 @@
        [
         "OLIN CORP COM PAR $1",
         1289
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 707549,
-    "name": "LAM RESEARCH CORP",
-    "t": "2013-12-31",
-    "ratio": 1.5147,
-    "inst_shares": 245968808.0,
-    "shares_out": 162391905.0,
-    "shares_out_date": "2013-11-01",
-    "next_year_shares_ratio": 0.9811,
-    "per_cusip6": [
-     {
-      "cusip6": "512807",
-      "holders": 403,
-      "shares": 245968808,
-      "top_names": [
-       [
-        "LAM RESEARCH CORP",
-        77082
-       ],
-       [
-        "LAM RESEARCH CORP COM",
-        3238
        ]
       ],
       "status": "exact"
@@ -6582,151 +6639,6 @@
     "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
-    "cik": 936395,
-    "name": "CIENA CORP",
-    "t": "2013-12-31",
-    "ratio": 1.7275,
-    "inst_shares": 179158232.0,
-    "shares_out": 103708240.0,
-    "shares_out_date": "2013-12-12",
-    "next_year_shares_ratio": 1.0316,
-    "per_cusip6": [
-     {
-      "cusip6": "171779",
-      "holders": 241,
-      "shares": 179158232,
-      "top_names": [
-       [
-        "CIENA CORP",
-        30860
-       ],
-       [
-        "CIENA CORP COM NEW",
-        1650
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 929008,
-    "name": "WESCO INTERNATIONAL INC",
-    "t": "2013-12-31",
-    "ratio": 2.1102,
-    "inst_shares": 93264470.0,
-    "shares_out": 44196606.0,
-    "shares_out_date": "2013-10-28",
-    "next_year_shares_ratio": 1.0064,
-    "per_cusip6": [
-     {
-      "cusip6": "95082P",
-      "holders": 210,
-      "shares": 93264470,
-      "top_names": [
-       [
-        "WESCO INTL INC",
-        19898
-       ],
-       [
-        "WESCO INTERNATIONAL INC",
-        4136
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1014473,
-    "name": "VERISIGN INC/CA",
-    "t": "2013-12-31",
-    "ratio": 1.8123,
-    "inst_shares": 248385488.0,
-    "shares_out": 137052343.0,
-    "shares_out_date": "2013-10-18",
-    "next_year_shares_ratio": 0.8835,
-    "per_cusip6": [
-     {
-      "cusip6": "92343E",
-      "holders": 357,
-      "shares": 248385488,
-      "top_names": [
-       [
-        "VERISIGN INC",
-        42795
-       ],
-       [
-        "VERISIGN INC COM",
-        2141
-       ]
-      ],
-      "status": "core"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1031203,
-    "name": "GROUP 1 AUTOMOTIVE INC",
-    "t": "2013-12-31",
-    "ratio": 1.544,
-    "inst_shares": 37628937.0,
-    "shares_out": 24371498.0,
-    "shares_out_date": "2013-10-29",
-    "next_year_shares_ratio": 0.9972,
-    "per_cusip6": [
-     {
-      "cusip6": "398905",
-      "holders": 180,
-      "shares": 37628937,
-      "top_names": [
-       [
-        "GROUP 1 AUTOMOTIVE INC",
-        18818
-       ],
-       [
-        "GROUP 1 AUTOMOTIVE INC COM",
-        916
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 707549,
-    "name": "LAM RESEARCH CORP",
-    "t": "2014-12-31",
-    "ratio": 1.8141,
-    "inst_shares": 288363697.0,
-    "shares_out": 158960476.0,
-    "shares_out_date": "2014-10-28",
-    "next_year_shares_ratio": 0.9996,
-    "per_cusip6": [
-     {
-      "cusip6": "512807",
-      "holders": 463,
-      "shares": 288363697,
-      "top_names": [
-       [
-        "LAM RESEARCH CORP",
-        77082
-       ],
-       [
-        "LAM RESEARCH CORP COM",
-        3238
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 887733,
     "name": "CENTRAL GARDEN & PET CO",
     "t": "2014-12-31",
@@ -6748,64 +6660,6 @@
        [
         "CENTRAL GARDEN AND PET CO-A",
         991
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "denominator_or_units"
-   },
-   {
-    "cik": 929008,
-    "name": "WESCO INTERNATIONAL INC",
-    "t": "2014-12-31",
-    "ratio": 2.3465,
-    "inst_shares": 104375699.0,
-    "shares_out": 44481394.0,
-    "shares_out_date": "2014-10-30",
-    "next_year_shares_ratio": 0.9472,
-    "per_cusip6": [
-     {
-      "cusip6": "95082P",
-      "holders": 214,
-      "shares": 104375699,
-      "top_names": [
-       [
-        "WESCO INTL INC",
-        19898
-       ],
-       [
-        "WESCO INTERNATIONAL INC",
-        4136
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1075531,
-    "name": "Booking Holdings Inc.",
-    "t": "2014-12-31",
-    "ratio": 3.1836,
-    "inst_shares": 166680202.0,
-    "shares_out": 52356024.0,
-    "shares_out_date": "2014-10-27",
-    "next_year_shares_ratio": 0.9509,
-    "per_cusip6": [
-     {
-      "cusip6": "741503",
-      "holders": 739,
-      "shares": 166680202,
-      "top_names": [
-       [
-        "PRICELINE GRP INC",
-        12411
-       ],
-       [
-        "PRICELINE COM INC",
-        3312
        ]
       ],
       "status": "exact"
@@ -6843,105 +6697,6 @@
     "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
-    "cik": 929008,
-    "name": "WESCO INTERNATIONAL INC",
-    "t": "2015-12-31",
-    "ratio": 3.2538,
-    "inst_shares": 137085464.0,
-    "shares_out": 42131220.0,
-    "shares_out_date": "2015-10-29",
-    "next_year_shares_ratio": 1.1525,
-    "per_cusip6": [
-     {
-      "cusip6": "95082P",
-      "holders": 198,
-      "shares": 137085464,
-      "top_names": [
-       [
-        "WESCO INTL INC",
-        19898
-       ],
-       [
-        "WESCO INTERNATIONAL INC",
-        4136
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "denominator_or_units"
-   },
-   {
-    "cik": 1014473,
-    "name": "VERISIGN INC/CA",
-    "t": "2015-12-31",
-    "ratio": 1.9994,
-    "inst_shares": 222943868.0,
-    "shares_out": 111507162.0,
-    "shares_out_date": "2015-10-16",
-    "next_year_shares_ratio": 0.9378,
-    "per_cusip6": [
-     {
-      "cusip6": "92343E",
-      "holders": 368,
-      "shares": 222943868,
-      "top_names": [
-       [
-        "VERISIGN INC",
-        42795
-       ],
-       [
-        "VERISIGN INC COM",
-        2141
-       ]
-      ],
-      "status": "core"
-     },
-     {
-      "cusip6": "93243E",
-      "holders": 1,
-      "shares": 410000,
-      "top_names": [
-       [
-        "VERISIGN INC",
-        11
-       ]
-      ],
-      "status": "core"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1075531,
-    "name": "Booking Holdings Inc.",
-    "t": "2015-12-31",
-    "ratio": 1.7512,
-    "inst_shares": 87182272.0,
-    "shares_out": 49783883.0,
-    "shares_out_date": "2015-11-02",
-    "next_year_shares_ratio": 0.9912,
-    "per_cusip6": [
-     {
-      "cusip6": "741503",
-      "holders": 850,
-      "shares": 87182272,
-      "top_names": [
-       [
-        "PRICELINE GRP INC",
-        12411
-       ],
-       [
-        "PRICELINE COM INC",
-        3312
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1433270,
     "name": "ANTERO RESOURCES Corp",
     "t": "2015-12-31",
@@ -6958,7 +6713,7 @@
       "top_names": [
        [
         "ANTERO RESOURCES CORP",
-        15637
+        15632
        ],
        [
         "ANTERO RES CORP",
@@ -6971,52 +6726,23 @@
     "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
-    "cik": 1289848,
-    "name": "Huron Consulting Group Inc.",
-    "t": "2015-12-31",
-    "ratio": 2.0387,
-    "inst_shares": 46756172.0,
-    "shares_out": 22934318.0,
-    "shares_out_date": "2015-10-15",
-    "next_year_shares_ratio": 0.9472,
-    "per_cusip6": [
-     {
-      "cusip6": "447462",
-      "holders": 142,
-      "shares": 46756172,
-      "top_names": [
-       [
-        "HURON CONSULTING GROUP INC",
-        13324
-       ],
-       [
-        "HURON CONSULTING GROUP INC COM",
-        447
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 4281,
     "name": "Howmet Aerospace Inc.",
     "t": "2016-12-31",
-    "ratio": 1.9225,
-    "inst_shares": 842970707.0,
+    "ratio": 1.9224,
+    "inst_shares": 842945707.0,
     "shares_out": 438478283.0,
     "shares_out_date": "2016-11-07",
     "next_year_shares_ratio": 1.0977,
     "per_cusip6": [
      {
       "cusip6": "013817",
-      "holders": 508,
-      "shares": 842970707,
+      "holders": 507,
+      "shares": 842945707,
       "top_names": [
        [
         "ALCOA INC",
-        11841
+        11819
        ],
        [
         "ALCOA INC COM",
@@ -7061,241 +6787,6 @@
     "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
-    "cik": 1075531,
-    "name": "Booking Holdings Inc.",
-    "t": "2016-12-31",
-    "ratio": 3.4133,
-    "inst_shares": 168429069.0,
-    "shares_out": 49345008.0,
-    "shares_out_date": "2016-10-31",
-    "next_year_shares_ratio": 0.9883,
-    "per_cusip6": [
-     {
-      "cusip6": "017097",
-      "holders": 1,
-      "shares": 17313,
-      "top_names": [
-       [
-        "PRICELINE GROUP INC",
-        16
-       ],
-       [
-        "PRICELINE GROUP INC.",
-        2
-       ]
-      ],
-      "status": "exact"
-     },
-     {
-      "cusip6": "741503",
-      "holders": 919,
-      "shares": 168429069,
-      "top_names": [
-       [
-        "PRICELINE GRP INC",
-        12411
-       ],
-       [
-        "PRICELINE COM INC",
-        3312
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "denominator_or_units"
-   },
-   {
-    "cik": 1070081,
-    "name": "PTC THERAPEUTICS, INC.",
-    "t": "2016-12-31",
-    "ratio": 1.9406,
-    "inst_shares": 66597848.0,
-    "shares_out": 34318169.0,
-    "shares_out_date": "2016-11-01",
-    "next_year_shares_ratio": 1.209,
-    "per_cusip6": [
-     {
-      "cusip6": "69366J",
-      "holders": 115,
-      "shares": 66597848,
-      "top_names": [
-       [
-        "PTC THERAPEUTICS INC",
-        13862
-       ],
-       [
-        "PTC THERAPEUTICS INC COM",
-        707
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1289848,
-    "name": "Huron Consulting Group Inc.",
-    "t": "2016-12-31",
-    "ratio": 2.1936,
-    "inst_shares": 47652969.0,
-    "shares_out": 21723935.0,
-    "shares_out_date": "2016-10-26",
-    "next_year_shares_ratio": 1.0187,
-    "per_cusip6": [
-     {
-      "cusip6": "447462",
-      "holders": 145,
-      "shares": 47652969,
-      "top_names": [
-       [
-        "HURON CONSULTING GROUP INC",
-        13324
-       ],
-       [
-        "HURON CONSULTING GROUP INC COM",
-        447
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1014473,
-    "name": "VERISIGN INC/CA",
-    "t": "2017-12-31",
-    "ratio": 1.6183,
-    "inst_shares": 159515207.0,
-    "shares_out": 98570102.0,
-    "shares_out_date": "2017-10-20",
-    "next_year_shares_ratio": 1.2264,
-    "per_cusip6": [
-     {
-      "cusip6": "92343E",
-      "holders": 406,
-      "shares": 159515207,
-      "top_names": [
-       [
-        "VERISIGN INC",
-        42795
-       ],
-       [
-        "VERISIGN INC COM",
-        2141
-       ]
-      ],
-      "status": "core"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1075531,
-    "name": "Booking Holdings Inc.",
-    "t": "2017-12-31",
-    "ratio": 2.9491,
-    "inst_shares": 143825618.0,
-    "shares_out": 48769546.0,
-    "shares_out_date": "2017-10-30",
-    "next_year_shares_ratio": 0.95,
-    "per_cusip6": [
-     {
-      "cusip6": "017097",
-      "holders": 1,
-      "shares": 6244,
-      "top_names": [
-       [
-        "PRICELINE GROUP INC",
-        16
-       ],
-       [
-        "PRICELINE GROUP INC.",
-        2
-       ]
-      ],
-      "status": "exact"
-     },
-     {
-      "cusip6": "741503",
-      "holders": 1022,
-      "shares": 143825618,
-      "top_names": [
-       [
-        "PRICELINE GRP INC",
-        12411
-       ],
-       [
-        "PRICELINE COM INC",
-        3312
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1289848,
-    "name": "Huron Consulting Group Inc.",
-    "t": "2017-12-31",
-    "ratio": 2.1296,
-    "inst_shares": 47126205.0,
-    "shares_out": 22129393.0,
-    "shares_out_date": "2017-10-26",
-    "next_year_shares_ratio": 1.0192,
-    "per_cusip6": [
-     {
-      "cusip6": "447462",
-      "holders": 114,
-      "shares": 47126205,
-      "top_names": [
-       [
-        "HURON CONSULTING GROUP INC",
-        13324
-       ],
-       [
-        "HURON CONSULTING GROUP INC COM",
-        447
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1039065,
-    "name": "OSI SYSTEMS INC",
-    "t": "2018-12-31",
-    "ratio": 1.69,
-    "inst_shares": 30678076.0,
-    "shares_out": 18153123.0,
-    "shares_out_date": "2018-10-22",
-    "next_year_shares_ratio": 1.0084,
-    "per_cusip6": [
-     {
-      "cusip6": "671044",
-      "holders": 176,
-      "shares": 30678076,
-      "top_names": [
-       [
-        "OSI SYSTEMS INC",
-        15601
-       ],
-       [
-        "OSI SYSTEMS INC COM",
-        811
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1158895,
     "name": "LEMAITRE VASCULAR INC",
     "t": "2019-12-31",
@@ -7325,35 +6816,6 @@
     "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
    },
    {
-    "cik": 1528849,
-    "name": "RH",
-    "t": "2019-12-31",
-    "ratio": 1.6117,
-    "inst_shares": 30616547.0,
-    "shares_out": 18997010.0,
-    "shares_out_date": "2019-11-29",
-    "next_year_shares_ratio": 1.0739,
-    "per_cusip6": [
-     {
-      "cusip6": "74967X",
-      "holders": 271,
-      "shares": 30616547,
-      "top_names": [
-       [
-        "RH",
-        18387
-       ],
-       [
-        "RH COM",
-        1221
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1059556,
     "name": "MOODYS CORP /DE/",
     "t": "2020-12-31",
@@ -7363,18 +6825,6 @@
     "shares_out_date": "2020-09-30",
     "next_year_shares_ratio": 0.9899,
     "per_cusip6": [
-     {
-      "cusip6": "20775C",
-      "holders": 1,
-      "shares": 51950,
-      "top_names": [
-       [
-        "MOODYS CORPORATION",
-        18
-       ]
-      ],
-      "status": "core"
-     },
      {
       "cusip6": "264830",
       "holders": 1,
@@ -7434,7 +6884,7 @@
        ],
        [
         "MOODY'S CORP",
-        6700
+        6693
        ]
       ],
       "status": "core"
@@ -7527,18 +6977,6 @@
     "next_year_shares_ratio": 0.9855,
     "per_cusip6": [
      {
-      "cusip6": "20775C",
-      "holders": 1,
-      "shares": 51950,
-      "top_names": [
-       [
-        "MOODYS CORPORATION",
-        18
-       ]
-      ],
-      "status": "core"
-     },
-     {
       "cusip6": "264830",
       "holders": 1,
       "shares": 1,
@@ -7597,7 +7035,7 @@
        ],
        [
         "MOODY'S CORP",
-        6700
+        6693
        ]
       ],
       "status": "core"
@@ -7638,156 +7076,11 @@
       "top_names": [
        [
         "AFFIRM HLDGS INC",
-        11343
+        11336
        ],
        [
         "AFFIRM HOLDINGS INC",
         1380
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 40888,
-    "name": "AEROJET ROCKETDYNE HOLDINGS, INC.",
-    "t": "2013-12-31",
-    "ratio": 1.6832,
-    "inst_shares": 102508331.0,
-    "shares_out": 60900000.0,
-    "shares_out_date": "2013-09-30",
-    "next_year_shares_ratio": 1.0279,
-    "per_cusip6": [
-     {
-      "cusip6": "368682",
-      "holders": 159,
-      "shares": 102508331,
-      "top_names": [
-       [
-        "GENCORP INC",
-        1516
-       ],
-       [
-        "GENCORP INC COM",
-        88
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 77776,
-    "name": "PHH CORP",
-    "t": "2013-12-31",
-    "ratio": 1.6148,
-    "inst_shares": 92462192.0,
-    "shares_out": 57260172.0,
-    "shares_out_date": "2013-10-31",
-    "next_year_shares_ratio": 0.8879,
-    "per_cusip6": [
-     {
-      "cusip6": "693320",
-      "holders": 165,
-      "shares": 92462192,
-      "top_names": [
-       [
-        "PHH CORP",
-        4377
-       ],
-       [
-        "PHH CORP COM NEW",
-        220
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 353230,
-    "name": "OMNICARE INC",
-    "t": "2013-12-31",
-    "ratio": 1.9545,
-    "inst_shares": 201274038.0,
-    "shares_out": 102980361.0,
-    "shares_out_date": "2013-09-30",
-    "next_year_shares_ratio": 0.9505,
-    "per_cusip6": [
-     {
-      "cusip6": "681904",
-      "holders": 337,
-      "shares": 201274038,
-      "top_names": [
-       [
-        "OMNICARE INC",
-        4653
-       ],
-       [
-        "OMNICARE INC COM",
-        291
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 857737,
-    "name": "ICONIX BRAND GROUP, INC.",
-    "t": "2013-12-31",
-    "ratio": 1.5562,
-    "inst_shares": 80263488.0,
-    "shares_out": 51575828.0,
-    "shares_out_date": "2013-11-01",
-    "next_year_shares_ratio": 0.9302,
-    "per_cusip6": [
-     {
-      "cusip6": "451055",
-      "holders": 208,
-      "shares": 80263488,
-      "top_names": [
-       [
-        "ICONIX BRAND GROUP INC",
-        5464
-       ],
-       [
-        "ICONIX BRAND GROUP INC COM",
-        238
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 859598,
-    "name": "SEACOR HOLDINGS INC /NEW/",
-    "t": "2013-12-31",
-    "ratio": 1.7523,
-    "inst_shares": 35628300.0,
-    "shares_out": 20331865.0,
-    "shares_out_date": "2013-10-25",
-    "next_year_shares_ratio": 0.9137,
-    "per_cusip6": [
-     {
-      "cusip6": "811904",
-      "holders": 147,
-      "shares": 35628300,
-      "top_names": [
-       [
-        "SEACOR HOLDINGS INC",
-        6441
-       ],
-       [
-        "SEACOR HOLDINGS INC COM",
-        175
        ]
       ],
       "status": "exact"
@@ -7841,238 +7134,6 @@
     "class": "denominator_or_units"
    },
    {
-    "cik": 886035,
-    "name": "GENERAL CABLE CORP /DE/",
-    "t": "2013-12-31",
-    "ratio": 2.2222,
-    "inst_shares": 110575522.0,
-    "shares_out": 49759161.0,
-    "shares_out_date": "2013-05-03",
-    "next_year_shares_ratio": 0.9781,
-    "per_cusip6": [
-     {
-      "cusip6": "369300",
-      "holders": 202,
-      "shares": 110575522,
-      "top_names": [
-       [
-        "GENERAL CABLE CORP DEL NEW",
-        3422
-       ],
-       [
-        "GENERAL CABLE CORP",
-        1440
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 904080,
-    "name": "TALOS PETROLEUM LLC",
-    "t": "2013-12-31",
-    "ratio": 2.113,
-    "inst_shares": 105634480.0,
-    "shares_out": 49993835.0,
-    "shares_out_date": "2013-11-05",
-    "next_year_shares_ratio": 1.1236,
-    "per_cusip6": [
-     {
-      "cusip6": "861642",
-      "holders": 199,
-      "shares": 105634480,
-      "top_names": [
-       [
-        "STONE ENERGY CORP",
-        3789
-       ],
-       [
-        "STONE ENERGY CORP COM",
-        176
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 912183,
-    "name": "CUBIST PHARMACEUTICALS INC",
-    "t": "2013-12-31",
-    "ratio": 1.787,
-    "inst_shares": 132349540.0,
-    "shares_out": 74060500.0,
-    "shares_out_date": "2013-10-30",
-    "next_year_shares_ratio": 1.0302,
-    "per_cusip6": [
-     {
-      "cusip6": "229678",
-      "holders": 268,
-      "shares": 132349540,
-      "top_names": [
-       [
-        "CUBIST PHARMACEUTICALS INC",
-        2599
-       ],
-       [
-        "CUBIST PHARMACEUTICALS",
-        126
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1009356,
-    "name": "SALIX PHARMACEUTICALS LTD",
-    "t": "2013-12-31",
-    "ratio": 1.8546,
-    "inst_shares": 116650209.0,
-    "shares_out": 62897635.0,
-    "shares_out_date": "2013-11-05",
-    "next_year_shares_ratio": 1.0131,
-    "per_cusip6": [
-     {
-      "cusip6": "795435",
-      "holders": 247,
-      "shares": 116650209,
-      "top_names": [
-       [
-        "SALIX PHARMACEUTICALS INC",
-        2195
-       ],
-       [
-        "SALIX PHARMACEUTICALS LTD",
-        1019
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1068717,
-    "name": "RTI INTERNATIONAL METALS INC",
-    "t": "2013-12-31",
-    "ratio": 1.6227,
-    "inst_shares": 49585319.0,
-    "shares_out": 30557195.0,
-    "shares_out_date": "2013-11-01",
-    "next_year_shares_ratio": 1.0052,
-    "per_cusip6": [
-     {
-      "cusip6": "74973W",
-      "holders": 149,
-      "shares": 49585319,
-      "top_names": [
-       [
-        "RTI INTL METALS INC",
-        1307
-       ],
-       [
-        "RTI INTERNATIONAL METALS INC",
-        397
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1142596,
-    "name": "NUVASIVE INC",
-    "t": "2013-12-31",
-    "ratio": 1.6474,
-    "inst_shares": 73506836.0,
-    "shares_out": 44618891.0,
-    "shares_out_date": "2013-10-21",
-    "next_year_shares_ratio": 1.0543,
-    "per_cusip6": [
-     {
-      "cusip6": "670704",
-      "holders": 156,
-      "shares": 73506836,
-      "top_names": [
-       [
-        "NUVASIVE INC",
-        14358
-       ],
-       [
-        "NUVASIVE INC COM",
-        739
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1354217,
-    "name": "Volcano Corp",
-    "t": "2013-12-31",
-    "ratio": 2.2,
-    "inst_shares": 120753331.0,
-    "shares_out": 54887281.0,
-    "shares_out_date": "2013-10-31",
-    "next_year_shares_ratio": 0.9402,
-    "per_cusip6": [
-     {
-      "cusip6": "928645",
-      "holders": 150,
-      "shares": 120753331,
-      "top_names": [
-       [
-        "VOLCANO CORPORATION",
-        978
-       ],
-       [
-        "VOLCANO CORP",
-        367
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1389072,
-    "name": "HeartWare International, Inc.",
-    "t": "2013-12-31",
-    "ratio": 1.6282,
-    "inst_shares": 26803093.0,
-    "shares_out": 16462034.0,
-    "shares_out_date": "2013-11-01",
-    "next_year_shares_ratio": 1.0338,
-    "per_cusip6": [
-     {
-      "cusip6": "422368",
-      "holders": 141,
-      "shares": 26803093,
-      "top_names": [
-       [
-        "HEARTWARE INTL INC",
-        1753
-       ],
-       [
-        "HEARTWARE INTERNATIONAL INC",
-        580
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1392522,
     "name": "Freescale Semiconductor, Ltd.",
     "t": "2013-12-31",
@@ -8114,35 +7175,6 @@
     "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
-    "cik": 40888,
-    "name": "AEROJET ROCKETDYNE HOLDINGS, INC.",
-    "t": "2014-12-31",
-    "ratio": 1.7336,
-    "inst_shares": 101934725.0,
-    "shares_out": 58800000.0,
-    "shares_out_date": "2014-09-30",
-    "next_year_shares_ratio": 1.0918,
-    "per_cusip6": [
-     {
-      "cusip6": "368682",
-      "holders": 143,
-      "shares": 101934725,
-      "top_names": [
-       [
-        "GENCORP INC",
-        1516
-       ],
-       [
-        "GENCORP INC COM",
-        88
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 719209,
     "name": "ISRAMCO INC",
     "t": "2014-12-31",
@@ -8172,354 +7204,6 @@
     "class": "denominator_or_units"
    },
    {
-    "cik": 353230,
-    "name": "OMNICARE INC",
-    "t": "2014-12-31",
-    "ratio": 2.9414,
-    "inst_shares": 287917560.0,
-    "shares_out": 97883851.0,
-    "shares_out_date": "2014-09-30",
-    "next_year_shares_ratio": 0.9898,
-    "per_cusip6": [
-     {
-      "cusip6": "681904",
-      "holders": 347,
-      "shares": 287917560,
-      "top_names": [
-       [
-        "OMNICARE INC",
-        4653
-       ],
-       [
-        "OMNICARE INC COM",
-        291
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 789132,
-    "name": "SPECTRANETICS CORP",
-    "t": "2014-12-31",
-    "ratio": 1.6647,
-    "inst_shares": 69783650.0,
-    "shares_out": 41918645.0,
-    "shares_out_date": "2014-10-30",
-    "next_year_shares_ratio": 1.0171,
-    "per_cusip6": [
-     {
-      "cusip6": "84760C",
-      "holders": 150,
-      "shares": 69783650,
-      "top_names": [
-       [
-        "SPECTRANETICS CORP",
-        3070
-       ],
-       [
-        "SPECTRANETICS CORP COM",
-        151
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 857737,
-    "name": "ICONIX BRAND GROUP, INC.",
-    "t": "2014-12-31",
-    "ratio": 1.5928,
-    "inst_shares": 76413564.0,
-    "shares_out": 47975556.0,
-    "shares_out_date": "2014-11-04",
-    "next_year_shares_ratio": 1.0087,
-    "per_cusip6": [
-     {
-      "cusip6": "451055",
-      "holders": 233,
-      "shares": 76413564,
-      "top_names": [
-       [
-        "ICONIX BRAND GROUP INC",
-        5464
-       ],
-       [
-        "ICONIX BRAND GROUP INC COM",
-        238
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 867374,
-    "name": "ELECTRONICS FOR IMAGING INC",
-    "t": "2014-12-31",
-    "ratio": 1.5357,
-    "inst_shares": 72196408.0,
-    "shares_out": 47011619.0,
-    "shares_out_date": "2014-10-16",
-    "next_year_shares_ratio": 1.0147,
-    "per_cusip6": [
-     {
-      "cusip6": "286082",
-      "holders": 190,
-      "shares": 72196408,
-      "top_names": [
-       [
-        "ELECTRONICS FOR IMAGING INC",
-        5123
-       ],
-       [
-        "ELECTRONICS FOR IMAGING",
-        1111
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 877890,
-    "name": "CITRIX SYSTEMS INC",
-    "t": "2014-12-31",
-    "ratio": 1.7355,
-    "inst_shares": 279364099.0,
-    "shares_out": 160970724.0,
-    "shares_out_date": "2014-10-30",
-    "next_year_shares_ratio": 0.9556,
-    "per_cusip6": [
-     {
-      "cusip6": "177376",
-      "holders": 467,
-      "shares": 279364099,
-      "top_names": [
-       [
-        "CITRIX SYS INC",
-        23744
-       ],
-       [
-        "CITRIX SYSTEMS INC",
-        7299
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 886035,
-    "name": "GENERAL CABLE CORP /DE/",
-    "t": "2014-12-31",
-    "ratio": 3.3093,
-    "inst_shares": 161068115.0,
-    "shares_out": 48670829.0,
-    "shares_out_date": "2014-10-27",
-    "next_year_shares_ratio": 1.0045,
-    "per_cusip6": [
-     {
-      "cusip6": "369300",
-      "holders": 182,
-      "shares": 161068115,
-      "top_names": [
-       [
-        "GENERAL CABLE CORP DEL NEW",
-        3422
-       ],
-       [
-        "GENERAL CABLE CORP",
-        1440
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "denominator_or_units"
-   },
-   {
-    "cik": 904080,
-    "name": "TALOS PETROLEUM LLC",
-    "t": "2014-12-31",
-    "ratio": 1.8991,
-    "inst_shares": 106680846.0,
-    "shares_out": 56175414.0,
-    "shares_out_date": "2014-11-03",
-    "next_year_shares_ratio": 1.0164,
-    "per_cusip6": [
-     {
-      "cusip6": "861642",
-      "holders": 212,
-      "shares": 106680846,
-      "top_names": [
-       [
-        "STONE ENERGY CORP",
-        3789
-       ],
-       [
-        "STONE ENERGY CORP COM",
-        176
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 912183,
-    "name": "CUBIST PHARMACEUTICALS INC",
-    "t": "2014-12-31",
-    "ratio": 2.2813,
-    "inst_shares": 174054863.0,
-    "shares_out": 76295299.0,
-    "shares_out_date": "2014-11-03",
-    "next_year_shares_ratio": 1.0,
-    "per_cusip6": [
-     {
-      "cusip6": "229678",
-      "holders": 257,
-      "shares": 174054863,
-      "top_names": [
-       [
-        "CUBIST PHARMACEUTICALS INC",
-        2599
-       ],
-       [
-        "CUBIST PHARMACEUTICALS",
-        126
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1009356,
-    "name": "SALIX PHARMACEUTICALS LTD",
-    "t": "2014-12-31",
-    "ratio": 1.8914,
-    "inst_shares": 120528674.0,
-    "shares_out": 63723282.0,
-    "shares_out_date": "2014-11-05",
-    "next_year_shares_ratio": 1.0082,
-    "per_cusip6": [
-     {
-      "cusip6": "795435",
-      "holders": 347,
-      "shares": 120528674,
-      "top_names": [
-       [
-        "SALIX PHARMACEUTICALS INC",
-        2195
-       ],
-       [
-        "SALIX PHARMACEUTICALS LTD",
-        1019
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1068717,
-    "name": "RTI INTERNATIONAL METALS INC",
-    "t": "2014-12-31",
-    "ratio": 2.1235,
-    "inst_shares": 65228922.0,
-    "shares_out": 30717267.0,
-    "shares_out_date": "2014-10-31",
-    "next_year_shares_ratio": 1.0027,
-    "per_cusip6": [
-     {
-      "cusip6": "74973W",
-      "holders": 138,
-      "shares": 65228922,
-      "top_names": [
-       [
-        "RTI INTL METALS INC",
-        1307
-       ],
-       [
-        "RTI INTERNATIONAL METALS INC",
-        397
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1064728,
-    "name": "PEABODY ENERGY CORP",
-    "t": "2014-12-31",
-    "ratio": 1.5598,
-    "inst_shares": 423401699.0,
-    "shares_out": 271445649.0,
-    "shares_out_date": "2014-10-31",
-    "next_year_shares_ratio": 0.0682,
-    "per_cusip6": [
-     {
-      "cusip6": "704549",
-      "holders": 389,
-      "shares": 423401699,
-      "top_names": [
-       [
-        "PEABODY ENERGY CORP",
-        5715
-       ],
-       [
-        "PEABODY ENERGY CORP COM",
-        307
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
-   },
-   {
-    "cik": 1142596,
-    "name": "NUVASIVE INC",
-    "t": "2014-12-31",
-    "ratio": 1.9948,
-    "inst_shares": 93836938.0,
-    "shares_out": 47041259.0,
-    "shares_out_date": "2014-10-24",
-    "next_year_shares_ratio": 1.0437,
-    "per_cusip6": [
-     {
-      "cusip6": "670704",
-      "holders": 183,
-      "shares": 93836938,
-      "top_names": [
-       [
-        "NUVASIVE INC",
-        14358
-       ],
-       [
-        "NUVASIVE INC COM",
-        739
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1458891,
     "name": "Noble Corp",
     "t": "2014-12-31",
@@ -8529,22 +7213,6 @@
     "shares_out_date": "2014-10-31",
     "next_year_shares_ratio": 0.9592,
     "per_cusip6": [
-     {
-      "cusip6": "00BFG3",
-      "holders": 3,
-      "shares": 185980,
-      "top_names": [
-       [
-        "NOBLE CORP PLC.",
-        22
-       ],
-       [
-        "NOBLE CORP",
-        7
-       ]
-      ],
-      "status": "exact"
-     },
      {
       "cusip6": "997429",
       "holders": 1,
@@ -8590,22 +7258,6 @@
       "status": "exact"
      },
      {
-      "cusip6": "G6542T",
-      "holders": 1,
-      "shares": 421400,
-      "top_names": [
-       [
-        "NOBLE GROUP LTD ORD",
-        13
-       ],
-       [
-        "NOBLE GROUP LTD",
-        2
-       ]
-      ],
-      "status": "core"
-     },
-     {
       "cusip6": "G65431",
       "holders": 406,
       "shares": 145049326890,
@@ -8623,64 +7275,6 @@
      }
     ],
     "class": "denominator_or_units"
-   },
-   {
-    "cik": 1277856,
-    "name": "CARDTRONICS PLC",
-    "t": "2014-12-31",
-    "ratio": 1.5578,
-    "inst_shares": 69357736.0,
-    "shares_out": 44523555.0,
-    "shares_out_date": "2014-10-27",
-    "next_year_shares_ratio": 1.0087,
-    "per_cusip6": [
-     {
-      "cusip6": "14161H",
-      "holders": 189,
-      "shares": 69357736,
-      "top_names": [
-       [
-        "CARDTRONICS INC",
-        3693
-       ],
-       [
-        "CARDTRONICS INC COM",
-        281
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1354217,
-    "name": "Volcano Corp",
-    "t": "2014-12-31",
-    "ratio": 2.4772,
-    "inst_shares": 127831482.0,
-    "shares_out": 51603468.0,
-    "shares_out_date": "2014-10-31",
-    "next_year_shares_ratio": 1.0,
-    "per_cusip6": [
-     {
-      "cusip6": "928645",
-      "holders": 118,
-      "shares": 127831482,
-      "top_names": [
-       [
-        "VOLCANO CORPORATION",
-        978
-       ],
-       [
-        "VOLCANO CORP",
-        367
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
     "cik": 1378992,
@@ -8739,35 +7333,6 @@
      }
     ],
     "class": "denominator_or_units"
-   },
-   {
-    "cik": 1389072,
-    "name": "HeartWare International, Inc.",
-    "t": "2014-12-31",
-    "ratio": 1.5446,
-    "inst_shares": 26287060.0,
-    "shares_out": 17018237.0,
-    "shares_out_date": "2014-10-24",
-    "next_year_shares_ratio": 1.0174,
-    "per_cusip6": [
-     {
-      "cusip6": "422368",
-      "holders": 119,
-      "shares": 26287060,
-      "top_names": [
-       [
-        "HEARTWARE INTL INC",
-        1753
-       ],
-       [
-        "HEARTWARE INTERNATIONAL INC",
-        580
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
     "cik": 1392522,
@@ -8840,52 +7405,23 @@
     "class": "denominator_or_units"
    },
    {
-    "cik": 877890,
-    "name": "CITRIX SYSTEMS INC",
-    "t": "2015-12-31",
-    "ratio": 1.8495,
-    "inst_shares": 284490956.0,
-    "shares_out": 153824447.0,
-    "shares_out_date": "2015-10-30",
-    "next_year_shares_ratio": 1.0139,
-    "per_cusip6": [
-     {
-      "cusip6": "177376",
-      "holders": 495,
-      "shares": 284490956,
-      "top_names": [
-       [
-        "CITRIX SYS INC",
-        23744
-       ],
-       [
-        "CITRIX SYSTEMS INC",
-        7299
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1064728,
     "name": "PEABODY ENERGY CORP",
     "t": "2015-12-31",
-    "ratio": 11.0414,
-    "inst_shares": 204265680.0,
+    "ratio": 7.8246,
+    "inst_shares": 144755817.0,
     "shares_out": 18500000.0,
     "shares_out_date": "2015-09-30",
     "next_year_shares_ratio": 1.0,
     "per_cusip6": [
      {
       "cusip6": "704549",
-      "holders": 196,
-      "shares": 204265680,
+      "holders": 190,
+      "shares": 144755817,
       "top_names": [
        [
         "PEABODY ENERGY CORP",
-        5715
+        5589
        ],
        [
         "PEABODY ENERGY CORP COM",
@@ -8941,35 +7477,6 @@
      }
     ],
     "class": "denominator_or_units"
-   },
-   {
-    "cik": 1463258,
-    "name": "Renewable Energy Group, Inc.",
-    "t": "2015-12-31",
-    "ratio": 1.579,
-    "inst_shares": 69215872.0,
-    "shares_out": 43834890.0,
-    "shares_out_date": "2015-10-31",
-    "next_year_shares_ratio": 0.8795,
-    "per_cusip6": [
-     {
-      "cusip6": "75972A",
-      "holders": 121,
-      "shares": 69215872,
-      "top_names": [
-       [
-        "RENEWABLE ENERGY GROUP INC",
-        8637
-       ],
-       [
-        "RENEWABLE ENERGY GROUP INC COM NEW",
-        349
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
     "cik": 1528129,
@@ -9028,296 +7535,6 @@
      }
     ],
     "class": "denominator_or_units"
-   },
-   {
-    "cik": 808450,
-    "name": "NAVISTAR INTERNATIONAL CORP",
-    "t": "2016-12-31",
-    "ratio": 1.7167,
-    "inst_shares": 140165998.0,
-    "shares_out": 81648269.0,
-    "shares_out_date": "2016-11-30",
-    "next_year_shares_ratio": 1.2057,
-    "per_cusip6": [
-     {
-      "cusip6": "63934E",
-      "holders": 132,
-      "shares": 140165998,
-      "top_names": [
-       [
-        "NAVISTAR INTL CORP NEW",
-        6045
-       ],
-       [
-        "NAVISTAR INTERNATIONAL CORP",
-        1357
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 867374,
-    "name": "ELECTRONICS FOR IMAGING INC",
-    "t": "2016-12-31",
-    "ratio": 1.8115,
-    "inst_shares": 84718325.0,
-    "shares_out": 46767667.0,
-    "shares_out_date": "2016-10-18",
-    "next_year_shares_ratio": 0.977,
-    "per_cusip6": [
-     {
-      "cusip6": "286082",
-      "holders": 183,
-      "shares": 84718325,
-      "top_names": [
-       [
-        "ELECTRONICS FOR IMAGING INC",
-        5123
-       ],
-       [
-        "ELECTRONICS FOR IMAGING",
-        1111
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 877890,
-    "name": "CITRIX SYSTEMS INC",
-    "t": "2016-12-31",
-    "ratio": 1.68,
-    "inst_shares": 262028224.0,
-    "shares_out": 155966012.0,
-    "shares_out_date": "2016-10-28",
-    "next_year_shares_ratio": 0.9661,
-    "per_cusip6": [
-     {
-      "cusip6": "177376",
-      "holders": 554,
-      "shares": 262028224,
-      "top_names": [
-       [
-        "CITRIX SYS INC",
-        23744
-       ],
-       [
-        "CITRIX SYSTEMS INC",
-        7299
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1125920,
-    "name": "SHUTTERFLY INC",
-    "t": "2016-12-31",
-    "ratio": 2.0038,
-    "inst_shares": 68020406.0,
-    "shares_out": 33945139.0,
-    "shares_out_date": "2016-11-02",
-    "next_year_shares_ratio": 0.9672,
-    "per_cusip6": [
-     {
-      "cusip6": "82568P",
-      "holders": 166,
-      "shares": 68020406,
-      "top_names": [
-       [
-        "SHUTTERFLY INC",
-        6278
-       ],
-       [
-        "SHUTTERFLY INC COM",
-        379
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1463258,
-    "name": "Renewable Energy Group, Inc.",
-    "t": "2016-12-31",
-    "ratio": 1.6235,
-    "inst_shares": 62593249.0,
-    "shares_out": 38553413.0,
-    "shares_out_date": "2016-10-31",
-    "next_year_shares_ratio": 1.0072,
-    "per_cusip6": [
-     {
-      "cusip6": "75972A",
-      "holders": 129,
-      "shares": 62593249,
-      "top_names": [
-       [
-        "RENEWABLE ENERGY GROUP INC",
-        8637
-       ],
-       [
-        "RENEWABLE ENERGY GROUP INC COM NEW",
-        349
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 867374,
-    "name": "ELECTRONICS FOR IMAGING INC",
-    "t": "2017-12-31",
-    "ratio": 1.7907,
-    "inst_shares": 81818497.0,
-    "shares_out": 45690919.0,
-    "shares_out_date": "2017-11-17",
-    "next_year_shares_ratio": 0.9615,
-    "per_cusip6": [
-     {
-      "cusip6": "286082",
-      "holders": 183,
-      "shares": 81818497,
-      "top_names": [
-       [
-        "ELECTRONICS FOR IMAGING INC",
-        5123
-       ],
-       [
-        "ELECTRONICS FOR IMAGING",
-        1111
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 877890,
-    "name": "CITRIX SYSTEMS INC",
-    "t": "2017-12-31",
-    "ratio": 1.6494,
-    "inst_shares": 248521682.0,
-    "shares_out": 150675226.0,
-    "shares_out_date": "2017-10-27",
-    "next_year_shares_ratio": 0.8944,
-    "per_cusip6": [
-     {
-      "cusip6": "177376",
-      "holders": 513,
-      "shares": 248521682,
-      "top_names": [
-       [
-        "CITRIX SYS INC",
-        23744
-       ],
-       [
-        "CITRIX SYSTEMS INC",
-        7299
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1125920,
-    "name": "SHUTTERFLY INC",
-    "t": "2017-12-31",
-    "ratio": 2.1061,
-    "inst_shares": 69148723.0,
-    "shares_out": 32832644.0,
-    "shares_out_date": "2017-10-27",
-    "next_year_shares_ratio": 1.0235,
-    "per_cusip6": [
-     {
-      "cusip6": "82568P",
-      "holders": 174,
-      "shares": 69148723,
-      "top_names": [
-       [
-        "SHUTTERFLY INC",
-        6278
-       ],
-       [
-        "SHUTTERFLY INC COM",
-        379
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1463258,
-    "name": "Renewable Energy Group, Inc.",
-    "t": "2017-12-31",
-    "ratio": 1.6973,
-    "inst_shares": 65911857.0,
-    "shares_out": 38832605.0,
-    "shares_out_date": "2017-10-31",
-    "next_year_shares_ratio": 0.9605,
-    "per_cusip6": [
-     {
-      "cusip6": "75972A",
-      "holders": 155,
-      "shares": 65911857,
-      "top_names": [
-       [
-        "RENEWABLE ENERGY GROUP INC",
-        8637
-       ],
-       [
-        "RENEWABLE ENERGY GROUP INC COM NEW",
-        349
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
-    "cik": 1411488,
-    "name": "BLACKHAWK NETWORK HOLDINGS, INC",
-    "t": "2017-12-31",
-    "ratio": 1.5985,
-    "inst_shares": 90816185.0,
-    "shares_out": 56813300.0,
-    "shares_out_date": "2017-10-10",
-    "next_year_shares_ratio": 1.0053,
-    "per_cusip6": [
-     {
-      "cusip6": "09238E",
-      "holders": 208,
-      "shares": 90816185,
-      "top_names": [
-       [
-        "BLACKHAWK NETWORK HLDGS INC",
-        4010
-       ],
-       [
-        "BLACKHAWK NETWORK HOLDINGS INC",
-        530
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
     "cik": 933136,
@@ -9381,35 +7598,6 @@
     "class": "denominator_or_units"
    },
    {
-    "cik": 1005757,
-    "name": "CSG SYSTEMS INTERNATIONAL INC",
-    "t": "2018-12-31",
-    "ratio": 1.6567,
-    "inst_shares": 55213766.0,
-    "shares_out": 33328416.0,
-    "shares_out_date": "2018-11-02",
-    "next_year_shares_ratio": 0.9885,
-    "per_cusip6": [
-     {
-      "cusip6": "126349",
-      "holders": 211,
-      "shares": 55213766,
-      "top_names": [
-       [
-        "CSG SYS INTL INC",
-        12575
-       ],
-       [
-        "CSG SYSTEMS INTL INC",
-        2295
-       ]
-      ],
-      "status": "exact"
-     }
-    ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
-   },
-   {
     "cik": 1505512,
     "name": "Regulus Therapeutics Inc.",
     "t": "2018-12-31",
@@ -9439,56 +7627,56 @@
     "class": "denominator_or_units"
    },
    {
-    "cik": 1005757,
-    "name": "CSG SYSTEMS INTERNATIONAL INC",
+    "cik": 928022,
+    "name": "Callon Petroleum Co",
     "t": "2019-12-31",
-    "ratio": 1.6479,
-    "inst_shares": 54291638.0,
-    "shares_out": 32946549.0,
-    "shares_out_date": "2019-10-29",
-    "next_year_shares_ratio": 1.0,
+    "ratio": 1.5448,
+    "inst_shares": 352804134.0,
+    "shares_out": 228386100.0,
+    "shares_out_date": "2019-11-01",
+    "next_year_shares_ratio": 0.1741,
     "per_cusip6": [
      {
-      "cusip6": "126349",
-      "holders": 223,
-      "shares": 54291638,
+      "cusip6": "13123X",
+      "holders": 260,
+      "shares": 352804134,
       "top_names": [
        [
-        "CSG SYS INTL INC",
-        12575
+        "CALLON PETE CO DEL",
+        9888
        ],
        [
-        "CSG SYSTEMS INTL INC",
-        2295
+        "CALLON PETROLEUM CO",
+        2533
        ]
       ],
       "status": "exact"
      }
     ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+    "class": "denominator_change (skaidymas / akcijų skaičiaus šuolis)"
    },
    {
-    "cik": 1005757,
-    "name": "CSG SYSTEMS INTERNATIONAL INC",
+    "cik": 867665,
+    "name": "ABRAXAS PETROLEUM CORP",
     "t": "2020-12-31",
-    "ratio": 1.6102,
-    "inst_shares": 53048025.0,
-    "shares_out": 32945906.0,
-    "shares_out_date": "2020-11-02",
-    "next_year_shares_ratio": 0.9909,
+    "ratio": 2.2848,
+    "inst_shares": 19199965.0,
+    "shares_out": 8403465.0,
+    "shares_out_date": "2020-11-06",
+    "next_year_shares_ratio": 1.0022,
     "per_cusip6": [
      {
-      "cusip6": "126349",
-      "holders": 222,
-      "shares": 53048025,
+      "cusip6": "003830",
+      "holders": 55,
+      "shares": 19199965,
       "top_names": [
        [
-        "CSG SYS INTL INC",
-        12575
+        "ABRAXAS PETE CORP",
+        3616
        ],
        [
-        "CSG SYSTEMS INTL INC",
-        2295
+        "ABRAXAS PETROLEUM CORP",
+        921
        ]
       ],
       "status": "exact"
@@ -9526,49 +7714,33 @@
     "class": "unexplained (galimi dublikatai / duomenų anomalija)"
    },
    {
-    "cik": 701869,
-    "name": "INDEPENDENCE HOLDING CO",
-    "t": "2021-12-31",
-    "ratio": 2.527,
-    "inst_shares": 37084108.0,
-    "shares_out": 14674936.0,
-    "shares_out_date": "2021-11-09",
-    "next_year_shares_ratio": 1.0,
+    "cik": 1725526,
+    "name": "HighPoint Resources Corp",
+    "t": "2020-12-31",
+    "ratio": 30.4715,
+    "inst_shares": 131183334.0,
+    "shares_out": 4305119.0,
+    "shares_out_date": "2020-10-30",
+    "next_year_shares_ratio": 0.996,
     "per_cusip6": [
      {
-      "cusip6": "453440",
-      "holders": 53,
-      "shares": 3171007,
+      "cusip6": "43114K",
+      "holders": 51,
+      "shares": 131183334,
       "top_names": [
        [
-        "INDEPENDENCE HLDG CO NEW",
-        1965
+        "HIGHPOINT RES CORP",
+        1568
        ],
        [
-        "INDEPENDENCE HOLDING CO",
-        525
+        "HIGHPOINT RESOURCES CORP",
+        416
        ]
       ],
       "status": "exact"
-     },
-     {
-      "cusip6": "G4761A",
-      "holders": 61,
-      "shares": 37084108,
-      "top_names": [
-       [
-        "INDEPENDENCE HOLDINGS CORP",
-        778
-       ],
-       [
-        "INDEPENDENCE HDS CORP-CL A",
-        47
-       ]
-      ],
-      "status": "core"
      }
     ],
-    "class": "unexplained (galimi dublikatai / duomenų anomalija)"
+    "class": "denominator_or_units"
    },
    {
     "cik": 1705338,
@@ -9601,74 +7773,66 @@
    }
   ],
   "suspicious_classes": {
-   "denominator_or_units": 16,
-   "unexplained (galimi dublikatai / duomenų anomalija)": 74,
+   "unexplained (galimi dublikatai / duomenų anomalija)": 15,
+   "denominator_or_units": 12,
    "denominator_change (skaidymas / akcijų skaičiaus šuolis)": 4,
    "multiple_share_classes_or_cusips": 2
   },
   "multi_cusip6": {
-   "rows_with_2plus_held_cusip6": 2385,
-   "share_of_rows_with_holders": 0.1231,
+   "rows_with_2plus_held_cusip6": 2106,
+   "share_of_rows_with_holders": 0.104,
    "sum_over_max_quantiles": {
-    "0.5": 1.008,
-    "0.75": 1.0207,
-    "0.9": 1.0417,
-    "0.99": 2.0
+    "0.5": 1.0078,
+    "0.75": 1.0196,
+    "0.9": 1.0399,
+    "0.99": 1.6667
    },
-   "share_ratio_le_1_05": 0.9199,
-   "share_ratio_gt_1_5": 0.0205,
+   "share_ratio_le_1_05": 0.9297,
+   "share_ratio_gt_1_5": 0.0119,
    "top_examples": [
+    {
+     "cik": 833444,
+     "t": "2019-12-31",
+     "max": 1,
+     "sum": 3,
+     "n_c6_held": 3,
+     "ratio": 3.0
+    },
     {
      "cik": 1163348,
      "t": "2016-12-31",
      "max": 1,
-     "sum": 4,
-     "n_c6_held": 4,
-     "ratio": 4.0
-    },
-    {
-     "cik": 70858,
-     "t": "2019-12-31",
-     "max": 2,
-     "sum": 7,
-     "n_c6_held": 5,
-     "ratio": 3.5
-    },
-    {
-     "cik": 70858,
-     "t": "2018-12-31",
-     "max": 2,
-     "sum": 6,
-     "n_c6_held": 4,
+     "sum": 3,
+     "n_c6_held": 3,
      "ratio": 3.0
     },
     {
-     "cik": 1458891,
-     "t": "2013-12-31",
-     "max": 5,
-     "sum": 13,
-     "n_c6_held": 7,
-     "ratio": 2.6
+     "cik": 1410636,
+     "t": "2015-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
+    },
+    {
+     "cik": 30697,
+     "t": "2019-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
     },
     {
      "cik": 833444,
-     "t": "2016-12-31",
-     "max": 4,
-     "sum": 10,
-     "n_c6_held": 3,
-     "ratio": 2.5
+     "t": "2018-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
     },
     {
-     "cik": 1140536,
-     "t": "2013-12-31",
-     "max": 5,
-     "sum": 11,
-     "n_c6_held": 5,
-     "ratio": 2.2
-    },
-    {
-     "cik": 38074,
-     "t": "2013-12-31",
+     "cik": 30697,
+     "t": "2020-12-31",
      "max": 1,
      "sum": 2,
      "n_c6_held": 2,
@@ -9683,7 +7847,15 @@
      "ratio": 2.0
     },
     {
-     "cik": 823768,
+     "cik": 833444,
+     "t": "2020-12-31",
+     "max": 1,
+     "sum": 2,
+     "n_c6_held": 2,
+     "ratio": 2.0
+    },
+    {
+     "cik": 30697,
      "t": "2018-12-31",
      "max": 1,
      "sum": 2,
@@ -9691,8 +7863,8 @@
      "ratio": 2.0
     },
     {
-     "cik": 823768,
-     "t": "2013-12-31",
+     "cik": 833444,
+     "t": "2021-12-31",
      "max": 1,
      "sum": 2,
      "n_c6_held": 2,
@@ -9701,7 +7873,7 @@
    ]
   },
   "_status": "ok",
-  "_seconds": 34
+  "_seconds": 48
  },
  "sic_audit": {
   "sic6324": {
@@ -9914,7 +8086,7 @@
   },
   "sic_list_companies": 5017,
   "_status": "ok",
-  "_seconds": 28
+  "_seconds": 41
  },
  "guards": [
   {
@@ -9924,8 +8096,8 @@
     "companyfacts": "ebcf4d3e32db",
     "submissions": "e6966b07d991",
     "company_tickers_exchange": "a64333df6113",
-    "yahoo_prices": "6f6909bc80de",
-    "prices": "6f6909bc80debee6"
+    "yahoo_prices": "740ed45bc99a",
+    "prices": "740ed45bc99a6f29"
    }
   },
   {
@@ -9946,6 +8118,6 @@
    "detail": null
   }
  ],
- "finished": "2026-12-05T21:34:00.105141+00:00",
+ "finished": "2026-12-05T23:22:21.379291+00:00",
  "status": "ok"
 }
