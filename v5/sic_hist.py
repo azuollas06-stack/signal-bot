@@ -54,6 +54,7 @@ def main(argv=None):
     ap.add_argument("--list", default="work_44/sic_tenk_list.json")
     ap.add_argument("--out", default="out_v5/stage44/sic_hist.json")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args(argv)
     lst = json.load(open(a.list))
     cl = SecClient(cache_dir="work_44/sec_cache_hdr")
@@ -61,10 +62,18 @@ def main(argv=None):
     items = sorted(lst.items(), key=lambda kv: int(kv[0]))
     if a.limit:
         items = items[:a.limit]
-    for k, (cik, v) in enumerate(items):
-        out[cik] = {"current_sic": v.get("current_sic"), "history": history(cl, cik, [tuple(x) for x in v.get("tenk") or []])}
-        if k % 500 == 0:
-            print(f"[{time.time() - T0:6.0f}s] {k}/{len(items)} {cl.stats}", flush=True)
+    # lygiagrečiai (SEC vėlinimas ~0,5 s); bendras SecClient ribotuvas užtikrina ≤ 8 užklausų/s visoms gijoms kartu
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=a.workers) as ex:
+        futs = {cik: ex.submit(history, cl, cik, [tuple(x) for x in v.get("tenk") or []]) for cik, v in items}
+        for k, (cik, v) in enumerate(items):
+            try:
+                h = futs[cik].result()
+            except Exception as e:
+                h = [("error", str(e)[:80])]
+            out[cik] = {"current_sic": v.get("current_sic"), "history": h}
+            if k % 500 == 0:
+                print(f"[{time.time() - T0:6.0f}s] {k}/{len(items)} {cl.stats}", flush=True)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     json.dump({"generated": dt.datetime.now(dt.timezone.utc).isoformat(), "client_stats": cl.stats, "companies": out},
               open(a.out, "w"), separators=(",", ":"))

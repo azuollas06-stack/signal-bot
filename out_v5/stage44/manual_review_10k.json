@@ -1,0 +1,474 @@
+{
+ "reviewer": "Claude (rankinė peržiūra pagal dokumentų skeletus out_v5/stage44/tenk_manual/*.json.gz)",
+ "date": "2026-12-05",
+ "documents": [
+  {
+   "ticker": "CDNL",
+   "accession": "0001193125-26-120014",
+   "filing_date": "2026-03-23",
+   "filing_agent_cik": "0001193125",
+   "sic": "1600",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "1 missing; 1A/7 short (tik turinys)",
+   "status_4_3": {
+    "1": "missing",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "failure_type": "išretintos antraštės",
+   "root_cause": "Donnelley HTML: raidės atskiruose span'uose → „It em 1. Business.“, „Ite m 1A. Risk Factors.“; ITEM_RE neatpažino kūno antraščių, liko tik turinys",
+   "verdict": "skaidymo klaida (skyriai yra)"
+  },
+  {
+   "ticker": "NB",
+   "accession": "0001193125-26-402806",
+   "filing_date": "2026-09-25",
+   "filing_agent_cik": "0001193125",
+   "sic": "1000",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "short (tik turinys)",
+   "status_4_3": {
+    "1": "short",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "failure_type": "išretintos ir įlietos antraštės",
+   "root_cause": "Donnelley: „PA RT I ITEM 1. B USINESS Introdu ction“, „ITEM 1A. R ISK FACTORS Our business…“ – antraštė su tekstu vienoje > 200 simb. pastraipoje",
+   "verdict": "skaidymo klaida"
+  },
+  {
+   "ticker": "RCKT",
+   "accession": "0001193125-26-076551",
+   "filing_date": "2026-02-26",
+   "filing_agent_cik": "0001193125",
+   "sic": "2834",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "1 missing; 1A/7 short",
+   "status_4_3": {
+    "1": "missing",
+    "1a": "short",
+    "7": "short",
+    "8": "ok"
+   },
+   "failure_type": "išretintos ir įlietos antraštės; dvi antraštės vienoje pastraipoje",
+   "root_cause": "Donnelley: „PA RT I Item 1. B usiness“, „Item 1A. R isk Factors We operate…“, „Item 6. Re served Item 7. Management’s …“",
+   "verdict": "skaidymo klaida"
+  },
+  {
+   "ticker": "OSW",
+   "accession": "0001193125-26-062456",
+   "filing_date": "2026-02-23",
+   "filing_agent_cik": "0001193125",
+   "sic": "7997",
+   "expected_sections": "1A (ir 1 ribos)",
+   "parser_result_4_3": "1A short; 1 „ok“, bet apėmė 1A",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "short",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "išretinta antraštė → ribos klaida",
+   "root_cause": "„I TEM 1A. RISK FACTORS“ neatpažinta – 1 punktas tęsėsi per visus rizikos veiksnius (euristika rodė „ok“)",
+   "verdict": "skaidymo klaida (klaidingai „ok“)"
+  },
+  {
+   "ticker": "TIPT",
+   "accession": "0001393726-26-000009",
+   "filing_date": "2026-03-09",
+   "filing_agent_cik": "0001393726",
+   "sic": "6331",
+   "expected_sections": "1A (ir 1 ribos)",
+   "parser_result_4_3": "1A short; 1 „ok“, bet apėmė 1A",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "short",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "išretinta antraštė → ribos klaida",
+   "root_cause": "„Ite m 1A. Risk Factors“ neatpažinta",
+   "verdict": "skaidymo klaida (klaidingai „ok“)"
+  },
+  {
+   "ticker": "CXW",
+   "accession": "0001193125-26-060669",
+   "filing_date": "2026-02-20",
+   "filing_agent_cik": "0001193125",
+   "sic": "6798",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "ok / ok / suspect_assignment",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "suspect_assignment",
+    "8": "ok"
+   },
+   "failure_type": "išretinti pavadinimai",
+   "root_cause": "„ITEM 1. B US INESS.“ ir išretintas MD&A tekstas („OVERV IEW“) – 7 punkto ribos teisingos, euristikos raktažodžiai neranda išretintų žodžių",
+   "verdict": "7: euristikos klaidinga žyma (skaidymas teisingas)"
+  },
+  {
+   "ticker": "HCSG",
+   "accession": "0000731012-26-000009",
+   "filing_date": "2026-02-13",
+   "filing_agent_cik": "0000731012",
+   "sic": "8050",
+   "expected_sections": "1",
+   "parser_result_4_3": "missing",
+   "status_4_3": {
+    "1": "missing",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "romėniškas skaitmuo",
+   "root_cause": "Kūne „Item I. Business.“ (I vietoj 1)",
+   "verdict": "skaidymo klaida"
+  },
+  {
+   "ticker": "CHCI",
+   "accession": "0001628280-26-018409",
+   "filing_date": "2026-03-17",
+   "filing_agent_cik": "0001628280",
+   "sic": "6500",
+   "expected_sections": "1A",
+   "parser_result_4_3": "missing",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "missing",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "skyriaus nėra",
+   "root_cause": "1A nėra nei turinyje, nei tekste (mažesnė ataskaitas teikianti įmonė)",
+   "verdict": "tikrai nėra (not_present)"
+  },
+  {
+   "ticker": "GJH",
+   "accession": "0001999371-26-007173",
+   "filing_date": "2026-03-30",
+   "filing_agent_cik": "0001999371",
+   "sic": "6189",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "short",
+   "status_4_3": {
+    "1": "short",
+    "1a": "short",
+    "7": "short",
+    "8": "short"
+   },
+   "failure_type": "„Not Applicable“",
+   "root_cause": "Trust sertifikatų 10-K: punktai užpildyti „Not Applicable“ / „None“",
+   "verdict": "tikrai nėra (not_applicable)"
+  },
+  {
+   "ticker": "BCTX",
+   "accession": "0001493152-26-049041",
+   "filing_date": "2026-10-28",
+   "filing_agent_cik": "0001493152",
+   "sic": "2834",
+   "expected_sections": "8",
+   "parser_result_4_3": "cross_reference (F puslapių neprijungta)",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "cross_reference"
+   },
+   "failure_type": "auditoriaus antraštė dviem pastraipomis",
+   "root_cause": "M2 agentas: „REPORT“ + „OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM“ atskirai – F puslapių atsarginis kelias nesuveikė",
+   "verdict": "skaidymo klaida"
+  },
+  {
+   "ticker": "GLRE",
+   "accession": "0001385613-26-000010",
+   "filing_date": "2026-03-09",
+   "filing_agent_cik": "0001385613",
+   "sic": "6331",
+   "expected_sections": "7",
+   "parser_result_4_3": "contaminated",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "contaminated",
+    "8": "ok"
+   },
+   "failure_type": "euristika",
+   "root_cause": "7 punkto ribos teisingos (baigiasi ties 7A); žymą sukelia frazė teksto viduje – žr. kontekstą po pakartotinės patikros",
+   "verdict": "tikrinama"
+  },
+  {
+   "ticker": "ALIS",
+   "accession": "0001493152-26-012686",
+   "filing_date": "2026-03-25",
+   "filing_agent_cik": "0001493152",
+   "sic": "7374",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "4.3 pataisyta (buvo missing)",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "„Item“ | „1.“ | „Business“ atskirose ląstelėse",
+   "root_cause": "M2 agentas (0001493152); pataisyta 4.3 (merge_split_headings)",
+   "verdict": "pataisyta"
+  },
+  {
+   "ticker": "HOUR",
+   "accession": "0001493152-26-012278",
+   "filing_date": "2026-03-24",
+   "filing_agent_cik": "0001493152",
+   "sic": "5961",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "4.3 pataisyta",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "tas pats",
+   "root_cause": "M2 agentas",
+   "verdict": "pataisyta"
+  },
+  {
+   "ticker": "GNLN",
+   "accession": "0001493152-26-014263",
+   "filing_date": "2026-03-31",
+   "filing_agent_cik": "0001493152",
+   "sic": "5099",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "4.3 pataisyta",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "tas pats",
+   "root_cause": "M2 agentas",
+   "verdict": "pataisyta"
+  },
+  {
+   "ticker": "IVF",
+   "accession": "0001493152-26-026775",
+   "filing_date": "2026-06-02",
+   "filing_agent_cik": "0001493152",
+   "sic": "3841",
+   "expected_sections": "1, 1A, 7",
+   "parser_result_4_3": "4.3 pataisyta",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "tas pats",
+   "root_cause": "M2 agentas",
+   "verdict": "pataisyta"
+  },
+  {
+   "ticker": "VNOM",
+   "accession": "0002074176-26-000010",
+   "filing_date": "2026-02-25",
+   "filing_agent_cik": "0002074176",
+   "sic": "1311",
+   "expected_sections": "1",
+   "parser_result_4_3": "4.3 pataisyta",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "„ITEMS 1 and 2.“ ir Item 15 kaip Item 1",
+   "root_cause": "Nafta ir dujos: bendras 1–2 punktas",
+   "verdict": "pataisyta"
+  },
+  {
+   "ticker": "CWCO",
+   "accession": "0001104659-26-028587",
+   "filing_date": "2026-03-16",
+   "filing_agent_cik": "0001104659",
+   "sic": "4941",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "DWSN",
+   "accession": "0001104659-26-037886",
+   "filing_date": "2026-03-31",
+   "filing_agent_cik": "0001104659",
+   "sic": "1382",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "FND",
+   "accession": "0001628280-26-009770",
+   "filing_date": "2026-02-19",
+   "filing_agent_cik": "0001628280",
+   "sic": "5211",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "HCC",
+   "accession": "0001193125-26-048914",
+   "filing_date": "2026-02-12",
+   "filing_agent_cik": "0001193125",
+   "sic": "1220",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "JCAP",
+   "accession": "0001104659-26-027199",
+   "filing_date": "2026-03-13",
+   "filing_agent_cik": "0001104659",
+   "sic": "6153",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "MGEE",
+   "accession": "0001193125-26-067036",
+   "filing_date": "2026-02-24",
+   "filing_agent_cik": "0001193125",
+   "sic": "4900",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "PLUS",
+   "accession": "0001140361-26-023171",
+   "filing_date": "2026-05-28",
+   "filing_agent_cik": "0001140361",
+   "sic": "5045",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "PSNL",
+   "accession": "0001193125-26-076615",
+   "filing_date": "2026-02-26",
+   "filing_agent_cik": "0001193125",
+   "sic": "8071",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "SNX",
+   "accession": "0001628280-26-003598",
+   "filing_date": "2026-01-27",
+   "filing_agent_cik": "0001628280",
+   "sic": "5045",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  },
+  {
+   "ticker": "TLF",
+   "accession": "0001140361-26-006550",
+   "filing_date": "2026-02-24",
+   "filing_agent_cik": "0001140361",
+   "sic": "3100",
+   "expected_sections": "1, 1A, 7, 8",
+   "parser_result_4_3": "ok",
+   "status_4_3": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "failure_type": "kontrolė",
+   "root_cause": "Ribos patikrintos: 1→1A→…→7→7A antraštės kūne, be kito punkto antraščių viduje; 8 – tekstas arba F puslapiai",
+   "verdict": "teisinga"
+  }
+ ]
+}

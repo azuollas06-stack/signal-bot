@@ -1,0 +1,1709 @@
+{
+ "reviewer": "Claude (rankinė peržiūra, 4.4)",
+ "date": "2026-12-05",
+ "mapping_version_reviewed": "f13-mapping-v2 (4.3)",
+ "summary": {
+  "exact": {
+   "n": 30,
+   "correct": 30
+  },
+  "core": {
+   "n": 30,
+   "correct": 22,
+   "incorrect": 7,
+   "questionable": 1
+  },
+  "ambiguous": {
+   "n": 20,
+   "correctly_unmapped": 20
+  },
+  "minority": {
+   "n": 15,
+   "correctly_unmapped": 9,
+   "false_negative": 6
+  },
+  "unmapped_companies": {
+   "n": 20
+  },
+  "suspicious_96": "peržiūrėta: dauguma – žinomi konvertuojamų obligacijų emitentai 2013–2017 (CACI, Booking/Priceline, WESCO, Lam, Huron, VeriSign, Omnicare, Iconix, PHH, GenCorp, Ciena); priežastis – obligacijos su tuo pačiu emitento CUSIP6, pažymėtos kaip SH; pataisyta (emisijos kodo filtras)"
+ },
+ "items": {
+  "exact": [
+   {
+    "cusip6": "85236P",
+    "cik": 1043186,
+    "status": "exact",
+    "total": 434,
+    "top": [
+     [
+      "STABILIS SOLUTIONS INC",
+      371
+     ],
+     [
+      "STABILIS ENERGY INC",
+      27
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "771049",
+    "cik": 1315098,
+    "status": "exact",
+    "total": 22424,
+    "top": [
+     [
+      "ROBLOX CORP",
+      18351
+     ],
+     [
+      "ROBLOX CORP CL A",
+      1650
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "03969F",
+    "cik": 1724521,
+    "status": "exact",
+    "total": 8111,
+    "top": [
+     [
+      "ARCUS BIOSCIENCES INC",
+      7524
+     ],
+     [
+      "ARCUS BIOSCIENCES INC COM",
+      271
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "525558",
+    "cik": 1158895,
+    "status": "exact",
+    "total": 14122,
+    "top": [
+     [
+      "LEMAITRE VASCULAR INC",
+      12445
+     ],
+     [
+      "LEMAITRE VASCULAR INC COM",
+      691
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "26622P",
+    "cik": 1516513,
+    "status": "exact",
+    "total": 11054,
+    "top": [
+     [
+      "DOXIMITY INC",
+      9202
+     ],
+     [
+      "DOXIMITY INC CL A",
+      746
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "834251",
+    "cik": 1548187,
+    "status": "exact",
+    "total": 794,
+    "top": [
+     [
+      "SOLITON INC",
+      760
+     ],
+     [
+      "SOLITON INC COM",
+      29
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "48129G",
+    "cik": 1665650,
+    "status": "exact",
+    "total": 64,
+    "top": [
+     [
+      "JPMORGAN CHASE FINL CO LLC",
+      55
+     ],
+     [
+      "JPMORGAN CUSHING 30 MLP INDEX ETNS DUE JUNE 15, 2037",
+      5
+     ]
+    ],
+    "verdict": "teisinga (ETN emitentas visatoje – ne nuosavybės vertybiniai popieriai)"
+   },
+   {
+    "cusip6": "91324T",
+    "cik": 826773,
+    "status": "exact",
+    "total": 150,
+    "top": [
+     [
+      "UNITEK GLOBAL SVCS INC",
+      75
+     ],
+     [
+      "UNITEK GLOBAL SERVICES INC",
+      29
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "81616X",
+    "cik": 827187,
+    "status": "exact",
+    "total": 5075,
+    "top": [
+     [
+      "SELECT COMFORT CORP",
+      3444
+     ],
+     [
+      "SELECT COMFORT CORPORATION",
+      858
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "63910B",
+    "cik": 1078207,
+    "status": "exact",
+    "total": 7649,
+    "top": [
+     [
+      "NAUTILUS INC",
+      6656
+     ],
+     [
+      "NAUTILUS INC COM",
+      293
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "893641",
+    "cik": 1260221,
+    "status": "exact",
+    "total": 49719,
+    "top": [
+     [
+      "TRANSDIGM GROUP INC",
+      43504
+     ],
+     [
+      "TRANSDIGM GROUP INC COM",
+      2844
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "918204",
+    "cik": 103379,
+    "status": "exact",
+    "total": 64228,
+    "top": [
+     [
+      "V F CORP",
+      43418
+     ],
+     [
+      "VF CORP",
+      9452
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "45170X",
+    "cik": 1036044,
+    "status": "exact",
+    "total": 3320,
+    "top": [
+     [
+      "IDENTIV INC",
+      2854
+     ],
+     [
+      "IDENTIVE GROUP INC",
+      155
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "106764",
+    "cik": 99359,
+    "status": "exact",
+    "total": 330,
+    "top": [
+     [
+      "BREEZE EASTERN CORP",
+      256
+     ],
+     [
+      "BREEZE-EASTERN CORP",
+      49
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "088786",
+    "cik": 1761612,
+    "status": "exact",
+    "total": 2814,
+    "top": [
+     [
+      "BICYCLE THERAPEUTICS PLC",
+      2421
+     ],
+     [
+      "BICYCLE THERAPEUTICS PLC SPONSORED ADS",
+      84
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "15930P",
+    "cik": 1106838,
+    "status": "exact",
+    "total": 578,
+    "top": [
+     [
+      "CHANTICLEER HLDGS INC",
+      424
+     ],
+     [
+      "CHANTICLEER HLDGS INCORPORATED UNIT EXP 122923",
+      32
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "47009K",
+    "cik": 1685715,
+    "status": "exact",
+    "total": 1971,
+    "top": [
+     [
+      "JAGGED PEAK ENERGY INC",
+      1858
+     ],
+     [
+      "JAGGED PEAK ENERGY INC COM",
+      31
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "835431",
+    "cik": 1407973,
+    "status": "exact",
+    "total": 401,
+    "top": [
+     [
+      "SONENDO INC",
+      360
+     ],
+     [
+      "SONENDO INC COM",
+      16
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "205477",
+    "cik": 23111,
+    "status": "exact",
+    "total": 3294,
+    "top": [
+     [
+      "COMPUTER TASK GROUP INC",
+      2854
+     ],
+     [
+      "COMPUTER TASK GROUP INC COM",
+      133
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "931422",
+    "cik": 104207,
+    "status": "exact",
+    "total": 11151,
+    "top": [
+     [
+      "WALGREEN CO",
+      8078
+     ],
+     [
+      "WALGREEN COMPANY",
+      966
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "25382K",
+    "cik": 1438231,
+    "status": "exact",
+    "total": 147,
+    "top": [
+     [
+      "DIGIMARC CORP",
+      131
+     ],
+     [
+      "DIGIMARC CORP COM",
+      7
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "052800",
+    "cik": 1034670,
+    "status": "exact",
+    "total": 24569,
+    "top": [
+     [
+      "AUTOLIV INC",
+      22151
+     ],
+     [
+      "AUTOLIV INC COM",
+      946
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "59001K",
+    "cik": 1113256,
+    "status": "exact",
+    "total": 11649,
+    "top": [
+     [
+      "MERITOR INC",
+      10562
+     ],
+     [
+      "MERITOR INC COM",
+      452
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "320557",
+    "cik": 1562463,
+    "status": "exact",
+    "total": 6574,
+    "top": [
+     [
+      "FIRST INTERNET BANCORP",
+      5966
+     ],
+     [
+      "FIRST INTERNET BANCORP COM",
+      225
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "17453B",
+    "cik": 20520,
+    "status": "exact",
+    "total": 36,
+    "top": [
+     [
+      "CITIZENS COMMUNICATIONS CO",
+      32
+     ],
+     [
+      "FRONTIER COMMUNICATIONS PARENT",
+      4
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "302492",
+    "cik": 1580560,
+    "status": "exact",
+    "total": 6826,
+    "top": [
+     [
+      "FLYWIRE CORPORATION",
+      5422
+     ],
+     [
+      "FLYWIRE CORP-VOTING",
+      406
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "44915N",
+    "cik": 1386858,
+    "status": "exact",
+    "total": 939,
+    "top": [
+     [
+      "HYPERION THERAPEUTICS INC",
+      855
+     ],
+     [
+      "HYPERION THERAPEUTICS",
+      17
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "000361",
+    "cik": 1750,
+    "status": "exact",
+    "total": 16731,
+    "top": [
+     [
+      "AAR CORP",
+      14927
+     ],
+     [
+      "AAR CORP COM",
+      980
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "59870L",
+    "cik": 1637913,
+    "status": "exact",
+    "total": 3037,
+    "top": [
+     [
+      "MILACRON HLDGS CORP",
+      2262
+     ],
+     [
+      "MILACRON HOLDINGS CORP",
+      570
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "817337",
+    "cik": 1076481,
+    "status": "exact",
+    "total": 2171,
+    "top": [
+     [
+      "SEQUENOM INC",
+      1925
+     ],
+     [
+      "SEQUENOM INC COM NEW",
+      56
+     ]
+    ],
+    "verdict": "teisinga"
+   }
+  ],
+  "core": [
+   {
+    "cusip6": "001578",
+    "cik": 1578732,
+    "status": "core",
+    "total": 25,
+    "top": [
+     [
+      "MARCUS & MILLICHAP INC COM",
+      25
+     ]
+    ],
+    "verdict": "teisinga įmonė, CUSIP6 – įvedimo klaida (neturi įtakos dėl didžiausios reikšmės taisyklės)"
+   },
+   {
+    "cusip6": "096332",
+    "cik": 106640,
+    "status": "core",
+    "total": 44,
+    "top": [
+     [
+      "WHIRLPOOL CORP",
+      44
+     ]
+    ],
+    "verdict": "teisinga įmonė, CUSIP6 – įvedimo klaida (neturi įtakos dėl didžiausios reikšmės taisyklės)"
+   },
+   {
+    "cusip6": "259465",
+    "cik": 1835632,
+    "status": "core",
+    "total": 30,
+    "top": [
+     [
+      "MARVELL TECHNOLOGY GROUP LTD",
+      28
+     ],
+     [
+      "MARVELL TECHNOLOGY GROU",
+      2
+     ]
+    ],
+    "verdict": "ABEJOTINA: Marvell Technology Group Ltd (pirmtakas) priskirtas Marvell Technology Inc (įpėdinis, 2021) – juridinis asmuo kitas"
+   },
+   {
+    "cusip6": "685564",
+    "cik": 820736,
+    "status": "core",
+    "total": 1966,
+    "top": [
+     [
+      "ORBITAL SCIENCES CORP",
+      1581
+     ],
+     [
+      "ORBITAL SCIENCES CORP.",
+      109
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "001103",
+    "cik": 69499,
+    "status": "core",
+    "total": 76,
+    "top": [
+     [
+      "MYLAN NV",
+      58
+     ],
+     [
+      "MYLAN",
+      15
+     ]
+    ],
+    "verdict": "NETEISINGA: Mylan N.V. (įpėdinis) priskirtas Mylan Inc."
+   },
+   {
+    "cusip6": "205826",
+    "cik": 23197,
+    "status": "core",
+    "total": 10918,
+    "top": [
+     [
+      "COMTECH TELECOMMUNICATIONS C",
+      7146
+     ],
+     [
+      "COMTECH TELECOMMUNICATIONS",
+      1452
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "67098H",
+    "cik": 812074,
+    "status": "core",
+    "total": 11152,
+    "top": [
+     [
+      "O-I GLASS INC",
+      9494
+     ],
+     [
+      "O-I GLASS INC COM",
+      507
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "001725",
+    "cik": 1725872,
+    "status": "core",
+    "total": 75,
+    "top": [
+     [
+      "BM TECHNOLOGIES INC CL A",
+      60
+     ],
+     [
+      "ASCENT INDUSTRIES CORP",
+      13
+     ]
+    ],
+    "verdict": "teisinga įmonė, CUSIP6 – įvedimo klaida (neturi įtakos dėl didžiausios reikšmės taisyklės)"
+   },
+   {
+    "cusip6": "320951",
+    "cik": 820313,
+    "status": "core",
+    "total": 217,
+    "top": [
+     [
+      "AMPHENOL CORP NEW",
+      52
+     ],
+     [
+      "AMPHENOL CORP",
+      49
+     ]
+    ],
+    "verdict": "teisinga įmonė, CUSIP6 – įvedimo klaida (neturi įtakos dėl didžiausios reikšmės taisyklės)"
+   },
+   {
+    "cusip6": "06051G",
+    "cik": 70858,
+    "status": "core",
+    "total": 122,
+    "top": [
+     [
+      "BANK OF AMERICA",
+      55
+     ],
+     [
+      "BANK OF AMERICA COR",
+      28
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "209341",
+    "cik": 921500,
+    "status": "core",
+    "total": 640,
+    "top": [
+     [
+      "CONSOLIDATED GRAPHICS INC",
+      504
+     ],
+     [
+      "CONSOLIDATED GRAPHICS INC COM",
+      37
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "09075G",
+    "cik": 1858685,
+    "status": "core",
+    "total": 86,
+    "top": [
+     [
+      "BIOFRONTERA AG",
+      74
+     ],
+     [
+      "BIOFRONTERA AG ADR",
+      4
+     ]
+    ],
+    "verdict": "NETEISINGA: Biofrontera AG (patronuojanti, ADR) priskirta Biofrontera Inc. (dukterinė)"
+   },
+   {
+    "cusip6": "88224Q",
+    "cik": 1077428,
+    "status": "core",
+    "total": 21633,
+    "top": [
+     [
+      "TEXAS CAPITAL BANCSHARES INC",
+      10813
+     ],
+     [
+      "TEXAS CAP BANCSHARES INC",
+      7854
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "584688",
+    "cik": 1113481,
+    "status": "core",
+    "total": 8375,
+    "top": [
+     [
+      "MEDICINES CO",
+      5944
+     ],
+     [
+      "MEDICINES COMPANY",
+      1244
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "553368",
+    "cik": 1801368,
+    "status": "core",
+    "total": 14473,
+    "top": [
+     [
+      "MP MATERIALS CORP",
+      12519
+     ],
+     [
+      "MP MATERIALS CORP COM CL A",
+      1035
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "898697",
+    "cik": 909494,
+    "status": "core",
+    "total": 5733,
+    "top": [
+     [
+      "TUCOWS INC",
+      4967
+     ],
+     [
+      "TUCOWS INC-CLASS A",
+      260
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "92046N",
+    "cik": 1080034,
+    "status": "core",
+    "total": 1077,
+    "top": [
+     [
+      "VALUECLICK INC",
+      900
+     ],
+     [
+      "VALUECLICK INC COM",
+      60
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "892356",
+    "cik": 916365,
+    "status": "core",
+    "total": 65590,
+    "top": [
+     [
+      "TRACTOR SUPPLY CO",
+      50555
+     ],
+     [
+      "TRACTOR SUPPLY COMPANY",
+      7341
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "G4761A",
+    "cik": 701869,
+    "status": "core",
+    "total": 922,
+    "top": [
+     [
+      "INDEPENDENCE HOLDINGS CORP",
+      778
+     ],
+     [
+      "INDEPENDENCE HDS CORP-CL A",
+      47
+     ]
+    ],
+    "verdict": "NETEISINGA: Independence Holdings Corp (SPAC, 2021) priskirta Independence Holding Co (draudikas)"
+   },
+   {
+    "cusip6": "053499",
+    "cik": 1418100,
+    "status": "core",
+    "total": 47,
+    "top": [
+     [
+      "AVAYA INC",
+      36
+     ],
+     [
+      "AVAYA INC COM",
+      6
+     ]
+    ],
+    "verdict": "NETEISINGA: senasis Avaya Inc priskirtas Avaya Holdings"
+   },
+   {
+    "cusip6": "011539",
+    "cik": 717605,
+    "status": "core",
+    "total": 27,
+    "top": [
+     [
+      "HEXCEL CORPORATION",
+      27
+     ]
+    ],
+    "verdict": "teisinga įmonė, CUSIP6 – įvedimo klaida (neturi įtakos dėl didžiausios reikšmės taisyklės)"
+   },
+   {
+    "cusip6": "530610",
+    "cik": 1355096,
+    "status": "core",
+    "total": 74,
+    "top": [
+     [
+      "LIBERTY INTERACTIVE LLC",
+      44
+     ],
+     [
+      "LIBERTY INTERACTIVE(HSNI)CVT14",
+      8
+     ]
+    ],
+    "verdict": "NETEISINGA: Liberty Interactive LLC (dukterinė, konvertuojamos obligacijos) priskirta Liberty Interactive / QVC Group"
+   },
+   {
+    "cusip6": "22765Y",
+    "cik": 1179060,
+    "status": "core",
+    "total": 578,
+    "top": [
+     [
+      "CROSSTEX ENERGY INC",
+      493
+     ],
+     [
+      "CROSSTEX ENERGY",
+      20
+     ]
+    ],
+    "verdict": "NETEISINGA: Crosstex Energy Inc (GP) priskirta Crosstex Energy LP"
+   },
+   {
+    "cusip6": "915302",
+    "cik": 1792044,
+    "status": "core",
+    "total": 31,
+    "top": [
+     [
+      "UPJOHN CO",
+      31
+     ]
+    ],
+    "verdict": "NETEISINGA: istorinis Upjohn Co priskirtas Viatris (buv. Upjohn Inc)"
+   },
+   {
+    "cusip6": "611662",
+    "cik": 1110783,
+    "status": "core",
+    "total": 38,
+    "top": [
+     [
+      "MONSANTO CO",
+      31
+     ],
+     [
+      "MONSANTO",
+      7
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "74838J",
+    "cik": 353569,
+    "status": "core",
+    "total": 9953,
+    "top": [
+     [
+      "QUIDEL CORP",
+      8791
+     ],
+     [
+      "QUIDEL CORP COM",
+      529
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "B8W67B",
+    "cik": 1316631,
+    "status": "core",
+    "total": 88,
+    "top": [
+     [
+      "LIBERTY GLOBAL PLC CL C",
+      50
+     ],
+     [
+      "LIBERTY GLOBAL PLC CL C (NON-VOTING)",
+      12
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "727493",
+    "cik": 914025,
+    "status": "core",
+    "total": 11587,
+    "top": [
+     [
+      "PLANTRONICS INC NEW",
+      7460
+     ],
+     [
+      "PLANTRONICS INC",
+      2773
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "749685",
+    "cik": 110621,
+    "status": "core",
+    "total": 42855,
+    "top": [
+     [
+      "RPM INTL INC",
+      28887
+     ],
+     [
+      "RPM INTERNATIONAL INC",
+      6564
+     ]
+    ],
+    "verdict": "teisinga"
+   },
+   {
+    "cusip6": "747525",
+    "cik": 804328,
+    "status": "core",
+    "total": 156616,
+    "top": [
+     [
+      "QUALCOMM INC",
+      133362
+     ],
+     [
+      "QUALCOMM INC COM",
+      9541
+     ]
+    ],
+    "verdict": "teisinga"
+   }
+  ],
+  "ambiguous": [
+   {
+    "cusip6": "246647",
+    "top": [
+     [
+      "DELEK US HLDGS INC",
+      2891
+     ],
+     [
+      "DELEK US HOLDINGS INC",
+      1140
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "91201T",
+    "top": [
+     [
+      "UNITED STS GASOLINE FD LP",
+      135
+     ],
+     [
+      "UNITED STATES GAS FUND LP",
+      122
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "531229",
+    "top": [
+     [
+      "LIBERTY MEDIA CORP DEL",
+      47082
+     ],
+     [
+      "LIBERTY MEDIA CORP DELAWARE",
+      31432
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "98145W",
+    "top": [
+     [
+      "WORLD ENERGY SOLUTIONS INC D",
+      110
+     ],
+     [
+      "WORLD ENERGY SOLUTIONS INC",
+      16
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "226372",
+    "top": [
+     [
+      "CRESTWOOD MIDSTREAM PARTNERS",
+      59
+     ],
+     [
+      "CRESTWOOD MIDSTREAM PRTNERS",
+      23
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "57667L",
+    "top": [
+     [
+      "MATCH GROUP INC NEW",
+      18384
+     ],
+     [
+      "MATCH GROUP INC",
+      3450
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "00BVVB",
+    "top": [
+     [
+      "STERIS PLC",
+      17
+     ],
+     [
+      "STERIS",
+      12
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "12674R",
+    "top": [
+     [
+      "C&J ENERGY SVCS INC NEW",
+      1760
+     ],
+     [
+      "C&J ENERGY SERVICES INC",
+      333
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "249908",
+    "top": [
+     [
+      "DEPOMED INC",
+      4667
+     ],
+     [
+      "DEPOMED INC COM",
+      241
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "SBGH1M",
+    "top": [
+     [
+      "PERRIGO PLC",
+      36
+     ],
+     [
+      "PERRIGO CO PLC",
+      3
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "08986R",
+    "top": [
+     [
+      "BIGLARI HLDGS INC",
+      6379
+     ],
+     [
+      "BIGLARI HOLDINGS INC",
+      1094
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "78646V",
+    "top": [
+     [
+      "SAFEHOLD INC",
+      4209
+     ],
+     [
+      "SAFEHOLD INC COM",
+      239
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "91732J",
+    "top": [
+     [
+      "US ECOLOGY INC",
+      5159
+     ],
+     [
+      "US ECOLOGY INC COM",
+      338
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "94106B",
+    "top": [
+     [
+      "WASTE CONNECTIONS INC",
+      32328
+     ],
+     [
+      "WASTE CONNECTIONS INC COM",
+      1787
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "G84720",
+    "top": [
+     [
+      "STERIS PLC",
+      6024
+     ],
+     [
+      "STERIS PLC SHS USD",
+      309
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "12467B",
+    "top": [
+     [
+      "C&J ENERGY SVCS INC",
+      1167
+     ],
+     [
+      "C&J ENERGY SERVICES INC",
+      350
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "03212B",
+    "top": [
+     [
+      "AMPLIFY ENERGY CORP NEW",
+      3562
+     ],
+     [
+      "AMPLIFY ENERGY CORP",
+      710
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "085789",
+    "top": [
+     [
+      "BERRY PETE CO",
+      304
+     ],
+     [
+      "BERRY PETROLEUM CO-CLASS A",
+      41
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "125013",
+    "top": [
+     [
+      "ALLERGAN PLC",
+      12
+     ],
+     [
+      "ALLERGAN INC COM USD0.01",
+      5
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   },
+   {
+    "cusip6": "57665R",
+    "top": [
+     [
+      "MATCH GROUP INC",
+      6066
+     ],
+     [
+      "MATCH GROUP INC COM",
+      288
+     ]
+    ],
+    "verdict": "teisingai nesusieta: tas pats pavadinimas keliems juridiniams asmenims (pirmtakas / įpėdinis); galima išspręsti tik pagal laiką"
+   }
+  ],
+  "minority": [
+   {
+    "cusip6": "33739E",
+    "top": [
+     [
+      "FIRST TRUST PREFERRED SECURITIES AND INCOME ETF",
+      1349
+     ],
+     [
+      "FIRST TRUST PREFERRED SECURITIES AND  INCOME ETF",
+      724
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "72754H",
+    "top": [
+     [
+      "PLASMATECH BIOPHARMACEUTICAL",
+      45
+     ],
+     [
+      "PLASMATECH  BIOPHARMACEUTICAL",
+      2
+     ]
+    ],
+    "verdict": "KLAIDINGAI NESUSIETA: Abeona (buv. PlasmaTech Biopharmaceuticals) – vienaskaita / daugiskaita"
+   },
+   {
+    "cusip6": "G9600F",
+    "top": [
+     [
+      "VERSIGENT PLC",
+      565
+     ],
+     [
+      "VERSIGENT PLC ORDINARY SHARES",
+      61
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "53228F",
+    "top": [
+     [
+      "LIFESTANCE HEALTH GROUP INC",
+      4285
+     ],
+     [
+      "LIFESTANCE HEALTH GROUP INC COM",
+      243
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "042744",
+    "top": [
+     [
+      "ARROW FINL CORP",
+      5732
+     ],
+     [
+      "ARROW FINANCIAL CORP",
+      1334
+     ]
+    ],
+    "verdict": "KLAIDINGAI NESUSIETA: Arrow Financial – tikėtina (FINL / bankas)"
+   },
+   {
+    "cusip6": "87975F",
+    "top": [
+     [
+      "TELOMIR PHARMACEUTICALS INC",
+      464
+     ],
+     [
+      "TELOMIR PHARMACEUTICALS INC COM",
+      16
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "25388B",
+    "top": [
+     [
+      "DIGITAL RIV INC",
+      834
+     ],
+     [
+      "DIGITAL RIVER INC",
+      515
+     ]
+    ],
+    "verdict": "KLAIDINGAI NESUSIETA: Digital River – santrumpa RIV"
+   },
+   {
+    "cusip6": "71943U",
+    "top": [
+     [
+      "PHYSICIANS RLTY TR",
+      11789
+     ],
+     [
+      "PHYSICIANS REALTY TRUST",
+      3433
+     ]
+    ],
+    "verdict": "KLAIDINGAI NESUSIETA: Physicians Realty Trust – RLTY TR"
+   },
+   {
+    "cusip6": "00B11Z",
+    "top": [
+     [
+      "LEGRAND SA",
+      46
+     ],
+     [
+      "FLUOR CORP",
+      1
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "829242",
+    "top": [
+     [
+      "SINCLAIR INC",
+      3110
+     ],
+     [
+      "SINCLAIR INC CL A",
+      150
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "66285W",
+    "top": [
+     [
+      "N TX TWY AUTH",
+      11
+     ],
+     [
+      "NORTH TX TWY AUTH REV,   SUB LIEN REV BDS, BUILD AMERICA BONDS DIRECT PAY",
+      4
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "286202",
+    "top": [
+     [
+      "ELEPHANT TALK COMM CORP",
+      374
+     ],
+     [
+      "ELEPHANT TALK COMMUNICATIONS",
+      79
+     ]
+    ],
+    "verdict": "KLAIDINGAI NESUSIETA: Elephant Talk Communications – COMM"
+   },
+   {
+    "cusip6": "74022D",
+    "top": [
+     [
+      "PRECISION DRILLING CORP",
+      8589
+     ],
+     [
+      "PRECISION DRILLING CORP COM NEW",
+      172
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "G21082",
+    "top": [
+     [
+      "CHINA YUCHAI INTL LTD",
+      3711
+     ],
+     [
+      "CHINA YUCHAI INTL LTD COM",
+      187
+     ]
+    ],
+    "verdict": "teisingai nesusieta (fondas, užsienio emitentas, obligacijos arba įmonė ne visatoje)"
+   },
+   {
+    "cusip6": "124830",
+    "top": [
+     [
+      "CBL & ASSOC PPTYS INC",
+      9542
+     ],
+     [
+      "CBL & ASSOCIATES PROPERTIES",
+      1234
+     ]
+    ],
+    "verdict": "KLAIDINGAI NESUSIETA: CBL & Associates Properties – ASSOC PPTYS"
+   }
+  ],
+  "unmapped_companies": [
+   {
+    "cik": 1347652,
+    "names": [
+     "CorEnergy Infrastructure Trust, Inc.",
+     "TORTOISE CAPITAL RESOURCES CORP"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1440024,
+    "names": [
+     "Roadrunner Transportation Systems, Inc.",
+     "Roadrunner Transportation Services Holdings, Inc."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1303330,
+    "names": [
+     "China Housing & Land Development, Inc.",
+     "Pacific Northwest Productions Inc."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1556593,
+    "names": [
+     "Rithm Capital Corp.",
+     "New Residential Investment Corp."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 64472,
+    "names": [
+     "GENCOR INDUSTRIES INC"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1724344,
+    "names": [
+     "Entasis Therapeutics Holdings Inc.",
+     "Entasis Therapeutics Ltd"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 73020,
+    "names": [
+     "NORTHWEST NATURAL GAS CO"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1606745,
+    "names": [
+     "Liberty TripAdvisor Holdings, Inc."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 92416,
+    "names": [
+     "SOUTHWEST GAS CORP"
+    ],
+    "reason": "multiple_possible_ciks",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1062530,
+    "names": [
+     "DIGITAL RIVER INC /DE"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1237831,
+    "names": [
+     "GLOBUS MEDICAL INC"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 51644,
+    "names": [
+     "INTERPUBLIC GROUP OF COMPANIES, INC.",
+     "INTERPUBLIC GROUP OF COMPANIES INC"
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 751364,
+    "names": [
+     "NNN REIT, INC.",
+     "NATIONAL RETAIL PROPERTIES, INC."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1692412,
+    "names": [
+     "Playa Hotels & Resorts N.V.",
+     "Porto Holdco B.V."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1394156,
+    "names": [
+     "Diversified Restaurant Holdings, Inc.",
+     "Diversified Restaurants Holding, Inc."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1084961,
+    "names": [
+     "ENCORE CAPITAL GROUP INC",
+     "MCM CAPITAL GROUP INC"
+    ],
+    "reason": "multiple_possible_ciks",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1656239,
+    "names": [
+     "Pinnacle Entertainment, Inc.",
+     "PNK Entertainment, Inc."
+    ],
+    "reason": "multiple_possible_ciks",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1321268,
+    "names": [
+     "Eastern Insurance Holdings, Inc.",
+     "Lancaster Holdings Company, Inc."
+    ],
+    "reason": "name_only_minority_in_cusip",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1111665,
+    "names": [
+     "TELECOMMUNICATION SYSTEMS INC /FA/"
+    ],
+    "reason": "name_mismatch_partial",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   },
+   {
+    "cik": 1031316,
+    "names": [
+     "FRANKLIN STREET PROPERTIES CORP /MA/",
+     "FRANKLIN STREET PARTNERS LP"
+    ],
+    "reason": "name_mismatch_partial",
+    "verdict": "priežastis patvirtinta automatiškai; dalis – santrumpos / įpėdiniai (žr. ataskaitą)"
+   }
+  ]
+ }
+}
