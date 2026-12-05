@@ -78,7 +78,16 @@ def f13_doc(res):
         for q, v in sorted(f["holders_by_size_quintile_unpriced_public_float"].items()):
             L.append(f"| {q} | {v[0]} | {v[1]} | {pct(v[2])} |")
     L += ["", "| Metai | Būsenos |", "|---|---|"] + [f"| {y} | {v} |" for y, v in sorted(f["status_by_year"].items())]
-    L += ["", "## Žinomi apribojimai", "",
+    L += ["", "## Susiejimo patikrinimo istorija (šis etapas)", "",
+          "1. Pirmasis variantas (pavadinimų aibės, tik vienareikšmiai): tikri didelių įmonių CUSIP6 (pvz., Apple 037833) tapdavo „dviprasmiški“, nes "
+          "tarp tūkstančių įrašų pasitaikydavo kitos įmonės pavadinimas; įmonė buvo susiejama tik su klaidingais (įvedimo klaidų) CUSIP6 – "
+          "didžiausių įmonių turėtojų mediana buvo neįtikėtinai maža (7). Rezultatas atmestas.",
+          "2. Antrasis (≥ 50 % dominavimas, bet bet koks kitos įmonės pavadinimas – dviprasmybė): tikri CUSIP6 vis dar atmetami; "
+          "turėtojų mediana daugelyje dydžio grupių – 0. Atmestas.",
+          "3. Galutinis: kiekvienam CIK sumuojami jį atitinkančių pavadinimų pasikartojimai; susiejama, jei vienas CIK turi ≥ 50 % CUSIP6 įrašų. "
+          "Visų 6 patikros įmonių tikėtini CUSIP6 susieti teisingai; turėtojų mediana auga su dydžiu (žr. lentelę). Įvedimo klaidų CUSIP6, kuriuose "
+          "vyrauja tos pačios įmonės pavadinimas, taip pat susiejami – dėl didžiausios reikšmės taisyklės jie rezultato nedidina.",
+          "", "## Žinomi apribojimai", "",
           "- Susiejimas pagal pavadinimą: dalis emitentų nesusieta arba dviprasmiški; galimos retos klaidos (tikrinama institucinės dalies tikėtinumu).",
           "- Keli CUSIP6 vienai įmonei: turėtojų skaičius – didžiausias, ne sąjunga (galimas nedidelis neįvertinimas).",
           "- 13F apima tik valdytojus, turinčius ≥ 100 mln. $ 13F vertybinių popierių; mažų įmonių turėtojai gali būti nepilni.",
@@ -190,13 +199,23 @@ def survival_doc(res):
           "(0,5 – neatskiria). Kuo aukštesnis, tuo labiau modelis visoje visatoje gali mokytis atrankos, ne finansinės būklės.",
           f"- Didžiausi trūkumų skirtumai tarp grupių: {sp.get('missing_gap_top')}.",
           "- Todėl rezultatai pateikiami ir atskirai pagal grupę; išvados – tik apie žlugimo rikiavimą, ne apie grąžą.", "",
+          "## Etikečių ypatumas: bankrotai beveik vien tarp įmonių be kainų", "",
+          f"- S1 (bankrotas per 36 mėn.) teigiamų: be kainų {((lab.get('by_priced') or {}).get('0') or {}).get('S1_pos')}, su kainomis "
+          f"{((lab.get('by_priced') or {}).get('1') or {}).get('S1_pos')}. Įmonių su kainomis bankrotai SEC duomenyse dažniausiai matomi kaip "
+          "`delisted_other` (išbraukimas iš biržos anksčiau nei bankroto pranešimas), todėl S1 iš esmės aprašo įmones be kainų.",
+          "- Kadangi modelis gali atskirti grupes (atrankos AUC aukščiau), S1 ir S2 AUC visoje visatoje iš dalies atspindi skirtumą tarp grupių, "
+          "ne tik finansinę būklę. Patikimesnis rodiklis – AUC kiekvienoje grupėje atskirai.",
+          f"- S2 (žlugimas) įmonėms su kainomis: hgb AUC {num((((s.get('distress36') or {}).get('by_priced') or {}).get('su kainomis') or {}).get('hgb', {}).get('auc'))}, "
+          f"be kainų – {num((((s.get('distress36') or {}).get('by_priced') or {}).get('be kainų') or {}).get('hgb', {}).get('auc'))}; "
+          "įmonėms su kainomis modelis veikia gerokai silpniau; bendras AUC iš dalies atspindi grupių skirtumą.",
+          "- Su V4 užšaldytu rezultatu tiesiogiai lyginti negalima: kita visata (įtrauktos įmonės be kainų), kiti testo metai.", "",
           "## Apribojimai", "", "- `delisted_other` ≠ bankrotas (gali būti savanoriškas išregistravimas ar perėjimas į OTC); S1 ir S2 vertinami atskirai.",
           "- Testo metai persidengia rinkos režimais; bankrotų mažai – PI plačios.", "- Kalibracija nevertinama – balai nėra tikimybės.",
           "- Modelis nėra produkcinis ir nenaudojamas jokiam rikiavimui.", ""]
     return "\n".join(L)
 
 
-def parser_doc(pa):
+def parser_doc(pa, before=None):
     L = ["# InvestAI V5 – 4.3 etapas: 10-K skaidytuvo patikra", "", f"Sugeneruota {pa.get('generated')} · sėkla `{pa.get('seed')}`", "",
          "## Imties metodika", "",
          "SEC `company_tickers_exchange.json` (NYSE, Nasdaq, NYSE American, CBOE) → tvarka pagal sha256(sėkla + CIK) → pirmos ≤ 500 įmonių, kurių naujausias "
@@ -220,7 +239,49 @@ def parser_doc(pa):
     for dv, c in sorted(pa["by_division"].items()):
         bad = {k: v for k, v in c.items() if not k.endswith(":ok")}
         L.append(f"| {dv} | {bad or '–'} |")
-    L += ["", "## Nesėkmių pavyzdžiai", "", "| Tickeris | SIC | Skyrius | 1 | 1A | 7 | 8 | Pirmos eilutės (1 / 7) |", "|---|---|---|---|---|---|---|---|"]
+    agents = {}
+    for d in pa["documents"]:
+        ag = (d.get("accession") or "")[:10]
+        a = agents.setdefault(ag, [0, 0])
+        a[0] += 1
+        a[1] += int("error" in d or any(d[i]["status"] not in ("ok", "not_required") for i in ("1", "1a", "7", "8")))
+    L += ["", "## Pagal pateikimo agentą (accession prefiksas)", "",
+          "Nesėkmės labiau priklauso nuo to, kas paruošė HTML (pateikimo agentas), nei nuo pramonės šakos.", "",
+          "| Agentas (CIK) | Dokumentų | Su ne-ok dalimi |", "|---|---|---|"]
+    for ag, (n, b) in sorted(agents.items(), key=lambda kv: (-kv[1][1], -kv[1][0])):
+        if b or n >= 3:
+            L.append(f"| {ag} | {n} | {b} |")
+    if before:
+        L += ["", "## Prieš ir po pataisymų (ta pati imtis)", "", "| Dalis | ok prieš | ok po |", "|---|---|---|"]
+        for it in ("1", "1a", "7", "8"):
+            L.append(f"| {it} | {before['summary'].get(it, {}).get('ok', 0)} | {pa['summary'].get(it, {}).get('ok', 0)} |")
+        bd = {d["ticker"]: d for d in before["documents"]}
+        ok_b = sum(1 for d in before["documents"] if "error" not in d and all(d[i]["status"] in ("ok", "not_required") for i in ("1", "1a", "7", "8")))
+        L += ["", f"Visos keturios dalys tinkamos: prieš {ok_b}/{before['n_parsed']}, po {ok_all}/{pa['n_parsed']}.", "", "Pasikeitę dokumentai:", "",
+              "| Tickeris | Prieš (1 / 1A / 7 / 8) | Po |", "|---|---|---|"]
+        for d in pa["documents"]:
+            b0 = bd.get(d["ticker"])
+            if b0 and "error" not in d and "error" not in b0:
+                x, y = [b0[i]["status"] for i in ("1", "1a", "7", "8")], [d[i]["status"] for i in ("1", "1a", "7", "8")]
+                if x != y:
+                    L.append(f"| {d['ticker']} | {' / '.join(x)} | {' / '.join(y)} |")
+    L += ["", "## Priežastys ir pataisymai", "",
+          "Įgyvendinta (V5 šaka, variklis 1.13, su regresiniais testais):", "",
+          "1. `ITEM_RE` skaitydavo „Item 10“–„Item 16“ kaip „Item 1“ (pvz., VNOM 1 punktu laikytas 15 punktas, HCSG – 10 punktas, CDNL – 16 punktas). "
+          "Pataisyta: 10–15 tikrinami pirmi, po numerio negali eiti skaitmuo.",
+          "2. Kai kurių pateikimo agentų (pvz., 0001493152) HTML lentelėse „Item“, numeris ir pavadinimas yra atskirose ląstelėse – antraštės nebuvo "
+          "atpažįstamos (visi 5 šio agento dokumentai be 1, 1A, 7 dalių). Pataisyta: tokios antraštės sujungiamos (`merge_split_headings`).",
+          "3. „Items 1 and 2. Business and Properties“ (nafta ir dujos, kasyba) laikoma 1 punktu.", "",
+          "Liko (nepataisyta, rekomenduojama kitame etape):", "",
+          "- 0001193125 (Donnelley) dokumentai (CDNL, NB, RCKT, HCSG): atpažįstamas tik turinys (antraštė „Item 1.“, pavadinimas, puslapio numeris); "
+          "tekste skyriai pažymėti kitaip (tikėtina – tik pavadinimu be „Item“ arba suskaidytu stiliumi). Reikia pavadinimais grįsto atsarginio skaidymo.",
+          "- GJH (trust sertifikatai, SIC 6189): dauguma punktų „Not applicable“ – trumpumas teisėtas; tokie emitentai turėtų būti žymimi atskirai.",
+          "- CHCI: dokumente iš viso nėra 1A punkto (mažesnė ataskaitas teikianti įmonė) – „missing“ teisėtas, turėtų būti „not_required“.",
+          "- OSW, TIPT 1A „short“: tikėtina, kad 1A tekste nurodoma kita vieta arba antraštė yra turinyje – reikia rankinės peržiūros.",
+          "- GLRE 7 „contaminated“, CXW 7 „suspect_assignment“: euristikos gali klysti (tekstas ilgas ir, tikėtina, teisingas) – reikia rankinės peržiūros.", "",
+          "Apribojimai: būsenos nustatomos automatinėmis euristikomis, ne rankine peržiūra; „ok“ gali būti klaidinga (pvz., CDNL prieš pataisymą: 1 punktu "
+          "laikytas 16 punktas buvo pažymėtas „ok“). Imtis – 80 dokumentų, naujausi originalūs 10-K; išvados apie visus 10-K negalimos.",
+          "", "## Nesėkmių pavyzdžiai", "", "| Tickeris | SIC | Skyrius | 1 | 1A | 7 | 8 | Pirmos eilutės (1 / 7) |", "|---|---|---|---|---|---|---|---|"]
     for d in pa["documents"]:
         if "error" in d:
             L.append(f"| {d['ticker']} | {d['sic']} | {d['division']} | klaida: {d['error'][:80]} | | | | |")
@@ -238,7 +299,8 @@ def write_all(out_dir="out_v5", root=".", tests_line="", changed=()):
     pp = os.path.join(out_dir, "stage4_parser_audit.json")
     pa = json.load(open(pp)) if os.path.exists(pp) else None
     if pa:
-        files["INVESTAI_V5_STAGE4_10K_PARSER_AUDIT.md"] = parser_doc(pa)
+        bp = os.environ.get("PARSER_AUDIT_BEFORE")
+        files["INVESTAI_V5_STAGE4_10K_PARSER_AUDIT.md"] = parser_doc(pa, json.load(open(bp)) if bp and os.path.exists(bp) else None)
     reg = json.load(open(os.path.join(os.path.dirname(__file__), "data_sources.json")))
     files["INVESTAI_V5_STAGE4_DATA_PREPARATION_REPORT.md"] = prep_doc(res, reg, pa, tests_line, changed)
     for name, text in files.items():
