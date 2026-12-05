@@ -23,6 +23,8 @@ Ribiniai atvejai (rodiklis pažymimas `unavailable` su priežastimi, pakaitalas 
 """
 import datetime as dt
 
+from .. import fin_class as FC
+
 TYPE = "DERIVED_METRIC"
 CURRENCY = "USD"
 DURATION = ("revenue", "gross_profit", "cogs", "operating_income", "net_income", "cfo", "capex", "sbc", "da", "buybacks", "dividends",
@@ -36,7 +38,19 @@ NAMES = {"revenue": "pajamos", "gross_profit": "bendrasis pelnas", "cogs": "pard
          "shareholder_returns": "akcininkams grąžinta (dividendai + supirkimai)",
          "fcf_minus_sbc": "koreguotas FCF (FCF − akcijomis atlyginta; analitinis, ne ataskaitinis FCF)"}
 CHANGE = DURATION + INSTANT + ("fcf", "shareholder_returns", "fcf_minus_sbc")
-ANNUAL_DAYS = (330, 400)                 # metinis laikotarpis / metų skirtumas tarp palyginamų datų
+ANNUAL_DAYS = (330, 400)
+LIMITS = {
+    "_default": "Apskaičiuota iš SEC XBRL faktų (anksčiausia pateikta versija); ne SEC duomuo; tik metiniai laikotarpiai.",
+    "roic_proxy": "Prieš mokesčius (veiklos pelnas, ne NOPAT); investuotas kapitalas apytikslis (nuomos, prekybos įsipareigojimai, goodwill "
+                  "nekoreguojami); reikia abiejų balanso datų ir skolos žymų – be jų neskaičiuojamas; bankams ir draudikams netaikomas.",
+    "cash_conversion": "Neprasmingas, kai grynasis pelnas ≤ 0; vienkartiniai pelno straipsniai iškraipo.",
+    "fcf_conversion": "Neprasmingas, kai grynasis pelnas ≤ 0.",
+    "capital_deployed_to_cfo": "Reikia visų keturių dalių; trūkstama dalis nelaikoma 0; įsigijimai su akcijomis neįtraukti.",
+    "capex_to_cfo": "Neprasmingas, kai CFO ≤ 0.",
+    "sbc_to_revenue": "SBC – nepiniginė sąnauda; atskleidimas gali skirtis.",
+    "gross_margin": "Kai kurios bendrovės (pvz., MO – akcizai) bendrąjį pelną skaičiuoja ne kaip pajamos − savikaina.",
+    "fcf_minus_sbc": "Analitinis rodiklis, ne ataskaitinis FCF.",
+}                 # metinis laikotarpis / metų skirtumas tarp palyginamų datų
 
 
 def _num(x, d):
@@ -48,6 +62,10 @@ def display(value, kind):
         return None
     if kind in ("ratio", "pct_change"):
         return f"{_num(value * 100, 1)} %"
+    if kind == "pp_change":
+        return f"{'+' if value > 0 else ''}{_num(value * 100, 1)} p. p."
+    if kind == "multiple":
+        return f"{_num(value, 2)}×"
     a = abs(value)
     return f"{_num(value / 1e9, 2)} mlrd. $" if a >= 1e9 else f"{_num(value / 1e6, 1)} mln. $" if a >= 1e6 else f"{_num(value, 0)} $"
 
@@ -145,14 +163,14 @@ def compute(report):
         val = op(a["value"], b["value"]) if reason is None else None
         return add(_dm(mid, NAMES[key], formula, "usd", recs, val, reason, {"start": ref.get("start"), "end": end}, rd))
 
-    def ratio(key, name, num, den, formula, den_label, num_label):
+    def ratio(key, name, num, den, formula, den_label, num_label, kind="ratio"):
         if num is None and den is None:
             return None
         recs = [r for r in (num, den) if r]
         ref = den or num
         mid = f"DM-{key}-{ref['end']}"
         if num is None or den is None:
-            return add(_dm(mid, name, formula, "ratio", recs, None,
+            return add(_dm(mid, name, formula, kind, recs, None,
                            f"trūksta įvesties: {num_label if num is None else den_label} (trūkstama reikšmė nelaikoma nuliu)",
                            {"start": ref.get("start"), "end": ref["end"]}, rd))
         reason = None
@@ -166,7 +184,7 @@ def compute(report):
         if reason is None and den["value"] < 0:
             reason = f"{den_label} neigiamas – santykis neprasmingas (būtų klaidinantis procentas)"
         val = num["value"] / den["value"] if reason is None else None
-        return add(_dm(mid, name, formula, "ratio", recs, val, reason, {"start": den.get("start"), "end": den["end"]}, rd))
+        return add(_dm(mid, name, formula, kind, recs, val, reason, {"start": den.get("start"), "end": den["end"]}, rd))
 
     for slot in ("cur", "prev"):
         f = combine("fcf", "cfo", "capex", lambda a, b: a - b, "cfo − capex", slot)
@@ -193,6 +211,68 @@ def compute(report):
               "(dividends + buybacks) / net_income", "grynasis pelnas", "dividendai + supirkimai")
         ratio("returns_to_fcf", "Akcininkams grąžinta / FCF", sr, X.get("fcf", {}).get(slot), "(dividends + buybacks) / (cfo − capex)", "FCF",
               "dividendai + supirkimai")
+
+        # --- R3: pinigų konversija, kapitalo intensyvumas, kapitalo paskirstymas (tų pačių metų įvestys)
+        ni, cfo = X.get("net_income", {}).get(slot), X.get("cfo", {}).get(slot)
+        ratio("cash_conversion", "Pinigų konversija (CFO / grynasis pelnas)", cfo, ni, "cfo / net_income", "grynasis pelnas",
+              "pinigų srautai iš veiklos", kind="multiple")
+        ratio("fcf_conversion", "FCF konversija (FCF / grynasis pelnas)", X.get("fcf", {}).get(slot), ni, "(cfo − capex) / net_income",
+              "grynasis pelnas", "FCF", kind="multiple")
+        ratio("capex_to_cfo", "Kapitalo investicijos / CFO", X.get("capex", {}).get(slot), cfo, "capex / cfo", "pinigų srautai iš veiklos",
+              "kapitalo investicijos")
+        ratio("sbc_to_revenue", "Akcijomis atlyginta / pajamos", X.get("sbc", {}).get(slot), rev, "sbc / revenue", "pajamos",
+              "akcijomis atlyginta")
+        parts = {k: X.get(k, {}).get(slot) for k in ("capex", "acquisitions", "buybacks", "dividends")}
+        if cfo is not None and any(parts.values()):
+            miss = [k for k, v in parts.items() if v is None]
+            recs = [v for v in parts.values() if v] + [cfo]
+            reason = (f"trūksta įvesties: {', '.join(miss)} (trūkstama reikšmė nelaikoma nuliu)" if miss else
+                      _units(recs) or next((p for p in map(_check_period, recs) if p), None) or _same_period(recs))
+            if reason is None and cfo["value"] <= 0:
+                reason = "pinigų srautai iš veiklos ≤ 0 – santykis neprasmingas"
+            add(_dm(f"DM-capital_deployed_to_cfo-{cfo['end']}", "Kapitalo paskirstymas / CFO (capex + įsigijimai + supirkimai + dividendai)",
+                    "(capex + acquisitions + buybacks + dividends) / cfo", "ratio", recs,
+                    sum(v["value"] for v in parts.values()) / cfo["value"] if reason is None else None, reason,
+                    {"start": cfo.get("start"), "end": cfo["end"]}, rd))
+
+    # --- R3: maržų pokytis procentiniais punktais (ne procentinis augimas)
+    for key in ("gross_margin", "operating_margin", "net_margin", "fcf_margin"):
+        ds = sorted((d for d in out.values() if d["metric_id"].startswith(f"DM-{key}-")), key=lambda d: d["metric_id"])
+        if len(ds) != 2:
+            continue
+        a, b = ds
+        reason = None if a["status"] == b["status"] == "ok" else "bent vienų metų marža neprieinama"
+        if reason is None:
+            gap = _days(a["periods"]["end"], b["periods"]["end"])
+            if not ANNUAL_DAYS[0] <= gap <= ANNUAL_DAYS[1]:
+                reason = f"laikotarpiai nepalyginami (tarp pabaigų {gap} d.)"
+        recs = [_as_input(a, key), _as_input(b, key)]
+        add(_dm(f"DM-chg_pp_{key}-{a['periods']['end']}_{b['periods']['end']}", f"{a['name']}: pokytis p. p.",
+                f"{key}[{b['periods']['end']}] − {key}[{a['periods']['end']}] (procentiniai punktai)", "pp_change", recs,
+                b["value"] - a["value"] if reason is None else None, reason,
+                {"from": {"end": a["periods"]["end"]}, "to": {"end": b["periods"]["end"]}}, rd))
+
+    # --- R3: ROIC proxy (prieš mokesčius) = veiklos pelnas / vidutinis investuotas kapitalas
+    op = X.get("operating_income", {}).get("cur")
+    if op is not None:
+        bal = {(k, sl): X.get(k, {}).get(sl) for k in ("equity", "lt_debt", "cur_debt", "cash") for sl in ("cur", "prev")}
+        miss = sorted({k for (k, sl), v in bal.items() if v is None})
+        recs = [op] + [v for v in bal.values() if v]
+        reason = (f"trūksta įvesties: {', '.join(miss)} (trūkstama reikšmė nelaikoma nuliu; be abiejų balanso datų ROIC neskaičiuojamas)"
+                  if miss else _units(recs) or _check_period(op))
+        val = None
+        if reason is None:
+            ic = {sl: bal[("equity", sl)]["value"] + bal[("lt_debt", sl)]["value"] + bal[("cur_debt", sl)]["value"] - bal[("cash", sl)]["value"]
+                  for sl in ("cur", "prev")}
+            if bal[("equity", "cur")]["end"] != op["end"]:
+                reason = "balanso data nesutampa su veiklos pelno laikotarpio pabaiga"
+            elif min(ic.values()) <= 0:
+                reason = "investuotas kapitalas ≤ 0 (pvz., neigiamas nuosavas kapitalas ar daugiau pinigų nei kapitalo) – ROIC neprasmingas"
+            else:
+                val = op["value"] / ((ic["cur"] + ic["prev"]) / 2)
+        add(_dm(f"DM-roic_proxy-{op['end']}", "ROIC proxy (prieš mokesčius; analitinis, ne SEC duomuo)",
+                "operating_income / ((IC_t + IC_t−1) / 2), IC = equity + lt_debt + cur_debt − cash", "ratio", recs, val, reason,
+                {"start": op.get("start"), "end": op["end"]}, rd))
 
     for m in CHANGE:
         cur, prev = X.get(m, {}).get("cur"), X.get(m, {}).get("prev")
@@ -224,6 +304,14 @@ def compute(report):
             pr = "neigiama bazė – procentinis pokytis būtų klaidinantis (žr. absoliutų pokytį)"
         add(_dm(f"DM-chg_pct_{m}-{tag}", f"{NAMES[m].capitalize()}: pokytis %", f"({m}[{cur['end']}] − {m}[{prev['end']}]) / {m}[{prev['end']}]",
                 "pct_change", recs, (cur["value"] - prev["value"]) / prev["value"] if pr is None else None, pr, periods, rd))
+    fin = FC.classify(report["meta"].get("sic"))["class"] in FC.EXCLUDED_FROM_STRATEGIES
+    for d in out.values():
+        key = d["metric_id"].split("-")[1]
+        base = key.split("_", 2)[2] if key.startswith(("chg_abs_", "chg_pct_", "chg_pp_")) else key
+        if fin and base in FC.INCOMPATIBLE_METRICS and d["status"] == "ok":
+            d.update(status="unavailable", value=None, display=None,
+                     reason="finansų institucija (bankas / draudikas, D5) – bendras rodiklis netaikomas")
+        d["limitations"] = LIMITS.get(base, LIMITS["_default"])
     return [out[k] for k in sorted(out)]
 
 

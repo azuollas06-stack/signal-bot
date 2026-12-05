@@ -590,14 +590,20 @@ EXPLAIN_NA_RE = re.compile(
 def dm_value_in_text(text, d):
     """Ar išvestinio rodiklio reikšmė parašyta tekste (apvalinimo tikslumu; ženklas gali būti išreikštas žodžiu „sumažėjo“)."""
     t = PART_DATE_RE.sub(" ", normalize_word_dates(text or ""))
-    pct = d.get("kind") in ("ratio", "pct_change")
-    v = abs(d["value"])
+    kind, v = d.get("kind"), abs(d["value"])
+    # (ar teksto skaičius – procentas, lyginama reikšmė): p. p. rašomi be „%“ (×100); kartotiniai – be „%“
+    want = {"ratio": [(True, v)], "pct_change": [(True, v)], "pp_change": [(False, v * 100), (True, v)],
+            "multiple": [(False, v)]}.get(kind, [(False, v)])
     for vs, is_pct, tols in _numbers_tol(t):
-        if is_pct != pct:
-            continue
-        if any(abs(abs(x) - v) <= tol + 1e-12 for x, tol in zip(vs, tols)):
-            return True
+        for p_, target in want:
+            if is_pct == p_ and any(abs(abs(x) - target) <= tol + 1e-12 for x, tol in zip(vs, tols)):
+                return True
     return False
+
+
+def _dm_number_values(d):
+    """Skaičiai, kuriuos teiginio tekste gali pagrįsti cituotas rodiklis (p. p. – ir ×100 forma)."""
+    return [d["value"], d["value"] * 100] if d.get("kind") == "pp_change" else [d["value"]]
 
 
 def derived_problems(dmids, category, dms, dm_bad, ev, text=""):
@@ -753,8 +759,8 @@ def validate_ai(raw_text, report):
             dmids = [str(x) for x in _l(c.get("derived_metric_ids"))]
             prob = SC.claim_problems(cl, ev, src, rd)
             prob += derived_problems(dmids, cl["category"], dms, dm_bad, ev, cl["text"])
-            dm_vals = [dms[x]["value"] for x in dmids if x in dms and dms[x].get("status") == "ok"
-                       and not derived_problems([x], "ANALYST_INTERPRETATION", dms, dm_bad, ev, cl["text"])]
+            dm_vals = [v for x in dmids if x in dms and dms[x].get("status") == "ok"
+                       and not derived_problems([x], "ANALYST_INTERPRETATION", dms, dm_bad, ev, cl["text"]) for v in _dm_number_values(dms[x])]
             texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
                      for e in cl["evidence_ids"] if e in ev]
             if not prob and cl["category"] == "VERIFIED_FACT" and not numbers_supported(cl["text"], texts, rd_dates):

@@ -644,7 +644,7 @@ def test_fcf_prev_and_validator_version_recorded():
     assert any(c.get("metric") == "fcf_prev" and c["value"] == 8e6 for c in rep["claims"])
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "s", "mock", "claude-haiku-5-5",
                        AI.validate_ai(_ai_resp(rep, []), rep), {"cost_usd": 0})
-    assert full["meta"]["validator_version"] == "ai-validator-1.5" and full["meta"]["engine_version"] == "v5-research-engine-1.11"
+    assert full["meta"]["validator_version"] == "ai-validator-1.5" and full["meta"]["engine_version"] == "v5-research-engine-1.12"
 
 
 def test_split_items_takes_f_pages_when_item8_is_only_a_reference():

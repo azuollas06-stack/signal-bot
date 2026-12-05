@@ -5,9 +5,10 @@ import json
 
 from . import ai as AI
 from . import derived as DV
+from .. import fin_class as FC
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.11"
+ENGINE_VERSION = "v5-research-engine-1.12"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -108,6 +109,7 @@ def assemble(company, research_date, reg, B, snapshot, provider="none", model_id
     model_cut = AI.MODEL_KNOWLEDGE_CUTOFF.get(model_id or "")
     meta = {"schema_version": SC.SCHEMA_VERSION, "engine_version": ENGINE_VERSION, "ticker": company["ticker"], "cik": int(company["cik"]),
             "company_name": company.get("name"), "research_date": research_date, "data_snapshot_version": snapshot,
+            "sic": company.get("sic"), "fin_class": FC.classify(company.get("sic"))["class"],
             "ai_provider": provider, "model_id": model_id, "prompt_version": AI.PROMPT_VERSION if provider != "none" else None,
             "prompt_hash": AI.prompt_hash() if provider != "none" else None,
             "validator_version": AI.VALIDATOR_VERSION if provider != "none" else None,

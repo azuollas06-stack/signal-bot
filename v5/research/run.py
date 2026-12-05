@@ -103,7 +103,7 @@ def main(argv=None):
     sub_b, sub_m = EV.fetch(EV.SEC_SUBMISSIONS.format(cik=cik), ua, raw)
     cf_b, cf_m = EV.fetch(EV.SEC_FACTS.format(cik=cik), ua, raw)
     sub, cf = json.loads(sub_b), json.loads(cf_b)
-    company = {"ticker": a.ticker.upper(), "cik": cik, "name": sub.get("name") or title}
+    company = {"ticker": a.ticker.upper(), "cik": cik, "name": sub.get("name") or title, "sic": sub.get("sic") or None}
     rows = EV.filings_table(sub, rd)
     tk, tk_amend = EV.latest_annual(rows)
     tenk = None

@@ -1,0 +1,120 @@
+name: InvestAI v5 stage 4.3 (duomenų paruošimas)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Tik SEC (nemokama) + esama Yahoo grandinė tyrimams. Jokių mokamų duomenų,
+# AI užklausų, reitingų, Telegram, svetainės ar main pakeitimų.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v5_stage4.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  f13:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: SEC 13F → institucinių turėtojų skaičius (PIT)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.run_13f --out work_13f
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-13f
+          path: |
+            work_13f/grid_13f.csv.gz
+            work_13f/names_13f.csv.gz
+            work_13f/subs_13f.csv.gz
+            work_13f/diag_13f.json
+          retention-days: 90
+
+  audit:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: 10-K skaidytuvo patikra (80 įmonių)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.parser_audit --n 80 --out out_v5/stage4_parser_audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-parser-audit
+          path: out_v5/stage4_parser_audit.json
+          retention-days: 90
+
+  stage4:
+    needs: [f13, audit]
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: v5-13f
+          path: work_13f
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: v5-parser-audit
+          path: out_v5
+      - name: Automatiniai testai (V2–V5)
+        run: |
+          mkdir -p out_v5
+          python -m pytest -q tests/ 2>&1 | tee out_v5/pytest_stage4.txt
+      - name: V5 4.3 etapas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.run_stage4
+      - name: Įrašyti rezultatus (tik V5 šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          mkdir -p out_v5/stage4
+          cp work_13f/diag_13f.json out_v5/stage4/diag_13f.json 2>/dev/null || true
+          for p in out_v5/stage4_results.json out_v5/stage4_parser_audit.json out_v5/stage4/diag_13f.json out_v5/pytest_stage4.txt; do
+            if [ -e "$p" ]; then git add -f "$p"; fi
+          done
+          git status --short
+          git diff --cached --quiet && exit 0
+          git commit -m "v5: 4.3 etapo rezultatai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v5-stage4-results
+          path: out_v5/
+          retention-days: 90
