@@ -28,8 +28,10 @@ KW = {"1": (re.compile(r"\b(products?|services?|customers?|employees|competition
 MIN_CHARS = {"1": 2000, "1a": 2000, "7": 2000, "8": 2000}
 XREF = re.compile(r"(incorporated (herein )?by reference|appears? (on|in) pages?|is (included|contained) in|see (the )?information (under|in))", re.I)
 NOT_REQ = re.compile(r"(not required|smaller reporting compan(y|ies)|not applicable)", re.I)
+# 4.4: auditoriaus išvados antraštė – tik pastraipos pradžioje (GLRE: nuoroda „see “Report of Independent …” in the Exhibits“
+# MD&A tekste nėra užteršimas; patikrinta rankiniu būdu). Kitos žymės – kaip 4.3.
 CONTAM = re.compile(r"(KNOW ALL (MEN|PERSONS) BY THESE PRESENTS|Pursuant to the requirements of (Section 13|the Securities Exchange Act)|"
-                    r"Report of Independent Registered Public Accounting Firm|^/s/)", re.I | re.M)
+                    r"^\s*Report of Independent Registered Public Accounting Firm|^/s/)", re.I | re.M)
 
 
 def division(sic):

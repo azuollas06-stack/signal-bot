@@ -216,3 +216,22 @@ def test_exit_detail_v2_transfer_registered_before_delisting():
     end = D(2016, 6, 30)
     fl = [(D(2016, 6, 10), "8-A12B", ""), (D(2016, 6, 30), "25-NSE", "")]
     assert XS.detail(fl, end)[0] == "exchange_transfer" and XS.VERSION == "exit_detail_v2"
+
+
+def test_tenk_unknown_item_codes_and_fpages_stop_at_later_items():
+    assert EV.squeezed_heading("Item 8C. Something") is None                     # MMED: KeyError '8C' prieš pataisymą
+    assert EV.ITEM_RE.match("Item 16. Form 10-K Summary").group(1) == "16"
+    body = "Balance sheets and statements of operations with notes to financial statements. " * 60
+    paras = ["Item 8. Financial Statements and Supplementary Data", "See pages F-1.", "Item 9. Changes in and Disagreements with Accountants",
+             "None.", "Item 15. Exhibits and Financial Statement Schedules", "Report of Independent Registered Public Accounting Firm", body,
+             "I TEM 16. FORM 10-K SUMMARY", "None."]
+    _, det = EV.split_items_detail(paras)
+    fp = det["8"]["f_pages"]
+    assert paras[fp["start"]].startswith("Report of") and fp["end"] <= len(paras) - 2   # F puslapiai baigiasi prieš 16 punktą
+
+
+def test_contamination_check_ignores_quoted_cross_reference():
+    from v5 import parser_audit as PA
+    txt = "Our results were audited (see “ Report of Independent Registered Public Accounting Firm ” in the Exhibits)."
+    assert PA.contam_context(txt) is None
+    assert PA.contam_context("Report of Independent Registered Public Accounting Firm\nTo the shareholders") is not None

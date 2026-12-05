@@ -149,10 +149,10 @@ def dei_fact(cf, tag, research_date, unit="shares"):
 # ------------------------------------------------------------------ 10-K tekstas
 # 10–15 tikrinami pirmi ir po numerio negali eiti skaitmuo: kitaip „Item 10“ / „Item 15“ būdavo skaitomi kaip „Item 1“ (4.3 patikra: VNOM, HCSG).
 # „Items 1 and 2. Business and Properties“ (kasyba, nafta ir dujos) – laikoma 1 punktu.
-ITEM_RE = re.compile(r"^\s*items?\s+(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])(?:\s*(?:and|&|,)\s*\d{1,2}[a-c]?(?![0-9]))?"
+ITEM_RE = re.compile(r"^\s*items?\s+(1[0-6]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])(?:\s*(?:and|&|,)\s*\d{1,2}[a-c]?(?![0-9]))?"
                      r"\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
 ITEM_WORD_ONLY = re.compile(r"^\s*items?\s*$", re.I)
-ITEM_NUM_ONLY = re.compile(r"^\s*(1[0-5]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
+ITEM_NUM_ONLY = re.compile(r"^\s*(1[0-6]|1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9)(?![0-9])\s*[\.:\-–—]?\s*(.{0,160})$", re.I)
 
 
 # 4.4: raidėmis išretintos / į tekstą įlietos antraštės (rankinė peržiūra: Donnelley 0001193125 – „It em 1. Business.“,
@@ -189,6 +189,8 @@ def squeezed_heading(p):
     if not m:
         return None
     item = "1" if m.group(1) == "I" else m.group(1)
+    if item not in SQ_TITLE_RE:                       # pvz., „8C“ – ne 10-K punktas (MMED, 4.4 pakartotinė patikra)
+        return None
     t = SQ_TITLE_RE[item].match(sq, m.end())
     if not t:
         return None
@@ -340,7 +342,8 @@ def split_items_detail(paras):
         best = (0, 0, 0)
         for a, p in enumerate(paras):
             if len(p) < 200 and _audit_at(paras, a):
-                b = next((x for x in range(a + 1, len(paras)) if x in head_idx or (len(paras[x]) < 200 and _stops(paras[x], "8"))), len(paras))
+                b = next((x for x in range(a + 1, len(paras)) if x in head_idx or (len(paras[x]) < 200 and (_stops(paras[x], "8") or heading_item(paras[x])))),
+                         len(paras))
                 size = sum(len(q) for q in paras[a:b])
                 if size > best[2]:
                     best = (a, b, size)
