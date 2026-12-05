@@ -102,13 +102,14 @@ def main(argv=None):
     sub, cf = json.loads(sub_b), json.loads(cf_b)
     company = {"ticker": a.ticker.upper(), "cik": cik, "name": sub.get("name") or title}
     rows = EV.filings_table(sub, rd)
-    tk = EV.latest(rows, ("10-K", "10-K/A", "20-F", "10-KT"))
+    tk, tk_amend = EV.latest_annual(rows)
     tenk = None
     if tk and tk["primary_doc"]:
         url = EV.SEC_ARCHIVE.format(cik=cik, acc=tk["accession"].replace("-", ""), doc=tk["primary_doc"])
         html, hm = EV.fetch(url, ua, raw)
         paras = EV.html_to_paragraphs(html)
-        tenk = {"row": tk, "url": url, "paragraphs": paras, "items": EV.split_items(paras), "sha256": hm["sha256"], "retrieved_at": hm["retrieved_at"]}
+        tenk = {"row": tk, "url": url, "paragraphs": paras, "items": EV.split_items(paras), "sha256": hm["sha256"], "retrieved_at": hm["retrieved_at"],
+                "later_amendment": tk_amend}
     price = month_price(company["ticker"], rd)
     reg = EV.Registry(rd)
     B = DT.build(reg, rd, company, sub, cf, tenk, price)

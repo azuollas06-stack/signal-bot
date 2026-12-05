@@ -20,6 +20,9 @@ on:
       max_usd:
         description: "Vieno AI kvietimo limitas, USD"
         default: "0.25"
+      mode:
+        description: "research | diag10k (diag10k – tik 10-K skaidymo patikra, be AI ir be įrašų)"
+        default: "research"
 
 permissions:
   contents: write
@@ -36,16 +39,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}      # naujausia šakos būsena (ne SHA paleidimo metu) – kad eilėje laukę paleidimai nekonfliktuotų
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements-v3.txt
+      - name: 10-K diagnostika (be AI)
+        if: github.event.inputs.mode == 'diag10k'
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          TICKERS: ${{ github.event.inputs.tickers }}
+          DATES: ${{ github.event.inputs.dates }}
+        run: |
+          IFS=',' read -ra T <<< "$TICKERS"
+          for t in "${T[@]}"; do python -m v5.research.diag10k --ticker "$(echo $t | xargs)" --date "${DATES:-$(date -u +%F)}" || echo "klaida: $t"; done
       - name: Automatiniai testai (V2–V5)
+        if: github.event.inputs.mode != 'diag10k'
         run: |
           mkdir -p out_v5
           python -m pytest -q tests/ 2>&1 | tee out_v5/pytest_stage3.txt
       - name: Tyrimai
+        if: github.event.inputs.mode != 'diag10k'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -60,11 +75,23 @@ jobs:
           if [ "$PROVIDER" = "anthropic" ] && [ -z "$ANTHROPIC_API_KEY" ]; then echo "V5_ANTHROPIC_API_KEY nenustatytas – AI žingsnis negalimas"; exit 1; fi
           IFS=',' read -ra T <<< "$TICKERS"
           IFS=',' read -ra D <<< "${DATES:-$(date -u +%F)}"
-          for t in "${T[@]}"; do for d in "${D[@]}"; do
-            python -m v5.research.run --ticker "$(echo $t | xargs)" --date "$(echo $d | xargs)" --provider "$PROVIDER" --max-usd "$MAX_USD"
+          FAIL=""
+          for t in "${T[@]}"; do for d in "${D[@]}"; do         # vieno tickerio klaida nesustabdo kitų
+            python -m v5.research.run --ticker "$(echo $t | xargs)" --date "$(echo $d | xargs)" --provider "$PROVIDER" --max-usd "$MAX_USD" || FAIL="$FAIL $t/$d"
           done; done
+          if [ -n "$FAIL" ]; then echo "Nepavyko:$FAIL"; exit 1; fi
+      - name: Atsarginė kopija (jei įrašymas nepavyktų – rezultatai neprarandami)
+        if: always() && github.event.inputs.mode != 'diag10k'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v5-registry-${{ github.run_id }}
+          path: |
+            research_registry
+            data_v5/ai_usage.json
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Įrašyti registrą (tik V5 šakoje)
-        if: always()
+        if: always() && github.event.inputs.mode != 'diag10k'
         run: |
           test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
           git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"

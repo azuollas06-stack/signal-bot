@@ -501,7 +501,8 @@ def test_evidence_pack_declares_available_data():
     pack = json.loads(AI.evidence_pack(rep))
     av = pack["available_data"]
     assert av["market_price"] is True and {"ps", "pe", "market_cap"} <= set(av["valuation_metrics_computed"])
-    assert av["annual_report_text"] is True and "revenue" in av["deterministic_metrics_already_in_report"]
+    assert av["annual_report_text"]["item_1_business"] > 0 and av["annual_report_text"]["item_1a_risk_factors"] > 0
+    assert "revenue" in av["deterministic_metrics_already_in_report"] and "fcf_prev" in av["deterministic_metrics_already_in_report"]
     assert "2024" in av["xbrl_fiscal_years"]
     nop, _, _ = build(price=False)
     assert json.loads(AI.evidence_pack(nop))["available_data"]["market_price"] is False
@@ -555,3 +556,90 @@ def test_prompt_change_recorded_in_report_meta():
     full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "snap-test", "mock", "claude-haiku-5-5", res, {"cost_usd": 0})
     assert full["meta"]["prompt_version"] == "research-prompt-1.1" and full["meta"]["prompt_hash"] == AI.prompt_hash()
     assert "ai_dropped_unresolved" in full and SC.validate_report(full) == []
+
+
+# ---------------------------------------------------------------- validatorius 1.2 (4 bendrovių vertinimo išvados)
+def test_availability_check_is_sentence_level_and_specific():
+    rep, _, _ = build()
+    av = AI.available_data(rep)
+    bad = ["Vertinimo rodikliai (kaina, rinkos kapitalizacija, EV/Sales, P/E) nėra įtraukti į analizę.",
+           "Kainos duomenys nepateikti, todėl vertinimas negalimas.", "Vertinimo rodiklių pateikti negalima, nes kainos duomenų nėra."]
+    ok = ["Bruto pelnas, pardavimo savikaina ir veiklos pelnas nepateikti, todėl maržų analizė neįmanoma.",
+          "Nėra konkurentų rinkos dalių ar kainodaros duomenų, todėl pranašumo patvirtinti negalima.",
+          "Vertinimas remiasi viena mėnesio uždarymo kaina ir nėra prognozių ar konsensuso duomenų.",
+          "Paketas neturi mokesčių eilučių, todėl priežasties nustatyti negalima. Tai svarbu vertinant P/E ir pelno kokybę."]
+    assert all(AI.contradicts_availability(t, av) for t in bad)
+    assert not any(AI.contradicts_availability(t, av) for t in ok)
+
+
+def test_number_parsing_lists_dates_and_ranges():
+    assert [v for v, _ in AI._numbers("11, 2026 ir 5.02")] == [[11.0], [2026.0], [5.02]]
+    assert AI._numbers("1 201 147 000 USD")[0][0] == [1201147000.0]
+    rng = AI._numbers("nuo 469,32 iki 343,34 mlrd. $")
+    assert 469.32e9 in rng[0][0] and rng[1][0] == [343.34e9]
+    assert AI._numbers("2026-12-05") == []
+    assert AI.numbers_supported("Per 12 mėnesių pateikti 107 dokumentai.", ['{"filings": 107}'])
+    assert not AI.numbers_supported("Pateikti 108 dokumentai.", ['{"filings": 107}'])          # mažas sveikas skaičius – be 1 % tolerancijos
+    ev = [json.dumps({"filing_date": "2025-12-11", "items": ["5.02"]}), json.dumps({"filing_date": "2026-01-29", "items": ["5.02"]})]
+    assert AI.numbers_supported("2025-12-11, 2026-01-29 pateikti 8-K su punktu 5.02.", ev)
+    assert not AI.numbers_supported("2025-12-12 pateiktas 8-K su punktu 5.02.", ev)               # išgalvota data atmetama
+    assert AI.numbers_supported("Kaina 1,09 $ yra 2026-11 uždarymo kaina, ne 2026-12-05 kaina.", [json.dumps({"close": 1.09, "month": "2026-11"})],
+                                ("2026-12-05", "2026-12"))
+    assert AI.numbers_supported("Pinigai sumažėjo nuo 469,32 iki 343,34 mlrd. $.", [json.dumps({"value": 469317000000}), json.dumps({"value": 343338000000})])
+
+
+def test_direction_check_catches_wrong_trend_words():
+    rep, _, _ = build()                                  # pajamos 120 → 144, veiklos pelnas 10 → 10, pinigai 50 → 50
+    assert AI.direction_conflicts("Pajamos 2024 m. sumažėjo, todėl augimas sustojo.", rep)
+    assert not AI.direction_conflicts("Pajamos 2024 m. išaugo, o veiklos pelnas nepakito.", rep)
+    assert AI.direction_conflicts("Augimas vyko be pajamų augimo.", rep)
+    assert not AI.direction_conflicts("Pajamų kokybė pagerėjo.", rep)            # ne veiksnys – netikrinama
+    assert not AI.direction_conflicts("Jei pajamos mažės, marža kris.", rep)     # ateities sąlyga – netikrinama
+    assert not AI.direction_conflicts("2019 m. pajamos sumažėjo.", rep)          # kiti metai – netikrinama
+    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    out = AI.validate_ai(_ai_resp(rep, [("G", {"text": "Pajamos krito, todėl augimo nėra.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]}),
+                                         ("G", {"text": "Pajamos augo, bet veiklos svertas neatsirado.", "category": "ANALYST_INTERPRETATION", "evidence_ids": [e]})]), rep)
+    assert [c["text"][:12] for c in out["accepted"]] == ["Pajamos augo"]
+    assert "kryptis prieštarauja" in out["rejected"][0]["problems"][0]
+
+
+def test_loss_wording_inverts_direction():
+    rep, _, _ = build()
+    r = copy.deepcopy(rep)
+    for c in r["claims"]:
+        if c.get("metric") == "net_income":
+            c["value"] = -50
+        if c.get("metric") == "net_income_prev":
+            c["value"] = -80
+    assert not AI.direction_conflicts("Grynasis nuostolis sumažėjo.", r)          # nuostolis mažėja = pelnas kyla
+    assert AI.direction_conflicts("Grynasis nuostolis padidėjo.", r)
+
+
+def test_prefers_original_10k_over_amendment():
+    rows = [{"form": "10-K", "accession": "a1", "filing_date": "2026-02-25"}, {"form": "10-K/A", "accession": "a2", "filing_date": "2026-04-30"},
+            {"form": "10-K", "accession": "a0", "filing_date": "2025-02-26"}]
+    tk, am = EV.latest_annual(rows)
+    assert tk["accession"] == "a1" and am["accession"] == "a2"
+    tk, am = EV.latest_annual([{"form": "10-K/A", "accession": "x", "filing_date": "2026-04-30"}])
+    assert tk["accession"] == "x" and am is None
+
+
+def test_split_items_prefers_titled_section_and_stops_at_signatures():
+    long = "x " * 200
+    paras = ["Item 1. Business", "Item 1A. Risk Factors", "Item 7. Management's Discussion",       # turinys
+             "PART I", "Item 1. Business", "We make sensors. " + long, "Item 1A. Risk Factors", "Our risks may hurt us. " + long,
+             "Item 7. Management's Discussion and Analysis", "We expect growth. " + long, "Item 8. Financial Statements",
+             "Report of Independent Registered Public Accounting Firm", "We have audited. " + long,
+             "Item 15. Exhibits", "Item 1. Something", "SIGNATURES", "Pursuant to the requirements of the Securities Exchange Act " + long,
+             "KNOW ALL MEN BY THESE PRESENTS " + long + long + long]
+    it = EV.split_items(paras)
+    assert it["1"][0].startswith("We make sensors") and all("KNOW ALL" not in p and "Pursuant" not in p for p in it["1"])
+    assert any(p.startswith("We have audited") for p in it["8"])                 # 8 punkte auditoriaus išvada lieka
+
+
+def test_fcf_prev_and_validator_version_recorded():
+    rep, B, reg = build()
+    assert any(c.get("metric") == "fcf_prev" and c["value"] == 8e6 for c in rep["claims"])
+    full = RP.assemble({"ticker": "ACME", "cik": 1, "name": "Acme Corp"}, RD_DATE, reg, B, "s", "mock", "claude-haiku-5-5",
+                       AI.validate_ai(_ai_resp(rep, []), rep), {"cost_usd": 0})
+    assert full["meta"]["validator_version"] == "ai-validator-1.2" and full["meta"]["engine_version"] == "v5-research-engine-1.9"

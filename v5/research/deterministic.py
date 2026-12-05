@@ -211,6 +211,10 @@ def build(reg, research_date, company, sub, cf, tenk=None, price=None):
                     B.rule("F", "runway_short", f"Raudona vėliava: finansinis rezervas ~{num(yrs, 1)} m. (< 2 m.).", [V["cash"], cfo, capex])
     elif cfo or capex:
         B.missing.append({"metric": "fcf", "section": "E", "note": "trūksta CFO arba capex – FCF neskaičiuojamas (≠ 0)"})
+    cfop, capexp = V.get("cfo_prev"), V.get("capex_prev")
+    if cfop and capexp:                         # praėjusių metų FCF – kad būtų galima palyginti (ne vien dabartinis)
+        B.derived("E", "fcf_prev", f"Laisvasis pinigų srautas, ankstesni metai (CFO − capex): {fmt_usd(cfop[0] - capexp[0])}.",
+                  cfop[0] - capexp[0], [cfop, capexp])
     ni = V.get("net_income")
     if cfo and ni and ni[0] > 0:
         B.derived("E", "cash_conversion", f"Pinigų konversija (CFO / grynasis pelnas): {num(cfo[0] / ni[0], 2)}.", cfo[0] / ni[0], [cfo, ni])
@@ -318,6 +322,10 @@ def text_claims(B, reg, rd, tenk):
     if sid is None:
         return
     it1, it1a, it7, it8 = items.get("1", []), items.get("1a", []), items.get("7", []), items.get("8", [])
+    am = tenk.get("later_amendment")
+    if am:
+        B.unresolved.append({"question": f"Po šio {row['form']} pateiktas pakeitimas {am['form']} ({am['accession']}, {am['filing_date']}); "
+                                         "tekstas imtas iš originalo, pakeitimo turinys nepatikrintas.", "section": "L"})
     if not it1:
         B.unresolved.append({"question": "Nepavyko automatiškai atskirti 10-K 1 punkto (Business) – verslo aprašymas nepatikrintas.", "section": "A"})
     for i, p in _pick(it1, lambda p: True, 3, 200):

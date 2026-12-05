@@ -16,6 +16,7 @@ import re
 from . import schema as SC
 
 PROMPT_VERSION = "research-prompt-1.1"
+VALIDATOR_VERSION = "ai-validator-1.2"   # 1.2: sakinio lygio prieinamumas, datos, intervalai, krypties patikra
 PROVIDERS = {"none", "mock", "openai", "anthropic"}
 DEFAULT_MODEL = {"openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5", "mock": "gpt-6-luna"}
 # kainos USD / 1 mln. žetonų (OpenAI kainų puslapis, tikrinta 2026-12-05); naudojamos tik išlaidų įverčiui ir limitui
@@ -109,6 +110,20 @@ def flat_to_nested(text):
                        "conflicts": o.get("conflicts") or []}, ensure_ascii=False)
 
 
+def annual_text_items(report):
+    """Kiek 10-K ištraukų rasta pagal punktus (verslas, rizikos, MD&A, finansinės pastabos). 0 – punkto tekstas nerastas."""
+    cnt = {"item_1_business": 0, "item_1a_risk_factors": 0, "item_7_mdna": 0, "item_8_notes": 0}
+    for e in report["evidence"]:
+        if e.get("kind") != "text_excerpt":
+            continue
+        loc = (e.get("locator") or "")
+        key = ("item_1a_risk_factors" if loc.startswith("Item 1A") else "item_7_mdna" if loc.startswith("Item 7") else
+               "item_8_notes" if loc.startswith("Item 8") else "item_1_business" if loc.startswith("Item 1") else None)
+        if key:
+            cnt[key] += 1
+    return cnt
+
+
 def available_data(report):
     """Kas paketo duomenyse YRA (kad modelis neteigtų, jog duomenų trūksta). Iš šaltinių ir deterministinių teiginių."""
     src = report["sources"]
@@ -121,7 +136,7 @@ def available_data(report):
             "market_price": any(s["source_type"] == "market_data" for s in src),
             "valuation_metrics_computed": [m for m in metrics if m in ("price", "market_cap", "ps", "pe", "ev", "ev_sales", "ev_ebitda", "fcf_yield",
                                                                       "ev_sales_to_growth")],
-            "annual_report_text": any(s["source_type"] == "sec_filing" and s["name"].startswith(("SEC 10-K", "SEC 20-F")) for s in src),
+            "annual_report_text": annual_text_items(report),
             "filings_index_8k": any("submissions" in s["name"] for s in src),
             "xbrl_fiscal_years": xbrl_years,
             "deterministic_metrics_already_in_report": metrics,
@@ -260,7 +275,11 @@ def _call_anthropic(requests, key, model, pack, max_output_tokens, est, month):
 
 
 # ------------------------------------------------------------------ atsakymo tikrinimas ir sujungimas
-NUM_RE = re.compile(r"(?<![\w.])([-−]?\d[\d\s ,.]*\d|[-−]?\d)\s*(%|proc|mlrd|mln|tūkst|billion|million|thousand|bn\b)?", re.I)
+# Skaičius: tarpas leidžiamas tik kaip tūkstančių skirtukas (1 201 147 000); „11, 2026“ – du skaičiai, ne vienas.
+NUM_RE = re.compile(r"(?<![\w.,])([-−]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|[-−]?\d+(?:[.,]\d+)*)\s*(%|proc|mlrd|mln|tūkst|billion|million|thousand|bn\b)?", re.I)
+DATE_RE = re.compile(r"(?<!\d)((?:19|20)\d{2}-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)(?!\d)")
+DURATION_RE = re.compile(r"(?<![\d.,])\d{1,2}\s*(mėn\w*|metų|metus|months?|years?)\b", re.I)
+RANGE_GAP = re.compile(r"^\s*(iki|–|—|-|ir|bei|and|to|→)?\s*$", re.I)
 SCALE = {"mlrd": 1e9, "billion": 1e9, "bn": 1e9, "mln": 1e6, "million": 1e6, "tūkst": 1e3, "thousand": 1e3}   # be „m“: lietuviškai „2025 m.“ – metai
 
 
@@ -284,13 +303,23 @@ def _readings(t):
 
 
 def _numbers(s):
-    """[(perskaitymų sąrašas, ar procentas)] su masteliu pagal žodį po skaičiaus (mln., billion, % ...)."""
+    """[(perskaitymų sąrašas, ar procentas)] su masteliu pagal žodį po skaičiaus (mln., billion, % ...).
+    ISO datos neskaitomos kaip skaičiai (jos tikrinamos atskirai). Intervale „nuo 469,32 iki 343,34 mlrd.“ mastelis
+    taikomas ir pirmam skaičiui (kaip papildomas perskaitymas)."""
+    s = DATE_RE.sub(" ", s or "")
+    ms = list(NUM_RE.finditer(s))
     out = []
-    for m in NUM_RE.finditer(s or ""):
+    for k, m in enumerate(ms):
         vals = _readings(m.group(1))
         if not vals:
             continue
         u = (m.group(2) or "").lower().rstrip(".")
+        if not u and k + 1 < len(ms) and ms[k + 1].group(2) and RANGE_GAP.match(s[m.end():ms[k + 1].start()]):
+            nu = ms[k + 1].group(2).lower().rstrip(".")
+            if nu in ("%", "proc"):
+                out.append(([v / 100 for v in vals], True))
+                continue
+            vals = vals + [v * SCALE.get(nu, 1) for v in vals]
         if u in ("%", "proc"):
             out.append(([v / 100 for v in vals], True))
         else:
@@ -298,15 +327,28 @@ def _numbers(s):
     return out
 
 
-def numbers_supported(text, evidence_texts):
+def dates_supported(text, evidence_texts, allowed=()):
+    """Kiekviena ISO data teiginyje (2025-12-11 arba 2026-11) turi būti įrodymuose arba tarp leidžiamų (tyrimo data)."""
+    have = set(allowed)
+    for t in evidence_texts:
+        have.update(DATE_RE.findall(t or ""))
+    have.update({d[:7] for d in list(have)})
+    return all(d in have for d in DATE_RE.findall(text or ""))
+
+
+def numbers_supported(text, evidence_texts, allowed_dates=()):
     """Kiekvienas teiginio skaičius (išskyrus metus ir mažus sveikus skaičius ≤ 10) turi atitikti įrodymų skaičių
-    (leidžiamas apvalinimas iki 1 %; procentai lyginami ir su dalimis, pvz. 23 % = 0,23)."""
+    (leidžiamas apvalinimas iki 1 %; procentai lyginami ir su dalimis, pvz. 23 % = 0,23). ISO datos – turi būti įrodymuose."""
+    if not dates_supported(text, evidence_texts, allowed_dates):
+        return False
+    text = DURATION_RE.sub(" ", text or "")              # „per 12 mėnesių“, „3 metų“ – laikotarpio aprašas, ne duomuo
     have = [abs(v) for t in evidence_texts for vs, _ in _numbers(t) for v in vs]
     for vs, is_pct in _numbers(text):
         if not is_pct and any(float(v).is_integer() and (abs(v) <= 10 or 1900 <= abs(v) <= 2100) for v in vs):
             continue
         cands = [abs(v) for v in vs] + ([abs(v) * 100 for v in vs] if is_pct else [])
-        if not any(abs(h - c) <= 0.01 * max(c, 1e-12) + 1e-12 for h in have for c in cands):
+        # sveikas skaičius < 1000 (pvz., dokumentų skaičius) – leidžiama tik apvalinimo paklaida 0,5, ne 1 %
+        if not any(abs(h - c) <= (0.5 if float(c).is_integer() and c < 1000 else 0.01 * max(c, 1e-12) + 1e-12) for h in have for c in cands):
             return False
     return True
 
@@ -337,19 +379,108 @@ def _l(x):
 
 
 MISSING_RE = re.compile(r"(nėra|nepateikt|trūksta|nežinom|neįtraukt|unavailable|not available|missing|no data)", re.I)
-TOPIC_RE = {"market_price": re.compile(r"(kain|price|kapitalizacij|market cap|vertinimo rodikl|valuation|P/S|P/E|EV/)", re.I),
+# Tik konkrečios frazės apie rinkos kainą ir vertinimo daugiklius (ne „savikaina“, „kainodara“, „uždarymo kaina“ kontekste).
+TOPIC_RE = {"market_price": re.compile(r"(akcijos kain|rinkos kain|kainos duomen|kainų duomen|kotiruot|market price|share price|stock price|"
+                                       r"price data|kapitalizacij|market cap|vertinimo (rodikl|daugikl)|valuation (data|metric|multiple)|"
+                                       r"\bP/S\b|\bP/E\b|\bEV/)", re.I),
             "annual_report_text": re.compile(r"(10-K tekst|metinės ataskaitos tekst|annual report text)", re.I)}
+SENT_SPLIT = re.compile(r"(?<=[.!?;])\s+")
+NEAR = 30        # „duomenų nėra“ turi būti šalia temos frazės (simbolių), ne bet kur sakinyje
 
 
 def contradicts_availability(text, avail):
-    """Teiginys, kad duomenų nėra, nors paketas juos turi (pvz., kaina iš rinkos duomenų)."""
-    if not MISSING_RE.search(text or ""):
-        return False
-    for key, rx in TOPIC_RE.items():
-        has = avail.get(key) and (key != "market_price" or avail.get("valuation_metrics_computed"))
-        if has and rx.search(text):
-            return True
+    """Teiginys, kad duomenų nėra, nors paketas juos turi. Tikrinama sakinio lygiu: trūkumo žodis turi būti
+    ≤ 30 simbolių nuo konkrečios temos frazės (pvz., „kainos duomenų nėra“, „P/E nėra įtrauktas“)."""
+    have = {"market_price": bool(avail.get("market_price") and avail.get("valuation_metrics_computed")),
+            "annual_report_text": bool(any((avail.get("annual_report_text") or {}).values())
+                                       if isinstance(avail.get("annual_report_text"), dict) else avail.get("annual_report_text"))}
+    for sent in SENT_SPLIT.split(text or ""):
+        miss = [m.span() for m in MISSING_RE.finditer(sent)]
+        if not miss:
+            continue
+        for key, rx in TOPIC_RE.items():
+            if not have[key]:
+                continue
+            for t in rx.finditer(sent):
+                if any(max(a, t.start()) - min(b, t.end()) <= NEAR for a, b in miss):
+                    return True
     return False
+
+
+# ---------------------------------------------------------------- krypties patikra („augo“ / „krito“ prieš skaičius)
+# Vardininko formos (veiksnys), kad „pajamų kokybė pagerėjo“ nebūtų laikoma pajamų augimu. sign = -1: nuostolis (mažėja → rodiklis kyla).
+DIR_METRICS = [
+    (r"(bendrasis|bruto) pelnas", "gross_profit", 1), (r"(bendrasis|bruto) nuostolis", "gross_profit", -1),
+    (r"veiklos pelnas", "operating_income", 1), (r"veiklos nuostolis", "operating_income", -1),
+    (r"grynasis pelnas", "net_income", 1), (r"grynasis nuostolis", "net_income", -1),
+    (r"(pinigų srautai|pinigų srautas) iš veiklos|veiklos pinigų srautai?", "cfo", 1),
+    (r"laisvasis pinigų srautas|\bFCF\b", "fcf", 1), (r"kapitalo (investicijos|išlaidos)|\bcapex\b", "capex", 1),
+    (r"nusidėvėjimas( ir amortizacija)?", "da", 1), (r"(pardavimų |pardavimo )?savikaina", "cogs", 1),
+    (r"nuosavas kapitalas", "equity", 1), (r"pinigų likutis|\bpinigai\b", "cash", 1), (r"ilgalaikė skola", "lt_debt", 1),
+    (r"trumpalaikė skola", "cur_debt", 1), (r"trumpalaikis turtas", "assets_cur", 1), (r"trumpalaikiai įsipareigojimai", "liab_cur", 1),
+    (r"(akcijų )?supirkimai", "buybacks", 1), (r"(išmokėti )?dividendai", "dividends", 1), (r"įsigijimų išlaidos|\bįsigijimai", "acquisitions", 1),
+    (r"akcijomis (grįstas|grindžiamas) atlygis", "sbc", 1), (r"\bpajamos\b", "revenue", 1)]
+GENITIVE = [(r"pajamų", "revenue"), (r"(bendrojo|bruto) pelno", "gross_profit"), (r"veiklos pelno", "operating_income"),
+            (r"grynojo pelno", "net_income"), (r"laisvojo pinigų srauto", "fcf")]
+NO_QUALITY = {"cogs", "lt_debt", "cur_debt", "liab_cur", "capex", "da", "sbc", "buybacks", "dividends", "acquisitions"}
+UP_RE = re.compile(r"^(ne)?(išaugo|augo|padidėjo|didėjo|pakilo|kilo|didesn\w*|increased|grew|rose)$|^(ne)?(pagerėjo|improved)$", re.I)
+DOWN_RE = re.compile(r"^(ne)?(sumažėjo|mažėjo|krito|nukrito|susitraukė|smuko|siaurėjo|susiaurėjo|mažesn\w*|decreased|declined|fell)$|^(ne)?(pablogėjo)$", re.I)
+CLAUSE_SPLIT = re.compile(r"[,;:!?()]|\.(?=\s+[A-ZĄČĘĖĮŠŲŪŽ]|\s*$)|\s(?:o|bet|tačiau|nors|kai|nes|todėl|kadangi|jei|jeigu|whereas|but|while)\s")
+YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
+
+
+def _det_values(report):
+    v = {c["metric"]: c.get("value") for c in report["claims"] if c.get("origin") == "deterministic" and c.get("metric") and c.get("value") is not None}
+    yrs = {str(c.get("period") or "")[:4] for c in report["claims"] if c.get("origin") == "deterministic" and c.get("metric") in ("revenue", "revenue_prev")}
+    return v, yrs
+
+
+def _direction_word(tok):
+    """(+1 auga / −1 mažėja / None, ar paneigta „neaugo“, ar kokybinis žodis „pagerėjo/pablogėjo“)."""
+    for rx, d in ((UP_RE, 1), (DOWN_RE, -1)):
+        m = rx.match(tok)
+        if m:
+            return d, bool(m.group(1) or m.group(3)), m.group(4) is not None
+    return None, False, False
+
+
+def direction_conflicts(text, report):
+    """Teiginio krypties žodžiai („pajamos augo“, „bendrasis pelnas sumažėjo“, „be bruto pelno augimo“), kurie prieštarauja
+    deterministinėms reikšmėms (dabartiniai prieš ankstesnius metus). Tikrinama tik praeities veiksmažodžiams; jei sakinyje
+    minimi kiti metai nei du turimi – praleidžiama. Pokytis < 1 % laikomas nepakitusiu (neprieštarauja)."""
+    vals, yrs = _det_values(report)
+    out = []
+
+    def check(metric, asserted, negated, label):
+        cur, prev = vals.get(metric), vals.get(metric + "_prev")
+        if cur is None or prev is None:
+            return
+        rel = (cur - prev) / max(abs(prev), 1.0)
+        if abs(rel) < 0.01:
+            return
+        actual = 1 if rel > 0 else -1
+        if (not negated and asserted != actual) or (negated and asserted == actual):
+            out.append(f"kryptis prieštarauja duomenims: „{label}“ – iš tikrųjų {'padidėjo' if actual > 0 else 'sumažėjo'} "
+                       f"({prev:,.0f} → {cur:,.0f})".replace(",", " "))
+
+    for clause in CLAUSE_SPLIT.split(text or ""):
+        if not clause or (set(YEAR_RE.findall(clause)) and {m.group(0) for m in YEAR_RE.finditer(clause)} - yrs):
+            continue
+        low = clause.lower()
+        for rx, metric, sign in DIR_METRICS:
+            for m in re.finditer(rx, low):
+                toks = low[m.end():].split()[:6]
+                for t in toks:
+                    d, neg, quality = _direction_word(t.strip("„“\"'"))
+                    if d is None:
+                        continue
+                    if not (quality and metric in NO_QUALITY):
+                        check(metric, d * sign, neg, (clause.strip()[:80]))
+                    break
+        for rx, metric in GENITIVE:                       # „be bruto pelno augimo“ → teigiama, kad neaugo
+            for m in re.finditer(r"\bbe\s+" + rx + r"\s+(augimo|padidėjimo|pagerėjimo)", low):
+                check(metric, 1, True, clause.strip()[:80])
+    return list(dict.fromkeys(out))
 
 
 def duplicates_deterministic(text, det_texts):
@@ -381,6 +512,7 @@ def validate_ai(raw_text, report):
     statuses = {}
     det_texts = [c["text"] for c in report["claims"] if c.get("origin") == "deterministic"]
     avail = available_data(report)
+    rd_dates = (rd, rd[:7])
     for sec, body in _d(out.get("sections")).items():
         body = _d(body)
         if sec not in AI_SECTIONS:
@@ -395,10 +527,12 @@ def validate_ai(raw_text, report):
             prob = SC.claim_problems(cl, ev, src, rd)
             texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
                      for e in cl["evidence_ids"] if e in ev]
-            if not prob and cl["category"] == "VERIFIED_FACT" and not numbers_supported(cl["text"], texts):
-                prob.append("VERIFIED_FACT skaičiai nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
-            elif not prob and cl["category"] in ("MANAGEMENT_CLAIM", "ANALYST_INTERPRETATION") and not numbers_supported(cl["text"], texts + det_texts):
-                prob.append("skaičiai nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
+            if not prob and cl["category"] == "VERIFIED_FACT" and not numbers_supported(cl["text"], texts, rd_dates):
+                prob.append("VERIFIED_FACT skaičiai ar datos nerasti nurodytuose įrodymuose – atmesta (nepakeliama į faktą)")
+            elif not prob and cl["category"] in ("MANAGEMENT_CLAIM", "ANALYST_INTERPRETATION") and not numbers_supported(cl["text"], texts + det_texts, rd_dates):
+                prob.append("skaičiai ar datos nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
+            if not prob and cl["category"] in ("VERIFIED_FACT", "ANALYST_INTERPRETATION"):
+                prob += direction_conflicts(cl["text"], report)
             if not prob and cl["category"] == "VERIFIED_FACT" and duplicates_deterministic(cl["text"], det_texts):
                 prob.append("dublikatas: tik pakartoja deterministinius rodiklius (nepridedama analitinės vertės)")
             if not prob and contradicts_availability(cl["text"], avail):

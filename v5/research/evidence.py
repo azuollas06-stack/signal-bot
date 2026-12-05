@@ -87,6 +87,21 @@ def latest(rows, forms):
     return max(c, key=lambda r: (r["filing_date"], r["accession"])) if c else None
 
 
+ORIGINAL_ANNUAL = ("10-K", "20-F", "10-KT", "40-F")
+
+
+def latest_annual(rows):
+    """(metinė ataskaita tekstui, vėlesnis pakeitimas arba None). Pirmenybė – originalus 10-K: 10-K/A dažnai turi tik priedus
+    (pvz., kitos bendrovės finansines ataskaitas) arba III dalį, todėl verslo, rizikų ir MD&A teksto jame nėra.
+    10-K/A imamas tik tada, kai originalo nėra."""
+    orig = latest(rows, ORIGINAL_ANNUAL)
+    amend = latest(rows, tuple(f + "/A" for f in ORIGINAL_ANNUAL))
+    if orig is None:
+        return amend, None
+    later = amend if amend and (amend["filing_date"], amend["accession"]) > (orig["filing_date"], orig["accession"]) else None
+    return orig, later
+
+
 # ------------------------------------------------------------------ XBRL faktai (PIT, su accession)
 ANNUAL_FORMS = ("10-K", "10-K/A", "10-KT", "20-F", "40-F")
 
@@ -158,16 +173,45 @@ def html_to_paragraphs(html):
     return out
 
 
+ITEM_TITLES = {"1": r"business", "1a": r"risk\s+factors", "7": r"management", "8": r"financial\s+statements"}
+# Pastraipos, kuriose punkto tekstas tikrai baigiasi (parašai, priedai, įgaliojimai, kita dalis). Auditoriaus išvada – riba visiems,
+# išskyrus 8 punktą (ten ji yra finansinių ataskaitų dalis).
+STOP_RE = re.compile(r"^\s*(signatures?|exhibit\s+index|power\s+of\s+attorney|know\s+all\s+(men|persons)\s+by\s+these\s+presents|"
+                     r"part\s+(i|ii|iii|iv)\b|pursuant\s+to\s+the\s+requirements\s+of\s+the\s+securities\s+exchange\s+act)", re.I)
+AUDIT_RE = re.compile(r"^\s*report\s+of\s+independent\s+registered\s+public\s+accounting\s+firm", re.I)
+
+
+def _item_title(paras, i):
+    m = ITEM_RE.match(paras[i])
+    t = (m.group(2) or "").strip()
+    if not t and i + 1 < len(paras) and len(paras[i + 1]) < 120:
+        t = paras[i + 1]
+    return t
+
+
 def split_items(paras):
-    """{item: [pastraipos]} – kiekvienam punktui imamas pasikartojimas su ilgiausiu tekstu (ne turinys)."""
+    """{item: [pastraipos]}. Kiekvienam punktui imamas pasikartojimas, kurio pavadinimas atitinka laukiamą (Business, Risk Factors,
+    Management's Discussion, Financial Statements) ir kurio tekstas ilgiausias (ne turinys). Punkto tekstas nutraukiamas ties
+    kitu punktu arba riba (parašai, priedų sąrašas, įgaliojimas, kita dalis; ne 8 punktui – ir auditoriaus išvada)."""
     heads = [(i, ITEM_RE.match(p).group(1).lower()) for i, p in enumerate(paras) if len(p) < 200 and ITEM_RE.match(p)]
-    spans = {}
+    cands = {}
     for k, (i, item) in enumerate(heads):
         j = heads[k + 1][0] if k + 1 < len(heads) else len(paras)
+        for x in range(i + 1, j):
+            p = paras[x]
+            if len(p) < 200 and (STOP_RE.match(p) or (item != "8" and AUDIT_RE.match(p))):
+                j = x
+                break
         size = sum(len(p) for p in paras[i + 1:j])
-        if size > spans.get(item, (0, 0, -1))[2]:
-            spans[item] = (i + 1, j, size)
-    return {item: paras[a:b] for item, (a, b, _) in spans.items()}
+        want = ITEM_TITLES.get(item)
+        ok = bool(want and re.search(want, _item_title(paras, i), re.I))
+        cands.setdefault(item, []).append((ok, size, i + 1, j))
+    out = {}
+    for item, cs in cands.items():
+        ok, size, a, b = max(cs, key=lambda c: (c[0], c[1]))
+        if size > 0:
+            out[item] = paras[a:b]
+    return out
 
 
 NEG_CONC_RE = re.compile(r"\b(no (single |one |individual )?(customer|client|distributor)s?|none of (our|the) customers|did not have any customer|"

@@ -6,7 +6,7 @@ import json
 from . import ai as AI
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.8"
+ENGINE_VERSION = "v5-research-engine-1.9"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -109,6 +109,7 @@ def assemble(company, research_date, reg, B, snapshot, provider="none", model_id
             "company_name": company.get("name"), "research_date": research_date, "data_snapshot_version": snapshot,
             "ai_provider": provider, "model_id": model_id, "prompt_version": AI.PROMPT_VERSION if provider != "none" else None,
             "prompt_hash": AI.prompt_hash() if provider != "none" else None,
+            "validator_version": AI.VALIDATOR_VERSION if provider != "none" else None,
             "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "historical_mode": research_date < (today - dt.timedelta(days=7)).isoformat(),
             "historical_ai_contamination_risk": bool(provider != "none" and (research_date < model_cut if model_cut else
