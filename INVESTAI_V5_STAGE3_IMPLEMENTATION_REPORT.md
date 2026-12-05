@@ -126,3 +126,38 @@ Raudonos vėliavos (pagal iš anksto nustatytas taisykles): veiklos nuostolis, a
 1. Peržiūrėti AXON v6 ataskaitą ir nuspręsti, ar tikrinimo griežtumas tinkamas.
 2. 15–25 įmonių bandomasis rinkinys (~0,10–0,15 $) ir pirmas 3 mėn. vertinimas (2027-03-05).
 3. Nepriklausomi šaltiniai (paieška internete su datų tikrinimu) – tik po atskiro sprendimo, nes čia didžiausia pasenusios ar netikslios informacijos rizika.
+
+## Perėjimas prie Claude (2026-12-05, tavo sprendimu)
+
+**Kas pakeista:**
+- Tyrimų variklis (tik V5 šaka) palaiko tiekėją `anthropic`. Numatytasis modelis – `claude-haiku-5-5`.
+- Raktas saugomas paslaptyje `V5_ANTHROPIC_API_KEY` ir naudojamas tik `v5_stage3.yml`.
+- Telegram botas ir main nepakeisti: botas naudoja `ANTHROPIC_API_KEY`, o šis pavadinimas nenustatytas.
+- Workflow numatytasis tiekėjas dabar `anthropic`.
+
+**Integracijos klaidos, kurias rado tikri kvietimai, ir pataisos:**
+
+| Versija | Problema | Pataisa |
+|---|---|---|
+| v7 | Per privalomą įrankį Claude grąžino įdėtus objektus kaip tekstą, todėl scenarijai buvo prarasti | Tikrinimas atsparus tokiam formatui (variklis 1.6) |
+| – | `output_config.format` su pilna schema grąžino klaidą „grammar too large“ (nemokama) | Claude naudoja plokščią schemą, kuri verčiama į bendrą struktūrą prieš tikrinimą (1.7) |
+| – | Neapdorotas AI atsakymas nebuvo saugomas | Užšaldomas kartu su ataskaita (SHA-256) |
+
+**Palyginimas: tas pats AXON paketas, n = 1, tik kryptinis:**
+
+| | Luna (v6) | Haiku 5.5 (v8) |
+|---|---|---|
+| Įvesties / išvesties žetonai | 19 760 / 6 261 | 28 056 / 10 642 |
+| Kaina | 0,0051 $ | 0,0081 $ |
+| AI teiginiai priimti / atmesti | 26 / 7 | 32 / 2 |
+| Priimti pagal kategoriją | 2 faktai, 9 vadovybės teiginiai, 15 interpretacijų | 13 faktų, 9 vadovybės teiginiai, 10 interpretacijų |
+| Neteisingi skaičiai priimti kaip faktai | 0 | 0 |
+| Scenarijai | yra | yra, konkretesni |
+| AI neatsakyti klausimai | 5 | 7 (pvz., kodėl grynasis pelnas teigiamas esant veiklos nuostoliui) |
+
+Pastebėjimai apie Haiku:
+- Teisingai atskiria apskaičiuotus rodiklius kaip interpretacijas.
+- Daug faktų tik pakartoja deterministinius, o finansai sudedami į F skyrių. G skyrius liko be įrodymų.
+- Klaidingai teigia, kad kainos duomenų nėra.
+
+**Visos AI išlaidos iki šiol:** 0,0293 $ (5 kvietimai, iš jų 1 nepavykęs su įrankio formatu).

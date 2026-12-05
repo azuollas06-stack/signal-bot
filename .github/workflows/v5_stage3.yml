@@ -15,8 +15,8 @@ on:
         description: "Tyrimo datos (YYYY-MM-DD), atskirtos kableliais; tuščia = šiandien"
         default: ""
       provider:
-        description: "none | openai | anthropic"
-        default: "none"
+        description: "none | openai | anthropic (numatytasis – Claude Haiku 5.5)"
+        default: "anthropic"
       max_usd:
         description: "Vieno AI kvietimo limitas, USD"
         default: "0.25"
