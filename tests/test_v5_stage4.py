@@ -287,6 +287,10 @@ def test_13f_zero_vs_missing_and_mapping():
                          {320193: ["Apple Inc."], 1067983: ["BERKSHIRE HATHAWAY INC"], 1: ["Acme Corp"], 2: ["ACME CORPORATION"]})
     assert mp["037833"] == (320193, "exact") and mp["084670"] == (1067983, "core")
     assert mp["999999"] == (None, "ambiguous") and mp["888888"] == (None, "none")   # dvi įmonės tuo pačiu vardu → nesusiejama
+    # svetimas CUSIP6, kuriame keli valdytojai klaidingai įrašė „APPLE INC“ → nesusiejama su Apple (mažuma)
+    mp2 = F.build_mapping({"29250X": {"ENBRIDGE ENERGY PARTNERS": 400, "APPLE INC": 3}, "037833": {"APPLE INC": 900, "APPLE COMPUTER INC": 50}},
+                          {320193: ["Apple Inc.", "APPLE COMPUTER INC"]})
+    assert mp2["29250X"] == (None, "minority") and mp2["037833"] == (320193, "exact")
 
 
 def _tsv(cols, rows):

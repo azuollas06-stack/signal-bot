@@ -184,9 +184,15 @@ def core(name):
     return " ".join(toks)
 
 
-def build_mapping(cusip_names, cik_names):
-    """cusip_names: {cusip6: {pavadinimai}}; cik_names: {cik: [dabartinis + buvę pavadinimai]}.
-    → {cusip6: (cik arba None, būsena)} būsenos: exact / core / ambiguous / none. Tik vienareikšmiai atitikmenys."""
+DOMINANCE = 0.5     # susietas pavadinimas turi sudaryti ≥ 50 % CUSIP6 pavadinimų pasikartojimų (apsauga nuo valdytojų klaidų)
+
+
+def build_mapping(cusip_names, cik_names, dominance=DOMINANCE):
+    """cusip_names: {cusip6: {pavadinimas: pasikartojimų skaičius}} (arba aibė – tada po 1);
+    cik_names: {cik: [dabartinis + buvę pavadinimai]}.
+    → {cusip6: (cik arba None, būsena)} būsenos: exact / core / ambiguous / minority / none. Tik vienareikšmiai atitikmenys.
+    „minority“: pavadinimas atitinka vieną įmonę, bet sudaro < dominance šio CUSIP6 įrašų (dažniausiai – valdytojų įvesta klaida
+    svetimame CUSIP) – nesusiejama."""
     idx_exact, idx_core = defaultdict(set), defaultdict(set)
     for cik, ns in cik_names.items():
         for n in ns:
@@ -196,15 +202,27 @@ def build_mapping(cusip_names, cik_names):
                 idx_core[c].add(cik)
     out = {}
     for c6, ns in cusip_names.items():
-        ex = set().union(*[idx_exact.get(norm(n), set()) for n in ns]) if ns else set()
-        if len(ex) == 1:
-            out[c6] = (next(iter(ex)), "exact")
-            continue
-        if len(ex) > 1:
+        cnt = dict(ns) if isinstance(ns, dict) else {n: 1 for n in ns}
+        total = sum(cnt.values()) or 1
+        hits = {}
+        for n, k in cnt.items():
+            for cik in idx_exact.get(norm(n), ()):
+                hits.setdefault(cik, [0, "exact"])[0] += k
+        kind = "exact"
+        if not hits:
+            kind = "core"
+            for n, k in cnt.items():
+                c = core(n)
+                if len(c) >= 4:
+                    for cik in idx_core.get(c, ()):
+                        hits.setdefault(cik, [0, "core"])[0] += k
+        if not hits:
+            out[c6] = (None, "none")
+        elif len(hits) > 1:
             out[c6] = (None, "ambiguous")
-            continue
-        co = set().union(*[idx_core.get(core(n), set()) for n in ns if len(core(n)) >= 4]) if ns else set()
-        out[c6] = (next(iter(co)), "core") if len(co) == 1 else ((None, "ambiguous") if co else (None, "none"))
+        else:
+            cik, (k, _) = next(iter(hits.items()))
+            out[c6] = (cik, kind) if k / total >= dominance else (None, "minority")
     return out
 
 

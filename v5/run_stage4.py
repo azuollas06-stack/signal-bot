@@ -195,7 +195,7 @@ def main():
         diag = json.load(open(os.path.join(W13, "diag_13f.json")))
         grid = pd.read_csv(os.path.join(W13, "grid_13f.csv.gz"), dtype={"cusip6": str})
         names = pd.read_csv(os.path.join(W13, "names_13f.csv.gz"), dtype={"cusip6": str})
-        cn = {c: set(x.name) for c, x in names[names["count"] >= 2].groupby("cusip6")}
+        cn = {c: dict(zip(x.name, x["count"])) for c, x in names.groupby("cusip6") if x["count"].sum() >= 2}
         cik_names = names_from_submissions(D["man"]["submissions"]["path"], sorted(set(allu.cik.astype(int))))
         mp = F13.build_mapping(cn, cik_names)
         cusips_of = {}
@@ -219,7 +219,10 @@ def main():
         tick_cik = {t: c for c, t in D["tick_of"].items() if t}
         spot = {tk: {"cik": tick_cik.get(tk), "mapped_cusip6": sorted(cusips_of.get(tick_cik.get(tk), [])), "expected_cusip6_unverified": c6,
                      "names": sorted(cn.get(c6, []))[:3]} for tk, c6 in known.items()}
-        szq = ok.groupby("szq").inst_holders.agg(lambda s: [int(s.notna().sum()), r4(s.median()), r4((s == 0).mean())]).to_dict() if "szq" in ok else {}
+        agg = lambda s: [int(s.notna().sum()), r4(s.median()), r4((s == 0).mean())]
+        okp = ok[ok.priced == 1]
+        szq = okp.groupby("szq").inst_holders.agg(agg).to_dict() if "szq" in ok else {}      # tik su kainomis: be kainų dydis = public float
+        szq_u = ok[ok.priced == 0].groupby("szq").inst_holders.agg(agg).to_dict() if "szq" in ok else {}
         return {"diag": {k: diag[k] for k in ("delay_days", "first_reliable_t", "last_filed", "pit_delay_violations", "pit_truncation_checks",
                                               "filings_total", "kinds", "grid_rows", "client_stats")},
                 "sources": [{k: s.get(k) for k in ("tag", "bytes", "sha256", "filings", "positions", "error")} for s in diag["sources"]],
@@ -229,6 +232,9 @@ def main():
                 "status_by_year": {int(y): x.inst_status.value_counts().to_dict() for y, x in allu.groupby("year")},
                 "zero_holders_rows": int((ok.inst_holders == 0).sum()), "missing_rows": int(ok.inst_holders.isna().sum()),
                 "holders_by_size_quintile": {str(k): v for k, v in szq.items()},
+                "holders_by_size_quintile_unpriced_public_float": {str(k): v for k, v in szq_u.items()},
+                "holders_by_priced": {int(p): agg(x.inst_holders) for p, x in ok.groupby("priced")},
+                "szq_by_priced": {int(p): {str(k): int(v) for k, v in x.szq.value_counts().sort_index().items()} for p, x in allu.groupby("priced")},
                 "own_pct_quantiles": {q: r4(ok.inst_own_pct.quantile(q)) for q in (.1, .5, .9, .99)},
                 "suspicious_rows": int((ok.inst_status == "suspicious_ownership_gt_150pct").sum()), "spot_check": spot,
                 "note": "Institucinių turėtojų skaičius NĖRA analitikų aprėptis; eksperimentinis, aprašomasis rodiklis."}
@@ -246,8 +252,9 @@ def main():
                          "by_priced": {int(p): {"n": int(len(x)), "S2_pos": int(x.S2.sum()), "S1_pos": int(x.S1.sum()),
                                                "S2_rate": r4(x.S2.mean())} for p, x in lab.groupby("priced")},
                          "label_missing_by_priced": {int(p): int(x.S2.isna().sum()) for p, x in d.groupby("priced")},
-                         "exit_types_by_priced": {int(p): x.exit_type_36m.fillna("none").value_counts().to_dict() for p, x in d.groupby("priced")
-                                                  if "exit_type_36m" in x}}
+                         "exit_types_by_priced": {int(p): x.exit36_type.fillna("incomplete_window").value_counts().to_dict() for p, x in d.groupby("priced")
+                                                  if "exit36_type" in x},
+                         "return_exit_types_by_priced": {int(p): x.exit_type_36m.fillna("n/a").value_counts().to_dict() for p, x in d.groupby("priced") if "exit_type_36m" in x}}
         out["feature_missing_by_priced"] = {f: [r4(d.loc[d.priced == 1, f].isna().mean()), r4(d.loc[d.priced == 0, f].isna().mean())] for f in feats}
         # A. V4 specifikacija (fs_hgb, fs_logit, atsitiktinis) – tie patys kodas ir parametrai, pataisyta visata
         try:
