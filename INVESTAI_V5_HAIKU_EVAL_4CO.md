@@ -1,0 +1,90 @@
+# INVESTAI V5 – Claude Haiku 5.5 vertinimas, 4 bendrovės (užklausa research-prompt-1.1)
+
+Tyrimo data: 2026-12-05. Modelis: `claude-haiku-5-5`. Variklis: v5-research-engine-1.8.
+Ataskaitos užšaldytos: `research_registry/{MO_764180,SNOW_1640147,JPM_19617,PLUG_1093691}/2026-12-05/v1`.
+Produkcija, Telegram, main – nekeista.
+
+## 1. Kaina ir tokenai
+
+| Bendrovė | Profilis | Įvestis | Išvestis | Kaina |
+|---|---|---|---|---|
+| MO | brandi, dividendai, skola, neigiamas kapitalas | 22 806 | 15 750 | $0,0102 |
+| SNOW | augimas, nuostolis, didelis SBC | 27 052 | 17 614 | $0,0115 |
+| JPM | bankas | 23 523 | 14 806 | $0,0098 |
+| PLUG | „degina“ pinigus | 23 564 | 10 486 | $0,0076 |
+| **Iš viso** | | | | **$0,0390** |
+
+Papildomai: pirmas PLUG paleidimas (~$0,008) apmokėtas, bet ataskaita ir apskaitos įrašas prarasti dėl git konflikto
+(4 paleidimai vienu metu – mano klaida; vėliau leista po vieną). Šio kvietimo `data_v5/ai_usage.json` neturi.
+Visa AI išlaidų suma iki šiol ≈ $0,077.
+
+## 2. Teiginiai
+
+| | MO | SNOW | JPM | PLUG | Iš viso |
+|---|---|---|---|---|---|
+| Priimta (be K) | 8 | 22 | 12 | 17 | 59 |
+| Paneigimo sąlygos (K) | 6 | 5 | 3 | 4 | 18 |
+| Atmesta | 6 | 3 | 2 | 1 | 12 |
+| – iš jų dublikatai | 1 | 0 | 0 | 0 | 1 |
+| Išmesti neišspręsti klausimai | 1 | 1 | 1 | 0 | 3 |
+| Scenarijai bear/base/bull | 3/3 | 3/3 | 3/3 | 3/3 | |
+
+Palyginimas su AXON v8 (užklausa 1.0): ten 11 iš 32 priimtų AI teiginių tik kartojo deterministinius skaičius, E ir H buvo tušti.
+Dabar dublikatų beveik nėra (1), E, G ir H užpildyti visose 4 ataskaitose, 73 % priimtų teiginių – ANALYST_INTERPRETATION.
+
+## 3. Atmetimų teisingumas (12)
+
+| Priežastis | Kiek | Vertinimas |
+|---|---|---|
+| Tikras dublikatas (MO I) | 1 | teisinga |
+| Išvestinis skaičius, nėra įrodymuose (MO: 2024 FCF ≈ 8,6 mlrd.; bendrojo ir veiklos pelno tarpo augimas ≈ 1,5 mlrd.) | 2 | skaičiai teisingi, bet atmesti pagal griežtą taisyklę (taip suprojektuota) |
+| „Duomenų nėra“ klaidingai laikytas prieštaravimu | 6 | **validatoriaus klaida** – žodžiai „savikaina“, „kainodara“, „P/E“ kitame sakinyje sukėlė atmetimą, nors teiginiai teisingi |
+| Sąrašas „2025-12-11, 2026-01-29, …“ perskaitytas kaip vienas skaičius | 1 | **validatoriaus klaida** (MO 8-K datos teisingos) |
+| Tyrimo data tekste (2026-12-05) laikyta nepagrįstu skaičiumi | 1 | **validatoriaus klaida** (PLUG kaina 1,09 $ teisinga) |
+| „nuo 469,32 iki 343,34 mlrd. $“ – pirmam skaičiui nepritaikytas mastelis | 1 | **validatoriaus klaida** (JPM skaičiai teisingi) |
+
+Išmesti 3 neišspręsti klausimai – visi trys iš tikrųjų teisingi (validatoriaus klaida, ta pati kaip aukščiau).
+Išvada: validatorius pernelyg griežtas ne ten, kur reikia – 9 iš 12 atmetimų ir 3 iš 3 išmetimų klaidingi. Klaidingų faktų jis nepraleido.
+
+## 4. Faktinės klaidos priimtuose teiginiuose (rankinė patikra, 59 teiginiai)
+
+| Bendrovė | Teiginys | Tikrovė |
+|---|---|---|
+| SNOW E | nuosavas kapitalas sumažėjo „labiau nei vien dėl grynojo nuostolio“ | sumažėjo 1,08 mlrd., nuostolis 1,33 mlrd. – sumažėjo **mažiau** |
+| PLUG G | „pajamų augimas be bruto pelno augimo“ | bendrasis pelnas pagerėjo nuo −624,9 iki −242,0 mln. $ |
+| PLUG E | „didžioji dalis nuostolio atrodo piniginė“ | CFO −536 mln., grynasis nuostolis −1,63 mlrd. – didžioji dalis **nepiniginė** (SBC maža, bet kitos nepiniginės eilutės didelės) |
+| PLUG E | bendrasis pelnas neigiamas, „nes savikaina sumažėjo mažiau nei galėtų lemti pajamų dinamika“ | painus priežastinis aiškinimas; praleistas didelis pagerėjimas |
+| MO H (smulki) | „santykinai aukštas P/E“ (18,3) | palyginimo bazės pakete nėra – nepagrįstas vertinimas |
+| SNOW E (smulki) | debesijos sąnaudų šuolis dėl „investicijų į reguliuojamus segmentus“ | įrodymuose minimi tik regioniniai diegimai |
+
+4 aiškios klaidos iš 59 (≈ 7 %), visos – **krypties ar palyginimo klaidos interpretacijose**. Skaičių patikra jų pagauti negali
+(skaičių juose nėra arba jie teisingi). Tai pagrindinė likusi kokybės problema.
+
+## 5. Skyrių kokybė
+
+- **MO** – stiprūs E (pinigų konversija dėl pelno kritimo), F (likvidumas, neigiamas kapitalas), D (dažni 5.02). G silpnas:
+  vienas teiginys – metateiginys pažymėtas VERIFIED_FACT, o pajamų kritimas (−3,1 %) G neanalizuotas. A teisingai nurodo, kad verslo teksto nėra.
+- **SNOW** – geriausia ataskaita: G (veiklos svertas beveik nulinis), H (FCF − SBC < 0), E (debesijos sąnaudų dalis 67→65→71 %),
+  F (68 % pajamų – grupė, ne vienas klientas). Viena faktinė klaida E.
+- **JPM** – teisingai neperkėlė gamybinės įmonės rodiklių bankui; D (išmokos/pelnas 57 %→84 %), E, H (laiko neatitikimas tarp kainos ir pelno). G silpnas (nėra segmentų duomenų).
+- **PLUG** – F stiprus (vandenilio įrenginiai + pinigų srautas), H teisingas (žemas P/S nereiškia pigumo). E ir G – 3 klaidos.
+
+## 6. Variklio (deterministinės dalies) klaidos, kurias pastebėjo AI
+
+1. **MO** – paimtas 10-K/A (pakeitimas su tik priedais), o ne originalus 10-K → verslo, rizikų ir MD&A teksto nėra.
+   `available_data.annual_report_text` vis tiek rodė „yra“.
+2. **PLUG** – 10-K punktų skaidymas klaidingas: „Item 1“ ištraukos yra parašai, įgaliojimai ir auditoriaus išvada.
+
+Abiem atvejais Haiku teisingai pasakė, kad verslo aprašymo nėra – tai geras ženklas.
+
+## 7. Siūlomi pataisymai (nemokami, su testais; ataskaitų nekeičia)
+
+1. Validatorius: „duomenų nėra“ tikrinti tik tame pačiame sakinyje ir tik konkrečioms frazėms (rinkos kaina, kapitalizacija, vertinimo daugikliai).
+2. Skaičių skaitymas: kablelis su tarpu skiria skaičius; ISO datos tikrinamos kaip datos (turi būti įrodymuose arba lygios tyrimo datai); „nuo X iki Y mlrd.“ – mastelis abiem.
+3. Krypties patikra: interpretacijoje „X augo/krito/pagerėjo“ žinomiems rodikliams lyginama su deterministinėmis reikšmėmis; prieštaravimas → atmetama.
+4. 10-K pasirinkimas: originalus 10-K pirmenybėje prieš 10-K/A; `annual_report_text` – pagal rastus punktus (1, 1A, 7).
+5. 10-K punktų skaidymas: neimti skyriaus su parašais ar auditoriaus išvada kaip „Item 1“.
+6. Deterministinis variklis: pridėti praėjusių metų FCF (kad pagrįsta AI analizė nebūtų atmesta).
+7. Workflow: neleisti lygiagrečių paleidimų prarasti rezultatų (vienas tickerių sąrašas vienu paleidimu).
+
+Pataisymus galima patikrinti nemokamai – pervertinant šių 4 ataskaitų užšaldytus AI atsakymus (be naujų kvietimų).
