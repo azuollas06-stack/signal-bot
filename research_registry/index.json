@@ -76,5 +76,18 @@
   "model_id": null,
   "prompt_version": null,
   "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2026-12-05/v4",
+  "report_id": "AXON-1069183-2026-12-05-6842582d",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2026-12-05",
+  "version": 4,
+  "report_sha256": "dffde2d04b7d636235edc4c060403fa8e67455813480d1c7795dfcd1cfe99ad6",
+  "ai_provider": "none",
+  "model_id": null,
+  "prompt_version": null,
+  "confidence": "medium"
  }
 ]
