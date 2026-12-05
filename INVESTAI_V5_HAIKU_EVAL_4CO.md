@@ -88,3 +88,38 @@ Abiem atvejais Haiku teisingai pasakė, kad verslo aprašymo nėra – tai geras
 7. Workflow: neleisti lygiagrečių paleidimų prarasti rezultatų (vienas tickerių sąrašas vienu paleidimu).
 
 Pataisymus galima patikrinti nemokamai – pervertinant šių 4 ataskaitų užšaldytus AI atsakymus (be naujų kvietimų).
+
+## 8. Pataisymai atlikti (validatorius ai-validator-1.2, variklis v5-research-engine-1.9)
+
+Visi 7 punktai įgyvendinti, testai 130/130. Užšaldytos ataskaitos nekeistos; mokamų užklausų nebuvo.
+
+**Pakartotinis užšaldytų AI atsakymų įvertinimas nauju validatoriumi** (fcf_prev imituotas pagal variklį 1.9):
+
+| | Priimta (buvo) | Atmesta (buvo) | Išmesta klausimų (buvo) |
+|---|---|---|---|
+| MO | 11 (8) | 3 (6) | 1 (1) |
+| SNOW | 25 (22) | 0 (3) | 0 (1) |
+| JPM | 14 (12) | 0 (2) | 0 (1) |
+| PLUG | 17 (17) | 1 (1) | 0 (0) |
+
+- Teisingi, bet anksčiau atmesti teiginiai dabar priimami (MO kapitalo grąžinimas su 2024 FCF, MO E ir H, SNOW C/E/H, JPM E/G, PLUG kaina).
+- Likę atmetimai pagrįsti: MO 8-K datų ir I skyriaus teiginiai – dublikatai; MO „≈ 1,5 mlrd.“ – išvestinis skaičius, kurio nėra įrodymuose.
+- Krypties patikra pagavo PLUG G klaidą („be bruto pelno augimo“). SNOW E (dydžio palyginimas) ir PLUG E („nuostolis piniginis“) –
+  ne krypties klaidos, jų automatiškai pagauti nepavyksta; lieka rankinės peržiūros sritis.
+- MO išmestas klausimas lieka, nes užšaldytoje ataskaitoje 10-K/A priedų eilutės pažymėtos kaip „Item 1“. Naujuose paleidimuose to nebus.
+
+**10-K patikra realiais SEC duomenimis** (`mode=diag10k`, be AI, be įrašų):
+
+| | Pasirinkta | Item 1 | Item 1A | Item 7 | Item 8 |
+|---|---|---|---|---|---|
+| MO | 10-K (ne 10-K/A) | 23 tūkst. simb., verslo tekstas | 69 tūkst. | 148 tūkst. | 212 tūkst. |
+| PLUG | 10-K | 40 tūkst., verslo tekstas (ne parašai) | 163 tūkst. | 117 tūkst. | F puslapiai, 229 tūkst. |
+| SNOW | 10-K | 52 tūkst. | 165 tūkst. | 81 tūkst. | 189 tūkst. |
+| JPM | 10-K | 5 tūkst. | 5 tūkst. | tik nuoroda | F puslapiai |
+| AXON | 10-K | 37 tūkst. | 119 tūkst. | 48 tūkst. | 159 tūkst. |
+
+Žinomas apribojimas: JPM 10-K MD&A pateikia ne 7 punkte, o kitoje dokumento vietoje (kryžminė nuoroda) – MD&A ištraukų nebus.
+
+**Workflow:** kiekvienas paleidimas ima naujausią šakos būseną; vieno tickerio klaida nestabdo kitų; rezultatai visada įkeliami
+kaip atsarginė kopija (30 d.). GitHub eilėje laiko tik vieną laukiantį paleidimą, todėl kelias bendroves reikia leisti vienu
+paleidimu (tickeriai per kablelį).
