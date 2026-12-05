@@ -49,6 +49,19 @@ def verdict(res, target):
     return (f"ĮRODYTAS ({', '.join(ok)}; prieš {vs})" if ok else f"NEĮRODYTAS (pirminis: {prim}, stipriausias: {best})"), (ok[0] if ok else None)
 
 
+def within_groups(res, target):
+    """Aprašomoji patikra: ar modelis lenkia abu baseline ir grupėje su kainomis, ir be kainų (be PI)."""
+    r = (res.get("models") or {}).get(target) or {}
+    bp = r.get("by_priced")
+    if not bp:
+        return None
+    out = {}
+    for grp, m in bp.items():
+        bases = [m[b]["auc"] or 0 for b in dict.fromkeys((r["primary_baseline"], r["strongest_baseline"]))]
+        out[grp] = {mdl: bool((m[mdl]["auc"] or 0) > max(bases)) for mdl in ("hgb", "l1", "logit")}
+    return out
+
+
 def tests_line():
     p = os.path.join(os.getenv("V5_OUT", "out_v5"), "pytest.txt")
     try:
@@ -66,8 +79,30 @@ def implementation(res):
         L += [f"**Klaida:** `{res['error']}`", ""]
     L += ["## Santrauka (faktai)", ""]
     for t in TG.HORIZON_YEARS:
-        v, _ = verdict(res, t)
-        L.append(f"- **{t}** – {TNAMES[t]}: pranašumas prieš baseline **{v}**.")
+        v, best = verdict(res, t)
+        wg = within_groups(res, t)
+        note = ""
+        if best and wg:
+            fails = [g for g, d in wg.items() if not d.get(best)]
+            note = (f" ⚠ Grupėje „{', '.join(fails)}“ modelis {best} baseline NElenkia – dalis pranašumo gali kilti iš atrankos (kainų buvimo)."
+                    if fails else " Pranašumas išlieka atskirai ir įmonėms su kainomis, ir be kainų (aprašomai, be PI).")
+        L.append(f"- **{t}** – {TNAMES[t]}: pranašumas prieš baseline **{v}**.{note}")
+    pr = res.get("previous_run")
+    if pr and pr.get("auc"):
+        same = diff = 0
+        for t, m in (res.get("models") or {}).items():
+            for k, v in ((m.get("metrics") or {}).items()):
+                o = (pr["auc"].get(t) or {}).get(k)
+                if o is not None and v.get("auc") is not None:
+                    same += int(abs(o - v["auc"]) < 1e-9)
+                    diff += int(abs(o - v["auc"]) >= 1e-9)
+        L += ["", f"Ankstesnis paleidimas ({pr.get('finished')}, kodas `{(pr.get('code_commit') or '')[:7]}`): AUC sutampa {same}, skiriasi {diff} "
+              "(po jo pridėtos tik papildomos apsaugos ir atrankos diagnostika; modeliai, parametrai, tikslai ir taisyklė nekeisti)."]
+    pl = res.get("priced_status_leakage") or {}
+    if pl:
+        L += ["", f"Atrankos diagnostika: finansiniai požymiai atskiria įmones su kainomis nuo įmonių be kainų AUC = **{f3(pl.get('auc_priced_vs_unpriced'))}** "
+              "(0,5 – neatskiria). Kuo aukštesnis, tuo labiau žlugimo / verslo modeliai visoje visatoje gali mokytis ir atrankos – todėl "
+              "jų rezultatai pateikiami ir atskirai pagal grupę."]
     L += ["", ADVANTAGE_RULE, "", "Modelio balai NĖRA tikimybės (išskyrus atskirai pažymėtą kalibraciją, kuri tik aprašoma, bet nepatvirtinta "
           "nepriklausomai). Jokių reitingų, rekomendacijų ar prekybos. „Jokio veiksmo“ lieka galimas rezultatas.", "",
           "## Kas įgyvendinta", "",
@@ -102,6 +137,13 @@ def implementation(res):
         L.append(f"| {s['key']} | {s['name']} | {s['horizon_years'][0]}–{s['horizon_years'][1]} m. | {', '.join(s['primary_targets'])} | "
                  f"{', '.join(s['required_models'])} | {', '.join(s['benchmarks'])} | {s['min_candidates']} |")
     L += ["", "## Neapibrėžtumas ir ribos", "",
+          "- Žlugimo ir verslo modeliai mokomi visoje visatoje (su kainomis ir be). Įmonė „be kainų“ dažniausiai todėl, kad VĖLIAU buvo išbraukta "
+          "(tickeris imamas iš dabartinio sąrašo). Jei požymių trūkumai ar reikšmės skiriasi tarp grupių, modelis gali iš dalies mokytis atrankos. "
+          "Žr. atrankos diagnostiką ir rezultatus pagal grupę.",
+          "- FS&Notes klientų koncentracija XBRL žymima tik nuo ~2012–2014 (2012 m. kohortoje atskleista 6 %, 2015 m. – 36 %, 2021 m. – 45 %). "
+          "Ankstyvuose metuose „neatskleista“ dažniausiai reiškia „nežymėta“, todėl šie požymiai nestabilūs laike.",
+          "- severe36 skaičiuojamas tik įmonėms su pilna 36 mėn. kainų istorija – bankrutavusios dažniausiai neįtrauktos (įvertis per optimistinis).",
+          "- Kalibracija: logit su subalansuotais svoriais – BSS neigiamas daugeliui tikslų, todėl balai NĖRA tikimybės.",
           "- Testo kohortų nedaug (5–8 metai), jos persidengia rinkos režimais; PI plačios mažiems tikslams (bankrotas, 5×).",
           "- 8-K punktai rodo tik tipą; tonas – euristika, ne turinio vertinimas.",
           "- FS&Notes koncentracija atskleidžiama ne visų įmonių; „neatskleista“ ≠ „nėra koncentracijos“.",
@@ -227,6 +269,12 @@ def validation(res):
               f"klaidingai neigiamų {len(e.get('false_negatives', []))}. "
               "FP: " + ", ".join(f"{x.get('tic') or x.get('cik')} {x.get('year')}" for x in e.get("false_positives", [])) +
               ". FN: " + ", ".join(f"{x.get('tic') or x.get('cik')} {x.get('year')}" for x in e.get("false_negatives", [])) + "."]
+        if r.get("by_priced"):
+            L += ["", "**Atskirai pagal grupę (atrankos patikra): AUC / PR-AUC**", "", "| Grupė | n | teig. | " + " | ".join(next(iter(r["by_priced"].values())).keys()) + " |",
+                  "|---|---|---|" + "---|" * len(next(iter(r["by_priced"].values())))]
+            for grp, m in r["by_priced"].items():
+                any_m = next(iter(m.values()))
+                L.append(f"| {grp} | {any_m['n']} | {any_m['pos']} | " + " | ".join(f"{f3(x['auc'])} / {f3(x['pr_auc'])}" for x in m.values()) + " |")
         if r.get("sensitivity_unpriced"):
             L += ["", "**Jautrumas: įmonės be kainų pagal scenarijų (ne faktai; tik finansiniai požymiai)**", "",
                   "| Scenarijus | n | pridėta be kainų | bazinė dalis | HGB AUC | dydžio AUC |", "|---|---|---|---|---|---|"]

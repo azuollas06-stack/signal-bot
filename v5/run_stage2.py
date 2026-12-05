@@ -20,9 +20,11 @@ from v2 import registry as RG2
 from v2 import universe as UV
 from v3 import dataset as DS
 from v3 import features as FT3
+from v3 import leakage_tests as LT3
 from v3 import settings as S3
 from v3 import validation_v3 as V3
 from v4 import run_v4 as R4
+from v4 import features_v4 as F4
 from v4 import size_groups as G4
 
 from . import event_features as EF
@@ -117,6 +119,12 @@ def main():
            "strategies": STR.as_table(), "specs": {k: {"model": v[0], "universe": v[1], "features": v[2], "test_years": list(v[3]), "embargo_years": v[4],
                                                        "primary_baseline": v[5]} for k, v in SPECS.items()}}
     tracker = None
+    try:                                       # ankstesnis paleidimas (jei yra) – determinizmo palyginimui
+        prev = json.load(open(os.path.join(OUT, "stage2_results.json")))
+        res["previous_run"] = {"finished": prev.get("finished"), "code_commit": prev.get("code_commit"),
+                               "auc": {t: {k: v["auc"] for k, v in (m.get("metrics") or {}).items()} for t, m in (prev.get("models") or {}).items()}}
+    except Exception:
+        res["previous_run"] = None
     try:
         F5.extend_xbrl()
         D = R4.load(today, g)                               # SEC + Yahoo (V3/V4 grandinė, nekeista); + V5 XBRL žymos
@@ -212,6 +220,9 @@ def main():
         g.check("V5 XBRL požymiai nesikeičia pašalinus vėliau pateiktus faktus", diffs == 0, {"sample": len(smp), "diffs": diffs})
         label_cols = set(TG.HORIZON_YEARS) | set(TG.RETURN) | {"r36", "r60", "r84", "biz_ratio", "biz_g4", "exit36_type", "acquired36", "private36",
                                                                 "exit_in_36m", "exit_in_60m", "exit_type_36m", "exit_type_60m", "status_now"}
+        pit_all(g, D, df, dfu)
+        LT3.pit_universe(g, df, D["uni"])
+        LT3.pit_universe(g, dfu, D["uni"])
         g.check("tikslai nepatenka tarp požymių", not (set(F5.SETS["all"]) & label_cols), {"overlap": sorted(set(F5.SETS["all"]) & label_cols)})
         g.check("nėra 2022+ kohortų", int((df.year > 2021).sum() + (dfu.year > 2021).sum()) == 0)
         dup = int(df.duplicated(["cik", "year"]).sum() + dfu.duplicated(["cik", "year"]).sum() + len(set(zip(df.cik, df.year)) & set(zip(dfu.cik, dfu.year))))
@@ -253,6 +264,9 @@ def main():
                     pvals[f"{target}:{mdl}_vs_{b}"] = ((r["comparisons"][f"{mdl}_vs_{b}"] or {}).get("auc_diff") or {}).get("p_one_sided")
             r["segments"] = {c[2:]: M.segments(oos, c, target) for c in dict.fromkeys(("p_hgb", "p_l1", "p_logit", f"p_{prim}", f"p_{best}"))}
             r["errors"] = M.errors(oos, "p_hgb", target)
+            if univ == "visos":
+                r["by_priced"] = {("su kainomis" if p else "be kainų"): {c: M.metrics(g_, f"p_{c}", target) for c in dict.fromkeys(("hgb", "l1", "logit", prim, best))}
+                                  for p, g_ in oos.groupby("priced") if g_[target].sum() >= 10}
             r["status"] = "ok"
             if target == "r2x36":
                 r["sensitivity_unpriced"] = sensitivity(df, dfu, feats=[f for f in F5.SETS["fund"] if f in df], years=list(tyears), emb=emb)
@@ -264,6 +278,7 @@ def main():
                             metrics={k: v for k, v in r["metrics"][c].items() if k != "calibration"})
             log(target, {c: (r["metrics"][c]["auc"], r["metrics"][c]["pr_auc"]) for c in ("hgb", "l1", "logit", prim)})
         res["holm"] = M.holm(pvals)
+        res["priced_status_leakage"] = priced_status_probe(allu, [f for f in F5.SETS["fund"] if f in allu])
         res["guards"] = g.results
         res["status"] = "ok" if all(x["ok"] for x in g.results) else "guard_failed"
     except Exception as e:
@@ -282,6 +297,50 @@ def main():
     report_stage2.write_all(res)
     log("baigta:", res["status"])
     return 0 if res["status"] == "ok" else 1
+
+
+def pit_all(g, D, df, dfu, n=200):
+    """Visi V3/V4 požymiai perskaičiuojami iš faktų, kuriuose palikta tik filed ≤ t – turi sutapti (su kainomis ir be)."""
+    checked = diffs = 0
+    bad = []
+    keys3 = FT3.ALL
+    for frame, priced in ((df, True), (dfu, False)):
+        for _, r in frame.sample(min(n, len(frame)), random_state=4).iterrows():
+            s = D["facts"].get(int(r.cik))
+            t = dt.date.fromisoformat(r.t)
+            trn = truncate_facts(s, t)
+            px = D["prices"].get(r.tic) if priced and isinstance(r.tic, str) else None
+            if priced:
+                a, _ = FT3.features(s, px, t, D["bench"].get("SPY"))
+                b, _ = FT3.features(trn, px, t, D["bench"].get("SPY"))
+            else:
+                a, _ = FT3.features_fin(s, t, r.mcap)
+                b, _ = FT3.features_fin(trn, t, r.mcap)
+            if not a or not b:
+                continue
+            ea, eb = F4.extra(s, t, r.mcap, px, r.to_dict()), F4.extra(trn, t, r.mcap, px, r.to_dict())
+            checked += 1
+            for k in list(keys3) + list(ea):
+                x, y = (a.get(k), b.get(k)) if k in keys3 else (ea.get(k), eb.get(k))
+                nx, ny = x is None or x != x, y is None or y != y
+                if nx != ny or (not nx and abs(float(x) - float(y)) > 1e-9 * max(1.0, abs(float(x)))):
+                    diffs += 1
+                    bad.append(k)
+                    break
+    g.check("visi V3/V4 požymiai nesikeičia pašalinus vėliau pateiktus faktus (su kainomis ir be)", checked >= 100 and diffs == 0,
+            {"checked": checked, "rows_with_differences": diffs, "features": sorted(set(bad))[:10]})
+
+
+def priced_status_probe(allu, feats):
+    """Diagnostika: ar finansiniai požymiai „žino“, kad įmonė dabar neturi kainų (dažniausiai – nes vėliau išbraukta)?
+    HGB mokomas atskirti su kainomis / be kainų (mokymas ≤ 2016, testas 2017–2021). Aukštas AUC = rizika, kad
+    žlugimo modeliai iš dalies mokosi atrankos, ne finansinės būklės – todėl rezultatai pateikiami ir atskirai pagal grupę."""
+    d = allu.assign(_pr=allu.priced.astype(float))
+    tr, te = d[d.year <= 2016], d[d.year >= 2017]
+    p, _ = M.fit_predict(tr, te, feats, "hgb", "_pr")
+    miss = {f: [M._r(allu.loc[allu.priced == 1, f].isna().mean()), M._r(allu.loc[allu.priced == 0, f].isna().mean())] for f in feats}
+    gap = sorted(miss.items(), key=lambda kv: -abs((kv[1][0] or 0) - (kv[1][1] or 0)))[:8]
+    return {"auc_priced_vs_unpriced": M._r(M.auc(te._pr, p)), "n_test": int(len(te)), "missing_gap_top": dict(gap)}
 
 
 def sensitivity(df, dfu, feats, years, emb):
