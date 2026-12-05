@@ -147,35 +147,48 @@ NUM_RE = re.compile(r"(?<![\w.])([-−]?\d[\d\s ,.]*\d|[-−]?\d)\s*(%|proc|mlrd
 SCALE = {"mlrd": 1e9, "billion": 1e9, "bn": 1e9, "mln": 1e6, "million": 1e6, "m": 1e6, "tūkst": 1e3, "thousand": 1e3, "k": 1e3}
 
 
+def _readings(t):
+    """Galimi skaičiaus perskaitymai: „646,875“ gali būti 646 875 (tūkstančių skirtukas) arba 646,875 (dešimtainis kablelis)."""
+    t = t.replace("−", "-").replace(" ", "").replace("\u00a0", "")
+    outs = set()
+    if t.count(",") == 1 and "." not in t:
+        outs.add(t.replace(",", "."))                    # lietuviškas dešimtainis kablelis
+        if len(t.split(",")[1]) == 3:
+            outs.add(t.replace(",", ""))                 # arba tūkstančių skirtukas
+    else:
+        outs.add(t.replace(",", ""))
+    vals = []
+    for x in outs:
+        try:
+            vals.append(float(x))
+        except ValueError:
+            pass
+    return vals
+
+
 def _numbers(s):
-    """(reikšmė, ar procentas) su masteliu pagal žodį po skaičiaus (mln., billion, % ...)."""
+    """[(perskaitymų sąrašas, ar procentas)] su masteliu pagal žodį po skaičiaus (mln., billion, % ...)."""
     out = []
     for m in NUM_RE.finditer(s or ""):
-        t = m.group(1).replace("−", "-").replace(" ", "").replace("\u00a0", "")
-        if t.count(",") == 1 and "." not in t and len(t.split(",")[1]) != 3:
-            t = t.replace(",", ".")                      # lietuviškas dešimtainis kablelis
-        t = t.replace(",", "")
-        try:
-            v = float(t)
-        except ValueError:
+        vals = _readings(m.group(1))
+        if not vals:
             continue
         u = (m.group(2) or "").lower().rstrip(".")
         if u in ("%", "proc"):
-            out.append((v / 100, True))
+            out.append(([v / 100 for v in vals], True))
         else:
-            out.append((v * SCALE.get(u, 1), False))
+            out.append(([v * SCALE.get(u, 1) for v in vals], False))
     return out
 
 
 def numbers_supported(text, evidence_texts):
     """Kiekvienas teiginio skaičius (išskyrus metus ir mažus sveikus skaičius ≤ 10) turi atitikti įrodymų skaičių
     (leidžiamas apvalinimas iki 1 %; procentai lyginami ir su dalimis, pvz. 23 % = 0,23)."""
-    have = [abs(v) for t in evidence_texts for v, _ in _numbers(t)]
-    for v, is_pct in _numbers(text):
-        ax = abs(v)
-        if not is_pct and (ax <= 10 and float(ax).is_integer() or (1900 <= ax <= 2100 and float(ax).is_integer())):
+    have = [abs(v) for t in evidence_texts for vs, _ in _numbers(t) for v in vs]
+    for vs, is_pct in _numbers(text):
+        if not is_pct and any(float(v).is_integer() and (abs(v) <= 10 or 1900 <= abs(v) <= 2100) for v in vs):
             continue
-        cands = [ax] + ([ax * 100] if is_pct else [])
+        cands = [abs(v) for v in vs] + ([abs(v) * 100 for v in vs] if is_pct else [])
         if not any(abs(h - c) <= 0.01 * max(c, 1e-12) + 1e-12 for h in have for c in cands):
             return False
     return True

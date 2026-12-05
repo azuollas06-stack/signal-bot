@@ -6,7 +6,7 @@ import json
 from . import ai as AI
 from . import schema as SC
 
-ENGINE_VERSION = "v5-research-engine-1.3"
+ENGINE_VERSION = "v5-research-engine-1.4"
 LABEL = ("AI / automatiškai sugeneruotas tyrimas – NE patikrinta investavimo rekomendacija. Teiginiai pažymėti kategorijomis; "
          "pasitikėjimas aprašo tik įrodymų kokybę, ne grąžos tikimybę.")
 
@@ -27,18 +27,21 @@ def confidence(report):
     supported = sum(1 for v in st.values() if v == "supported")
     partial = sum(1 for v in st.values() if v == "partial")
     not_gen = sum(1 for v in st.values() if v == "not_generated")
+    insufficient = sum(1 for v in st.values() if v == "insufficient_evidence")
     uncertain = sum(1 for s in src if s["date_status"] != "known")
     has_fin = any(c.get("metric") == "revenue" for c in C)
     basis = []
     if not has_fin:
         level = "insufficient"
         basis.append("nėra XBRL pajamų duomenų iki tyrimo datos")
-    elif supported + partial >= 9 and by["VERIFIED_FACT"] >= 15 and (age is not None and age <= 400) and not_gen == 0 and uncertain == 0:
+    elif supported >= 8 and insufficient == 0 and by["VERIFIED_FACT"] >= 15 and (age is not None and age <= 400) and not_gen == 0 and uncertain == 0:
         level = "high"
     elif supported + partial >= 6 and by["VERIFIED_FACT"] >= 10 and (age is not None and age <= 500):
         level = "medium"
     else:
         level = "low"
+    if insufficient or supported < 8:
+        basis.append(f"„high“ reikalauja ≥ 8 pagrįstų skyrių ir nė vieno be įrodymų (dabar pagrįstų {supported}, be įrodymų {insufficient})")
     if not_gen:
         basis.append(f"{not_gen} skyr. negeneruota (pvz., scenarijai be AI) – aukščiausias galimas lygis „medium“")
     if age is None:

@@ -382,3 +382,20 @@ def test_derived_metrics_carry_all_input_evidence():
     by = {c.get("metric"): c for c in rep["claims"] if c.get("metric")}
     assert ev[by["price"]["claim_id"]] <= set(by["ev_sales"]["evidence_ids"])      # EV/Sales remiasi ir kaina
     assert all(len(c["evidence_ids"]) == len(set(c["evidence_ids"])) for c in rep["claims"])
+
+
+def test_number_check_handles_lithuanian_decimal_comma():
+    ev = ['{"value": 646875000.0}', '{"value": 2779536000.0}']
+    assert AI.numbers_supported("Įsigijimai: 646,875 mln. USD.", ev)
+    assert AI.numbers_supported("Pajamos 2,779536 mlrd. USD.", ev)
+    assert AI.numbers_supported("Įsigijimai: 646 875 000 USD.", ev)
+    assert not AI.numbers_supported("Įsigijimai: 700,5 mln. USD.", ev)
+
+
+def test_high_confidence_requires_broad_supported_evidence():
+    rep, _, _ = build()
+    r = copy.deepcopy(rep)
+    for k in r["sections"]:
+        r["sections"][k]["status"] = "partial"
+    r["sections"]["J"]["status"] = "partial"
+    assert RP.confidence(r)["level"] != "high"
