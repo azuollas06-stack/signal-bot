@@ -157,3 +157,20 @@ Pataisyta po paleidimo: dabar Item 1 – 39 tūkst. simb., Item 1A – 112 tūks
 **Kitas siūlomas žingsnis:** leisti AI naudoti tik iš anksto apibrėžtus, variklio apskaičiuotus išvestinius skaičius (pokyčiai %,
 maržos, išmokos / pelnas, išmokos / FCF, CFO ir veiklos rezultato skirtumas, FCF − SBC). Taip nebūtų atmetama teisinga analizė,
 o atsitiktinis skaičius nepraeitų (sąrašas baigtinis, ne bet kokios kombinacijos).
+
+## 10. Trečias paleidimas (v3: išvestiniai rodikliai, užklausa 1.2, validatorius 1.3)
+
+Pilna ataskaita – `INVESTAI_V5_DERIVED_METRICS_VALIDATION.md`. Santrauka:
+
+| | v1 | v2 | v3 |
+|---|---|---|---|
+| Priimta / atmesta | 59 / 12 | 71 / 10 | 86 / 7 |
+| Teisingi, bet atmesti | 11 | 5 | 3 |
+| Klaidos priimtuose (iš jų skaičių / palyginimo) | 4 (2) | 0 (0) | 2 (2) |
+| Išvestinių rodiklių naudojimas | – | – | 43 % teiginių, 68 % interpretacijų |
+| Kaina | $0,0390 | $0,0437 | $0,0445 |
+
+- Haiku cituoja išvestinių rodiklių ID (visi galiojantys), bet reikšmių į tekstą beveik nerašo – rašo žodinius palyginimus.
+- JPM: rodikliai 57,49 % ir 84,52 % teisingi; Haiku nerašė „84 %“, bet viename teiginyje teigė, kad išmokos „viršijo grynąjį pelną“
+  (klaida, cituojant 84,5 % rodiklį). MO: „savikaina mažėjo labiau“ prieštarauja cituotiems absoliutiems pokyčiams.
+- Rekomendacija: reikalauti reikšmės tekste ir tikrinti žodinius palyginimus pagal cituotus rodiklius; tada vienas kontrolinis paleidimas.
