@@ -234,6 +234,31 @@ def numbers_supported(text, evidence_texts):
     return True
 
 
+def _coerce_tree(x, depth=0):
+    """Kai kurie modeliai įdėtus objektus grąžina kaip JSON tekstą („{...}“). Toks tekstas iššifruojamas;
+    jei nepavyksta – paliekamas, o netinkamo tipo laukai vėliau atmetami (ne nulūžtama)."""
+    if depth > 6:
+        return x
+    if isinstance(x, str) and x.strip()[:1] in "{[":
+        try:
+            x = json.loads(x)
+        except ValueError:
+            return x
+    if isinstance(x, dict):
+        return {k: _coerce_tree(v, depth + 1) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_coerce_tree(v, depth + 1) for v in x]
+    return x
+
+
+def _d(x):
+    return x if isinstance(x, dict) else {}
+
+
+def _l(x):
+    return x if isinstance(x, list) else []
+
+
 def validate_ai(raw_text, report):
     """AI atsakymas → (priimti teiginiai, atmesti teiginiai su priežastimis, scenarijai, paneigimas, klausimai, konfliktai).
     Neteisingas JSON → ValueError."""
@@ -243,18 +268,25 @@ def validate_ai(raw_text, report):
         raise ValueError(f"AI atsakymas – neteisingas JSON: {e}") from None
     if not isinstance(out, dict) or "sections" not in out:
         raise ValueError("AI atsakymas neatitinka schemos (nėra sections)")
+    out = _coerce_tree(out)
+    if not isinstance(out.get("sections"), dict):
+        raise ValueError("AI atsakymas neatitinka schemos (sections nėra objektas)")
     ev = {e["evidence_id"]: e for e in report["evidence"]}
     src = {s["source_id"]: s for s in report["sources"]}
     rd = report["meta"]["research_date"]
     acc, rej = [], []
     statuses = {}
     det_texts = [c["text"] for c in report["claims"] if c.get("origin") == "deterministic"]
-    for sec, body in (out.get("sections") or {}).items():
+    for sec, body in _d(out.get("sections")).items():
+        body = _d(body)
         if sec not in AI_SECTIONS:
             rej.append({"section": sec, "reason": "skyrius neleidžiamas AI"})
             continue
         statuses[sec] = body.get("status")
-        for c in body.get("claims") or []:
+        for c in _l(body.get("claims")):
+            if not isinstance(c, dict):
+                rej.append({"section": sec, "text": str(c)[:200], "category": None, "evidence_ids": [], "origin": "ai", "problems": ["netinkamas teiginio formatas"]})
+                continue
             cl = {"section": sec, "text": c.get("text", ""), "category": c.get("category"), "evidence_ids": list(c.get("evidence_ids") or []), "origin": "ai"}
             prob = SC.claim_problems(cl, ev, src, rd)
             texts = [ev[e]["excerpt_or_data"] if isinstance(ev[e]["excerpt_or_data"], str) else json.dumps(ev[e]["excerpt_or_data"])
@@ -265,7 +297,9 @@ def validate_ai(raw_text, report):
                 prob.append("skaičiai nerasti nei įrodymuose, nei deterministiniuose teiginiuose – atmesta")
             (rej if prob else acc).append({**cl, "problems": prob} if prob else cl)
     scen = {}
-    for k, s in (out.get("scenarios") or {}).items():
+    for k, s in _d(out.get("scenarios")).items():
+        s = _d(s)
+        s = {f: [str(t) for t in _l(s.get(f))] for f in ("assumptions", "required_developments", "key_risks", "supporting_evidence_ids", "invalidated_if")}
         ids = [e for e in s.get("supporting_evidence_ids") or [] if e in ev]
         scen[k] = {**s, "supporting_evidence_ids": ids, "dropped_evidence_ids": [e for e in s.get("supporting_evidence_ids") or [] if e not in ev],
                    "category": "AI_HYPOTHESIS"}
@@ -274,10 +308,12 @@ def validate_ai(raw_text, report):
             scen[k]["rejected_text"] = bad
             for f in ("assumptions", "required_developments"):
                 scen[k][f] = [t for t in s.get(f, []) if t not in bad]
-    inval = [{"condition": x.get("condition", ""), "evidence_ids": [e for e in x.get("evidence_ids") or [] if e in ev]} for x in out.get("invalidation") or []]
-    confl = [{"description": x.get("description", ""), "evidence_ids": [e for e in x.get("evidence_ids") or [] if e in ev]} for x in out.get("conflicts") or []]
+    inval = [{"condition": str(x.get("condition", "")), "evidence_ids": [e for e in _l(x.get("evidence_ids")) if e in ev]}
+             for x in _l(out.get("invalidation")) if isinstance(x, dict) and str(x.get("condition", "")).strip()]
+    confl = [{"description": str(x.get("description", "")), "evidence_ids": [e for e in _l(x.get("evidence_ids")) if e in ev]}
+             for x in _l(out.get("conflicts")) if isinstance(x, dict)]
     return {"accepted": acc, "rejected": rej, "section_status": statuses, "scenarios": scen, "invalidation": inval,
-            "unresolved": [q for q in out.get("unresolved") or [] if isinstance(q, str)], "conflicts": confl}
+            "unresolved": [q for q in _l(out.get("unresolved")) if isinstance(q, str)], "conflicts": confl}
 
 
 def reclassify(claim, new_category, evidence_ids, report):

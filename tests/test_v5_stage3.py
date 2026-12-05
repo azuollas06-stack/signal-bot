@@ -443,3 +443,18 @@ def test_anthropic_provider_parses_tool_output_and_records_cost(monkeypatch, tmp
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
         AI.call("anthropic", "claude-haiku-5-5", "x")
+
+
+def test_ai_output_with_stringified_nested_objects_is_handled():
+    rep, _, _ = build()
+    e = next(c for c in rep["claims"] if c.get("metric") == "revenue")["evidence_ids"][0]
+    resp = json.loads(_ai_resp(rep, [("A", {"text": "Pajamos siekė 144 mln. $.", "category": "VERIFIED_FACT", "evidence_ids": [e]})]))
+    resp["scenarios"] = json.dumps(resp["scenarios"])                       # Claude kartais grąžina įdėtą objektą kaip tekstą
+    resp["sections"]["A"] = json.dumps(resp["sections"]["A"])
+    resp["invalidation"] = "ne sąrašas"
+    out = AI.validate_ai(json.dumps(resp), rep)
+    assert [c["text"] for c in out["accepted"]] == ["Pajamos siekė 144 mln. $."]
+    assert set(out["scenarios"]) == {"bear", "base", "bull"} and out["invalidation"] == []
+    bad = dict(resp, sections="nesuprantamas tekstas")
+    with pytest.raises(ValueError):
+        AI.validate_ai(json.dumps(bad), rep)
