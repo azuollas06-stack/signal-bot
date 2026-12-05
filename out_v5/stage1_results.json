@@ -1,7 +1,7 @@
 {
  "stage": 1,
- "started": "2026-12-04T23:26:10+00:00",
- "code_commit": "9503a1577656fe2ec22ba680663dcce83b7e4049",
+ "started": "2026-12-05T03:48:59+00:00",
+ "code_commit": "2c7b8b3756472bede533cd051792c08ca09a5c4c",
  "status": "ok",
  "guards": [
   {
@@ -1102,7 +1102,7 @@
  "eodhd": {
   "status": "ok",
   "symbol_lists": {
-   "active_common": 17501,
+   "active_common": 17504,
    "delisted_common": 33458,
    "delisted_with_isin": 8404
   },
@@ -1110,8 +1110,8 @@
    "records": 110615,
    "with_cik": 46561
   },
-  "delisted": {
-   "scope": "išbrauktos tinkamos įmonės (2012–2025)",
+  "delisted_before_stitch": {
+   "scope": "išbrauktos (be sujungimo)",
    "companies": 3816,
    "status_counts": {
     "confirmed_cik": 2306,
@@ -1152,6 +1152,62 @@
    },
    "decision": "sustoti"
   },
+  "stitch": {
+   "rule": "v5/eodhd_stitch_rule.json",
+   "ambiguous": 1312,
+   "resolved": 114,
+   "reasons": {
+    "persidengia": 1159,
+    "kainos šuolis": 18,
+    "tarpas": 10,
+    "istorija baigiasi": 5,
+    "trūksta metų pabaigos kainų": 4,
+    "lange nėra kainų": 2
+   }
+  },
+  "delisted": {
+   "scope": "išbrauktos tinkamos įmonės (2012–2025)",
+   "companies": 3816,
+   "status_counts": {
+    "confirmed_cik": 2306,
+    "ambiguous_cik": 1198,
+    "not_found": 134,
+    "confirmed_cik_stitched": 114,
+    "probable_name": 49,
+    "ambiguous_name": 15
+   },
+   "confirmed_with_prices": 2264,
+   "coverage": 0.5933,
+   "company_year_coverage": 0.6359,
+   "price_fail_reasons": {
+    "istorija baigiasi gerokai prieš SEC išbraukimą": 74,
+    "trūksta metų pabaigos kainų": 71,
+    "nėra kainų": 11
+   },
+   "by_exit_type": {
+    "acquired": {
+     "n": 2398,
+     "confirmed_with_prices": 1764
+    },
+    "bankrupt": {
+     "n": 407,
+     "confirmed_with_prices": 91
+    },
+    "delisted_other": {
+     "n": 764,
+     "confirmed_with_prices": 251
+    },
+    "unknown": {
+     "n": 40,
+     "confirmed_with_prices": 10
+    },
+    "went_private": {
+     "n": 207,
+     "confirmed_with_prices": 148
+    }
+   },
+   "decision": "sustoti"
+  },
   "all_mapping": {
    "companies": 7354,
    "status_counts": {
@@ -1184,9 +1240,9 @@
   },
   "yahoo_crosscheck": {
    "status": "ok",
-   "symbols": 141,
+   "symbols": 140,
    "median_abs_monthly_return_diff": 0.0,
-   "share_corr_ge_0_99": 0.9858,
+   "share_corr_ge_0_99": 0.9857,
    "min_corr": 0.9894
   },
   "corporate_actions_sample": {
@@ -1200,8 +1256,8 @@
   "download": {
    "status": "neatsisiųsta – sprendimas: sustoti"
   },
-  "calls_used": 2629,
+  "calls_used": 6474,
   "errors": []
  },
- "finished": "2026-12-04T23:56:17+00:00"
+ "finished": "2026-12-05T04:33:02+00:00"
 }

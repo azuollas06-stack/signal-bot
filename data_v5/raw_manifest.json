@@ -1,4 +1,19 @@
 {
+ "eodhd_audit/monthly_audit.bin@29c11699f76e": {
+  "bytes": 47775924,
+  "encrypted": true,
+  "id": "eodhd_audit/monthly_audit.bin@29c11699f76e",
+  "identifier": null,
+  "license": "EODHD – asmeniniam naudojimui",
+  "name": "monthly_audit.bin",
+  "note": null,
+  "path": "work_v5/raw/eodhd_audit/monthly_audit@29c11699f76e.bin",
+  "published_at": null,
+  "retrieved_at": "2026-12-05T04:32:57+00:00",
+  "sha256": "29c11699f76e7b165ce39c9a67e852cfa57016eed8dd9d13b3627af67e7e514b",
+  "source": "eodhd_audit",
+  "url": "https://eodhd.com/api"
+ },
  "eodhd_audit/monthly_audit.bin@fd5b232daf6f": {
   "bytes": 24465724,
   "encrypted": true,

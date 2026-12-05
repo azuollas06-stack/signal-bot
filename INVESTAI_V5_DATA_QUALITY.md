@@ -1,6 +1,6 @@
 # InvestAI V5 – duomenų kokybė (1 etapas: duomenų pagrindas)
 
-Paleidimas: 2026-12-04T23:56:17+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `9503a15` · būsena **ok**
+Paleidimas: 2026-12-05T04:33:02+00:00 · duomenų versija `v5s1-27989f662964bbed` · kodas `2c7b8b3` · būsena **ok**
 
 ## 1. Raw / processed atskyrimas ir kilmė
 
@@ -95,26 +95,28 @@ Rinkinys: `https://www.sec.gov/files/dera/data/financial-statement-notes-data-se
 
 ## 5. EODHD (išbrauktų įmonių kainos)
 
-Simbolių sąrašai (paprastosios akcijos): aktyvių 17501, išbrauktų 33458. ID mapping įrašų: 110615 (su CIK – 46561). Užklausų panaudota: 2629.
+**Tickerių sujungimas** (taisyklė `v5/eodhd_stitch_rule.json`, užregistruota prieš paleidimą): dviprasmiškų 1312, sujungta 114. Aprėptis prieš sujungimą 56,3 %. Nesujungimo priežastys: persidengia: 1159, kainos šuolis: 18, tarpas: 10, istorija baigiasi: 5, trūksta metų pabaigos kainų: 4, lange nėra kainų: 2
 
-**Išbrauktos tinkamos įmonės: 3816. Patvirtinta pagal CIK ir su kainomis visais tinkamais metais bei iki išbraukimo: 2150 → aprėptis 56,3 %** (įmonės-metai: 61,1 %).
+Simbolių sąrašai (paprastosios akcijos): aktyvių 17504, išbrauktų 33458. ID mapping įrašų: 110615 (su CIK – 46561). Užklausų panaudota: 6474.
+
+**Išbrauktos tinkamos įmonės: 3816. Patvirtinta pagal CIK ir su kainomis visais tinkamais metais bei iki išbraukimo: 2264 → aprėptis 59,3 %** (įmonės-metai: 63,6 %).
 
 **Sprendimas pagal patvirtintus slenksčius (≥ 90 % tęsti, 80–90 % analizė, < 80 % sustoti): sustoti.**
 
-Susiejimo būsenos: confirmed_cik: 2306, ambiguous_cik: 1312, not_found: 134, probable_name: 49, ambiguous_name: 15. Tik `confirmed_cik` (vienintelis CIK atitikmuo) skaičiuojamas; `probable_name` ir dviprasmiški – ne.
+Susiejimo būsenos: confirmed_cik: 2306, ambiguous_cik: 1198, not_found: 134, confirmed_cik_stitched: 114, probable_name: 49, ambiguous_name: 15. Tik `confirmed_cik` (vienintelis CIK atitikmuo) skaičiuojamas; `probable_name` ir dviprasmiški – ne.
 
 Kainų patikros nesėkmių priežastys: istorija baigiasi gerokai prieš SEC išbraukimą: 74, trūksta metų pabaigos kainų: 71, nėra kainų: 11
 
 | Išėjimo tipas (SEC) | Įmonių | Patvirtinta su kainomis |
 |---|---|---|
-| acquired | 2398 | 1698 (70,8 %) |
-| bankrupt | 407 | 73 (17,9 %) |
-| delisted_other | 764 | 231 (30,2 %) |
+| acquired | 2398 | 1764 (73,6 %) |
+| bankrupt | 407 | 91 (22,4 %) |
+| delisted_other | 764 | 251 (32,9 %) |
 | unknown | 40 | 10 (25,0 %) |
-| went_private | 207 | 138 (66,7 %) |
+| went_private | 207 | 148 (71,5 %) |
 
 Aktyvių įmonių imtis: aprėptis 98,7 %. Visos visatos susiejimas: {'confirmed_cik': 4675, 'ambiguous_cik': 2387, 'not_found': 224, 'probable_name': 52, 'ambiguous_name': 16}.
-Palyginimas su Yahoo (koreguotos mėnesinės grąžos 2015–2024): {'status': 'ok', 'symbols': 141, 'median_abs_monthly_return_diff': 0.0, 'share_corr_ge_0_99': 0.9858, 'min_corr': 0.9894}.
+Palyginimas su Yahoo (koreguotos mėnesinės grąžos 2015–2024): {'status': 'ok', 'symbols': 140, 'median_abs_monthly_return_diff': 0.0, 'share_corr_ge_0_99': 0.9857, 'min_corr': 0.9894}.
 Splitai / dividendai (imtis 30 išbrauktų): endpoint'ai atsakė 30 / 30, turėjo įrašų 10 / 18.
 
 Atsisiuntimas: {"status": "neatsisiųsta – sprendimas: sustoti"}
