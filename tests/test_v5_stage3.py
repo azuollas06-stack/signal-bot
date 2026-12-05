@@ -340,3 +340,12 @@ def test_deterministic_report_is_reproducible():
     strip = lambda r: json.dumps({k: v for k, v in r.items() if k not in ("meta", "confidence")} | {"c": r["confidence"]["level"]}, sort_keys=True, default=str)
     s = lambda r: strip({**r, "sources": [{k: v for k, v in x.items() if k != "retrieved_at"} for x in r["sources"]]})
     assert s(a) == s(b)
+
+
+def test_recommendation_filter_ignores_company_quotes_but_blocks_ours():
+    ok = {"claim_id": "X", "section": "A", "text": "Bendrovė (10-K): „We design and sell sensors; customers buy subscriptions.“",
+          "category": "MANAGEMENT_CLAIM", "evidence_ids": [], "origin": "t"}
+    assert not any("rekomendacija" in p for p in SC.claim_problems(ok, {}, {}, RD_DATE))
+    for bad in ("Strong buy – akcija pigi.", "Tikslinė kaina 120 $.", "Buy rating išlieka.", "Tikimybė 2x: 40 % tikimybė."):
+        c = dict(ok, text=bad, category="ANALYST_INTERPRETATION")
+        assert any("rekomendacija" in p for p in SC.claim_problems(c, {}, {}, RD_DATE)), bad

@@ -25,8 +25,10 @@ EVAL_HORIZONS_MONTHS = (3, 6, 12, 24)
 # žodžiai, kurių negali būti pasitikėjimo bloke (jis – ne grąžos tikimybė)
 FORBIDDEN_CONFIDENCE = re.compile(r"probab|tikimyb|\b\d+(\.\d+)?\s*[x×]\b|multibag|return|grąž|upside|price target|kainos tiksl", re.I)
 # žodžiai, kurių negali būti jokiame teiginyje (ne rekomendacija, ne kainos tikslas)
-FORBIDDEN_CLAIM = re.compile(r"\b(strong )?(buy|sell)\b( rating| recommendation)?|pirkti dabar|parduoti dabar|price target|kainos tikslas|"
-                             r"\b\d+(\.\d+)?\s*%\s*(probability|tikimyb)", re.I)
+FORBIDDEN_CLAIM = re.compile(r"\bstrong\s+(buy|sell)\b|\b(buy|sell|hold)\s+(rating|recommendation|signal)\b|\brecommend\w*\s+(buying|selling|to\s+(buy|sell))|"
+                             r"pirkti dabar|parduoti dabar|rekomenduoj\w*\s+(pirkti|parduoti)|price target|kainos tikslas|tikslinė kaina|"
+                             r"\d+(\.\d+)?\s*%\s*(probability|tikimyb)", re.I)
+QUOTE_RE = re.compile(r"„[^“]*“|\"[^\"]*\"")      # citatos iš šaltinių netikrinamos (tai bendrovės žodžiai, ne mūsų išvada)
 
 REQ_META = ("report_id", "schema_version", "ticker", "cik", "company_name", "research_date", "data_snapshot_version",
             "ai_provider", "model_id", "prompt_version", "generated_at", "engine_version", "historical_mode",
@@ -147,7 +149,7 @@ def claim_problems(c, ev, src, research_date):
         P.append("netinkamas skyrius")
     if not isinstance(c.get("text"), str) or len(c["text"].strip()) < 3:
         P.append("tuščias tekstas")
-    elif FORBIDDEN_CLAIM.search(c["text"]):
+    elif FORBIDDEN_CLAIM.search(QUOTE_RE.sub(" ", c["text"])):
         P.append("rekomendacija / kainos tikslas / tikimybė neleidžiami")
     eids = c.get("evidence_ids") or []
     missing = [e for e in eids if e not in ev]
