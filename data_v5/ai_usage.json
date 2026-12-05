@@ -1,0 +1,12 @@
+[
+ {
+  "provider": "openai",
+  "model": "gpt-6-luna",
+  "month": "2026-12",
+  "at": "2026-12-05T13:32:40+00:00",
+  "prompt_tokens": 19760,
+  "completion_tokens": 4414,
+  "cost_usd": 0.004183,
+  "estimate_usd": 0.014033
+ }
+]

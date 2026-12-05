@@ -89,5 +89,18 @@
   "model_id": null,
   "prompt_version": null,
   "confidence": "medium"
+ },
+ {
+  "path": "AXON_1069183/2026-12-05/v5",
+  "report_id": "AXON-1069183-2026-12-05-be25873b",
+  "ticker": "AXON",
+  "cik": 1069183,
+  "research_date": "2026-12-05",
+  "version": 5,
+  "report_sha256": "162ec5574c1581c7941a627da809c560542e4afe8c9449877fa4161ce6a7e1d4",
+  "ai_provider": "openai",
+  "model_id": "gpt-6-luna",
+  "prompt_version": "research-prompt-1.0",
+  "confidence": "high"
  }
 ]
