@@ -1,0 +1,143 @@
+name: InvestAI v6.2 (požymių profiliavimas – be mokymo)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Nemokami SEC duomenys (companyfacts, submissions, FS&Notes, Form 3/4/5), FRED (tik
+# patikrintos Public Domain serijos), esama Yahoo grandinė. Jokio modelių mokymo, tikslų, H1 rezultatų, reitingų, signalų,
+# Telegram, svetainės ar main pakeitimų. Rezultatai – tik out_v6/stage2/ (V1–V5 rezultatai neliečiami).
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v6_stage2.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  fsn:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: SEC FS&Notes ${{ matrix.year }} → koncentracija
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.fsn_concentration --year ${{ matrix.year }} --out work_fsn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v62-fsn-${{ matrix.year }}
+          path: |
+            work_fsn/fsn_conc_*.csv.gz
+            work_fsn/fsn_conc_*.json
+          retention-days: 30
+
+  form4:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: SEC Form 3/4/5 (2010 Q1 – 2021 Q4)
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.form4 --from 2010 --to 2021 --out work_f4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v62-form4
+          path: work_f4/form345_*
+          retention-days: 30
+
+  fred:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: FRED / ALFRED (teisių žymos, vintažai)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.fred --out work_fred
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v62-fred
+          path: work_fred/
+          retention-days: 30
+
+  profile:
+    needs: [fsn, form4, fred]
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v62-fsn-*
+          path: work_fsn
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: v62-form4
+          path: work_f4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: v62-fred
+          path: work_fred
+      - name: Automatiniai testai (V2–V6)
+        run: |
+          mkdir -p out_v6/stage2
+          python -m pytest -q tests/ 2>&1 | tee out_v6/stage2/pytest.txt
+      - name: H1 auditas (be rezultatų)
+        run: python -m v6.h1_audit --out out_v6/stage2/h1_audit.json
+      - name: V6.2 profiliavimas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          python -m v6.run_v62
+          cp work_f4/form345_provenance.json out_v6/stage2/ 2>/dev/null || true
+          cp work_fred/fred_meta.json out_v6/stage2/ 2>/dev/null || true
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/stage2 || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "v6: 6.2 profiliavimas ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v62-panel
+          path: work_v6/
+          retention-days: 30
