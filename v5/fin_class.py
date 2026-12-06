@@ -13,6 +13,10 @@ SIC (1987) intervalai:
   unknown         SIC nėra arba neskaitinis – žymima, neišskiriama tyliai
 """
 BANK_RANGES = ((6000, 6036), (6061, 6062), (6081, 6082), (6712, 6712))
+# 6324 (sveikatos planai / managed care, pvz., Humana, UnitedHealth, Centene): savininko sprendimas 2026-12-06 (4.4.1) – lieka draudikai
+# ir neįtraukiami į keturias strategijas. Priežastis: prisiima draudimo riziką, prižiūrimi draudimo reguliuotojų (rizikos kapitalas,
+# statutory reikalavimai, MLR). Poveikis (4.4 auditas): 89 įmonės-metų eilutės / 15 įmonių neįtraukiama; jei būtų įtrauktos – QV 1–3 m.
+# ir QV 3–10 m. po 57 tinkamas eilutes, HG 1–3 m. 6, HG 3–10 m. 8. Nekeisti be naujo savininko sprendimo.
 INSURER = {6311, 6321, 6324, 6331, 6351, 6361, 6399}
 AMBIGUOUS = {6091: "patikėjimo veikla be indėlių", 6099: "su bankininkyste susijusios funkcijos (pvz., mokėjimai)",
              6324: "sveikatos planai / managed care – draudimo rizika, bet bendri rodikliai iš dalies tinka",

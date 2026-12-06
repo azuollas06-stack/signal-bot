@@ -51,6 +51,14 @@ def detail(fl, end, next_start=None):
         "deregistered": any(f in UV.DEREG and end <= d <= end + dt.timedelta(days=365) for d, f, it in fl),
         "later_bankruptcy": any(f.startswith("8-K") and "1.03" in _items(it) and hi < d <= hi + dt.timedelta(days=1095) for d, f, it in fl),
     }
+    # kilmė: pateikimai, kuriais pagrįsta kategorija (data, forma, punktai) – logika nekeičiama (4.4.1)
+    ev = {"bankruptcy": [x for x in win if x[1].startswith("8-K") and "1.03" in x[2]],
+          "going_private": [x for x in win if x[1] in UV.GOPRIV],
+          "acquisition": [x for x in win if (x[1].startswith("8-K") and "5.01" in x[2]) or x[1] in UV.MERGER],
+          "exchange_transfer": [(d, f, it) for d, f, it in ((d, f, _items(it)) for d, f, it in fl) if f == "8-A12B" and -90 <= (d - end).days <= 90],
+          "distress_delisting": [x for x in win if x[1].startswith("8-K") and "3.01" in x[2] and x[0] <= end + dt.timedelta(days=30)],
+          "voluntary_delisting": [x for x in win if x[1] == "25" and abs((x[0] - end).days) <= 60],
+          "exchange_removal": [x for x in win if x[1] == "25-NSE" and abs((x[0] - end).days) <= 60]}
     if flags["8k_103"]:
         cat = "bankruptcy"
     elif flags["sc13e3"]:
@@ -67,6 +75,7 @@ def detail(fl, end, next_start=None):
         cat = "exchange_removal"
     else:
         cat = "unknown"
+    flags["evidence"] = [f"{d.isoformat()}|{f}|{','.join(sorted(it))}" for d, f, it in ev.get(cat, [])][:5]
     return cat, flags
 
 

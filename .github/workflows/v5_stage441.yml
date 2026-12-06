@@ -1,0 +1,82 @@
+name: InvestAI v5 stage 4.4.1 (švarus tikslas, nepriklausoma 10-K patikra, atsitiktinis baseline)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Tik nemokami SEC duomenys + esama Yahoo grandinė. Jokių mokamų ar AI užklausų,
+# reitingų, signalų, Telegram, svetainės ar main pakeitimų. Rezultatai – tik out_v5/stage441/ (4.3 / 4.4 neperrašomi).
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v5_stage441.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+env:
+  COMMIT: |
+    test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+    git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+    git add -f out_v5/stage441 || true
+    git diff --cached --quiet && exit 0
+    git commit -q -m "v5: 4.4.1 $JOB_TAG ${GITHUB_RUN_ID} [skip ci]"
+    for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
+
+jobs:
+  tenk:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: 1) Atranka (nauja sėkla) ir užšaldymas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.tenk_indep select --out out_v5/stage441/tenk_indep_manifest.json
+      - name: 2) Manifestas įrašomas PRIEŠ vertinimą
+        env:
+          JOB_TAG: "10-K imties manifestas (užšaldyta prieš vertinimą)"
+        run: bash -c "$COMMIT"
+      - name: 3) Automatinis vertinimas užšaldyta imtimi
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.tenk_indep evaluate --manifest out_v5/stage441/tenk_indep_manifest.json --out out_v5/stage441/tenk_indep_results.json
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        env:
+          JOB_TAG: "10-K nepriklausomas vertinimas"
+        run: bash -c "$COMMIT"
+
+  target:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: Automatiniai testai
+        run: |
+          mkdir -p out_v5/stage441
+          python -m pytest -q tests/ 2>&1 | tee out_v5/stage441/pytest.txt
+      - name: Švarus tikslas ir atsitiktinio baseline'o tyrimas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.run_stage441
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        env:
+          JOB_TAG: "tikslas ir baseline"
+        run: bash -c "$COMMIT"
