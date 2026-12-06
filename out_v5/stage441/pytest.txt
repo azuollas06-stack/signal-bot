@@ -1,4 +1,36 @@
 ........................................................................ [ 36%]
-........................................................................ [ 73%]
-.....................................................                    [100%]
-197 passed in 71.17s (0:01:11)
+........................................................................ [ 72%]
+......................................................F                  [100%]
+=================================== FAILURES ===================================
+_____________ test_tenk_indep_refuses_to_overwrite_frozen_manifest _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_tenk_indep_refuses_to_ove0')
+
+    def test_tenk_indep_refuses_to_overwrite_frozen_manifest(tmp_path):
+        m = tmp_path / "m.json"
+        m.write_text("{}")
+        with pytest.raises(SystemExit):
+>           TI.main(["select", "--manifest", str(m)])
+
+tests/test_v5_stage441.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+v5/tenk_indep.py:127: in main
+    cl = SecClient(cache_dir="work_441/sec_cache")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <v5.sec_client.SecClient object at 0x747bd23e3770>, user_agent = None
+cache_dir = 'work_441/sec_cache', max_rps = 8.0, max_retries = 5, session = None
+sleep = <built-in function sleep>, clock = <built-in function monotonic>
+
+    def __init__(self, user_agent=None, cache_dir="work_v5/sec_cache", max_rps=MAX_RPS, max_retries=5, session=None, sleep=time.sleep,
+                 clock=time.monotonic):
+        ua = user_agent if user_agent is not None else os.getenv("SEC_USER_AGENT", "")
+        if not ua or "@" not in ua:
+>           raise ValueError("SEC reikalauja identifikuojamo User-Agent (vardas ir el. paštas) – nustatykite SEC_USER_AGENT")
+E           ValueError: SEC reikalauja identifikuojamo User-Agent (vardas ir el. paštas) – nustatykite SEC_USER_AGENT
+
+v5/sec_client.py:20: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_v5_stage441.py::test_tenk_indep_refuses_to_overwrite_frozen_manifest - ValueError: SEC reikalauja identifikuojamo User-Agent (vardas ir el. paštas) – nustatykite SEC_USER_AGENT
+1 failed, 198 passed in 56.11s
