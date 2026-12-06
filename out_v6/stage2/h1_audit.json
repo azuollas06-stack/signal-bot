@@ -1,0 +1,645 @@
+{
+ "generated": "2026-12-06T11:36:45+00:00",
+ "today": "2026-12-06",
+ "cohorts": [
+  "2023-12-31",
+  "2024-12-31"
+ ],
+ "policy": "H1 tikslai neskaičiuoti, rezultatai neskaityti; snapshot'ų CSV – tik antraštės. Statusas niekada nėra „clean“ automatiškai.",
+ "snapshots": [
+  {
+   "file": "prediction_snapshots/2023-12-31_future_cohort.csv",
+   "kind": "future_cohort",
+   "snapshot_date": "2023-12-31",
+   "rows": 2230,
+   "sha256_manifest": "cce131b2b4bf4783d07d95cd9eec006c15ecfcb349ebd3c90ba5d0d16907176a",
+   "sha256_ok": true,
+   "created_at": "2026-12-04T15:48:27+00:00",
+   "code_commit": "8d7e404064a6b6f8dce45ea0b1967408e35b86f6",
+   "data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+   "training_years": [
+    "2012–2020",
+    "2012–2020",
+    "2012–2020",
+    "2012–2018"
+   ],
+   "outcome_like_columns": [],
+   "n_columns": 72,
+   "retrospective": true,
+   "created_after_12m_window": true,
+   "h1_cohort": true
+  },
+  {
+   "file": "prediction_snapshots/2024-12-31_future_cohort.csv",
+   "kind": "future_cohort",
+   "snapshot_date": "2024-12-31",
+   "rows": 2330,
+   "sha256_manifest": "a81b77289888242a57495e25dbc24d87146e366ee6f45b7eadff2dc67e795d56",
+   "sha256_ok": true,
+   "created_at": "2026-12-04T15:48:48+00:00",
+   "code_commit": "8d7e404064a6b6f8dce45ea0b1967408e35b86f6",
+   "data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+   "training_years": [
+    "2012–2021",
+    "2012–2021",
+    "2012–2021",
+    "2012–2019"
+   ],
+   "outcome_like_columns": [],
+   "n_columns": 72,
+   "retrospective": true,
+   "created_after_12m_window": true,
+   "h1_cohort": true
+  },
+  {
+   "file": "prediction_snapshots/2025-12-31_future_cohort.csv",
+   "kind": "future_cohort",
+   "snapshot_date": "2025-12-31",
+   "rows": 2504,
+   "sha256_manifest": "c2601fd0ed4f3846ffe6a6f63761a4b59ebd58408521ba8c5856f954149fb046",
+   "sha256_ok": true,
+   "created_at": "2026-12-04T15:49:08+00:00",
+   "code_commit": "8d7e404064a6b6f8dce45ea0b1967408e35b86f6",
+   "data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+   "training_years": [
+    "2012–2022",
+    "2012–2022",
+    "2012–2022",
+    "2012–2020"
+   ],
+   "outcome_like_columns": [],
+   "n_columns": 72,
+   "retrospective": true,
+   "created_after_12m_window": false,
+   "h1_cohort": false
+  },
+  {
+   "file": "prediction_snapshots/2026-11-30_live.csv",
+   "kind": "live",
+   "snapshot_date": "2026-11-30",
+   "rows": 2460,
+   "sha256_manifest": "8ddb66d798c7b99a24e7713e13fcb2de201051b37e30e62e7905fd7ed3720e2a",
+   "sha256_ok": true,
+   "created_at": "2026-12-04T15:49:29+00:00",
+   "code_commit": "8d7e404064a6b6f8dce45ea0b1967408e35b86f6",
+   "data_version": "v3-e4f9cb507f54bffe-1dfd3873",
+   "training_years": [
+    "2012–2022",
+    "2012–2022",
+    "2012–2022",
+    "2012–2020"
+   ],
+   "outcome_like_columns": [],
+   "n_columns": 72,
+   "retrospective": true,
+   "created_after_12m_window": false,
+   "h1_cohort": false
+  },
+  {
+   "file": "prediction_snapshots/v4/2023-12-31_confirmatory.csv",
+   "kind": "confirmatory",
+   "snapshot_date": "2023-12-31",
+   "rows": 2229,
+   "sha256_manifest": "590c9874e46e93d239b9cc34e869a9b78fc969cc9d82db27f861b48839a563a7",
+   "sha256_ok": true,
+   "created_at": "2026-12-04T20:19:49+00:00",
+   "code_commit": "398b6423d5bde492ac3ca84229ba73a18e64cbce",
+   "data_version": "v4-e4f9cb507f54bffe-597a3c42",
+   "training_years": [
+    "2012–2020",
+    "2012–2020",
+    "2012–2020",
+    "2012–2020",
+    "2012–2020"
+   ],
+   "outcome_like_columns": [],
+   "n_columns": 105,
+   "retrospective": true,
+   "created_after_12m_window": true,
+   "h1_cohort": true
+  },
+  {
+   "file": "prediction_snapshots/v4/2026-11-30_live.csv",
+   "kind": "live",
+   "snapshot_date": "2026-11-30",
+   "rows": 2459,
+   "sha256_manifest": "a6ca0192d1ebf865e7a0895bf5e5a0e1093d18d3171299dac0b5f8991f9385b4",
+   "sha256_ok": true,
+   "created_at": "2026-12-04T20:20:32+00:00",
+   "code_commit": "398b6423d5bde492ac3ca84229ba73a18e64cbce",
+   "data_version": "v4-e4f9cb507f54bffe-597a3c42",
+   "training_years": [
+    "2012–2021",
+    "2012–2021",
+    "2012–2021",
+    "2012–2021",
+    "2012–2021"
+   ],
+   "outcome_like_columns": [],
+   "n_columns": 105,
+   "retrospective": true,
+   "created_after_12m_window": false,
+   "h1_cohort": false
+  }
+ ],
+ "evaluation_evidence": {
+  "v4_confirmatory_result_file_exists": false,
+  "v4_results_confirmatory_status": "laukiama iki 2027-01-05 (36 mėn. langas dar nepasibaigęs)",
+  "v4_results_confirmatory_keys": [
+   "status"
+  ],
+  "evaluation_call_sites": [
+   "v3/future_cohort_2023.py:8",
+   "v4/run_v4.py:133",
+   "v4/run_v4.py:240"
+  ],
+  "experiment_logs_mentions": {
+   "INVESTAI_V2_EXPERIMENT_LOG.json": {
+    "2023-12-31": 0,
+    "2024-12-31": 0
+   },
+   "INVESTAI_V3_EXPERIMENT_LOG.json": {
+    "2023-12-31": 0,
+    "2024-12-31": 0
+   },
+   "INVESTAI_V4_EXPERIMENT_LOG.json": {
+    "2023-12-31": 0,
+    "2024-12-31": 0
+   },
+   "INVESTAI_V5_EXPERIMENT_LOG.json": {
+    "2023-12-31": 0,
+    "2024-12-31": 0
+   }
+  },
+  "result_files_mentioning_h1_dates": {
+   "out_v5/stage4_results.json": {
+    "counts": {
+     "2023-12-31": 2,
+     "2024-12-31": 2
+    },
+    "json_paths": [
+     "/f13/grid_dates[]/ref_quarter",
+     "/f13/grid_dates[]/t"
+    ]
+   },
+   "out_v5/stage4/diag_13f.json": {
+    "counts": {
+     "2023-12-31": 2,
+     "2024-12-31": 2
+    },
+    "json_paths": [
+     "/grid[]/ref_quarter",
+     "/grid[]/t"
+    ]
+   },
+   "out_v5/stage441/tenk_indep_results.json": {
+    "counts": {
+     "2023-12-31": 10,
+     "2024-12-31": 10
+    },
+    "json_paths": [
+     "/documents[]/report_date"
+    ]
+   },
+   "out_v5/stage441/tenk_indep_manifest.json": {
+    "counts": {
+     "2023-12-31": 10,
+     "2024-12-31": 10
+    },
+    "json_paths": [
+     "/documents[]/report_date"
+    ]
+   },
+   "out_v4/v4_results.json": {
+    "counts": {
+     "2023-12-31": 3,
+     "2024-12-31": 2
+    },
+    "json_paths": [
+     "/snapshots/2023-12-31",
+     "/start_state/v3_snapshots_sha256/2023-12-31_future_cohort.csv",
+     "/start_state/v3_snapshots_sha256/2023-12-31_future_cohort.meta.json",
+     "/start_state/v3_snapshots_sha256/2024-12-31_future_cohort.csv",
+     "/start_state/v3_snapshots_sha256/2024-12-31_future_cohort.meta.json"
+    ]
+   }
+  },
+  "git_commits_touching_snapshots_all_branches": [
+   "d3c9665 2026-12-04 v4: paleidimo rezultatai 47412085743 [skip ci]",
+   "c5194c2 2026-12-04 v3: paleidimo rezultatai 47363878242 [skip ci]"
+  ],
+  "git_commit_messages_mentioning_h1": []
+ },
+ "other_exposures": {
+  "dev_label_windows_overlap_h1_calendar": "Kūrimo kohortų (2012–2021) tikslai su 36–60 mėn. langais naudoja kainas ir ataskaitas iki 2026 m. (pvz., 2021 kohortos 60 mėn. langas baigiasi 2026-12-31). Tai ne H1 kohortų rezultatai, bet 2023–2026 rinkos režimas jau matytas per kūrimo etiketes.",
+  "research_registry_reports": [
+   "research_registry/AXON_1069183/2023-06-30",
+   "research_registry/AXON_1069183/2026-12-05",
+   "research_registry/JPM_19617/2026-12-05",
+   "research_registry/MO_764180/2026-12-05",
+   "research_registry/PLUG_1093691/2026-12-05",
+   "research_registry/SNOW_1640147/2026-12-05"
+  ],
+  "research_registry_note": "3 etapo AI tyrimų ataskaitos (MO, SNOW, JPM, PLUG, AXON; tyrimo data 2026-12-05) rodė 2024–2025 m. finansinius faktus – tai 5 įmonių verslo rezultatai po 2023-12-31. Modelių sprendimams nenaudota.",
+  "production_bot": "V1 produkcinis botas (main) kasdien naudoja einamąsias kainas – 2023–2026 rinkos rezultatai savininkui matomi bendrai.",
+  "author_knowledge": "Šio tyrimo autorius (Claude) turi bendrų žinių apie 2023 – 2026 m. vidurio rinkos įvykius ir atskirų įmonių rezultatus. Todėl joks retrospektyvus 2023–2024 m. holdout nėra „aklas“ projektavimo prasme."
+ },
+ "per_target": {
+  "hg_biz_g12_v1": {
+   "2023-12-31": {
+    "horizon_months": 12,
+    "kind": "business",
+    "observation_window_complete_on": "2025-04-30",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   },
+   "2024-12-31": {
+    "horizon_months": 12,
+    "kind": "business",
+    "observation_window_complete_on": "2026-04-30",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   }
+  },
+  "hg_biz_g36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2027-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-04-30"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2028-04-29",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-04-29"
+   }
+  },
+  "hg_biz_g60_v1": {
+   "2023-12-31": {
+    "horizon_months": 60,
+    "kind": "business",
+    "observation_window_complete_on": "2029-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2029-04-30"
+   },
+   "2024-12-31": {
+    "horizon_months": 60,
+    "kind": "business",
+    "observation_window_complete_on": "2030-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2030-04-30"
+   }
+  },
+  "hg_biz_ps_g36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2027-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-04-30"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2028-04-29",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-04-29"
+   }
+  },
+  "qv_q12_v1": {
+   "2023-12-31": {
+    "horizon_months": 12,
+    "kind": "business",
+    "observation_window_complete_on": "2025-04-30",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   },
+   "2024-12-31": {
+    "horizon_months": 12,
+    "kind": "business",
+    "observation_window_complete_on": "2026-04-30",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   }
+  },
+  "qv_q36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2027-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-04-30"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2028-04-29",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-04-29"
+   }
+  },
+  "qv_q60_v1": {
+   "2023-12-31": {
+    "horizon_months": 60,
+    "kind": "business",
+    "observation_window_complete_on": "2029-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2029-04-30"
+   },
+   "2024-12-31": {
+    "horizon_months": 60,
+    "kind": "business",
+    "observation_window_complete_on": "2030-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2030-04-30"
+   }
+  },
+  "qv_deterioration36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2027-04-30",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-04-30"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "business",
+    "observation_window_complete_on": "2028-04-29",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-04-29"
+   }
+  },
+  "ret_rel_spy_12_v1": {
+   "2023-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2024-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   },
+   "2024-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2025-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   }
+  },
+  "ret_rel_spy_36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  },
+  "ret_rel_spy_60_v1": {
+   "2023-12-31": {
+    "horizon_months": 60,
+    "kind": "price",
+    "observation_window_complete_on": "2028-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 60,
+    "kind": "price",
+    "observation_window_complete_on": "2029-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2029-12-31"
+   }
+  },
+  "top_q_rel_spy_12_v1": {
+   "2023-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2024-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   },
+   "2024-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2025-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   }
+  },
+  "top_q_rel_spy_36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  },
+  "ret_rel_sector_12_v1": {
+   "2023-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2024-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   },
+   "2024-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2025-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   }
+  },
+  "ret_rel_sector_36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  },
+  "ret_rel_iwm_36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  },
+  "ret_rel_iwm_60_v1": {
+   "2023-12-31": {
+    "horizon_months": 60,
+    "kind": "price",
+    "observation_window_complete_on": "2028-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 60,
+    "kind": "price",
+    "observation_window_complete_on": "2029-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2029-12-31"
+   }
+  },
+  "r2x36": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  },
+  "r5x60": {
+   "2023-12-31": {
+    "horizon_months": 60,
+    "kind": "price",
+    "observation_window_complete_on": "2028-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2028-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 60,
+    "kind": "price",
+    "observation_window_complete_on": "2029-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2029-12-31"
+   }
+  },
+  "severe36": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  },
+  "mdd50_12_v1": {
+   "2023-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2024-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   },
+   "2024-12-31": {
+    "horizon_months": 12,
+    "kind": "price",
+    "observation_window_complete_on": "2025-12-31",
+    "complete_today": true,
+    "status": "candidate_not_certified",
+    "reason": "Langas pilnas; rezultatų vertinimo įrašų nerasta; snapshot'ai retrospektyvūs; žr. kitas ekspozicijas"
+   }
+  },
+  "underperf_severe_36_v1": {
+   "2023-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2026-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2026-12-31"
+   },
+   "2024-12-31": {
+    "horizon_months": 36,
+    "kind": "price",
+    "observation_window_complete_on": "2027-12-31",
+    "complete_today": false,
+    "status": "ineligible_window_incomplete",
+    "reason": "Stebėjimo langas baigsis 2027-12-31"
+   }
+  }
+ }
+}

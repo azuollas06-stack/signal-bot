@@ -1,0 +1,313 @@
+{
+ "api_key_present": false,
+ "series": {
+  "DGS10": {
+   "series_id": "DGS10",
+   "mode": "public_download",
+   "retrieved_at": "2026-12-06T11:29:08+00:00",
+   "page_http": 200,
+   "rights_tag": "public domain: citation requested",
+   "rights_verified": true,
+   "rights_method": "FRED serijos puslapis (\u017eyma tekste)",
+   "source_tag": "Board of Governors of the Federal Reserve System (US)",
+   "csv_http": 200,
+   "pit_status": "alfred_vintages_per_cohort_date",
+   "sha256": "54d0424ba31871275e5875625cdeb418e2e91856197be193f8df36ca8afeb47e",
+   "n_vintages": 10,
+   "vintage_log": [
+    {
+     "vintage": "2012-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "8c00e97a7bab7642d9dc5255963e16b5206c1b6ca80673bc7776510b13e1fdfd"
+    },
+    {
+     "vintage": "2013-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "2ca2b021b21aa63eb582a130abb1eabd949a0cd687efd917fc2843dc0082b44f"
+    },
+    {
+     "vintage": "2014-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "af9e02cdceee445e9b00f17dc09e2ee9e4085dfb55849b841a9b80e2b5364ff5"
+    },
+    {
+     "vintage": "2015-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "668f644ba121958b0862a63931a53ddbfe2d711f855fe173a62b5a4e6bd5ddb1"
+    },
+    {
+     "vintage": "2016-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "c01812fca91cd710f5ca93da0572b3e7caef2915590ab6f32a0c571b79c9f5ca"
+    },
+    {
+     "vintage": "2017-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "68110365154f14f0c8503dd41e89693e9d88a513f925304ae4ed7f4375b1e5a9"
+    },
+    {
+     "vintage": "2018-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "364dd0d9850089fb62f078efc9c7f79138108e16effde6952be7937fc76bd721"
+    },
+    {
+     "vintage": "2019-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "ee2e85cb6fc9d6942897a582c0b0b5cc48a5afad09c3a04d96004ebe66911810"
+    },
+    {
+     "vintage": "2020-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "575e875701b8c0165dcec1af3f8fdc8217666e933e74640ce6a206b3cbb3fd30"
+    },
+    {
+     "vintage": "2021-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "5210550dab45ce0697c49602dc092614eb417d187c983312ca7cc4f041e79e81"
+    }
+   ],
+   "vintage_dates_ok": [
+    "2012-12-31",
+    "2013-12-31",
+    "2014-12-31",
+    "2015-12-31",
+    "2016-12-31",
+    "2017-12-31",
+    "2018-12-31",
+    "2019-12-31",
+    "2020-12-31",
+    "2021-12-31"
+   ],
+   "vintages": "alfred_csv_per_cohort_date",
+   "latest_vintage_rows_kept_for_reference_only": true,
+   "usable": true
+  },
+  "DGS3MO": {
+   "series_id": "DGS3MO",
+   "mode": "public_download",
+   "retrieved_at": "2026-12-06T11:29:17+00:00",
+   "page_http": 200,
+   "rights_tag": "public domain: citation requested",
+   "rights_verified": true,
+   "rights_method": "FRED serijos puslapis (\u017eyma tekste)",
+   "source_tag": "Board of Governors of the Federal Reserve System (US)",
+   "csv_http": 200,
+   "pit_status": "alfred_vintages_per_cohort_date",
+   "sha256": "ae1ba73d1036b151306173b1a21ff84ec8e63dacd98e1ca20095c798e5981418",
+   "n_vintages": 10,
+   "vintage_log": [
+    {
+     "vintage": "2012-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "ac84c294bb24675fa8407924e3b41498ca2cabbdb978e73c037a049ad8e8b037"
+    },
+    {
+     "vintage": "2013-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "9f918941cb1c40be6a3fdfc5a4d0a699caf0029050c51a8b0497c5054c4cceb8"
+    },
+    {
+     "vintage": "2014-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "b37a23b519d8a0601ee1a6f32d6611e670c19d3120dd445c3552b9420ca0558b"
+    },
+    {
+     "vintage": "2015-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "dd6c881ab809f6ae2cd6df7ba55c75de93d3091c1f49995b342b7eba92e93adf"
+    },
+    {
+     "vintage": "2016-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "e100f4a314cddf17c028a5e3881a512b1f0b709d0c5f9b645744ef1ac1082d97"
+    },
+    {
+     "vintage": "2017-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "84a721f15f1ed48ee837c3e7e66ea2908b4ecf594fa4eb2499df8e99bd8bffcb"
+    },
+    {
+     "vintage": "2018-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "004e54a220cd20b86991a8d67f75ebb039a1a8fad08a560f1db6074ef6e9a60a"
+    },
+    {
+     "vintage": "2019-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "87f352b849fd058c803f5208d7e3ce263b23e6c68450415b0091a0234ff6cd5c"
+    },
+    {
+     "vintage": "2020-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "f754ab44ed387b545f424834152123767e96105d09b1e8d438eacc3fb1dc55ce"
+    },
+    {
+     "vintage": "2021-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "b33b433a1cf6bddcf0fb464d3a7893c9373a6299565985717e045ec4c6ebb5fe"
+    }
+   ],
+   "vintage_dates_ok": [
+    "2012-12-31",
+    "2013-12-31",
+    "2014-12-31",
+    "2015-12-31",
+    "2016-12-31",
+    "2017-12-31",
+    "2018-12-31",
+    "2019-12-31",
+    "2020-12-31",
+    "2021-12-31"
+   ],
+   "vintages": "alfred_csv_per_cohort_date",
+   "latest_vintage_rows_kept_for_reference_only": true,
+   "usable": true
+  },
+  "UNRATE": {
+   "series_id": "UNRATE",
+   "mode": "public_download",
+   "retrieved_at": "2026-12-06T11:29:25+00:00",
+   "page_http": 200,
+   "rights_tag": "public domain: citation requested",
+   "rights_verified": true,
+   "rights_method": "FRED serijos puslapis (\u017eyma tekste)",
+   "source_tag": "U.S. Bureau of Labor Statistics",
+   "csv_http": 200,
+   "pit_status": "alfred_vintages_per_cohort_date",
+   "sha256": "59f331f513fa8fa6225292d42bfcc8a270f486d947b3b8342c6bebfa80b2bff7",
+   "n_vintages": 10,
+   "vintage_log": [
+    {
+     "vintage": "2012-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "a816df9b2c6168bdf6c6ef8ecc95a37ac805a80f37db852acce57e82f3f2206c"
+    },
+    {
+     "vintage": "2013-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "162f71f695ce0b05771526b2082ea2f51189c58753be1dae38989d73de056f72"
+    },
+    {
+     "vintage": "2014-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "9c934a679e55002b334b3117d98d8bf8e0c4dddb8526b560b5c3b27c1af73379"
+    },
+    {
+     "vintage": "2015-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "3d564a7247129f447970c7221e7e70b31f7e9894effbc905a02a090cfa8e4d2f"
+    },
+    {
+     "vintage": "2016-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "4cc03bc43bc7d8c7ff820d914b18ba1df2f1a8edaa4241b39261ecd2575cd952"
+    },
+    {
+     "vintage": "2017-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "a06f18eecd2d0dca6be862e59d1ce60d936b593f5453cb71b80125f14ed0b0eb"
+    },
+    {
+     "vintage": "2018-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "750a56d22685c1275befbe58c2b0c33f2384254900d2d424dc2b66153267f832"
+    },
+    {
+     "vintage": "2019-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "3a91185be0b0e1e6bfae53b930f7613889e8caa879c08fb57770c48a442083b5"
+    },
+    {
+     "vintage": "2020-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "02488d75312fd19363efd75e4b6858b69392c24404237d055ac6ef28d2de72ab"
+    },
+    {
+     "vintage": "2021-12-31",
+     "method": "alfredgraph_vintage_date",
+     "http": 200,
+     "result": "ok",
+     "sha256": "1c4e25367db1467820ed4a25cfbddb68b6e7da4ff4d663834c870dca0e49bae7"
+    }
+   ],
+   "vintage_dates_ok": [
+    "2012-12-31",
+    "2013-12-31",
+    "2014-12-31",
+    "2015-12-31",
+    "2016-12-31",
+    "2017-12-31",
+    "2018-12-31",
+    "2019-12-31",
+    "2020-12-31",
+    "2021-12-31"
+   ],
+   "vintages": "alfred_csv_per_cohort_date",
+   "latest_vintage_rows_kept_for_reference_only": true,
+   "usable": true
+  }
+ },
+ "not_used": {
+  "BAA10Y / AAA": "Moody's \u2013 autori\u0173 teisi\u0173 saugoma (Copyrighted), nenaudojama",
+  "USREC": "NBER recesij\u0173 datos paskelbiamos po keli\u0173 m\u0117nesi\u0173 \u2013 ateities informacija, nenaudojama"
+ },
+ "generated": "2026-12-06T11:29:30+00:00"
+}
