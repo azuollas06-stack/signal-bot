@@ -126,6 +126,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cl = SecClient(cache_dir="work_441/sec_cache")
     if a.cmd == "select":
+        if os.path.exists(a.manifest):
+            raise SystemExit(f"{a.manifest} jau yra – užšaldyta imtis neperrašoma")
         today = dt.date.today()
         picked, meta = select(cl, today)
         body = json.dumps(picked, sort_keys=True, ensure_ascii=False)

@@ -7,6 +7,11 @@ on:
     branches: [investai-v5-hybrid-intelligence]
     paths: [".github/workflows/v5_stage441.yml"]
   workflow_dispatch:
+    inputs:
+      jobs:
+        description: "all | tenk | target (užšaldyta 10-K imtis niekada neperrašoma)"
+        required: false
+        default: "all"
 
 permissions:
   contents: write
@@ -26,7 +31,7 @@ env:
 
 jobs:
   tenk:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && (inputs.jobs == 'all' || inputs.jobs == 'tenk')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -56,7 +61,7 @@ jobs:
         run: bash -c "$COMMIT"
 
   target:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && (inputs.jobs == 'all' || inputs.jobs == 'target')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:

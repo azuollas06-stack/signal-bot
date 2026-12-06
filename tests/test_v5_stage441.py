@@ -116,3 +116,10 @@ def test_clean_target_nan_exit_end_is_no_exit():
     s = pd.Series([None, "2017-01-01"], dtype=object)
     s2 = pd.DataFrame({"e": [None, "2017-01-01"]}).e.reindex([0, 1, 2])
     assert R._missing(s2[2]) and not R._missing(s[1])
+
+
+def test_tenk_indep_refuses_to_overwrite_frozen_manifest(tmp_path):
+    m = tmp_path / "m.json"
+    m.write_text("{}")
+    with pytest.raises(SystemExit):
+        TI.main(["select", "--manifest", str(m)])
