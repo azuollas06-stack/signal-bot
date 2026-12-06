@@ -1,0 +1,175 @@
+{
+ "stage": "4.4.1",
+ "started": "2026-12-06T09:45:25.417293+00:00",
+ "target": "distress36_clean_v1",
+ "test_years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "embargo": 3,
+ "data_version": "v5s441-v4-4dd707e2041306f1-4202af93",
+ "target_counts": {
+  "definition": "INVESTAI V5 – 4.4.1 etapas: švaresnis aprašomasis žlugimo tikslas ir atsitiktinio baseline'o tyrimas.\n\n  python -m v5.run_stage441  → out_v5/stage441/results.json, out_v5/stage441/target_provenance.csv.gz\n\nNaujas tikslas `distress36_clean_v1` (aprašomasis, IŠJUNGTAS reitingams; originali S2 nekeičiama):\n  1 – per 36 mėn. listingo pabaiga su patvirtintu bankrotu (8-K 1.03) arba išbraukimu dėl sunkumų (8-K 3.01 iki išbraukimo);\n  0 – per 36 mėn. listingas nesibaigė, o stebėjimo langas pilnas (originali S2 etiketė yra);\n  nepriskirta – biržos pakeitimas, išbraukimas be priežasties, savanoriškas, įsigijimas, privatizavimas, nežinoma priežastis,\n                nepilnas langas / nežinomas išėjimo tipas (S2 nėra). Nežinoma niekada nepaverčiama 0.\nVertinimas – ta pati walk-forward schema (testas 2015–2021, embargo 3 m.), tie patys V4 požymiai. Jokių reitingų ar signalų.\n",
+  "exit_detail_version": "exit_detail_v2",
+  "rows": 26073,
+  "be kainų": {
+   "pos": 894,
+   "neg": 0,
+   "unlabeled": 9793,
+   "unlabeled_by_reason": {
+    "unknown": 5974,
+    "acquisition": 3418,
+    "going_private": 296,
+    "exchange_removal": 50,
+    "exchange_transfer": 40,
+    "s2_unlabeled (nepilnas langas arba nežinomas išėjimo tipas)": 9,
+    "voluntary_delisting": 6
+   },
+   "pos_by_reason": {
+    "bankruptcy": 601,
+    "distress_delisting": 293
+   },
+   "s2_pos": 1013,
+   "s2_neg": 9665
+  },
+  "su kainomis": {
+   "pos": 66,
+   "neg": 0,
+   "unlabeled": 15320,
+   "unlabeled_by_reason": {
+    "unknown": 14822,
+    "exchange_removal": 243,
+    "exchange_transfer": 191,
+    "acquisition": 54,
+    "voluntary_delisting": 5,
+    "going_private": 5
+   },
+   "pos_by_reason": {
+    "distress_delisting": 58,
+    "bankruptcy": 8
+   },
+   "s2_pos": 511,
+   "s2_neg": 14875
+  },
+  "by_year": {
+   "2012": {
+    "pos": 75,
+    "neg": 0,
+    "unlabeled": 2302
+   },
+   "2013": {
+    "pos": 81,
+    "neg": 0,
+    "unlabeled": 2331
+   },
+   "2014": {
+    "pos": 98,
+    "neg": 0,
+    "unlabeled": 2419
+   },
+   "2015": {
+    "pos": 94,
+    "neg": 0,
+    "unlabeled": 2470
+   },
+   "2016": {
+    "pos": 84,
+    "neg": 0,
+    "unlabeled": 2459
+   },
+   "2017": {
+    "pos": 92,
+    "neg": 0,
+    "unlabeled": 2365
+   },
+   "2018": {
+    "pos": 97,
+    "neg": 0,
+    "unlabeled": 2558
+   },
+   "2019": {
+    "pos": 102,
+    "neg": 0,
+    "unlabeled": 2643
+   },
+   "2020": {
+    "pos": 89,
+    "neg": 0,
+    "unlabeled": 2727
+   },
+   "2021": {
+    "pos": 148,
+    "neg": 0,
+    "unlabeled": 2839
+   }
+  },
+  "crosstab_s2_vs_new": {
+   "-1.0": {
+    "-1.0": 9,
+    "0.0": 24540,
+    "1.0": 564
+   },
+   "1.0": {
+    "-1.0": 0,
+    "0.0": 0,
+    "1.0": 960
+   }
+  },
+  "_status": "ok",
+  "_seconds": 0
+ },
+ "evaluation": {
+  "_status": "error",
+  "error": "ValueError: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage44.py\", line 63, in section\n    res[name] = fn()\n                ^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage441.py\", line 160, in evaluate\n    oos, info = M.walk_forward(d, TARGET, feats, TEST_YEARS, EMB, b)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/models_s2.py\", line 123, in walk_forward\n    part[\"p_logit\"], _ = fit_predict(tr, te, feats, \"logit\", target)\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/models_s2.py\", line 80, in fit_predict\n    m = make(kind, C).fit(p.transform(tr), tr[target].astype(int).values)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/base.py\", line 1403, in wrapper\n    return fit_method(estimator, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py\", line 1501, in fit\n    raise ValueError(\nValueError: This solver needs samples of at least 2 classes in the data, but the data contains only one class: np.int64(1)\n",
+  "_seconds": 0
+ },
+ "random_baseline": {
+  "_status": "error",
+  "error": "RuntimeError: nėra S2 walk-forward rezultatų",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage44.py\", line 63, in section\n    res[name] = fn()\n                ^^^^\n  File \"/home/runner/work/signal-bot/signal-bot/v5/run_stage441.py\", line 184, in rnd_study\n    raise RuntimeError(\"nėra S2 walk-forward rezultatų\")\nRuntimeError: nėra S2 walk-forward rezultatų\n",
+  "_seconds": 0
+ },
+ "guards": [
+  {
+   "name": "duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša)",
+   "ok": true,
+   "detail": {
+    "companyfacts": "ebcf4d3e32db",
+    "submissions": "89fd216342d7",
+    "company_tickers_exchange": "a64333df6113",
+    "yahoo_prices": "4202af934dc1",
+    "prices": "4202af934dc1564a"
+   }
+  },
+  {
+   "name": "skaidymai atstatyti (faktinė kaina) ir dividendai įskaičiuoti tik į grąžą",
+   "ok": true,
+   "detail": {
+    "as_traded_2016_12": {
+     "AAPL": 115.82,
+     "NVDA": 106.74,
+     "KO": 41.46
+    },
+    "ko_total_return_gt_price_return": true
+   }
+  },
+  {
+   "name": "S2 nepakeista (tik skaitoma)",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "name": "naujame tiksle nežinoma niekada nėra 0",
+   "ok": true,
+   "detail": null
+  }
+ ],
+ "finished": "2026-12-06T09:57:07.540598+00:00",
+ "status": "partial"
+}
