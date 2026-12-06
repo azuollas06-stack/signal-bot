@@ -35,11 +35,16 @@ POS = ("bankruptcy", "distress_delisting")
 T0 = time.time()
 
 
+def _missing(x):
+    return x is None or (isinstance(x, float) and x != x) or x == ""
+
+
 def clean_target(s2, exit_end, category):
-    """→ (etiketė arba NaN, priežastis). s2 – originali S2 (NaN, jei langas nepilnas / tipas nežinomas)."""
-    if s2 != s2 or s2 is None:
+    """→ (etiketė arba NaN, priežastis). s2 – originali S2 (NaN, jei langas nepilnas / tipas nežinomas).
+    exit_end – listingo pabaiga per 36 mėn. arba None / NaN (pandas None stulpelyje paverčia NaN – 4.4.1 pirmojo paleidimo klaida)."""
+    if _missing(s2):
         return np.nan, "s2_unlabeled (nepilnas langas arba nežinomas išėjimo tipas)"
-    if not exit_end:
+    if _missing(exit_end):
         return (0.0, "no_exit_36m") if s2 == 0 else (np.nan, "s2_positive_without_exit_record")
     if category in POS:
         return 1.0, category
@@ -121,9 +126,10 @@ def main():
         ends.append(iv["end"] if ex else None)
     d["exit_end"] = ends
     s2_before = pd.util.hash_pandas_object(d.distress36, index=True).sum()
-    det = exit_details(D["man"]["submissions"]["path"], D["uni"], sorted({int(c) for c, e in zip(d.cik, d.exit_end) if e}))
+    det = exit_details(D["man"]["submissions"]["path"], D["uni"], sorted({int(c) for c, e in zip(d.cik, d.exit_end) if not _missing(e)}))
     cats, evid = [], []
     for c, e in zip(d.cik, d.exit_end):
+        e = None if _missing(e) else e
         x = (det.get(int(c)) or {}).get(e) if e else None
         cats.append(x[0] if x else ("unknown" if e else None))
         evid.append(";".join(x[1].get("evidence") or []) if x else "")
@@ -134,6 +140,7 @@ def main():
     d["label_reason"] = [x[1] for x in lab]
     g.check("S2 nepakeista (tik skaitoma)", pd.util.hash_pandas_object(d.distress36, index=True).sum() == s2_before)
     g.check("naujame tiksle nežinoma niekada nėra 0", not ((d[TARGET] == 0) & d.exit_end.notna()).any())
+    g.check("naujas tikslas turi abi klases", (d[TARGET] == 0).sum() > 0 and (d[TARGET] == 1).sum() > 0)
     prov = d[["cik", "name", "t", "year", "priced", "distress36", "exit36_type", "exit_end", "exit_detail", "exit_evidence", "label_reason", TARGET]]
     prov.assign(label_version=TARGET, exit_detail_version=XS.VERSION).to_csv(os.path.join(OUT, "target_provenance.csv.gz"), index=False)
 
@@ -155,11 +162,16 @@ def main():
     feats = [f for f in F4.SURV_MODEL if f in d]
     store = {}
 
+    b = {k: v for k, v in baselines("distress36").items() if k in ("runway_rule", "size", "random")}
+
+    def s2_wf():
+        store["s2"], info = M.walk_forward(d, "distress36", feats, TEST_YEARS, EMB, b)
+        return {"folds": info, "s2_hgb_auc_check": r4(M.auc(store["s2"].distress36.astype(int), store["s2"].p_hgb))}
+    section(res, "s2_walk_forward", s2_wf)
+
     def evaluate():
-        b = {k: v for k, v in baselines("distress36").items() if k in ("runway_rule", "size", "random")}
         oos, info = M.walk_forward(d, TARGET, feats, TEST_YEARS, EMB, b)
-        oos_s2, _ = M.walk_forward(d, "distress36", feats, TEST_YEARS, EMB, b)
-        store["s2"] = oos_s2
+        oos_s2 = store["s2"]
         out = {"folds": info, "features": feats,
                "overall": {c[2:]: sub_metrics(oos, c, TARGET) for c in ("p_hgb", "p_l1", "p_logit", "p_runway_rule", "p_size", "p_random")},
                "by_priced": {m: by_dim(oos, f"p_{m}", TARGET, "priced") for m in ("hgb", "l1", "runway_rule", "size")},

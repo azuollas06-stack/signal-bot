@@ -107,3 +107,12 @@ def test_tenk_indep_selection_deterministic_and_frozen(monkeypatch):
 def test_sic_6324_remains_insurer_and_excluded_owner_decision():
     from v5 import fin_class as FC
     assert FC.classify("6324")["class"] == "insurer" and FC.is_excluded("6324")
+
+
+def test_clean_target_nan_exit_end_is_no_exit():
+    # 4.4.1 pirmojo paleidimo klaida: pandas None → NaN, o NaN laikytas „išėjimu“ → visos eilutės be išėjimo tapo „unknown“
+    assert R.clean_target(0.0, float("nan"), None) == (0.0, "no_exit_36m")
+    assert R.clean_target(0.0, "", None) == (0.0, "no_exit_36m")
+    s = pd.Series([None, "2017-01-01"], dtype=object)
+    s2 = pd.DataFrame({"e": [None, "2017-01-01"]}).e.reindex([0, 1, 2])
+    assert R._missing(s2[2]) and not R._missing(s[1])
