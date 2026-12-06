@@ -1,0 +1,146 @@
+{
+ "version": "2026-12-06-v6.2",
+ "note": "V6 papildomi šaltiniai (schema – v5/data_sources.py v2). V5 registras nekeičiamas.",
+ "categories": {
+  "PUBLIC": "viešai prieinami duomenys (laikantis prieigos taisyklių); komercinės / rodymo teisės – atskirai",
+  "PERSONAL_USE": "tik asmeniniam naudojimui",
+  "COMMERCIAL_LICENSED": "komercinė licencija sudaryta (reikia dokumento evidence)",
+  "INTERNAL_NO_REDISTRIBUTION": "galima naudoti viduje, negalima platinti",
+  "UNCERTAIN": "teisės ar taikomos sąlygos neaiškios"
+ },
+ "sources": [
+  {
+   "id": "sec_insider_form345",
+   "provider": "U.S. SEC",
+   "dataset": "Insider Transactions Data Sets (Form 3/4/5), ketvirtiniai ZIP",
+   "url": "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{YYYY}q{Q}_form345.zip",
+   "intended_use": "V6.2 požymių profiliavimas (insider sandoriai); NE galutinis modelio požymis be atskiro patvirtinimo",
+   "category": "PUBLIC",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "REQUIRES_REVIEW",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko patvirtinimas „OWNER APPROVAL — INVESTAI V6.2 FEATURE PROFILING“ (2026-12-06): tik vidiniai tyrimai ir V6.2 profiliavimas",
+     "SEC prieigos taisyklės (sec.gov/os/accessing-edgar-data): User-Agent, ≤ 10 užkl./s"
+    ]
+   },
+   "historical_coverage": "2006 Q1+ (V6.2 naudoja 2010 Q1 – 2021 Q4)",
+   "update_frequency": "ketvirtinis",
+   "attribution": "nurodyti SEC kaip šaltinį",
+   "restrictions": [
+    "SEC fair access: ≤ 10 užklausų/s",
+    "deklaruotas User-Agent",
+    "jokių viešų ar komercinių išvesčių (savininko sąlyga)"
+   ],
+   "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
+   "pit": "FILING_DATE ≤ t",
+   "provenance_file": "out_v6/stage2/form345_provenance.json",
+   "notes": "Kiekvieno ketvirčio failo URL, atsisiuntimo laikas, Last-Modified, dydis ir SHA-256 – provenance faile."
+  },
+  {
+   "id": "fred_DGS10",
+   "provider": "FRED / ALFRED (Federal Reserve Bank of St. Louis); pirminis šaltinis – Board of Governors of the Federal Reserve System",
+   "dataset": "DGS10: 10 m. iždo obligacijų pajamingumas (H.15)",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "intended_use": "V6.2 makro režimo profiliavimas; NE galutinis modelio požymis be atskiro patvirtinimo",
+   "category": "UNCERTAIN",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "REQUIRES_REVIEW",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko patvirtinimas „OWNER APPROVAL — INVESTAI V6.2 FEATURE PROFILING“ (2026-12-06): tik vidiniai tyrimai ir V6.2 profiliavimas – su sąlyga: tik serijos su patikrinta teisių žyma „Public Domain“",
+     "FRED Services Terms of Use (fred.stlouisfed.org/legal) – nekomercinis naudojimas; serijos žyma Public Domain / Copyrighted (tikrinama paleidime, žr. fred_meta.json)"
+    ]
+   },
+   "historical_coverage": "pagal ALFRED vintažus",
+   "update_frequency": "D",
+   "attribution": "FRED citata (Cite tab)",
+   "restrictions": [
+    "naudojama tik jei paleidime patikrinta žyma „Public Domain“",
+    "FRED Terms: jokio masinio kopijavimo; API – pagal FRED API Terms",
+    "jokių viešų ar komercinių išvesčių"
+   ],
+   "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
+   "pit": "ALFRED realtime_start ≤ t",
+   "provenance_file": "out_v6/stage2/fred_meta.json"
+  },
+  {
+   "id": "fred_DGS3MO",
+   "provider": "FRED / ALFRED (Federal Reserve Bank of St. Louis); pirminis šaltinis – Board of Governors of the Federal Reserve System",
+   "dataset": "DGS3MO: 3 mėn. iždo vekselių pajamingumas (H.15)",
+   "url": "https://fred.stlouisfed.org/series/DGS3MO",
+   "intended_use": "V6.2 makro režimo profiliavimas; NE galutinis modelio požymis be atskiro patvirtinimo",
+   "category": "UNCERTAIN",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "REQUIRES_REVIEW",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko patvirtinimas „OWNER APPROVAL — INVESTAI V6.2 FEATURE PROFILING“ (2026-12-06): tik vidiniai tyrimai ir V6.2 profiliavimas – su sąlyga: tik serijos su patikrinta teisių žyma „Public Domain“",
+     "FRED Services Terms of Use (fred.stlouisfed.org/legal) – nekomercinis naudojimas; serijos žyma Public Domain / Copyrighted (tikrinama paleidime, žr. fred_meta.json)"
+    ]
+   },
+   "historical_coverage": "pagal ALFRED vintažus",
+   "update_frequency": "D",
+   "attribution": "FRED citata (Cite tab)",
+   "restrictions": [
+    "naudojama tik jei paleidime patikrinta žyma „Public Domain“",
+    "FRED Terms: jokio masinio kopijavimo; API – pagal FRED API Terms",
+    "jokių viešų ar komercinių išvesčių"
+   ],
+   "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
+   "pit": "ALFRED realtime_start ≤ t",
+   "provenance_file": "out_v6/stage2/fred_meta.json"
+  },
+  {
+   "id": "fred_UNRATE",
+   "provider": "FRED / ALFRED (Federal Reserve Bank of St. Louis); pirminis šaltinis – U.S. Bureau of Labor Statistics",
+   "dataset": "UNRATE: Nedarbo lygis",
+   "url": "https://fred.stlouisfed.org/series/UNRATE",
+   "intended_use": "V6.2 makro režimo profiliavimas; NE galutinis modelio požymis be atskiro patvirtinimo",
+   "category": "UNCERTAIN",
+   "rights": {
+    "internal_research": "APPROVED",
+    "personal_use": "REQUIRES_REVIEW",
+    "commercial_use": "REQUIRES_REVIEW",
+    "public_display": "NOT_APPROVED",
+    "derivative_outputs": "REQUIRES_REVIEW",
+    "redistribution": "NOT_APPROVED"
+   },
+   "evidence": {
+    "internal_research": [
+     "Savininko patvirtinimas „OWNER APPROVAL — INVESTAI V6.2 FEATURE PROFILING“ (2026-12-06): tik vidiniai tyrimai ir V6.2 profiliavimas – su sąlyga: tik serijos su patikrinta teisių žyma „Public Domain“",
+     "FRED Services Terms of Use (fred.stlouisfed.org/legal) – nekomercinis naudojimas; serijos žyma Public Domain / Copyrighted (tikrinama paleidime, žr. fred_meta.json)"
+    ]
+   },
+   "historical_coverage": "pagal ALFRED vintažus",
+   "update_frequency": "M",
+   "attribution": "FRED citata (Cite tab)",
+   "restrictions": [
+    "naudojama tik jei paleidime patikrinta žyma „Public Domain“",
+    "FRED Terms: jokio masinio kopijavimo; API – pagal FRED API Terms",
+    "jokių viešų ar komercinių išvesčių"
+   ],
+   "approval_status": "INTERNAL_RESEARCH_ONLY_REQUIRES_REVIEW",
+   "pit": "ALFRED realtime_start ≤ t",
+   "provenance_file": "out_v6/stage2/fred_meta.json"
+  }
+ ]
+}
