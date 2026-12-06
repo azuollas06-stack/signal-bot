@@ -37,6 +37,7 @@ SERIES = {
 }
 NOT_USED = {"BAA10Y / AAA": "Moody's – autorių teisių saugoma (Copyrighted), nenaudojama",
             "USREC": "NBER recesijų datos paskelbiamos po kelių mėnesių – ateities informacija, nenaudojama"}
+COHORT_DATES = [f"{y}-12-31" for y in range(2012, 2022)]
 FEATURES = ["macro_rate10", "macro_rate3m", "macro_term_spread", "macro_unrate", "macro_unrate_chg12"]
 API = "https://api.stlouisfed.org/fred/{ep}"
 RIGHTS_RE = re.compile(r"(Public Domain:\s*Citation Requested|Copyrighted:\s*Citation Required|Copyrighted:\s*Pre-approval Required)", re.I)
@@ -136,13 +137,57 @@ def fetch_public(sess, sid):
             d["realtime_start"] = rec["retrieved_at"][:10]      # tik naujausias vintažas → istorinėms datoms reikšmės nėra
             rec["pit_status"] = "latest_vintage_only_not_pit"
         rec["sha256"] = hashlib.sha256(c.content).hexdigest()
-    # vintažų patikra (ALFRED): ar CSV su vintage_date grąžina kitokią (ankstesnę) versiją
-    v = _get(sess, "https://alfred.stlouisfed.org/graph/alfredgraph.csv", {"id": sid, "vintage_date": "2016-01-15", "cosd": "2014-01-01",
-                                                                         "coed": "2015-12-31"})
-    rec["alfred_csv_http"] = v.status_code
-    rec["vintages"] = "alfred_csv_available" if v.ok and "," in v.text[:200] else "not_available"
-    rec["vintage_probe_head"] = v.text[:120] if v.ok else None
     rec["n_vintages"] = 1
+    return rec, d
+
+
+VINTAGE_URLS = (
+    ("alfredgraph_vintage_date", "https://alfred.stlouisfed.org/graph/alfredgraph.csv", lambda sid, v: {"id": sid, "vintage_date": v}),
+    ("alfredgraph_id_suffix", "https://alfred.stlouisfed.org/graph/alfredgraph.csv", lambda sid, v: {"id": f"{sid}_{v.replace('-', '')}"}),
+    ("fredgraph_vintage_date", "https://fred.stlouisfed.org/graph/fredgraph.csv", lambda sid, v: {"id": sid, "vintage_date": v}),
+)
+
+
+def parse_vintage_csv(text, vintage):
+    """CSV → DataFrame(date, value), jei tai TIKRAS vintažas: paskutinis stebėjimas ne vėlesnis nei vintažo data.
+    (Naujausia versija turėtų vėlesnių stebėjimų – tokiu atveju grąžinama None.)"""
+    head = (text or "")[:40].lower()
+    if not head.startswith(("observation_date", "date")):
+        return None, "ne CSV"
+    d = pd.read_csv(io.StringIO(text))
+    if d.shape[1] < 2:
+        return None, "mažiau nei 2 stulpeliai"
+    d = d.iloc[:, :2]
+    d.columns = ["date", "value"]
+    d["value"] = pd.to_numeric(d.value, errors="coerce")
+    d = d.dropna(subset=["value"])
+    if not len(d):
+        return None, "tuščias"
+    if str(d.date.max()) > vintage:
+        return None, f"paskutinis stebėjimas {d.date.max()} > vintažo data {vintage} – ne vintažas"
+    return d, "ok"
+
+
+def fetch_vintages(sess, sid, dates, start="2010-01-01"):
+    """ALFRED vintažai kiekvienai kohortos datai (be API rakto). → (įrašai, DataFrame su realtime_start = realtime_end = vintažo data)."""
+    log, frames, method = [], [], None
+    for v in dates:
+        got = None
+        for name, url, par in ([m for m in VINTAGE_URLS if m[0] == method] if method else VINTAGE_URLS):
+            try:
+                r = _get(sess, url, {**par(sid, v), "cosd": start, "coed": v})
+                d, why = parse_vintage_csv(r.text if r.ok else "", v)
+                log.append({"vintage": v, "method": name, "http": r.status_code, "result": why,
+                            "sha256": hashlib.sha256(r.content).hexdigest() if r.ok else None})
+                if d is not None:
+                    got, method = d, name
+                    break
+            except Exception as e:
+                log.append({"vintage": v, "method": name, "result": type(e).__name__})
+            time.sleep(0.5)
+        if got is not None:
+            frames.append(got.assign(series_id=sid, realtime_start=v, realtime_end=v))
+    return log, (pd.concat(frames, ignore_index=True) if frames else pd.DataFrame())
     return rec, d
 
 
@@ -207,6 +252,17 @@ def main(argv=None):
             msg = str(e).replace(key, "***") if key else str(e)
             rec, d = {"series_id": sid, "mode": "api" if key else "public_download", "error": f"{type(e).__name__}: {msg}"[:200],
                       "rights_verified": False, "retrieved_at": _now()}, pd.DataFrame()
+        if not key and rec.get("rights_verified"):
+            vl, vd = fetch_vintages(sess, sid, COHORT_DATES)
+            rec["vintage_log"] = vl
+            rec["vintage_dates_ok"] = sorted(set(vd.realtime_start)) if len(vd) else []
+            if len(vd):
+                rec["vintages"] = "alfred_csv_per_cohort_date"
+                rec["pit_status"] = "alfred_vintages_per_cohort_date"
+                rec["n_vintages"] = len(rec["vintage_dates_ok"])
+                rec["latest_vintage_rows_kept_for_reference_only"] = True
+                d = d.assign(realtime_start="9999-12-30") if len(d) else d     # naujausia versija – tik informacijai, PIT nenaudojama
+                frames.append(vd)
         rec["usable"] = usable(rec)
         meta[sid] = rec
         if len(d):

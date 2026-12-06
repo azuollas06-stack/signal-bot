@@ -292,3 +292,15 @@ def test_frozen_feature_set_not_overwritten(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "FROZEN", str(p))
     monkeypatch.setattr(R, "OUT", str(tmp_path))
     assert R.main() == 2 and p.read_text() == "{}"
+
+
+def test_fred_vintage_csv_rejects_latest_version():
+    ok, why = FR.parse_vintage_csv("observation_date,UNRATE\n2015-10-01,5.0\n2015-11-01,5.0\n", "2015-12-31")
+    assert why == "ok" and len(ok) == 2
+    bad, why = FR.parse_vintage_csv("observation_date,UNRATE\n2015-11-01,5.0\n2026-10-01,4.4\n", "2015-12-31")
+    assert bad is None and "ne vintažas" in why
+    assert FR.parse_vintage_csv("<html>", "2015-12-31")[0] is None
+    v = ok.assign(series_id="UNRATE", realtime_start="2015-12-31", realtime_end="2015-12-31")
+    meta = {"UNRATE": {"rights_verified": True, "rights_tag": "public domain: citation requested"}}
+    f = FR.features_for_dates(v, meta, ["2015-12-31", "2016-12-31"])
+    assert f["2015-12-31"]["features"]["macro_unrate"] == 5.0 and f["2016-12-31"]["features"]["macro_unrate"] is None
