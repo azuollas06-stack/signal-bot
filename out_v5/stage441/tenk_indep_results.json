@@ -1,0 +1,4243 @@
+{
+ "generated": "2026-12-06T09:46:21.983792+00:00",
+ "manifest_sha256": "287af7324b5b03006dd28216f4a85e6c68f4a68ad9dfea4b888f160a73ed0e21",
+ "seed": "investai-v5-stage441-independent-10k-2026-12-06",
+ "parser_engine_version": "v5-research-engine-1.14",
+ "evaluated_at_commit": "a344a83224ae0efeb9195e629dc7b725019fe9a8",
+ "n_documents": 100,
+ "n_parsed": 99,
+ "summary": {
+  "1": {
+   "ok": 96,
+   "suspect_assignment": 2,
+   "missing": 1
+  },
+  "1a": {
+   "ok": 96,
+   "not_required": 2,
+   "not_applicable": 1
+  },
+  "7": {
+   "ok": 98,
+   "suspect_assignment": 1
+  },
+  "8": {
+   "ok": 97,
+   "suspect_assignment": 1,
+   "short": 1
+  }
+ },
+ "client_stats": {
+  "requests": 100,
+  "cache_hits": 0,
+  "retries": 0
+ },
+ "documents": [
+  {
+   "cik": 1610853,
+   "ticker": "HSDT",
+   "name": "Solana Co",
+   "exchange": "Nasdaq",
+   "sic": "6199",
+   "accession": "0001104659-26-037194",
+   "form": "10-K",
+   "filing_date": "2026-03-31",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1610853/000110465926037194/hsdt-20251231x10k.htm",
+   "public_float_usd": 6191849,
+   "1": {
+    "status": "ok",
+    "chars": 31991,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 176996,
+    "head": "Risks related to our Solana Treasury Strategy"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 30369,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 102850,
+    "head": "The information required by this item is included in this Form 10-K beginning on page F-1 and is incorporated herein by "
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2646
+  },
+  {
+   "cik": 1656472,
+   "ticker": "CRON",
+   "name": "Cronos Group Inc.",
+   "exchange": "Nasdaq",
+   "sic": "2833",
+   "accession": "0001656472-23-000015",
+   "form": "10-K",
+   "filing_date": "2023-02-28",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001656472",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1656472/000165647223000015/cron-20221231.htm",
+   "public_float_usd": 562557422,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 76896,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 193237,
+    "head": "An investment in us involves a number of risks. In addition to the other information contained in this Annual Report and"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 75701,
+    "head": "Business Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 182516,
+    "head": "Table of Contents"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2907
+  },
+  {
+   "cik": 2080985,
+   "ticker": "ITHA",
+   "name": "ITHAX Acquisition Corp III",
+   "exchange": "Nasdaq",
+   "sic": "6770",
+   "accession": "0001104659-26-033907",
+   "form": "10-K",
+   "filing_date": "2026-03-24",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/2080985/000110465926033907/itha-20251231x10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 93541,
+    "head": "Our Company"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 222933,
+    "head": "An investment in our securities involves a high degree of risk. You should consider carefully all of the risks described"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 10722,
+    "head": "The following discussion and analysis of the Company’s financial condition and results of operations should be read in c"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 69640,
+    "head": "This information appears following Item 15 of this Report and is included herein by reference."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1675
+  },
+  {
+   "cik": 200406,
+   "ticker": "JNJ",
+   "name": "JOHNSON & JOHNSON",
+   "exchange": "NYSE",
+   "sic": "2834",
+   "accession": "0000200406-19-000009",
+   "form": "10-K",
+   "filing_date": "2019-02-20",
+   "report_date": "2018-12-30",
+   "agent_prefix": "0000200406",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040619000009/form10-k20181230.htm",
+   "public_float_usd": 325000000000,
+   "1": {
+    "status": "ok",
+    "chars": 17975,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 26097,
+    "head": "The Company faces a number of uncertainties and risks that are difficult to predict and many of which are outside of the"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 75080,
+    "head": "OF RESULTS OF OPERATIONS AND FINANCIAL CONDITION"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 233291,
+    "head": "Index to Audited Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 6304
+  },
+  {
+   "cik": 1704711,
+   "ticker": "FNKO",
+   "name": "Funko, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3944",
+   "accession": "0001704711-24-000013",
+   "form": "10-K",
+   "filing_date": "2024-03-07",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001704711",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1704711/000170471124000013/fnko-20231231.htm",
+   "public_float_usd": 372300000,
+   "1": {
+    "status": "ok",
+    "chars": 60651,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 187435,
+    "head": "Our business faces significant risks and uncertainties. Certain important factors may have a material adverse effect on "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 70556,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations together with"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 109579,
+    "head": "FUNKO, INC. AND SUBSIDIARIES"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2396
+  },
+  {
+   "cik": 1823529,
+   "ticker": "ACT",
+   "name": "Enact Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "6411",
+   "accession": "0001823529-26-000060",
+   "form": "10-K",
+   "filing_date": "2026-02-27",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001823529",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1823529/000182352926000060/act-20251231.htm",
+   "public_float_usd": 1000000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 97464,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 120870,
+    "head": "You should carefully consider the following risks. These risks could materially affect our business, results of operatio"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 95037,
+    "head": "The following discussion and analysis of our consolidated financial condition and results of operations should be read i"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 149052,
+    "head": "INDEX OF CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3114
+  },
+  {
+   "cik": 723125,
+   "ticker": "MU",
+   "name": "MICRON TECHNOLOGY INC",
+   "exchange": "Nasdaq",
+   "sic": "3674",
+   "accession": "0000723125-19-000094",
+   "form": "10-K",
+   "filing_date": "2019-10-17",
+   "report_date": "2019-08-29",
+   "agent_prefix": "0000723125",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312519000094/a2019q4.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 53231,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 77921,
+    "head": "In addition to the factors discussed elsewhere in this Form 10-K, the following are important factors, the order of whic"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 44447,
+    "head": "This discussion should be read in conjunction with the consolidated financial statements and accompanying notes for the "
+   },
+   "8": {
+    "status": "ok",
+    "chars": 125325,
+    "head": "Index to Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4041
+  },
+  {
+   "cik": 879526,
+   "ticker": "WNC",
+   "name": "WABASH NATIONAL Corp",
+   "exchange": "NYSE",
+   "sic": "3715",
+   "accession": "0000879526-26-000036",
+   "form": "10-K",
+   "filing_date": "2026-02-18",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0000879526",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/879526/000087952626000036/wnc-20251231.htm",
+   "public_float_usd": 427551493,
+   "1": {
+    "status": "ok",
+    "chars": 69354,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 54860,
+    "head": "You should carefully consider the risks described below in addition to other information contained or incorporated by re"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 66397,
+    "head": "Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) describes the matters tha"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 118668,
+    "head": "Page"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1966
+  },
+  {
+   "cik": 1781755,
+   "ticker": "BWIN",
+   "name": "Baldwin Insurance Group, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "6411",
+   "accession": "0001781755-20-000022",
+   "form": "10-K",
+   "filing_date": "2020-03-24",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001781755",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1781755/000178175520000022/brpfy201910-k.htm",
+   "public_float_usd": 0,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 27474,
+    "head": "The Company"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 114694,
+    "head": "Risks Relating to our Business"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 80985,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 153233,
+    "head": "Page"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3488
+  },
+  {
+   "cik": 1803599,
+   "ticker": "CNXC",
+   "name": "Concentrix Corp",
+   "exchange": "Nasdaq",
+   "sic": "7389",
+   "accession": "0001803599-25-000022",
+   "form": "10-K",
+   "filing_date": "2025-01-28",
+   "report_date": "2024-11-30",
+   "agent_prefix": "0001803599",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1803599/000180359925000022/cnxc-20241130.htm",
+   "public_float_usd": 3362722615,
+   "1": {
+    "status": "ok",
+    "chars": 45331,
+    "head": "Our Company"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 61937,
+    "head": "This section discusses the most significant factors that could affect our business, results of operations and financial "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 66476,
+    "head": "This Management’s Discussion and Analysis of Financial Condition and Results of Operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 139377,
+    "head": "Index to Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2390
+  },
+  {
+   "cik": 1889123,
+   "ticker": "FLD",
+   "name": "Fold Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "6199",
+   "accession": "0001193125-26-110808",
+   "form": "10-K",
+   "filing_date": "2026-03-17",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001193125",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1889123/000119312526110808/fld-20251231.htm",
+   "public_float_usd": 110564129,
+   "1": {
+    "status": "ok",
+    "chars": 67559,
+    "head": "Unless the context requires otherwise, references to “Fold,” “we,” “us,” or “our” and the \"Company” in this section are "
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 288953,
+    "head": "RISK FACTORS"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 68812,
+    "head": "The following discussion and analysis presents management’s perspective on our financial condition and results of operat"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 143411,
+    "head": "INDEX TO FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2992
+  },
+  {
+   "cik": 1604028,
+   "ticker": "WMS",
+   "name": "ADVANCED DRAINAGE SYSTEMS, INC.",
+   "exchange": "NYSE",
+   "sic": "3086",
+   "accession": "0001604028-25-000012",
+   "form": "10-K",
+   "filing_date": "2025-05-15",
+   "report_date": "2025-03-31",
+   "agent_prefix": "0001604028",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1604028/000160402825000012/wms-20250331.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 50534,
+    "head": "COMPANY OVERVIEW"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 49764,
+    "head": "Please carefully consider the risks described below, together with all other information included or incorporated by ref"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 47101,
+    "head": "Our fiscal year begins on April 1 and ends on March 31. Unless otherwise noted, references to “year” pertain to our fisc"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 110763,
+    "head": "The Report of Independent Registered Public Accounting Firm, Consolidated Financial Statements and supplementary financi"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1907
+  },
+  {
+   "cik": 1284812,
+   "ticker": "CNS",
+   "name": "COHEN & STEERS, INC.",
+   "exchange": "NYSE",
+   "sic": "6282",
+   "accession": "0001284812-25-000087",
+   "form": "10-K",
+   "filing_date": "2025-02-21",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001284812",
+   "stratum": "Self-filed",
+   "url": "https://www.sec.gov/Archives/edgar/data/1284812/000128481225000087/cns-20241231.htm",
+   "public_float_usd": 2000000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 23049,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 63122,
+    "head": "Risks Related to our Business"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 40242,
+    "head": "This Annual Report on Form 10-K and other documents filed by us contain forward-looking statements within the meaning of"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 79755,
+    "head": "The report of our independent registered public accounting firm and financial statements listed in the accompanying inde"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1726
+  },
+  {
+   "cik": 19871,
+   "ticker": "CVR",
+   "name": "CHICAGO RIVET & MACHINE CO",
+   "exchange": "NYSE",
+   "sic": "3540",
+   "accession": "0000950170-25-046656",
+   "form": "10-K",
+   "filing_date": "2025-03-28",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0000950170",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/19871/000095017025046656/cvr-20241231.htm",
+   "public_float_usd": 14308415,
+   "1": {
+    "status": "ok",
+    "chars": 3333,
+    "head": "Chicago Rivet & Machine Co. (the \"Company\") was incorporated under the laws of the State of Illinois in December 1927, a"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 15447,
+    "head": "Our business is subject to a number of risks and uncertainties. If any of the events contemplated by the following risks"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 15811,
+    "head": "Forward-Looking Statements"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 45788,
+    "head": "CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1174
+  },
+  {
+   "cik": 1481582,
+   "ticker": "RYZ",
+   "name": "Ryerson Holding Corp",
+   "exchange": "NYSE",
+   "sic": "5051",
+   "accession": "0001564590-19-006287",
+   "form": "10-K",
+   "filing_date": "2019-03-05",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1481582/000156459019006287/ryi-10k_20181231.htm",
+   "public_float_usd": 175719730,
+   "1": {
+    "status": "ok",
+    "chars": 29888,
+    "head": "Ryerson Holding Corporation (“Ryerson Holding”), a Delaware corporation, is the parent company of Joseph T. Ryerson & So"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 55291,
+    "head": "Our business faces many risks. You should carefully consider the risks and uncertainties described below, together with "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 75165,
+    "head": "The following discussion and analysis should be read in conjunction with Item 6. “Selected Financial Data” and the audit"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 150966,
+    "head": "Index to Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4825
+  },
+  {
+   "cik": 1167419,
+   "ticker": "RIOT",
+   "name": "Riot Platforms, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "6199",
+   "accession": "0001104659-26-022322",
+   "form": "10-K",
+   "filing_date": "2026-03-02",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm",
+   "public_float_usd": 2100000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 67035,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 108134,
+    "head": "Our business, reputation, results of operations, financial condition and stock price can be affected by a number of fact"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 68164,
+    "head": "The following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) provides in"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 173695,
+    "head": "Reports of Independent Registered Public Accounting Firms*"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4166
+  },
+  {
+   "cik": 1699136,
+   "ticker": "WHD",
+   "name": "Cactus, Inc.",
+   "exchange": "NYSE",
+   "sic": "3533",
+   "accession": "0001558370-19-002063",
+   "form": "10-K",
+   "filing_date": "2019-03-15",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001558370",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1699136/000155837019002063/whd-20181231x10k.htm",
+   "public_float_usd": 893700000,
+   "1": {
+    "status": "ok",
+    "chars": 32973,
+    "head": "Our History"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 64394,
+    "head": "Investing in our Class A common stock involves risks. You should carefully consider the information in this Annual Repor"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 51213,
+    "head": "Except as otherwise indicated or required by the context, all references in this Annual Report to the “Company,” “Cactus"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 99248,
+    "head": "The following Consolidated Financial Statements are filed as part of this Annual Report:"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3096
+  },
+  {
+   "cik": 1841761,
+   "ticker": "GROV",
+   "name": "Grove Collaborative Holdings, Inc.",
+   "exchange": "NYSE",
+   "sic": "5961",
+   "accession": "0001193125-22-052373",
+   "form": "10-K",
+   "filing_date": "2022-02-24",
+   "report_date": "2021-12-31",
+   "agent_prefix": "0001193125",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1841761/000119312522052373/d233558d10k.htm",
+   "public_float_usd": 394000000,
+   "1": {
+    "status": "ok",
+    "chars": 80034,
+    "head": "Introduction"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 166934,
+    "head": "An investment in our securities involves a high degree of risk. You should consider carefully all of the risks described"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 16605,
+    "head": "The following discussion and analysis of the Company’s financial condition and results of operations should be read in c"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 66285,
+    "head": "This information appears following Item 15 of this Report and is included herein by reference."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1922
+  },
+  {
+   "cik": 1818502,
+   "ticker": "OPFI",
+   "name": "OppFi Inc.",
+   "exchange": "NYSE",
+   "sic": "6199",
+   "accession": "0001104659-21-030874",
+   "form": "10-K",
+   "filing_date": "2021-03-03",
+   "report_date": "2020-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1818502/000110465921030874/tm214063d1_10k.htm",
+   "public_float_usd": 0,
+   "1": {
+    "status": "ok",
+    "chars": 43967,
+    "head": "Introduction"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 147771,
+    "head": "An investment in our securities involves"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 35243,
+    "head": "Condition and Results of Operations"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 52461,
+    "head": "Index to Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4051
+  },
+  {
+   "cik": 2070887,
+   "ticker": "CRAC",
+   "name": "Crown Reserve Acquisition Corp. I",
+   "exchange": "Nasdaq",
+   "sic": "5500",
+   "accession": "0001213900-26-035701",
+   "form": "10-K",
+   "filing_date": "2026-03-27",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001213900",
+   "stratum": "EdgarAgents",
+   "url": "https://www.sec.gov/Archives/edgar/data/2070887/000121390026035701/ea0281762-10k_crown1.htm",
+   "public_float_usd": 172500000,
+   "1": {
+    "status": "ok",
+    "chars": 67030,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 93461,
+    "head": "An investment in our securities involves a high"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 12939,
+    "head": "The following discussion and analysis of our financial"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 49181,
+    "head": "The financial statements and supplementary data"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4071
+  },
+  {
+   "cik": 1737953,
+   "ticker": "REPL",
+   "name": "Replimune Group, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "2836",
+   "accession": "0001628280-26-045886",
+   "form": "10-K",
+   "filing_date": "2026-06-29",
+   "report_date": "2026-03-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1737953/000162828026045886/repl-20260331.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 135325,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 199427,
+    "head": "Investing in our common stock involves a high degree of risk. You should carefully consider the risks and uncertainties "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 47808,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations in conjunctio"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 108381,
+    "head": "See the consolidated financial statements filed as part of this Annual Report on Form 10-K as listed under Item 15 below"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2349
+  },
+  {
+   "cik": 1058307,
+   "ticker": "NXPL",
+   "name": "NextPlat Corp",
+   "exchange": "Nasdaq",
+   "sic": "4813",
+   "accession": "0001493152-20-005127",
+   "form": "10-K",
+   "filing_date": "2020-03-30",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001493152",
+   "stratum": "M2 Compliance",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058307/000149315220005127/form10-k.htm",
+   "public_float_usd": 301187,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 19148,
+    "head": "Throughout"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 46173,
+    "head": "Risks"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 20737,
+    "head": "Cautionary"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 110819,
+    "head": "See"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4538
+  },
+  {
+   "cik": 105319,
+   "ticker": "WW",
+   "name": "WW INTERNATIONAL, INC.",
+   "exchange": "Nasdaq",
+   "sic": "7200",
+   "accession": "0001564590-21-008898",
+   "form": "10-K",
+   "filing_date": "2021-02-25",
+   "report_date": "2021-01-02",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/105319/000156459021008898/ww-10k_20210102.htm",
+   "public_float_usd": 1194189688,
+   "1": {
+    "status": "ok",
+    "chars": 45656,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 70410,
+    "head": "You should consider carefully, in addition to the other information contained in this Annual Report on Form 10-K and the"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 115102,
+    "head": "You should read the following discussion in conjunction with the “Selected Financial Data” included in Item 6 of this An"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 144083,
+    "head": "This information is incorporated by reference to our consolidated financial statements on pages F-1 through F-44 and our"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 6703
+  },
+  {
+   "cik": 906709,
+   "ticker": "NKTR",
+   "name": "NEKTAR THERAPEUTICS",
+   "exchange": "Nasdaq",
+   "sic": "2834",
+   "accession": "0001193125-26-104547",
+   "form": "10-K",
+   "filing_date": "2026-03-13",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001193125",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/906709/000119312526104547/nktr-20251231.htm",
+   "public_float_usd": 318000000,
+   "manual_subset": true,
+   "1": {
+    "status": "suspect_assignment",
+    "chars": 89388,
+    "head": "Nektar Therapeutics (Nektar, we) is a clinical stage, research-based drug discovery biopharmaceutical company focused on"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 119281,
+    "head": "We are providing the following cautionary discussion of risk factors, uncertainties and assumptions that we believe are "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 59639,
+    "head": "The following discussion contains forward-looking statements that involve risks and uncertainties. Our actual results co"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 126426,
+    "head": "NEKTAR THERAPEUTICS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2839
+  },
+  {
+   "cik": 1653482,
+   "ticker": "GTLB",
+   "name": "Gitlab Inc.",
+   "exchange": "Nasdaq",
+   "sic": "7372",
+   "accession": "0001628280-22-008836",
+   "form": "10-K",
+   "filing_date": "2022-04-08",
+   "report_date": "2022-01-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1653482/000162828022008836/gtlb-20220131.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 58040,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 176489,
+    "head": "Investing in our Class A common stock involves a high degree of risk. You should carefully consider the risks and uncert"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 59044,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 112629,
+    "head": "INDEX TO CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2137
+  },
+  {
+   "cik": 1101239,
+   "ticker": "EQIX",
+   "name": "EQUINIX INC",
+   "exchange": "Nasdaq",
+   "sic": "6798",
+   "accession": "0001628280-24-005350",
+   "form": "10-K",
+   "filing_date": "2024-02-16",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1101239/000162828024005350/eqix-20231231.htm",
+   "public_float_usd": 73000000000,
+   "1": {
+    "status": "ok",
+    "chars": 48610,
+    "head": "Overview: Powering the World’s Digital Leaders"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 122289,
+    "head": "In addition to the other information contained in this report, the following risk factors should be considered carefully"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 77557,
+    "head": "The following commentary should be read in conjunction with the financial statements and related notes contained elsewhe"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 211228,
+    "head": "The financial statements and supplementary data required by this Item 8 are listed in Item 15(a)(1) and begin at page F-"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3870
+  },
+  {
+   "cik": 1282224,
+   "ticker": "DLPN",
+   "name": "Dolphin Entertainment, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "7200",
+   "accession": "0001079973-22-000661",
+   "form": "10-K",
+   "filing_date": "2022-05-26",
+   "report_date": "2021-12-31",
+   "agent_prefix": "0001079973",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1282224/000107997322000661/dlpn_10k.htm",
+   "public_float_usd": 67379041,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 30134,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 38226,
+    "head": "Risks Related to our Business and Financial Condition"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 50789,
+    "head": "OF FINANCIAL"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 183265,
+    "head": "SUPPLEMENTARY DATA"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 7709
+  },
+  {
+   "cik": 1021561,
+   "ticker": "NUS",
+   "name": "NU SKIN ENTERPRISES, INC.",
+   "exchange": "NYSE",
+   "sic": "5122",
+   "accession": "0001140361-24-008111",
+   "form": "10-K",
+   "filing_date": "2024-02-15",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/1021561/000114036124008111/ef20015265_10k.htm",
+   "public_float_usd": 1640000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 90546,
+    "head": "Nu Skin Enterprises, Inc. develops and distributes a comprehensive line of premium-quality beauty and wellness solutions"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 147291,
+    "head": "Risk Factor Summary"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 62654,
+    "head": "The following discussion of our financial condition and results of operations should be read in conjunction with the con"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 110325,
+    "head": "1."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5459
+  },
+  {
+   "cik": 2073340,
+   "ticker": "TLNC",
+   "name": "Talon Capital Corp.",
+   "exchange": "Nasdaq",
+   "sic": "6770",
+   "accession": "0001213900-26-035558",
+   "form": "10-K",
+   "filing_date": "2026-03-27",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001213900",
+   "stratum": "EdgarAgents",
+   "url": "https://www.sec.gov/Archives/edgar/data/2073340/000121390026035558/ea0280278-10k_talon.htm",
+   "public_float_usd": 0,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 103804,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 221889,
+    "head": "This"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 12192,
+    "head": "DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 59732,
+    "head": "This information appears following Item 15 of"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4885
+  },
+  {
+   "cik": 1859199,
+   "ticker": "AIRE",
+   "name": "reAlpha Tech Corp.",
+   "exchange": "Nasdaq",
+   "sic": "6500",
+   "accession": "0001213900-25-027581",
+   "form": "10-K",
+   "filing_date": "2025-04-02",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001213900",
+   "stratum": "EdgarAgents",
+   "url": "https://www.sec.gov/Archives/edgar/data/1859199/000121390025027581/ea0236247-10k_realpha.htm",
+   "public_float_usd": 9894730,
+   "1": {
+    "status": "ok",
+    "chars": 51177,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 155246,
+    "head": "We are subject to various"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 86044,
+    "head": "OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS."
+   },
+   "8": {
+    "status": "ok",
+    "chars": 106403,
+    "head": "Please see the financial statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 7635
+  },
+  {
+   "cik": 886128,
+   "ticker": "FCEL",
+   "name": "FUELCELL ENERGY INC",
+   "exchange": "Nasdaq",
+   "sic": "3620",
+   "accession": "0001558370-23-019892",
+   "form": "10-K",
+   "filing_date": "2023-12-19",
+   "report_date": "2023-10-31",
+   "agent_prefix": "0001558370",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/886128/000155837023019892/fcel-20231031x10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 130604,
+    "head": "Index to Item 1. BUSINESS"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 82723,
+    "head": "An investment in our common stock involves a high degree of risk. Prior to making a decision about investing in our secu"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 112208,
+    "head": "The following discussion should be read in conjunction with the information included in Item 8 of this Annual Report on "
+   },
+   "8": {
+    "status": "ok",
+    "chars": 205125,
+    "head": "Index to the Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3646
+  },
+  {
+   "cik": 1734750,
+   "ticker": "MOVE",
+   "name": "Corvex, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "7374",
+   "accession": "0001213900-23-024616",
+   "form": "10-K",
+   "filing_date": "2023-03-30",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001213900",
+   "stratum": "EdgarAgents",
+   "url": "https://www.sec.gov/Archives/edgar/data/1734750/000121390023024616/f10k2022_movanoinc.htm",
+   "public_float_usd": 57424946,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 46050,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 90936,
+    "head": "Risk Factors summary"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 30126,
+    "head": "of Financial Condition and Results of Operations"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 94206,
+    "head": "Data."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4920
+  },
+  {
+   "cik": 1841330,
+   "ticker": "KTTA",
+   "name": "Pasithea Therapeutics Corp.",
+   "exchange": "Nasdaq",
+   "sic": "2834",
+   "accession": "0001213900-26-036434",
+   "form": "10-K",
+   "filing_date": "2026-03-30",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001213900",
+   "stratum": "EdgarAgents",
+   "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026036434/ea0275535-10k_pasithea.htm",
+   "public_float_usd": 5100000,
+   "manual_subset": true,
+   "1": {
+    "status": "suspect_assignment",
+    "chars": 138126,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 130860,
+    "head": "Our future operating results could differ materially from the results"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 23176,
+    "head": "OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 121333,
+    "head": "The information called for"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 7282
+  },
+  {
+   "cik": 1517681,
+   "ticker": "PPCB",
+   "name": "Propanc Biopharma, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "2834",
+   "accession": "0001493152-20-018726",
+   "form": "10-K",
+   "filing_date": "2020-10-01",
+   "report_date": "2020-06-30",
+   "agent_prefix": "0001493152",
+   "stratum": "M2 Compliance",
+   "url": "https://www.sec.gov/Archives/edgar/data/1517681/000149315220018726/form10-k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 111795,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 106653,
+    "head": "You"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 36739,
+    "head": "You"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 241969,
+    "head": "The"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 8435
+  },
+  {
+   "cik": 820313,
+   "ticker": "APH",
+   "name": "AMPHENOL CORP /DE/",
+   "exchange": "NYSE",
+   "sic": "3678",
+   "accession": "0001558370-22-000961",
+   "form": "10-K",
+   "filing_date": "2022-02-09",
+   "report_date": "2021-12-31",
+   "agent_prefix": "0001558370",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/820313/000155837022000961/aph-20211231x10k.htm",
+   "public_float_usd": 36303000000,
+   "1": {
+    "status": "ok",
+    "chars": 49780,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 51090,
+    "head": "The Company’s business, operations, financial condition, liquidity, results of operations and stock price can be negativ"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 104501,
+    "head": "(amounts in millions, except share and per share data, unless otherwise noted)"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 182501,
+    "head": "REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4156
+  },
+  {
+   "cik": 1648960,
+   "ticker": "MYSE",
+   "name": "Myseum.AI, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "4822",
+   "accession": "0001213900-24-027991",
+   "form": "10-K",
+   "filing_date": "2024-03-29",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001213900",
+   "stratum": "EdgarAgents",
+   "url": "https://www.sec.gov/Archives/edgar/data/1648960/000121390024027991/ea0202433-10k_datchat.htm",
+   "public_float_usd": 1797613,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 21108,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 93093,
+    "head": "An"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 35077,
+    "head": "OF FINANCIAL CONDITIONS AND RESULTS OF OPERATIONS"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 99242,
+    "head": "Our"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5144
+  },
+  {
+   "cik": 1690842,
+   "ticker": "PLTM",
+   "name": "GraniteShares Platinum Trust",
+   "exchange": "NYSE",
+   "sic": "6221",
+   "accession": "0001493152-24-032635",
+   "form": "10-K",
+   "filing_date": "2024-08-15",
+   "report_date": "2024-06-30",
+   "agent_prefix": "0001493152",
+   "stratum": "M2 Compliance",
+   "url": "https://www.sec.gov/Archives/edgar/data/1690842/000149315224032635/form10-k.htm",
+   "public_float_usd": 35360000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 69815,
+    "head": "The"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 41196,
+    "head": "Shareholders"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 9800,
+    "head": "This"
+   },
+   "8": {
+    "status": "suspect_assignment",
+    "chars": 2909,
+    "head": "Quarterly"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3024
+  },
+  {
+   "cik": 1117057,
+   "ticker": "PLAG",
+   "name": "Planet Green Holdings Corp.",
+   "exchange": "NYSE",
+   "sic": "2030",
+   "accession": "0001062993-19-001730",
+   "form": "10-K",
+   "filing_date": "2019-04-15",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001062993",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1117057/000106299319001730/form10k.htm",
+   "public_float_usd": 10513378,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 15398,
+    "head": "Overview of Our Business"
+   },
+   "1a": {
+    "status": "not_required",
+    "chars": 44,
+    "head": "Not required by smaller reporting companies."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 8510,
+    "head": "Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 50420,
+    "head": "The full text of our audited consolidated financial statements As of December 31, 2018 begins on page F-1 of this Annual"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2251
+  },
+  {
+   "cik": 1958140,
+   "ticker": "BATRA",
+   "name": "Atlanta Braves Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "7900",
+   "accession": "0001104659-26-020650",
+   "form": "10-K",
+   "filing_date": "2026-02-26",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1958140/000110465926020650/batra-20251231x10k.htm",
+   "public_float_usd": 2500000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 51730,
+    "head": "General Development of Business"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 72154,
+    "head": "An investment in our common stock involves risk. Before investing in our common stock, in addition to the other informat"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 30000,
+    "head": "The following discussion and analysis provides information concerning our results of operations and financial condition."
+   },
+   "8": {
+    "status": "ok",
+    "chars": 142867,
+    "head": "The consolidated financial statements of Atlanta Braves Holdings, Inc. are filed under this Item, beginning on Page II- "
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3119
+  },
+  {
+   "cik": 1375205,
+   "ticker": "URG",
+   "name": "UR-ENERGY INC",
+   "exchange": "NYSE",
+   "sic": "1040",
+   "accession": "0001654954-23-002437",
+   "form": "10-K",
+   "filing_date": "2023-03-06",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001654954",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1375205/000165495423002437/urg_10k.htm",
+   "public_float_usd": 228.9,
+   "1": {
+    "status": "ok",
+    "chars": 79746,
+    "head": "Overview and Corporate Structure"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 59965,
+    "head": "An investment in our securities involves a high degree of risk. You should consider the following discussion of risks in"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 43973,
+    "head": "OF FINANCIAL CONDITION AND RESULTS OF OPERATION"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 69470,
+    "head": "The financial statements required by this Item 8 are set forth in Item 15."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3201
+  },
+  {
+   "cik": 1527590,
+   "ticker": "RC",
+   "name": "Ready Capital Corp",
+   "exchange": "NYSE",
+   "sic": "6798",
+   "accession": "0001558370-19-001928",
+   "form": "10-K",
+   "filing_date": "2019-03-13",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001558370",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1527590/000155837019001928/rc-20181231x10k.htm",
+   "public_float_usd": 296481510,
+   "1": {
+    "status": "ok",
+    "chars": 59651,
+    "head": "GENERAL"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 251884,
+    "head": "Our business and operations are subject to a number of risks and uncertainties, the occurrence of which could adversely "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 113126,
+    "head": "The following discussion should be read in conjunction with our consolidated financial statements and accompanying Notes"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 226633,
+    "head": "109"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 8741
+  },
+  {
+   "cik": 1616533,
+   "ticker": "PENG",
+   "name": "Penguin Solutions, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3674",
+   "accession": "0001564590-20-047291",
+   "form": "10-K",
+   "filing_date": "2020-10-22",
+   "report_date": "2020-08-28",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1616533/000156459020047291/sgh-10k_20200828.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 47756,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 197199,
+    "head": "You should carefully consider the risks and uncertainties described below and the other information in this Annual Repor"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 57774,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 179996,
+    "head": "The financial statements and supplemental financial information required by this item are presented beginning on page F-"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4827
+  },
+  {
+   "cik": 1353612,
+   "ticker": "FXC",
+   "name": "Invesco CurrencyShares Canadian Dollar Trust",
+   "exchange": "NYSE",
+   "sic": "6221",
+   "accession": "0000950170-24-019058",
+   "form": "10-K",
+   "filing_date": "2024-02-23",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0000950170",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1353612/000095017024019058/fxc-20231231.htm",
+   "public_float_usd": 84962000,
+   "1": {
+    "status": "ok",
+    "chars": 11834,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 26867,
+    "head": "You should consider carefully the risks described below before making an investment decision. You should also refer to t"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 8959,
+    "head": "Introduction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 29185,
+    "head": "Index to Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 811
+  },
+  {
+   "cik": 842023,
+   "ticker": "TECH",
+   "name": "BIO-TECHNE Corp",
+   "exchange": "Nasdaq",
+   "sic": "2836",
+   "accession": "0001558370-22-013935",
+   "form": "10-K",
+   "filing_date": "2022-08-24",
+   "report_date": "2022-06-30",
+   "agent_prefix": "0001558370",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/842023/000155837022013935/tmb-20220630x10k.htm",
+   "public_float_usd": null,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 45082,
+    "head": "OVERVIEW"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 64586,
+    "head": "Set forth below are risks and uncertainties we believe are material to our investors. You should refer to the explanatio"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 52019,
+    "head": "OF FINANCIAL"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 115065,
+    "head": "CONSOLIDATED STATEMENTS OF EARNINGS AND COMPREHENSIVE INCOME"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3119
+  },
+  {
+   "cik": 1518461,
+   "ticker": "AMPG",
+   "name": "AmpliTech Group, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3669",
+   "accession": "0001477932-19-001094",
+   "form": "10-K",
+   "filing_date": "2019-03-21",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001477932",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1518461/000147793219001094/ampg_10k.htm",
+   "public_float_usd": 703407,
+   "1": {
+    "status": "ok",
+    "chars": 13355,
+    "head": "Business Overview"
+   },
+   "1a": {
+    "status": "not_required",
+    "chars": 94,
+    "head": "Smaller reporting companies are not required to provide the information required by this item."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 15783,
+    "head": "This Management’s Discussion and Analysis of Financial Condition and Results of Operations is intended to provide a read"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 34819,
+    "head": "AmpliTech Group, Inc."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1121
+  },
+  {
+   "cik": 1394056,
+   "ticker": "OSS",
+   "name": "ONE STOP SYSTEMS, INC.",
+   "exchange": "Nasdaq",
+   "sic": "3571",
+   "accession": "0001564590-20-013196",
+   "form": "10-K",
+   "filing_date": "2020-03-26",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1394056/000156459020013196/oss-10k_20191231.htm",
+   "public_float_usd": 18973168,
+   "1": {
+    "status": "ok",
+    "chars": 67911,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 58331,
+    "head": "Investing in our common stock involves a high degree of risk. You should carefully consider the risks described below, a"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 68494,
+    "head": "You should read the following discussion and analysis of our financial condition and operating results together with our"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 116065,
+    "head": "See the financial statements included elsewhere in this report beginning at page F-1, which are incorporated herein by r"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3706
+  },
+  {
+   "cik": 1737523,
+   "ticker": "BGLC",
+   "name": "BioNexus Gene Lab Corp",
+   "exchange": "Nasdaq",
+   "sic": "8071",
+   "accession": "0001477932-20-001729",
+   "form": "10-K",
+   "filing_date": "2020-03-31",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001477932",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1737523/000147793220001729/bion_10k.htm",
+   "public_float_usd": 0,
+   "1": {
+    "status": "ok",
+    "chars": 24937,
+    "head": "BUSINESS DESCRIPTION"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 42826,
+    "head": "RISK FACTORS"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 26447,
+    "head": "General ."
+   },
+   "8": {
+    "status": "ok",
+    "chars": 33033,
+    "head": "Our financial statements are contained in pages F-1 through F-15, which appear at the end of this Form 10-K Annual Repor"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1483
+  },
+  {
+   "cik": 1927958,
+   "ticker": "AIRO",
+   "name": "AIRO Group Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3721",
+   "accession": "0001493152-26-014116",
+   "form": "10-K",
+   "filing_date": "2026-03-31",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001493152",
+   "stratum": "M2 Compliance",
+   "url": "https://www.sec.gov/Archives/edgar/data/1927958/000149315226014116/form10-k.htm",
+   "public_float_usd": 446600000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 103036,
+    "head": "Company"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 183125,
+    "head": "Investing"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 72746,
+    "head": "The"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 186359,
+    "head": "Contents"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 11152
+  },
+  {
+   "cik": 1888447,
+   "ticker": "EE",
+   "name": "Excelerate Energy, Inc.",
+   "exchange": "NYSE",
+   "sic": "4924",
+   "accession": "0001193125-26-078407",
+   "form": "10-K",
+   "filing_date": "2026-02-27",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001193125",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1888447/000119312526078407/ee-20251231.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 43336,
+    "head": "Overview and History"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 144443,
+    "head": "Investing in our Class A Common Stock, $0.001 par value per share (“Class A Common Stock”), involves a high degree of ri"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 74900,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 157234,
+    "head": "The financial information required by Item 8 is located beginning on page F-1 of this Annual Report."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3927
+  },
+  {
+   "cik": 1533615,
+   "ticker": "XRN",
+   "name": "Chiron Real Estate Inc.",
+   "exchange": "NYSE",
+   "sic": "6798",
+   "accession": "0001144204-19-013170",
+   "form": "10-K",
+   "filing_date": "2019-03-11",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001144204",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1533615/000114420419013170/tv515275_10k.htm",
+   "public_float_usd": 168300000,
+   "1": {
+    "status": "ok",
+    "chars": 42651,
+    "head": "Organization"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 120254,
+    "head": "The following summarizes"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 61558,
+    "head": "The following discussion"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 144427,
+    "head": "INDEX TO CONSOLIDATED"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 7623
+  },
+  {
+   "cik": 1798562,
+   "ticker": "TMC",
+   "name": "TMC the metals Co Inc.",
+   "exchange": "Nasdaq",
+   "sic": "1000",
+   "accession": "0001104659-26-037863",
+   "form": "10-K",
+   "filing_date": "2026-03-31",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1798562/000110465926037863/tmc-20251231x10k.htm",
+   "public_float_usd": 1705461265,
+   "1": {
+    "status": "ok",
+    "chars": 151583,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 145508,
+    "head": "Our business is subject to numerous risks and uncertainties that you should be aware of in evaluating our business. If a"
+   },
+   "7": {
+    "status": "suspect_assignment",
+    "chars": 91439,
+    "head": "The following discussion of the financial condition and results of our operations should be read in conjunction with the"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 149417,
+    "head": "TMC THE METALS COMPANY INC."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5199
+  },
+  {
+   "cik": 1577445,
+   "ticker": "ODYS",
+   "name": "Odysight.ai Inc.",
+   "exchange": "Nasdaq",
+   "sic": "7373",
+   "accession": "0001493152-21-007463",
+   "form": "10-K",
+   "filing_date": "2021-03-31",
+   "report_date": "2020-12-31",
+   "agent_prefix": "0001493152",
+   "stratum": "M2 Compliance",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577445/000149315221007463/form10-k.htm",
+   "public_float_usd": 13900000,
+   "1": {
+    "status": "ok",
+    "chars": 29573,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 43641,
+    "head": "Risks"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 32964,
+    "head": "The"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 74477,
+    "head": "The"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4783
+  },
+  {
+   "cik": 1843724,
+   "ticker": "LNZA",
+   "name": "LanzaTech Global, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "2860",
+   "accession": "0001628280-25-017874",
+   "form": "10-K",
+   "filing_date": "2025-04-15",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1843724/000162828025017874/lnza-20241231.htm",
+   "public_float_usd": 204694359,
+   "1": {
+    "status": "ok",
+    "chars": 62463,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 176535,
+    "head": "An investment in our equity securities involves a high degree of risk. Before you make a decision to buy our equity secu"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 43734,
+    "head": "The following discussion and analysis should be read in conjunction with the consolidated financial statements and accom"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 150911,
+    "head": "LanzaTech Global, Inc."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2204
+  },
+  {
+   "cik": 1508655,
+   "ticker": "TSLX",
+   "name": "Sixth Street Specialty Lending, Inc.",
+   "exchange": "NYSE",
+   "sic": "",
+   "accession": "0000950170-23-003042",
+   "form": "10-K",
+   "filing_date": "2023-02-16",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0000950170",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1508655/000095017023003042/tslx-20221231.htm",
+   "public_float_usd": 1357265548,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 108858,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 158282,
+    "head": "Investing in our securities involves a number of significant risks. Before you invest in our securities, you should be a"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 104892,
+    "head": "Introduction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 179233,
+    "head": "SIXTH STREET SPECIALTY LENDING, INC."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 8017
+  },
+  {
+   "cik": 2025608,
+   "ticker": "SOUL",
+   "name": "Soulpower Acquisition Corp.",
+   "exchange": "NYSE",
+   "sic": "6770",
+   "accession": "0001493152-26-013246",
+   "form": "10-K",
+   "filing_date": "2026-03-27",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001493152",
+   "stratum": "M2 Compliance",
+   "url": "https://www.sec.gov/Archives/edgar/data/2025608/000149315226013246/form10-k.htm",
+   "public_float_usd": 246984000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 154291,
+    "head": "Certain"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 226692,
+    "head": "This"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 16452,
+    "head": "References in"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 70305,
+    "head": "This"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 7072
+  },
+  {
+   "cik": 1235912,
+   "ticker": "CVRX",
+   "name": "CVRx, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3841",
+   "accession": "0001104659-26-014708",
+   "form": "10-K",
+   "filing_date": "2026-02-13",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001104659",
+   "stratum": "Toppan Merrill",
+   "url": "https://www.sec.gov/Archives/edgar/data/1235912/000110465926014708/cvrx-20251231x10k.htm",
+   "public_float_usd": 112400000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 133855,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 136367,
+    "head": "Investing in our common stock involves a high degree of risk. You should carefully consider the risks described below, a"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 34847,
+    "head": "Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 45548,
+    "head": "Report of Independent Registered Public Accounting Firm"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2375
+  },
+  {
+   "cik": 1398805,
+   "ticker": "BEEM",
+   "name": "Beam Global",
+   "exchange": "Nasdaq",
+   "sic": "3690",
+   "accession": "0001683168-23-002090",
+   "form": "10-K",
+   "filing_date": "2023-03-31",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001683168",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1398805/000168316823002090/beam_i10k-123122.htm",
+   "public_float_usd": 272967868,
+   "1": {
+    "status": "ok",
+    "chars": 51527,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 42617,
+    "head": "You should carefully consider"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 38637,
+    "head": "OVERVIEW:"
+   },
+   "8": {
+    "status": "short",
+    "chars": 141,
+    "head": "The financial statements required"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3765
+  },
+  {
+   "cik": 1278021,
+   "ticker": "MKTX",
+   "name": "MARKETAXESS HOLDINGS INC",
+   "exchange": "Nasdaq",
+   "sic": "6211",
+   "accession": "0001564590-20-004935",
+   "form": "10-K",
+   "filing_date": "2020-02-18",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1278021/000156459020004935/mktx-10k_20191231.htm",
+   "public_float_usd": 10500000000,
+   "1": {
+    "status": "ok",
+    "chars": 91436,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 103812,
+    "head": "Risks Related to Our Business Generally"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 53614,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations in conjunctio"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 93983,
+    "head": "MARKETAXESS HOLDINGS INC."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5027
+  },
+  {
+   "cik": 1994702,
+   "ticker": "KYTX",
+   "name": "Kyverna Therapeutics, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "2836",
+   "accession": "0000950170-25-046074",
+   "form": "10-K",
+   "filing_date": "2025-03-27",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0000950170",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1994702/000095017025046074/kytx-20241231.htm",
+   "public_float_usd": 222100000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 150281,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 343234,
+    "head": "You should carefully consider and read the following risk factors, as well as the financial and other information contai"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 52289,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations together with"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 93655,
+    "head": "The financial statements required to be filed pursuant to this Item 8 are appended to this Annual Report on Form 10-K. A"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3506
+  },
+  {
+   "cik": 787253,
+   "ticker": "NAII",
+   "name": "NATURAL ALTERNATIVES INTERNATIONAL INC",
+   "exchange": "Nasdaq",
+   "sic": "2833",
+   "accession": "0001437749-26-031343",
+   "form": "10-K",
+   "filing_date": "2026-09-28",
+   "report_date": "2026-06-30",
+   "agent_prefix": "0001437749",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/787253/000143774926031343/naii20260630_10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 34175,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 49395,
+    "head": "When evaluating our business and future prospects, you should carefully review and consider the risks described below in"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 29479,
+    "head": "The following discussion and analysis is intended to help you understand our financial condition and results of operatio"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 125891,
+    "head": "REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2520
+  },
+  {
+   "cik": 1493761,
+   "ticker": "TBCH",
+   "name": "Turtle Beach Corp",
+   "exchange": "Nasdaq",
+   "sic": "3669",
+   "accession": "0000950170-24-030883",
+   "form": "10-K",
+   "filing_date": "2024-03-13",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0000950170",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1493761/000095017024030883/hear-20231231.htm",
+   "public_float_usd": 196646827,
+   "1": {
+    "status": "ok",
+    "chars": 26049,
+    "head": "Turtle Beach Corporation’s mission is to deliver the ultimate experience to gamers by providing high-quality, high-perfo"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 62981,
+    "head": "Set forth below is a summary of certain material risks related to an investment in our securities, which should be consi"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 39718,
+    "head": "The following discussion should be read in conjunction with our consolidated financial statements and the notes thereto."
+   },
+   "8": {
+    "status": "ok",
+    "chars": 89201,
+    "head": "INDEX TO CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2445
+  },
+  {
+   "cik": 2017950,
+   "ticker": "DTSQ",
+   "name": "DT Cloud Star Acquisition Corp",
+   "exchange": "Nasdaq",
+   "sic": "6770",
+   "accession": "0001641172-25-001417",
+   "form": "10-K",
+   "filing_date": "2025-03-31",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001641172",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/2017950/000164117225001417/form10-k.htm",
+   "public_float_usd": 0,
+   "1": {
+    "status": "ok",
+    "chars": 64616,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 184509,
+    "head": "An"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 20658,
+    "head": "The"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 63159,
+    "head": "This"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5501
+  },
+  {
+   "cik": 889971,
+   "ticker": "LPTH",
+   "name": "LIGHTPATH TECHNOLOGIES INC",
+   "exchange": "Nasdaq",
+   "sic": "3674",
+   "accession": "0001654954-23-011893",
+   "form": "10-K",
+   "filing_date": "2023-09-14",
+   "report_date": "2023-06-30",
+   "agent_prefix": "0001654954",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/889971/000165495423011893/lpth_10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 56627,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 53755,
+    "head": "The following is a discussion of the primary factors that may affect the operations and/or financial performance of our "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 66286,
+    "head": "You should read the following discussion and analysis by our management of our financial condition and results of operat"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 100114,
+    "head": "The information required by this Item is incorporated herein by reference to the consolidated financial statements and s"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2281
+  },
+  {
+   "cik": 1849253,
+   "ticker": "RYAN",
+   "name": "RYAN SPECIALTY HOLDINGS, INC.",
+   "exchange": "NYSE",
+   "sic": "6411",
+   "accession": "0000950170-23-005335",
+   "form": "10-K",
+   "filing_date": "2023-03-01",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0000950170",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1849253/000095017023005335/ryan-20221231.htm",
+   "public_float_usd": 4643347751,
+   "1": {
+    "status": "ok",
+    "chars": 64156,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 162809,
+    "head": "Our operating and financial results are subject to various risks and uncertainties. The risks and uncertainties describe"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 103338,
+    "head": "The following discussion and analysis summarizes the significant factors affecting the consolidated operating results, f"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 142909,
+    "head": "Index to Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4400
+  },
+  {
+   "cik": 1590418,
+   "ticker": "FCUV",
+   "name": "FOCUS UNIVERSAL INC.",
+   "exchange": "Nasdaq",
+   "sic": "3823",
+   "accession": "0001683168-19-000583",
+   "form": "10-K",
+   "filing_date": "2019-03-11",
+   "report_date": "2018-12-31",
+   "agent_prefix": "0001683168",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1590418/000168316819000583/focus_10k-123118.htm",
+   "public_float_usd": null,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 45965,
+    "head": "Company Background."
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 50085,
+    "head": "We have a limited operating history"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 18912,
+    "head": "OF FINANCIAL"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 36057,
+    "head": "DATA"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2763
+  },
+  {
+   "cik": 1628063,
+   "ticker": "SRG",
+   "name": "Seritage Growth Properties",
+   "exchange": "NYSE",
+   "sic": "6500",
+   "accession": "0001564590-20-008210",
+   "form": "10-K",
+   "filing_date": "2020-03-02",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628063/000156459020008210/srg-10k_20191231.htm",
+   "public_float_usd": 407000000,
+   "1": {
+    "status": "ok",
+    "chars": 19264,
+    "head": "The Company"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 132952,
+    "head": "Certain factors may have a material adverse effect on our business, financial condition and results of operations. You s"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 67882,
+    "head": "This section contains forward-looking statements that involve risks and uncertainties. Our actual results may vary mater"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 154585,
+    "head": "Reference is made to the Consolidated Financial Statements and Consolidated Financial Statement Schedule beginning on pa"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 10831
+  },
+  {
+   "cik": 1049606,
+   "ticker": "CIX",
+   "name": "COMPX INTERNATIONAL INC",
+   "exchange": "NYSE",
+   "sic": "3420",
+   "accession": "0001564590-21-010577",
+   "form": "10-K",
+   "filing_date": "2021-03-03",
+   "report_date": "2020-12-31",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1049606/000156459021010577/cix-10k_20201231.htm",
+   "public_float_usd": 23300000,
+   "1": {
+    "status": "ok",
+    "chars": 21057,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 11561,
+    "head": "Listed below are certain risk factors associated with us and our businesses. In addition to the potential effect of thes"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 31461,
+    "head": "Business Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 52004,
+    "head": "Index of Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2051
+  },
+  {
+   "cik": 2069785,
+   "ticker": "GLOO",
+   "name": "Gloo Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "7374",
+   "accession": "0001193125-26-156999",
+   "form": "10-K",
+   "filing_date": "2026-04-15",
+   "report_date": "2026-01-31",
+   "agent_prefix": "0001193125",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/2069785/000119312526156999/gloo-20260131.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 24860,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 145902,
+    "head": "Investing in our Class A common stock involves a high degree of risk. Before making an investment decision, you should c"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 76168,
+    "head": "Unless the context requires otherwise, references in this report to the “Company,” “we,” “us” and “our” refer to Gloo Ho"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 351086,
+    "head": "Gloo Holdings, Inc"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5039
+  },
+  {
+   "cik": 1668397,
+   "ticker": "MEDP",
+   "name": "Medpace Holdings, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "8731",
+   "accession": "0001564590-20-006385",
+   "form": "10-K",
+   "filing_date": "2020-02-25",
+   "report_date": "2019-12-31",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/1668397/000156459020006385/medp-10k_20191231.htm",
+   "public_float_usd": 1800000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 41953,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 112046,
+    "head": "Investing in our common stock involves a high degree of risk. You should consider carefully the risks and uncertainties "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 53654,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations in conjunctio"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 140823,
+    "head": "Management's Report on Internal Control Over Financial Reporting"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4875
+  },
+  {
+   "cik": 862692,
+   "ticker": "CCEL",
+   "name": "CRYO CELL INTERNATIONAL INC",
+   "exchange": "NYSE",
+   "sic": "8090",
+   "accession": "0001564590-21-009945",
+   "form": "10-K",
+   "filing_date": "2021-03-01",
+   "report_date": "2020-11-30",
+   "agent_prefix": "0001564590",
+   "stratum": "Donnelley",
+   "url": "https://www.sec.gov/Archives/edgar/data/862692/000156459021009945/ccel-10k_20201130.htm",
+   "public_float_usd": 29618382,
+   "1": {
+    "status": "ok",
+    "chars": 41794,
+    "head": "Introduction"
+   },
+   "1a": {
+    "status": "not_applicable",
+    "chars": 15,
+    "head": "Not applicable."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 44896,
+    "head": "The following discussion and analysis of the financial condition and results of operations of the Company for the two ye"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 117389,
+    "head": "The consolidated financial statements and supplementary data listed in the accompanying Index to Consolidated Financial "
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2543
+  },
+  {
+   "cik": 1014763,
+   "ticker": "AIMD",
+   "name": "Ainos, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3577",
+   "accession": "0001654954-21-003517",
+   "form": "10-K",
+   "filing_date": "2021-03-30",
+   "report_date": "2020-12-31",
+   "agent_prefix": "0001654954",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1014763/000165495421003517/amar_10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 24443,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 11065,
+    "head": "FACTORS."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 9960,
+    "head": "DISCUSSION AND ANALYSIS OR PLAN OF OPERATION:"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 43993,
+    "head": "STATEMENTS AND SUPPLEMENTARY DATA."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3869
+  },
+  {
+   "cik": 1801661,
+   "ticker": "FIRY",
+   "name": "Firy Inc.",
+   "exchange": "NYSE",
+   "sic": "7374",
+   "accession": "0001628280-22-004552",
+   "form": "10-K",
+   "filing_date": "2022-03-01",
+   "report_date": "2021-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1801661/000162828022004552/sklz-20211231.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 28405,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 139967,
+    "head": "We have identified the following risks and uncertainties that may have a material adverse effect on our business, financ"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 48745,
+    "head": "The following Management’s Discussion and Analysis of Financial Condition and Results of Operations (“MD&A”) is intended"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 151780,
+    "head": "INDEX TO CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2155
+  },
+  {
+   "cik": 2045473,
+   "ticker": "COPL",
+   "name": "Copley Acquisition Corp",
+   "exchange": "NYSE",
+   "sic": "6770",
+   "accession": "0001829126-26-002944",
+   "form": "10-K",
+   "filing_date": "2026-03-31",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001829126",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/2045473/000182912626002944/copleyacq_10k.htm",
+   "public_float_usd": 175096125,
+   "error": "IndexError: list index out of range"
+  },
+  {
+   "cik": 825542,
+   "ticker": "SMG",
+   "name": "SCOTTS MIRACLE-GRO CO",
+   "exchange": "NYSE",
+   "sic": "2870",
+   "accession": "0001546380-23-000037",
+   "form": "10-K",
+   "filing_date": "2023-11-22",
+   "report_date": "2023-09-30",
+   "agent_prefix": "0001546380",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/825542/000154638023000037/smg-20230930.htm",
+   "public_float_usd": null,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 33320,
+    "head": "Company Description and Development of the Business"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 73469,
+    "head": "Cautionary Note Regarding Forward-Looking Statements"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 97854,
+    "head": "The purpose of this Management’s Discussion and Analysis (“MD&A”) is to provide an understanding of our financial condit"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 188994,
+    "head": "The financial statements and other information required by this Item are contained in the Consolidated Financial Stateme"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2840
+  },
+  {
+   "cik": 724004,
+   "ticker": "MLAB",
+   "name": "MESA LABORATORIES INC /CO/",
+   "exchange": "Nasdaq",
+   "sic": "3823",
+   "accession": "0001437749-25-018586",
+   "form": "10-K",
+   "filing_date": "2025-05-28",
+   "report_date": "2025-03-31",
+   "agent_prefix": "0001437749",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/724004/000143774925018586/mlab20250331_10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 43813,
+    "head": "In this Annual Report on Form 10-K, Mesa Laboratories, Inc., a Colorado corporation, together with its subsidiaries is c"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 71827,
+    "head": "In addition to the other information set forth in this Annual Report on Form 10-K and other documents we filed with the "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 48412,
+    "head": "This Management’s Discussion and Analysis (“MD&A”) is intended to help investors understand Mesa, our operations and our"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 114043,
+    "head": "REPORT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3008
+  },
+  {
+   "cik": 1449792,
+   "ticker": "PPSI",
+   "name": "PIONEER POWER SOLUTIONS, INC.",
+   "exchange": "Nasdaq",
+   "sic": "3690",
+   "accession": "0001641172-25-004681",
+   "form": "10-K",
+   "filing_date": "2025-04-15",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001641172",
+   "stratum": "Other",
+   "url": "https://www.sec.gov/Archives/edgar/data/1449792/000164117225004681/form10-k.htm",
+   "public_float_usd": 33995000,
+   "1": {
+    "status": "ok",
+    "chars": 17576,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 55177,
+    "head": "Investing"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 22214,
+    "head": "You"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 99350,
+    "head": "Page"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5907
+  },
+  {
+   "cik": 1046102,
+   "ticker": "RBA",
+   "name": "RB GLOBAL INC.",
+   "exchange": "NYSE",
+   "sic": "7389",
+   "accession": "0001628280-26-011682",
+   "form": "10-K",
+   "filing_date": "2026-02-25",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1046102/000162828026011682/rba-20251231.htm",
+   "public_float_usd": 19400000000,
+   "1": {
+    "status": "ok",
+    "chars": 35275,
+    "head": "Company Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 91613,
+    "head": "An investment in our common stock involves a high degree of risk. In addition to the other information included in this "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 43462,
+    "head": "This discussion and analysis should be read in conjunction with the “Cautionary Note Regarding Forward-Looking Statement"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 110475,
+    "head": "INDEX TO CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2260
+  },
+  {
+   "cik": 1718512,
+   "ticker": "GTES",
+   "name": "Gates Industrial Corp Ltd.",
+   "exchange": "NYSE",
+   "sic": "3560",
+   "accession": "0001628280-26-007719",
+   "form": "10-K",
+   "filing_date": "2026-02-12",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1718512/000162828026007719/gtes-20251231.htm",
+   "public_float_usd": 5792400000,
+   "1": {
+    "status": "ok",
+    "chars": 38510,
+    "head": "We are a global manufacturer of innovative, highly engineered power transmission and fluid power solutions. We offer a b"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 78543,
+    "head": "The risk factors noted in this section, and other factors noted throughout this annual report, describe certain risks an"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 60795,
+    "head": "of Financial Condition and Results of Operations"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 153006,
+    "head": "The information required by this Item is included as a separate section in this annual report. See Part IV. Item 15. “Ex"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2788
+  },
+  {
+   "cik": 1897762,
+   "ticker": "INGM",
+   "name": "Ingram Micro Holding Corp",
+   "exchange": "NYSE",
+   "sic": "5045",
+   "accession": "0001628280-26-013588",
+   "form": "10-K",
+   "filing_date": "2026-03-03",
+   "report_date": "2025-12-27",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1897762/000162828026013588/ingm-20251227.htm",
+   "public_float_usd": 478000000,
+   "1": {
+    "status": "ok",
+    "chars": 28947,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 156315,
+    "head": "An investment in our Common Stock involves a high degree of risk. A description of the risks and uncertainties associate"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 72541,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 131247,
+    "head": "INDEX TO FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2150
+  },
+  {
+   "cik": 1664703,
+   "ticker": "BE",
+   "name": "Bloom Energy Corp",
+   "exchange": "NYSE",
+   "sic": "3620",
+   "accession": "0001628280-24-005035",
+   "form": "10-K",
+   "filing_date": "2024-02-15",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1664703/000162828024005035/be-20231231.htm",
+   "public_float_usd": 2400000000,
+   "1": {
+    "status": "ok",
+    "chars": 71205,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 124808,
+    "head": "Investing in our securities involves a high degree of risk. You should carefully consider the material risks and uncerta"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 98196,
+    "head": "OF FINANCIAL CONDITION AND RESULTS OF"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 240289,
+    "head": "Index to Consolidated Financial Statements and Supplementary Data"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3112
+  },
+  {
+   "cik": 1840502,
+   "ticker": "TBLA",
+   "name": "Taboola.com Ltd.",
+   "exchange": "Nasdaq",
+   "sic": "7370",
+   "accession": "0001140361-23-011303",
+   "form": "10-K",
+   "filing_date": "2023-03-13",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/1840502/000114036123011303/brhc10049391_10k.htm",
+   "public_float_usd": 427400000,
+   "1": {
+    "status": "ok",
+    "chars": 71990,
+    "head": "Our Mission"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 177776,
+    "head": "Risks Related to Our Business and Industry"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 86612,
+    "head": "OF FINANCIAL CONDITION AND RESULTS OF OPERATION"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 128776,
+    "head": "TABOOLA.COM LTD."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5612
+  },
+  {
+   "cik": 1321732,
+   "ticker": "PEN",
+   "name": "Penumbra Inc",
+   "exchange": "NYSE",
+   "sic": "3841",
+   "accession": "0001628280-21-002867",
+   "form": "10-K",
+   "filing_date": "2021-02-23",
+   "report_date": "2020-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1321732/000162828021002867/pen-20201231.htm",
+   "public_float_usd": 6000000000,
+   "1": {
+    "status": "ok",
+    "chars": 78232,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 162511,
+    "head": "This Annual Report on Form 10-K contains forward-looking information based on our current expectations. Because our busi"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 66112,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations together with"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 140210,
+    "head": "PENUMBRA, INC."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2465
+  },
+  {
+   "cik": 1386570,
+   "ticker": "NAGE",
+   "name": "Niagen Bioscience, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "2833",
+   "accession": "0001628280-25-009774",
+   "form": "10-K",
+   "filing_date": "2025-03-04",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1386570/000162828025009774/cdxc-20241231.htm",
+   "public_float_usd": 142700000,
+   "1": {
+    "status": "ok",
+    "chars": 46774,
+    "head": "Unless otherwise indicated or the context otherwise requires, references to the Company, ChromaDex, we, us and our refer"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 110383,
+    "head": "Investing in our common stock involves a high degree of risk. Current investors and potential investors should consider "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 39763,
+    "head": "The following discussion and analysis of financial condition and results of operations should be read in conjunction wit"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 113665,
+    "head": "Index to Consolidated Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1928
+  },
+  {
+   "cik": 1337013,
+   "ticker": "INFU",
+   "name": "InfuSystem Holdings, Inc",
+   "exchange": "NYSE",
+   "sic": "3841",
+   "accession": "0001628280-25-012095",
+   "form": "10-K",
+   "filing_date": "2025-03-11",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1337013/000162828025012095/infu-20241231.htm",
+   "public_float_usd": 137023440,
+   "1": {
+    "status": "ok",
+    "chars": 33312,
+    "head": "Background"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 59921,
+    "head": "An investment in our securities involves a high degree of risk. You should consider carefully all of the material risks "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 40929,
+    "head": "The following discussion should be read in conjunction with the Consolidated Financial Statements and Notes thereto incl"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 102703,
+    "head": "Index to Financial Statements"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1668
+  },
+  {
+   "cik": 800457,
+   "ticker": "DGICB",
+   "name": "DONEGAL GROUP INC",
+   "exchange": "Nasdaq",
+   "sic": "6331",
+   "accession": "0001140361-22-008115",
+   "form": "10-K",
+   "filing_date": "2022-03-07",
+   "report_date": "2021-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/800457/000114036122008115/brhc10034696_10k.htm",
+   "public_float_usd": 263925837,
+   "1": {
+    "status": "ok",
+    "chars": 98004,
+    "head": "Business."
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 53998,
+    "head": "Risk Factors."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 57259,
+    "head": "Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 122781,
+    "head": "Financial Statements and Supplementary Data."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 6775
+  },
+  {
+   "cik": 751365,
+   "ticker": "VIRC",
+   "name": "VIRCO MFG CORPORATION",
+   "exchange": "Nasdaq",
+   "sic": "2531",
+   "accession": "0001628280-21-007933",
+   "form": "10-K",
+   "filing_date": "2021-04-28",
+   "report_date": "2021-01-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/751365/000162828021007933/virc-20210131.htm",
+   "public_float_usd": 30000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 58043,
+    "head": "Introduction"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 41162,
+    "head": "The following risk factors and other information included in this Annual Report on Form 10-K should be carefully conside"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 60759,
+    "head": "Effects of COVID-19 Pandemic"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 84686,
+    "head": "INDEX TO CONSOLIDATED FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1287
+  },
+  {
+   "cik": 1982518,
+   "ticker": "SDHC",
+   "name": "Smith Douglas Homes Corp.",
+   "exchange": "NYSE",
+   "sic": "1531",
+   "accession": "0001140361-24-016909",
+   "form": "10-K",
+   "filing_date": "2024-04-01",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/1982518/000114036124016909/ef20025255_10k.htm",
+   "public_float_usd": null,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 69553,
+    "head": "Business."
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 180443,
+    "head": "Risk Factors."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 69315,
+    "head": "Management’s Discussion and Analysis of Financial Condition and Results of Operations."
+   },
+   "8": {
+    "status": "ok",
+    "chars": 89340,
+    "head": "Financial Statements and Supplementary Data."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5226
+  },
+  {
+   "cik": 1726445,
+   "ticker": "SEER",
+   "name": "Seer, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3826",
+   "accession": "0001628280-22-004571",
+   "form": "10-K",
+   "filing_date": "2022-03-01",
+   "report_date": "2021-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1726445/000162828022004571/seer-20211231.htm",
+   "public_float_usd": 1600000000,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 111455,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 197416,
+    "head": "Investing in our Class A common stock involves a high degree of risk. You should carefully consider the risks described "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 37090,
+    "head": "You should read the following discussion and analysis of our financial condition and results of operations together with"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 95249,
+    "head": "Page"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1888
+  },
+  {
+   "cik": 88941,
+   "ticker": "SMTC",
+   "name": "SEMTECH CORP",
+   "exchange": "Nasdaq",
+   "sic": "3674",
+   "accession": "0001628280-19-003241",
+   "form": "10-K",
+   "filing_date": "2019-03-21",
+   "report_date": "2019-01-27",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/88941/000162828019003241/smtc-01272019x10k.htm",
+   "public_float_usd": 2300000000,
+   "1": {
+    "status": "ok",
+    "chars": 37077,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 85408,
+    "head": "You should carefully consider and evaluate all of the information in this Annual Report on Form 10-K, including the risk"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 46347,
+    "head": "The following discussion and analysis of our financial condition and operating results should be read in conjunction wit"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 151257,
+    "head": "The information required by Item 8 is presented in the following order:"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4064
+  },
+  {
+   "cik": 2033807,
+   "ticker": "EZPZ",
+   "name": "Franklin Crypto Trust",
+   "exchange": "CBOE",
+   "sic": "6221",
+   "accession": "0001140361-26-011942",
+   "form": "10-K",
+   "filing_date": "2026-03-30",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/2033807/000114036126011942/ef20060838_10k.htm",
+   "public_float_usd": 3503500,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 95336,
+    "head": "DESCRIPTION OF THE TRUST"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 350960,
+    "head": "You should carefully consider the factors discussed in “Risk Factors” in our Prospectus, which could materially affect o"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 20212,
+    "head": "The following discussion should be read in conjunction with the financial statements and the notes thereto of the Trust "
+   },
+   "8": {
+    "status": "ok",
+    "chars": 110448,
+    "head": "The following summarized financial information presents the results of operations and other data for the period February"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3010
+  },
+  {
+   "cik": 1967649,
+   "ticker": "VSTS",
+   "name": "Vestis Corp",
+   "exchange": "NYSE",
+   "sic": "5190",
+   "accession": "0001628280-26-076330",
+   "form": "10-K",
+   "filing_date": "2026-12-01",
+   "report_date": "2026-10-02",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1967649/000162828026076330/vsts-20261002.htm",
+   "public_float_usd": null,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 29884,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 81364,
+    "head": "You should carefully consider the following risks and other information in this Form 10-K in evaluating Vestis and Vesti"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 48673,
+    "head": "The following discussion and analysis of Vestis Corporation’s (“Vestis”, the “Company”, “our”, “we” or “us”) financial c"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 146746,
+    "head": "INDEX TO THE FINANCIAL STATEMENTS"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1912
+  },
+  {
+   "cik": 912728,
+   "ticker": "FWRD",
+   "name": "FORWARD AIR CORP",
+   "exchange": "Nasdaq",
+   "sic": "4731",
+   "accession": "0001628280-24-011530",
+   "form": "10-K",
+   "filing_date": "2024-03-15",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/912728/000162828024011530/fwrd-20231231.htm",
+   "public_float_usd": 1979790128,
+   "1": {
+    "status": "ok",
+    "chars": 43040,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 99885,
+    "head": "The following are important risk factors that could affect our financial performance and could cause actual results for "
+   },
+   "7": {
+    "status": "ok",
+    "chars": 61354,
+    "head": "This section of this Form 10-K generally discusses our results of operations and financial condition for the year ended "
+   },
+   "8": {
+    "status": "ok",
+    "chars": 126267,
+    "head": "List of Financial Statements and Financial Statement Schedule"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2221
+  },
+  {
+   "cik": 1805077,
+   "ticker": "EOSE",
+   "name": "Eos Energy Enterprises, Inc.",
+   "exchange": "Nasdaq",
+   "sic": "3690",
+   "accession": "0001628280-23-005647",
+   "form": "10-K",
+   "filing_date": "2023-02-28",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1805077/000162828023005647/eose-20221231.htm",
+   "public_float_usd": 53700000,
+   "1": {
+    "status": "missing",
+    "chars": 0,
+    "head": ""
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 93051,
+    "head": "In addition to the factors discussed elsewhere in this Report, the following risks and uncertainties could materially an"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 43858,
+    "head": "The following discussion should be read in conjunction with our consolidated financial statements and related notes ther"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 135851,
+    "head": "Please see our Financial Statements beginning on page F-1 of this Annual Report on Form 10-K."
+   },
+   "confidence": {
+    "1": null,
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 1950
+  },
+  {
+   "cik": 1326732,
+   "ticker": "XNCR",
+   "name": "Xencor Inc",
+   "exchange": "Nasdaq",
+   "sic": "2834",
+   "accession": "0001628280-23-005127",
+   "form": "10-K",
+   "filing_date": "2023-02-27",
+   "report_date": "2022-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326732/000162828023005127/xncr-20221231.htm",
+   "public_float_usd": 1624180194,
+   "1": {
+    "status": "ok",
+    "chars": 92867,
+    "head": "Overview"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 127231,
+    "head": "Summary of Risk Factors"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 67164,
+    "head": "You should read the following discussion and analysis together with our financial statements and related notes included "
+   },
+   "8": {
+    "status": "ok",
+    "chars": 119994,
+    "head": "Xencor, Inc."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2148
+  },
+  {
+   "cik": 882796,
+   "ticker": "BCRX",
+   "name": "BIOCRYST PHARMACEUTICALS INC",
+   "exchange": "Nasdaq",
+   "sic": "2836",
+   "accession": "0001628280-24-007205",
+   "form": "10-K",
+   "filing_date": "2024-02-27",
+   "report_date": "2023-12-31",
+   "agent_prefix": "0001628280",
+   "stratum": "Workiva",
+   "url": "https://www.sec.gov/Archives/edgar/data/882796/000162828024007205/bcrx-20231231.htm",
+   "public_float_usd": 1322900797,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 108528,
+    "head": "Our Business"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 152850,
+    "head": "An investment in our stock involves risks. You should carefully read this entire report and consider the following uncer"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 58745,
+    "head": "The following Management ’ s Discussion and Analysis ( “ MD&A ” ) is intended to help the reader understand our results "
+   },
+   "8": {
+    "status": "ok",
+    "chars": 145319,
+    "head": "BIOCRYST PHARMACEUTICALS, INC."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 2288
+  },
+  {
+   "cik": 276720,
+   "ticker": "PCYO",
+   "name": "PURE CYCLE CORP",
+   "exchange": "Nasdaq",
+   "sic": "4941",
+   "accession": "0001140361-19-020266",
+   "form": "10-K",
+   "filing_date": "2019-11-12",
+   "report_date": "2019-08-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/276720/000114036119020266/form10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 61688,
+    "head": "Pure Cycle Corporation, a Colorado corporation (“we,” “us” or “our”), is a wholesale water and wastewater company and la"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 65033,
+    "head": "The following section describes the material risks and uncertainties that management believes could have a material adve"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 48818,
+    "head": "Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 115672,
+    "head": "Index to Financial Statements and Supplementary Data"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3597
+  },
+  {
+   "cik": 2082119,
+   "ticker": "KRAQ",
+   "name": "KRAKacquisition Corp",
+   "exchange": "Nasdaq",
+   "sic": "6770",
+   "accession": "0001140361-26-012031",
+   "form": "10-K",
+   "filing_date": "2026-03-30",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/2082119/000114036126012031/ef20067585_10k.htm",
+   "public_float_usd": 0,
+   "1": {
+    "status": "ok",
+    "chars": 68548,
+    "head": "Introduction"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 218032,
+    "head": "An investment in our securities involves a high degree of risk. You should consider carefully all of the risks described"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 13032,
+    "head": "The following discussion and analysis of the Company’s financial condition and results of operations should be read in c"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 75915,
+    "head": "Our financial statements, together with the report of our independent registered public accounting firm (e.g., Report of"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 3280
+  },
+  {
+   "cik": 2043766,
+   "ticker": "GTERA",
+   "name": "Globa Terra Acquisition Corp",
+   "exchange": "Nasdaq",
+   "sic": "6770",
+   "accession": "0001140361-26-011428",
+   "form": "10-K",
+   "filing_date": "2026-03-26",
+   "report_date": "2025-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/2043766/000114036126011428/ef20060620_10k.htm",
+   "public_float_usd": 0,
+   "manual_subset": true,
+   "1": {
+    "status": "ok",
+    "chars": 122977,
+    "head": "Business."
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 227428,
+    "head": "Risk Factors."
+   },
+   "7": {
+    "status": "ok",
+    "chars": 16804,
+    "head": "The following discussion and analysis of the Company’s financial condition and results of operations should be read in c"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 80431,
+    "head": "This information appears following Item 15 of this Annual Report and is included herein by reference."
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 4344
+  },
+  {
+   "cik": 67347,
+   "ticker": "MOD",
+   "name": "MODEXUS SOLUTIONS, INC.",
+   "exchange": "NYSE",
+   "sic": "3585",
+   "accession": "0001140361-24-027133",
+   "form": "10-K",
+   "filing_date": "2024-05-22",
+   "report_date": "2024-03-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/67347/000114036124027133/ef20026276_10k.htm",
+   "public_float_usd": null,
+   "1": {
+    "status": "ok",
+    "chars": 47978,
+    "head": "At Modine Manufacturing Company, we are Engineering a Cleaner, Healthier World ™ . Building on more than 100 years of ex"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 42525,
+    "head": "In the ordinary course of our business, we face various market, operational, strategic, financial and general risks. The"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 71211,
+    "head": "Overview"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 152041,
+    "head": "MODINE MANUFACTURING COMPANY"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 5087
+  },
+  {
+   "cik": 1163668,
+   "ticker": "SPFI",
+   "name": "SOUTH PLAINS FINANCIAL, INC.",
+   "exchange": "Nasdaq",
+   "sic": "6022",
+   "accession": "0001140361-25-007609",
+   "form": "10-K",
+   "filing_date": "2025-03-07",
+   "report_date": "2024-12-31",
+   "agent_prefix": "0001140361",
+   "stratum": "Broadridge",
+   "url": "https://www.sec.gov/Archives/edgar/data/1163668/000114036125007609/ef20039031_10k.htm",
+   "public_float_usd": 328600000,
+   "1": {
+    "status": "ok",
+    "chars": 110390,
+    "head": "General"
+   },
+   "1a": {
+    "status": "ok",
+    "chars": 99656,
+    "head": "Investing in our common stock involves a high degree of risk. Before you decide to invest, you should carefully consider"
+   },
+   "7": {
+    "status": "ok",
+    "chars": 89529,
+    "head": "The following discussion and analysis of our financial condition and results of operations should be read in conjunction"
+   },
+   "8": {
+    "status": "ok",
+    "chars": 149244,
+    "head": "SOUTH PLAINS FINANCIAL, INC. AND SUBSIDIARIES"
+   },
+   "confidence": {
+    "1": "ok",
+    "1a": "ok",
+    "7": "ok",
+    "8": "ok"
+   },
+   "paragraphs": 7363
+  }
+ ]
+}
