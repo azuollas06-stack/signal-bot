@@ -8,6 +8,10 @@ on:
     branches: [investai-v5-hybrid-intelligence]
     paths: [".github/workflows/v6_stage5.yml"]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = D1 + visas zondas; rerun_v2 = tik 3 nepavykę QV company_disjoint (v2 apsauga)"
+        default: full
 
 permissions:
   contents: write
@@ -41,16 +45,22 @@ jobs:
           mkdir -p out_v6/stage5
           python -m pytest -q tests/ 2>&1 | tee out_v6/stage5/pytest.txt
       - name: D1 imtis
+        if: inputs.mode != 'rerun_v2'
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m v6.d1_sample
       - name: V6.5a diagnostinis zondas
+        if: inputs.mode != 'rerun_v2'
         run: python -m v6.probe_v65a
+      - name: V6.5a v2 pakartojimas (tik 3 nepavykę eksperimentai)
+        if: inputs.mode == 'rerun_v2'
+        run: python -m v6.probe_v65a --rerun-v2
       - name: Įrašyti (tik V5 šakoje)
         if: always()
         run: |
           test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
           git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          test "${{ inputs.mode }}" = "rerun_v2" && mv out_v6/stage5/pytest.txt out_v6/stage5/pytest_rerun_v2.txt && git checkout -- out_v6/stage5/pytest.txt 2>/dev/null || true
           git add -f out_v6/stage5 out_v6/experiment_log_v6.jsonl || true
           git diff --cached --quiet && exit 0
           git commit -q -m "v6: 6.5a zondas ir D1 imtis ${GITHUB_RUN_ID} [skip ci]"

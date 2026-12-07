@@ -139,6 +139,11 @@ def log_exp(rec):
         f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True, default=str) + "\n")
 
 
+def hgb_features(tr, feats):
+    """Požymiai, turintys bent vieną reikšmę mokymo imtyje (sprendžiama tik iš mokymo duomenų)."""
+    return [c for c in feats if tr[c].notna().any()]
+
+
 def walk_forward_probe(d, tid, mech, feats, commit, fs_sha, company_disjoint=False):
     E = V.embargo_years(tid)
     h = V.load_config()["targets"][tid]["horizon_months"]
@@ -155,8 +160,11 @@ def walk_forward_probe(d, tid, mech, feats, commit, fs_sha, company_disjoint=Fal
             raise V.EmbargoViolation(f"{tid}/{mech}: mokymo būsena žinoma po testo datos")
         if tr._y.sum() < MIN_CLASS or (len(tr) - tr._y.sum()) < MIN_CLASS or te._y.nunique() < 2 or tr.year.nunique() < 2:
             continue
-        m1 = HistGradientBoostingClassifier(**HGB).fit(tr[feats], tr._y)
-        preds["hgb"].append(m1.predict_proba(te[feats])[:, 1])
+        # v2 apsauga: sklearn 1.9 HGB lūžta, kai mokymo stulpelis visas NaN (įmonių atskyrimas QV tiksluose) – toks stulpelis
+        # mokyme neinformatyvus, todėl praleidžiamas; jei tokių nėra, rezultatas identiškas v1
+        hf = hgb_features(tr, feats)
+        m1 = HistGradientBoostingClassifier(**HGB).fit(tr[hf], tr._y)
+        preds["hgb"].append(m1.predict_proba(te[hf])[:, 1])
         if not company_disjoint:
             m2 = Logit().fit(tr[feats], tr._y)
             preds["logit"].append(m2.predict_proba(te[feats])[:, 1])
@@ -168,7 +176,8 @@ def walk_forward_probe(d, tid, mech, feats, commit, fs_sha, company_disjoint=Fal
         yrs.append(te.year.values)
         idx.append(te.index.values)
         folds.append({"test_year": int(Y), "train_rows": int(len(tr)), "train_pos": int(tr._y.sum()), "test_rows": int(len(te)),
-                      "test_pos": int(te._y.sum()), "train_cohorts": sorted(map(int, tr.year.unique()))})
+                      "test_pos": int(te._y.sum()), "train_cohorts": sorted(map(int, tr.year.unique())),
+                      "hgb_dropped_all_nan": sorted(set(feats) - set(hf))})
     if not ys:
         return {"status": "skipped", "reason": "nepakanka klasių ar metų", "rows": int(len(x)), "pos": int(x._y.sum())}
     y, yr, ix = np.concatenate(ys), np.concatenate(yrs), np.concatenate(idx)
@@ -238,7 +247,11 @@ def importance(d, tid, feats, n_top=12):
     return {"test_year": Y, "top": [(feats[i], r4(pi.importances_mean[i])) for i in o]}
 
 
+RERUN_V2 = ["qv_q36_v1|avail|company_disjoint", "qv_q60_v1|avail|company_disjoint", "qv_deterioration36_v1|avail|company_disjoint"]
+
+
 def main():
+    rerun = "--rerun-v2" in sys.argv
     os.makedirs(OUT, exist_ok=True)
     commit = os.popen("git rev-parse HEAD").read().strip()
     T = V.load_targets()
@@ -263,6 +276,10 @@ def main():
                 if cd and mech != "avail":
                     continue
                 key = f"{tid}|{mech}|{'company_disjoint' if cd else 'walk_forward'}"
+                if rerun:
+                    if key not in RERUN_V2:
+                        continue
+                    key += "|v2_allnan_guard"         # naujas eksperimentas; nesėkmingas v1 įrašas žurnale paliekamas
                 rec = {"exp_id": hashlib.sha256((key + commit).encode()).hexdigest()[:12], "ts": dt.datetime.now(dt.timezone.utc).isoformat(),
                        "stage": "V6.5a", "task": "label_availability_probe", "target": tid, "mechanism": mech,
                        "split": "walk_forward_embargo_v64" + ("_company_disjoint" if cd else ""), "code_commit": commit,
@@ -278,6 +295,12 @@ def main():
                     rec.update(status="failed", error=f"{type(e).__name__}: {e}")
                 log_exp(rec)
                 print(key, rec["status"], flush=True)
+    if rerun:
+        res["rerun_of"] = RERUN_V2
+        res["rerun_reason"] = "v1: ValueError HGB, kai mokymo stulpelis visas NaN; v2: tokie stulpeliai praleidžiami"
+        json.dump(res, open(os.path.join(OUT, "probe_v65a_rerun_v2.json"), "w"), ensure_ascii=False, indent=1, default=str)
+        print("baigta (v2)")
+        return 0
     for lab in ("priced", "listed_now"):
         key = f"company|{lab}"
         rec = {"exp_id": hashlib.sha256((key + commit).encode()).hexdigest()[:12], "ts": dt.datetime.now(dt.timezone.utc).isoformat(), "stage": "V6.5a",

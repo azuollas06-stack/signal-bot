@@ -84,3 +84,16 @@ def test_experiment_log_is_append_only(tmp_path, monkeypatch):
     PZ.log_exp({"a": 2, "status": "failed"})
     rows = [json.loads(x) for x in p.read_text().splitlines()]
     assert [r["a"] for r in rows] == [1, 2]
+
+
+def test_hgb_guard_drops_only_all_nan_training_columns():
+    from sklearn.ensemble import HistGradientBoostingClassifier as H
+    rng = np.random.default_rng(0)
+    tr = pd.DataFrame({"a": rng.normal(size=200), "b": np.nan, "c": np.r_[rng.normal(size=5), [np.nan] * 195]})
+    y = np.r_[np.zeros(100), np.ones(100)]
+    with pytest.raises(ValueError):                      # v1 gedimo atkūrimas (sklearn 1.9)
+        H(**PZ.HGB).fit(tr, y)
+    hf = PZ.hgb_features(tr, ["a", "b", "c"])
+    assert hf == ["a", "c"]
+    H(**PZ.HGB).fit(tr[hf], y)
+    assert PZ.hgb_features(tr.drop(columns="b"), ["a", "c"]) == ["a", "c"]   # be visų-NaN stulpelių – nekeičiama
