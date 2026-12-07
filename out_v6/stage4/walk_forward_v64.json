@@ -1,0 +1,779 @@
+{
+ "config_version": "embargo_v64",
+ "targets_sha": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+ "min_pos": 20,
+ "min_cohorts": 2,
+ "walk_forward": {
+  "hg_biz_g12_v1": {
+   "2014": {
+    "train_rows": 2012,
+    "train_pos": 262,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 2069,
+    "test_pos": 322,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 4060,
+    "train_pos": 581,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 2061,
+    "test_pos": 257,
+    "usable": true,
+    "reason": null
+   },
+   "2016": {
+    "train_rows": 6129,
+    "train_pos": 903,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 2044,
+    "test_pos": 354,
+    "usable": true,
+    "reason": null
+   },
+   "2017": {
+    "train_rows": 8190,
+    "train_pos": 1160,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 2038,
+    "test_pos": 387,
+    "usable": true,
+    "reason": null
+   },
+   "2018": {
+    "train_rows": 10234,
+    "train_pos": 1514,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016
+    ],
+    "purged": 0,
+    "test_rows": 2189,
+    "test_pos": 322,
+    "usable": true,
+    "reason": null
+   },
+   "2019": {
+    "train_rows": 12272,
+    "train_pos": 1901,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "purged": 0,
+    "test_rows": 2215,
+    "test_pos": 280,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 14461,
+    "train_pos": 2223,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018
+    ],
+    "purged": 0,
+    "test_rows": 2251,
+    "test_pos": 675,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 16676,
+    "train_pos": 2503,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "purged": 0,
+    "test_rows": 2415,
+    "test_pos": 803,
+    "usable": true,
+    "reason": null
+   }
+  },
+  "hg_biz_g36_v1": {
+   "2014": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 1724,
+    "test_pos": 152,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 1810,
+    "test_pos": 175,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2016": {
+    "train_rows": 1731,
+    "train_pos": 137,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 1815,
+    "test_pos": 185,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2017": {
+    "train_rows": 3471,
+    "train_pos": 283,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 1800,
+    "test_pos": 137,
+    "usable": true,
+    "reason": null
+   },
+   "2018": {
+    "train_rows": 5195,
+    "train_pos": 435,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 1909,
+    "test_pos": 201,
+    "usable": true,
+    "reason": null
+   },
+   "2019": {
+    "train_rows": 7005,
+    "train_pos": 610,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 1921,
+    "test_pos": 253,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 8820,
+    "train_pos": 795,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016
+    ],
+    "purged": 0,
+    "test_rows": 1953,
+    "test_pos": 329,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 10620,
+    "train_pos": 932,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "purged": 0,
+    "test_rows": 2118,
+    "test_pos": 293,
+    "usable": true,
+    "reason": null
+   }
+  },
+  "hg_biz_g60_v1": {
+   "2014": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 1580,
+    "test_pos": 98,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 1622,
+    "test_pos": 86,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2016": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 1625,
+    "test_pos": 116,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2017": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 1618,
+    "test_pos": 124,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2018": {
+    "train_rows": 1491,
+    "train_pos": 99,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 1738,
+    "test_pos": 108,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2019": {
+    "train_rows": 3047,
+    "train_pos": 200,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 1748,
+    "test_pos": 104,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 4627,
+    "train_pos": 298,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 1795,
+    "test_pos": 132,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 6249,
+    "train_pos": 384,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 0,
+    "test_pos": 0,
+    "usable": false,
+    "reason": "n\u0117ra testo etike\u010di\u0173"
+   }
+  },
+  "qv_q12_v1": {
+   "2014": {
+    "train_rows": 1808,
+    "train_pos": 1105,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 1900,
+    "test_pos": 1102,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 3648,
+    "train_pos": 2207,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 1926,
+    "test_pos": 1094,
+    "usable": true,
+    "reason": null
+   },
+   "2016": {
+    "train_rows": 5548,
+    "train_pos": 3309,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 1895,
+    "test_pos": 1084,
+    "usable": true,
+    "reason": null
+   },
+   "2017": {
+    "train_rows": 7474,
+    "train_pos": 4403,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 1860,
+    "test_pos": 1074,
+    "usable": true,
+    "reason": null
+   },
+   "2018": {
+    "train_rows": 9369,
+    "train_pos": 5487,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016
+    ],
+    "purged": 0,
+    "test_rows": 1960,
+    "test_pos": 1082,
+    "usable": true,
+    "reason": null
+   },
+   "2019": {
+    "train_rows": 11229,
+    "train_pos": 6561,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "purged": 0,
+    "test_rows": 1986,
+    "test_pos": 987,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 13189,
+    "train_pos": 7643,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018
+    ],
+    "purged": 0,
+    "test_rows": 2029,
+    "test_pos": 1076,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 15175,
+    "train_pos": 8630,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019
+    ],
+    "purged": 0,
+    "test_rows": 2214,
+    "test_pos": 948,
+    "usable": true,
+    "reason": null
+   }
+  },
+  "qv_q36_v1": {
+   "2014": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 513,
+    "test_pos": 93,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 544,
+    "test_pos": 119,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2016": {
+    "train_rows": 391,
+    "train_pos": 84,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 592,
+    "test_pos": 118,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2017": {
+    "train_rows": 863,
+    "train_pos": 171,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 680,
+    "test_pos": 107,
+    "usable": true,
+    "reason": null
+   },
+   "2018": {
+    "train_rows": 1376,
+    "train_pos": 264,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 754,
+    "test_pos": 103,
+    "usable": true,
+    "reason": null
+   },
+   "2019": {
+    "train_rows": 1920,
+    "train_pos": 383,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 842,
+    "test_pos": 106,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 2512,
+    "train_pos": 501,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016
+    ],
+    "purged": 0,
+    "test_rows": 947,
+    "test_pos": 126,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 3192,
+    "train_pos": 608,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "purged": 0,
+    "test_rows": 1108,
+    "test_pos": 136,
+    "usable": true,
+    "reason": null
+   }
+  },
+  "qv_q60_v1": {
+   "2014": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 573,
+    "test_pos": 73,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 627,
+    "test_pos": 80,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2016": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 665,
+    "test_pos": 71,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2017": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 756,
+    "test_pos": 69,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2018": {
+    "train_rows": 441,
+    "train_pos": 58,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 844,
+    "test_pos": 67,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2019": {
+    "train_rows": 970,
+    "train_pos": 121,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 906,
+    "test_pos": 76,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 1543,
+    "train_pos": 194,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 1019,
+    "test_pos": 97,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 2170,
+    "train_pos": 274,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 0,
+    "test_pos": 0,
+    "usable": false,
+    "reason": "n\u0117ra testo etike\u010di\u0173"
+   }
+  },
+  "qv_deterioration36_v1": {
+   "2014": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 779,
+    "test_pos": 239,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2015": {
+    "train_rows": 0,
+    "train_pos": 0,
+    "train_cohorts": [],
+    "purged": 0,
+    "test_rows": 811,
+    "test_pos": 219,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2016": {
+    "train_rows": 649,
+    "train_pos": 149,
+    "train_cohorts": [
+     2012
+    ],
+    "purged": 0,
+    "test_rows": 871,
+    "test_pos": 254,
+    "usable": false,
+    "reason": "per ma\u017eai mokymo duomen\u0173"
+   },
+   "2017": {
+    "train_rows": 1389,
+    "train_pos": 359,
+    "train_cohorts": [
+     2012,
+     2013
+    ],
+    "purged": 0,
+    "test_rows": 944,
+    "test_pos": 375,
+    "usable": true,
+    "reason": null
+   },
+   "2018": {
+    "train_rows": 2168,
+    "train_pos": 598,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014
+    ],
+    "purged": 0,
+    "test_rows": 1053,
+    "test_pos": 434,
+    "usable": true,
+    "reason": null
+   },
+   "2019": {
+    "train_rows": 2979,
+    "train_pos": 817,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015
+    ],
+    "purged": 0,
+    "test_rows": 1134,
+    "test_pos": 429,
+    "usable": true,
+    "reason": null
+   },
+   "2020": {
+    "train_rows": 3850,
+    "train_pos": 1071,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016
+    ],
+    "purged": 0,
+    "test_rows": 1259,
+    "test_pos": 488,
+    "usable": true,
+    "reason": null
+   },
+   "2021": {
+    "train_rows": 4794,
+    "train_pos": 1446,
+    "train_cohorts": [
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "purged": 0,
+    "test_rows": 1449,
+    "test_pos": 665,
+    "usable": true,
+    "reason": null
+   }
+  }
+ }
+}

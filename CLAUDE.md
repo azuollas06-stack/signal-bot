@@ -21,7 +21,10 @@
 ## Tyrimų taisyklės (nekeičiamos)
 - PIT: požymiams tik `filed ≤ t`; tikslams – tik duomenys po t. Trūksta → NaN, niekada 0.
 - Būsenos: complete / incomplete_window / exit_in_window / price_gap / data_missing (+ visatos būsenos).
-- Užšaldyti rezultatai nekeičiami: V1–V5 išvestys, `research_registry/`, `out_v6/stage2/feature_set_v6.json` (SHA-256 `b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c`).
+- Užšaldyti rezultatai nekeičiami: V1–V5 išvestys, `research_registry/`, `out_v6/stage2/feature_set_v6.json` (SHA-256 `b7ece3bd…c73c`), `out_v6/stage3/targets_v6.csv.gz` (SHA-256 `c78e7e56…dedd`). Pataisymai – tik nauja versija.
+- Embargo verslo tikslams = horizontas + 1 m. (`v6/embargo_v64.json`, `v6/validation_v64.py`); niekada nemažinti.
+- Įsigytos įmonės be rezultatų – `acquired_unknown`, ne sėkmė ir ne nesėkmė; jautrumas – tik atskirai.
+- D1 (išbrauktų kainos) neišspręstas – C šeima blokuota; pirkimai ir naujų duomenų integracija – tik su atskiru patvirtinimu.
 - Ribos ir taisyklės registruojamos kode PRIEŠ paleidimą; pagal rezultatus nekeičiamos (tik nauja versija).
 - H1 (2023-12-31, 2024-12-31) tikslų neskaičiuoti be atskiro patvirtinimo; kūrimo kohortos 2012–2021.
 - Financial Survival išjungtas; 13F – ne požymis; AI ataskaitos – ne modelio įvestis; NO ACTION – numatytasis.

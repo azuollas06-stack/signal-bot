@@ -1,47 +1,51 @@
-# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-07)
+# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-07, po V6.4)
 
 ## Kur esame
 - **Šaka:** `investai-v5-hybrid-intelligence` (produkcija – `main`, neliesti).
-- **Baigta:** V6.3 (tikslai ir auditai). **Laukiama savininko patvirtinimo. V6.4 nepradėtas.**
+- **Baigta:** V6.4 (tyrimų sutvirtinimas ir D1 tyrimas). **Laukiama savininko patvirtinimo.** Modelių mokymas nepradėtas.
 - **Taisyklės:** `CLAUDE.md`.
+- **Savininko sprendimai:** `INVESTAI_V64_OWNER_DECISIONS.md`.
 
-## Užbaigti etapai (santrauka)
+## Užbaigti etapai
 
 | Etapas | Rezultatas | Pagrindiniai failai |
 |---|---|---|
-| V1–V4 | Produkcinis botas (V1), istoriniai tyrimai – užšaldyti | `INVESTAI_V*` ataskaitos, `out_v4/` |
-| V5 (1–4.4.1) | 107 požymiai, V5 tikslai, Stage 4 duomenų paruošimas, 10-K / 13F / SIC auditai, distress36_clean_v1 | `out_v5/`, `INVESTAI_V5_*` |
-| V6.1 | Architektūra, tikslų specifikacija, validacijos protokolas, eksperimentų planas | `INVESTAI_V6_*.md` (5) |
-| V6.2 | Požymių profiliavimas; užšaldytas `feature_set_v6.json` | `out_v6/stage2/`, `INVESTAI_V6_STAGE2_*` (6) |
-| V6.3 | 7 A/B tikslai (2012–2021), auditai; C šeima – BLOCKED_BY_D1_GATE | `out_v6/stage3/`, `INVESTAI_V6_STAGE3_*` (5) |
+| V1–V4 | Produkcinis botas (V1), istoriniai tyrimai – užšaldyti | `INVESTAI_V*`, `out_v4/` |
+| V5 (1–4.4.1) | 107 požymiai, V5 tikslai, duomenų paruošimas ir auditai; EODHD auditas (59,3 % / 22,4 % – netinka) | `out_v5/`, `INVESTAI_V5_*` |
+| V6.1 | Architektūra, specifikacijos, protokolas (v1.1 – embargo), planas | `INVESTAI_V6_*.md` |
+| V6.2 | Požymių profiliavimas; `feature_set_v6.json` užšaldytas | `out_v6/stage2/` |
+| V6.3 | 7 A/B tikslai 2012–2021; C – BLOCKED_BY_D1_GATE; **užšaldyta** | `out_v6/stage3/` |
+| V6.4 | Embargo = horizontas + 1 (kodas, testai); išlikimo tyrimas; D1 tiekėjų tyrimas; eksperimentų planas | `out_v6/stage4/`, `v6/validation_v64.py`, `v6/d1_gate.py`, `INVESTAI_V64_*` |
 
-## Svarbiausi faktai, kuriuos reikia žinoti
-- **Užšaldytas požymių rinkinys:** `out_v6/stage2/feature_set_v6.json`, SHA-256 `b7ece3bd…c73c`. 146 kandidatai; Form 4 ir FRED – tik profiliavimui.
-- **Tikslai:** `out_v6/stage3/targets_v6.csv.gz`, SHA-256 `c78e7e56…dedd`; kilmė – `target_provenance_v6.jsonl.gz`.
-- **Savininko interpretacijos:**
-  - akcijų prieaugis ≤ 5 % kiekvienais metais;
-  - blogėjimas – bet kuriuo metiniu tašku;
-  - ribos ROIC ≥ 8 %, HG marža ≤ 5 p. p., blogėjimas > 10 p. p.
-- **Embargo verslo tikslams:** horizontas + 1 metai (duomenimis patvirtinta).
-- **D1:**
-  - Yahoo neturi išbrauktų įmonių – kainų aprėptis išėjusioms 10–12 %;
-  - grąžos tikslai blokuoti;
-  - kainuotos įmonės ≈ išlikusios (98,8 %).
-- **H1 (2023, 2024):** tik nesertifikuoti kandidatai 12 mėn. tikslams; snapshot'ai retrospektyvūs (V6.2 auditas). Neskaičiuoti.
-- **Pakartotinis naudojimas:** V6.2 lentelės artefaktas `v62-panel` (paleidimas `47643988739`, galioja 30 d. nuo 2026-12-06) – `v6_stage3.yml` jį atsisiunčia.
+## Svarbiausi faktai
+- **Užšaldyti artefaktai:**
+  - požymiai `b7ece3bd…c73c`;
+  - tikslai `c78e7e56…dedd`;
+  - išvestinės būsenos V6.4 – `cd363aa6…b8d9` (ne pirminis rinkinys).
+- **Tikslų klasifikacija:**
+  - galimai naudotini su kontrolėmis – `hg_biz_g12_v1`, `qv_q12_v1`;
+  - tik eksperimentiniai – `hg_biz_g36_v1`, `qv_q36_v1`, `qv_q60_v1`, `qv_deterioration36_v1`;
+  - netinkamas nešališkam vertinimui – `hg_biz_g60_v1`;
+  - C šeima – blokuota iki D1.
+- **Walk-forward su embargo:**
+  - 12 mėn. tikslai – testo metai 2015–2021;
+  - 36 mėn. – 2017–2021;
+  - 60 mėn. – tik 2019–2020 (per mažai).
+- **D1:** NEIŠSPRĘSTAS.
+  - Kandidatai patikrai: Norgate (Platinum, USD 630/m.), Sharadar, CRSP/WRDS.
+  - Jokio pirkimo; aprėptis nepatikrinta.
+- **COVID:** `hg_biz_g12_v1` 2020–2021 m. 31 % net standartizavus pagal dydį ir sektorių – režimo efektas.
+- **V6.2 lentelės artefaktas** `v62-panel` (paleidimas 47643988739) galioja iki ~2027-01-05. Po to lentelę reikės atkurti iš kodo (SHA turi sutapti).
 
 ## Neišspręsta
-1. **D1 – išbrauktų įmonių kainos.** Be jų C šeima negalima, o B ilgi tikslai lieka išlikusiųjų visata.
-2. **Įsigijimai lange:** ilgo horizonto verslo etiketės nežinomos, imtis atrinkta pagal išlikimą.
-3. **`ps_own_hist20`** pašalintas dėl, tikėtina, PIT testo artefakto (V6.2).
-4. **2020–2021 m. kohortos** netipinės (COVID).
-5. **Akcijų skaičius** – dei viršelio skaičius + Yahoo skaidymai (galimos klaidos).
+1. **D1** – išbrauktų įmonių kainos (C šeima, B ilgų tikslų visata, įsigijimų rezultatai).
+2. **Daugiamatis etiketės buvimo zondas** – reikalauja mokymo, laukia patvirtinimo.
+3. **`ps_own_hist20` PIT testo artefaktas** (V6.2).
+4. **Akcijų skaičiaus šaltinio** (dei + Yahoo skaidymai) patikimumas `qv_q36` / `qv_q60`.
 
-## Kitas žingsnis (tik su aiškiu patvirtinimu)
-Savininkas sprendžia:
-1. V6.3 tikslų rinkinio patvirtinimas.
-2. Embargo = horizontas + 1 kaip privaloma taisyklė.
-3. Įsigijimų traktavimas.
-4. D1 sprendimas.
+## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
+1. **D1:** leisti sudaryti ≤ 300 išėjusių įmonių patikros imtį ir raštu kreiptis į Norgate, Sharadar, CRSP/WRDS (be pirkimo).
+2. **V6.5a:** daugiamatis etiketės buvimo zondas (mokymas).
+3. **V6.5b:** pagrindinių tikslų (`hg_biz_g12_v1`, `qv_q12_v1`) eksperimentai pagal `INVESTAI_V64_MODEL_EXPERIMENT_PLAN.md`.
 
-Tik tada – V6.4 (holdout užšaldymas pagal eksperimentų planą). **Modelių mokymas – ne anksčiau nei V6.5.**
+Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.

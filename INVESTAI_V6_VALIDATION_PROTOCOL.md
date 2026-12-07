@@ -140,3 +140,11 @@ Kitaip – **„pranašumas NEĮRODYTAS“**, ir tai skelbiama taip pat aiškiai
 - 13F – ne požymis.
 - AI tyrimų sluoksnis – ne modelio įvestis.
 - Jokių viešų išvesčių.
+
+## Versija 1.1 (2026-12-07) – embargo verslo tikslams
+
+- **Pakeitimas:** 2 skyriaus taisyklė „E ≥ horizontas“ verslo tikslams pakeičiama į **E = horizontas + 1 m.** (12 mėn. → 2, 36 mėn. → 4, 60 mėn. → 6). Papildomai kiekviename padalijime tikrinama, kad mokymo etiketė žinoma (vėliausio fakto pateikimo data) ir jos langas pasibaigęs iki testo datos.
+- **Priežastis:** V6.3 parodė, kad verslo etiketės paaiškėja vidutiniškai po 310 d. (12 mėn. tikslas), maksimaliai po 484 d. Su E = horizontas 90 mokymo etikečių būtų nežinomos testo dieną.
+- **Patvirtinimas:** savininko sprendimas 2026-12-07 (V6.4, sprendimas 2).
+- **Įgyvendinimas:** `v6/embargo_v64.json`, `v6/validation_v64.py`.
+- **Taisyklė:** embargo niekada nemažinamas, kad padidėtų imtis.
