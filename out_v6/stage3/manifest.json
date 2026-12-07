@@ -1,0 +1,66 @@
+{
+ "stage": "V6.3",
+ "created": "2026-12-07T13:11:01.421411+00:00",
+ "code_commit": "109aafbea6f840e7844f8af5677a233ba1d718fd",
+ "dev_cohorts": "2012–2021",
+ "h1_computed": false,
+ "data_version_labels": "v6s3-v4-4dd707e2041306f1-cb8716c1",
+ "v62_panel": {
+  "path": "work_v6/v62_panel.csv.gz",
+  "sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+  "expected_sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+  "v62_data_version": "v6s2-v4-4dd707e2041306f1-41ae2acf",
+  "rows": 26073
+ },
+ "feature_set_v6_sha256": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+ "targets_computed": [
+  "hg_biz_g12_v1",
+  "hg_biz_g36_v1",
+  "hg_biz_g60_v1",
+  "qv_q12_v1",
+  "qv_q36_v1",
+  "qv_q60_v1",
+  "qv_deterioration36_v1"
+ ],
+ "c_targets": {
+  "ret_rel_spy_12_v1": "BLOCKED_BY_D1_GATE",
+  "ret_rel_spy_36_v1": "BLOCKED_BY_D1_GATE",
+  "ret_rel_spy_60_v1": "BLOCKED_BY_D1_GATE",
+  "top_q_rel_spy_12_v1": "BLOCKED_BY_D1_GATE",
+  "top_q_rel_spy_36_v1": "BLOCKED_BY_D1_GATE",
+  "ret_rel_sector_12_v1": "BLOCKED_BY_D1_GATE",
+  "ret_rel_sector_36_v1": "BLOCKED_BY_D1_GATE",
+  "ret_rel_iwm_36_v1": "BLOCKED_BY_D1_GATE",
+  "ret_rel_iwm_60_v1": "BLOCKED_BY_D1_GATE",
+  "mdd50_12_v1": "BLOCKED_BY_D1_GATE",
+  "underperf_severe_36_v1": "BLOCKED_BY_D1_GATE"
+ },
+ "not_computed": {
+  "hg_biz_ps_g36_v1": "nėra savininko V6.3 sąraše (specifikacijoje – aprašomasis antrinis)"
+ },
+ "label_values_sha256": "99b1903ae676339432c963199cb4aeace16fef161688808c742ea2bd00e9f7f5",
+ "thresholds": {
+  "BASE_MIN_REV": 5000000.0,
+  "QV_MCAP_MIN": 300000000.0,
+  "ROIC_MIN": 0.08,
+  "SHARE_GROWTH_MAX": 0.05,
+  "HG_MARGIN_TOL": 0.05,
+  "QV_DETERIORATION": 0.1,
+  "FILING_LAG_DAYS": 120,
+  "END_TOL_DAYS": 25
+ },
+ "files": {
+  "targets_v6.csv.gz": {
+   "sha256": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+   "bytes": 360770
+  },
+  "target_provenance_v6.jsonl.gz": {
+   "sha256": "7d03733cceee5d8862560801a5e3db9bfb92f2f36ff860cdea4440c85b7b1528",
+   "bytes": 7226824
+  },
+  "results.json": {
+   "sha256": "48756394a3904e79794968278b8705e7f6f0aeac7d694f6c8b6b90f6f6f8f4f6",
+   "bytes": 108558
+  }
+ }
+}

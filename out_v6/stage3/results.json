@@ -1,0 +1,5017 @@
+{
+ "stage": "V6.3",
+ "started": "2026-12-07T13:03:59.163569+00:00",
+ "code_commit": "109aafbea6f840e7844f8af5677a233ba1d718fd",
+ "today": "2026-12-07",
+ "no_training": true,
+ "h1_computed": false,
+ "thresholds": {
+  "BASE_MIN_REV": 5000000.0,
+  "QV_MCAP_MIN": 300000000.0,
+  "ROIC_MIN": 0.08,
+  "SHARE_GROWTH_MAX": 0.05,
+  "HG_MARGIN_TOL": 0.05,
+  "QV_DETERIORATION": 0.1,
+  "FILING_LAG_DAYS": 120,
+  "END_TOL_DAYS": 25
+ },
+ "owner_interpretations": {
+  "share_growth": "kiekvienais metais ≤ 5 % (2026-12-07)",
+  "deterioration": "bet kuriuo metiniu tašku t+12/24/36 (2026-12-07)"
+ },
+ "not_computed": {
+  "hg_biz_ps_g36_v1": "nėra savininko V6.3 sąraše (specifikacijoje – aprašomasis antrinis)"
+ },
+ "feature_set_v6": {
+  "stored_sha": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+  "recomputed_sha": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+  "expected": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c"
+ },
+ "panel": {
+  "path": "work_v6/v62_panel.csv.gz",
+  "sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+  "expected_sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+  "v62_data_version": "v6s2-v4-4dd707e2041306f1-41ae2acf",
+  "rows": 26073
+ },
+ "data_version_labels": "v6s3-v4-4dd707e2041306f1-cb8716c1",
+ "checks": {
+  "recompute_from_provenance": {
+   "checked": {
+    "hg_biz_g12_v1": 21342,
+    "hg_biz_g36_v1": 18521,
+    "hg_biz_g60_v1": 14773,
+    "qv_q36_v1": 6843,
+    "qv_q60_v1": 6360,
+    "qv_q12_v1": 19418,
+    "qv_deterioration36_v1": 9689
+   },
+   "mismatches": {}
+  },
+  "periods_after_t": {
+   "violations": {}
+  },
+  "truncated_after_filing_limit": {
+   "sample": 500,
+   "diffs": {}
+  },
+  "determinism": {
+   "sample": 500,
+   "diffs": 0
+  },
+  "v5_comparison": {
+   "hg_biz_g12_v1": {
+    "both_agree": 21341,
+    "v5_only:excluded_financial": 1365,
+    "neither": 2184,
+    "v5_only:base_too_small": 869,
+    "both_disagree": 1,
+    "v5_only:base_stale": 176,
+    "v5_only:data_missing": 133,
+    "v5_only:exit_in_window": 4
+   },
+   "qv_q12_v1": {
+    "neither": 4728,
+    "both_agree": 19004,
+    "v5_only:data_missing": 1391,
+    "v5_only:excluded_financial": 201,
+    "v6_only": 414,
+    "v5_only:base_stale": 296,
+    "v5_only:exit_in_window": 39
+   }
+  },
+  "_status": "ok",
+  "_seconds": 6
+ },
+ "embargo": {
+  "hg_biz_g12_v1": {
+   "horizon_months": 12,
+   "protocol_min_embargo_years": 1,
+   "required_embargo_years_observed": 2,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 90,
+     "window_overlaps_test_date": 0
+    },
+    "2": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "3": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "4": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "5": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 310.0,
+    "p95": 343.0,
+    "max": 484.0
+   }
+  },
+  "hg_biz_g36_v1": {
+   "horizon_months": 36,
+   "protocol_min_embargo_years": 3,
+   "required_embargo_years_observed": 4,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 29222,
+     "window_overlaps_test_date": 29122
+    },
+    "2": {
+     "label_known_after_test_date": 14550,
+     "window_overlaps_test_date": 14450
+    },
+    "3": {
+     "label_known_after_test_date": 129,
+     "window_overlaps_test_date": 0
+    },
+    "4": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "5": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 1039.0,
+    "p95": 1073.0,
+    "max": 1214.0
+   }
+  },
+  "hg_biz_g60_v1": {
+   "horizon_months": 60,
+   "protocol_min_embargo_years": 5,
+   "required_embargo_years_observed": 6,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 47018,
+     "window_overlaps_test_date": 46982
+    },
+    "2": {
+     "label_known_after_test_date": 33736,
+     "window_overlaps_test_date": 33700
+    },
+    "3": {
+     "label_known_after_test_date": 20758,
+     "window_overlaps_test_date": 20722
+    },
+    "4": {
+     "label_known_after_test_date": 9528,
+     "window_overlaps_test_date": 9492
+    },
+    "5": {
+     "label_known_after_test_date": 64,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 1770.0,
+    "p95": 1804.0,
+    "max": 1946.0
+   }
+  },
+  "qv_q12_v1": {
+   "horizon_months": 12,
+   "protocol_min_embargo_years": 1,
+   "required_embargo_years_observed": 2,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 85,
+     "window_overlaps_test_date": 0
+    },
+    "2": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "3": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "4": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "5": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 310.0,
+    "p95": 343.0,
+    "max": 484.0
+   }
+  },
+  "qv_q36_v1": {
+   "horizon_months": 36,
+   "protocol_min_embargo_years": 3,
+   "required_embargo_years_observed": 4,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 10352,
+     "window_overlaps_test_date": 10132
+    },
+    "2": {
+     "label_known_after_test_date": 5009,
+     "window_overlaps_test_date": 4788
+    },
+    "3": {
+     "label_known_after_test_date": 226,
+     "window_overlaps_test_date": 0
+    },
+    "4": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "5": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 1040.0,
+    "p95": 1120.0,
+    "max": 1214.0
+   }
+  },
+  "qv_q60_v1": {
+   "horizon_months": 60,
+   "protocol_min_embargo_years": 5,
+   "required_embargo_years_observed": 6,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 19455,
+     "window_overlaps_test_date": 19286
+    },
+    "2": {
+     "label_known_after_test_date": 13536,
+     "window_overlaps_test_date": 13367
+    },
+    "3": {
+     "label_known_after_test_date": 8196,
+     "window_overlaps_test_date": 8026
+    },
+    "4": {
+     "label_known_after_test_date": 3763,
+     "window_overlaps_test_date": 3591
+    },
+    "5": {
+     "label_known_after_test_date": 178,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 1770.0,
+    "p95": 1861.0499999999993,
+    "max": 1946.0
+   }
+  },
+  "qv_deterioration36_v1": {
+   "horizon_months": 36,
+   "protocol_min_embargo_years": 3,
+   "required_embargo_years_observed": 4,
+   "by_embargo": {
+    "1": {
+     "label_known_after_test_date": 14608,
+     "window_overlaps_test_date": 14572
+    },
+    "2": {
+     "label_known_after_test_date": 7018,
+     "window_overlaps_test_date": 6981
+    },
+    "3": {
+     "label_known_after_test_date": 44,
+     "window_overlaps_test_date": 0
+    },
+    "4": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "5": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "6": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    },
+    "7": {
+     "label_known_after_test_date": 0,
+     "window_overlaps_test_date": 0
+    }
+   },
+   "label_availability_lag_days": {
+    "median": 1038.0,
+    "p95": 1072.0,
+    "max": 1214.0
+   }
+  },
+  "_status": "ok",
+  "_seconds": 0
+ },
+ "coverage": {
+  "hg_biz_g12_v1": {
+   "status_counts": {
+    "complete": 21342,
+    "excluded_financial": 1520,
+    "base_too_small": 1375,
+    "exit_in_window": 1211,
+    "data_missing": 367,
+    "base_stale": 258
+   },
+   "positives": 3981,
+   "negatives": 17361,
+   "positive_rate": 0.1865,
+   "exit_types": {
+    "acquired": 954,
+    "bankrupt": 130,
+    "went_private": 76,
+    "delisted_other": 51
+   },
+   "scenario_bankrupt": {
+    "labels": 21472,
+    "positive_rate": 0.1854
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 2012,
+     "pos": 262,
+     "neg": 1750,
+     "labeled_share": 0.8464,
+     "positive_rate": 0.1302,
+     "states": {
+      "complete": 2012,
+      "exit_in_window": 123,
+      "excluded_financial": 106,
+      "base_too_small": 73,
+      "data_missing": 46,
+      "base_stale": 17
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 2048,
+     "pos": 319,
+     "neg": 1729,
+     "labeled_share": 0.8491,
+     "positive_rate": 0.1558,
+     "states": {
+      "complete": 2048,
+      "excluded_financial": 111,
+      "base_too_small": 94,
+      "exit_in_window": 91,
+      "data_missing": 45,
+      "base_stale": 23
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 2069,
+     "pos": 322,
+     "neg": 1747,
+     "labeled_share": 0.822,
+     "positive_rate": 0.1556,
+     "states": {
+      "complete": 2069,
+      "exit_in_window": 133,
+      "excluded_financial": 127,
+      "base_too_small": 117,
+      "data_missing": 36,
+      "base_stale": 35
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 2061,
+     "pos": 257,
+     "neg": 1804,
+     "labeled_share": 0.8038,
+     "positive_rate": 0.1247,
+     "states": {
+      "complete": 2061,
+      "base_too_small": 149,
+      "exit_in_window": 146,
+      "excluded_financial": 131,
+      "data_missing": 45,
+      "base_stale": 32
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 2044,
+     "pos": 354,
+     "neg": 1690,
+     "labeled_share": 0.8038,
+     "positive_rate": 0.1732,
+     "states": {
+      "complete": 2044,
+      "base_too_small": 144,
+      "exit_in_window": 130,
+      "excluded_financial": 127,
+      "data_missing": 53,
+      "base_stale": 45
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 2038,
+     "pos": 387,
+     "neg": 1651,
+     "labeled_share": 0.8295,
+     "positive_rate": 0.1899,
+     "states": {
+      "complete": 2038,
+      "base_too_small": 122,
+      "excluded_financial": 116,
+      "exit_in_window": 109,
+      "base_stale": 44,
+      "data_missing": 28
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 2189,
+     "pos": 322,
+     "neg": 1867,
+     "labeled_share": 0.8245,
+     "positive_rate": 0.1471,
+     "states": {
+      "complete": 2189,
+      "excluded_financial": 173,
+      "base_too_small": 124,
+      "exit_in_window": 122,
+      "data_missing": 35,
+      "base_stale": 12
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 2215,
+     "pos": 280,
+     "neg": 1935,
+     "labeled_share": 0.8069,
+     "positive_rate": 0.1264,
+     "states": {
+      "complete": 2215,
+      "excluded_financial": 211,
+      "base_too_small": 156,
+      "exit_in_window": 117,
+      "data_missing": 27,
+      "base_stale": 19
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 2251,
+     "pos": 675,
+     "neg": 1576,
+     "labeled_share": 0.7994,
+     "positive_rate": 0.2999,
+     "states": {
+      "complete": 2251,
+      "excluded_financial": 212,
+      "base_too_small": 194,
+      "exit_in_window": 122,
+      "data_missing": 24,
+      "base_stale": 13
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 2415,
+     "pos": 803,
+     "neg": 1612,
+     "labeled_share": 0.8085,
+     "positive_rate": 0.3325,
+     "states": {
+      "complete": 2415,
+      "excluded_financial": 206,
+      "base_too_small": 202,
+      "exit_in_window": 118,
+      "data_missing": 28,
+      "base_stale": 18
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 8025,
+     "pos": 1431,
+     "neg": 6594,
+     "labeled_share": 0.7512,
+     "positive_rate": 0.1783,
+     "states": {
+      "complete": 8025,
+      "exit_in_window": 1208,
+      "base_too_small": 582,
+      "excluded_financial": 525,
+      "data_missing": 203,
+      "base_stale": 140
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 13317,
+     "pos": 2550,
+     "neg": 10767,
+     "labeled_share": 0.8653,
+     "positive_rate": 0.1915,
+     "states": {
+      "complete": 13317,
+      "excluded_financial": 995,
+      "base_too_small": 793,
+      "data_missing": 164,
+      "base_stale": 118,
+      "exit_in_window": 3
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 3663,
+     "pos": 758,
+     "neg": 2905,
+     "labeled_share": 0.7019,
+     "positive_rate": 0.2069,
+     "states": {
+      "complete": 3663,
+      "base_too_small": 794,
+      "exit_in_window": 332,
+      "excluded_financial": 263,
+      "data_missing": 108,
+      "base_stale": 59
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 4139,
+     "pos": 914,
+     "neg": 3225,
+     "labeled_share": 0.7941,
+     "positive_rate": 0.2208,
+     "states": {
+      "complete": 4139,
+      "base_too_small": 349,
+      "exit_in_window": 308,
+      "excluded_financial": 265,
+      "data_missing": 90,
+      "base_stale": 61
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 4407,
+     "pos": 880,
+     "neg": 3527,
+     "labeled_share": 0.8455,
+     "positive_rate": 0.1997,
+     "states": {
+      "complete": 4407,
+      "excluded_financial": 296,
+      "exit_in_window": 266,
+      "base_too_small": 114,
+      "data_missing": 72,
+      "base_stale": 57
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 4513,
+     "pos": 776,
+     "neg": 3737,
+     "labeled_share": 0.8659,
+     "positive_rate": 0.1719,
+     "states": {
+      "complete": 4513,
+      "excluded_financial": 326,
+      "exit_in_window": 195,
+      "base_too_small": 80,
+      "data_missing": 51,
+      "base_stale": 47
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 4620,
+     "pos": 653,
+     "neg": 3967,
+     "labeled_share": 0.8854,
+     "positive_rate": 0.1413,
+     "states": {
+      "complete": 4620,
+      "excluded_financial": 370,
+      "exit_in_window": 110,
+      "data_missing": 46,
+      "base_too_small": 38,
+      "base_stale": 34
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 3618,
+     "pos": 836,
+     "neg": 2782,
+     "labeled_share": 0.7173,
+     "positive_rate": 0.2311,
+     "states": {
+      "complete": 3618,
+      "base_too_small": 769,
+      "exit_in_window": 275,
+      "excluded_financial": 227,
+      "data_missing": 96,
+      "base_stale": 59
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 3967,
+     "pos": 864,
+     "neg": 3103,
+     "labeled_share": 0.7873,
+     "positive_rate": 0.2178,
+     "states": {
+      "complete": 3967,
+      "base_too_small": 321,
+      "exit_in_window": 320,
+      "excluded_financial": 268,
+      "data_missing": 106,
+      "base_stale": 57
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 4238,
+     "pos": 807,
+     "neg": 3431,
+     "labeled_share": 0.8414,
+     "positive_rate": 0.1904,
+     "states": {
+      "complete": 4238,
+      "excluded_financial": 310,
+      "exit_in_window": 261,
+      "base_too_small": 108,
+      "data_missing": 61,
+      "base_stale": 59
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 4352,
+     "pos": 682,
+     "neg": 3670,
+     "labeled_share": 0.8637,
+     "positive_rate": 0.1567,
+     "states": {
+      "complete": 4352,
+      "excluded_financial": 317,
+      "exit_in_window": 216,
+      "base_too_small": 55,
+      "data_missing": 53,
+      "base_stale": 46
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 4445,
+     "pos": 544,
+     "neg": 3901,
+     "labeled_share": 0.8818,
+     "positive_rate": 0.1224,
+     "states": {
+      "complete": 4445,
+      "excluded_financial": 359,
+      "exit_in_window": 139,
+      "data_missing": 39,
+      "base_stale": 30,
+      "base_too_small": 29
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 722,
+     "pos": 248,
+     "neg": 474,
+     "labeled_share": 0.827,
+     "positive_rate": 0.3435,
+     "states": {
+      "complete": 722,
+      "base_too_small": 93,
+      "excluded_financial": 39,
+      "data_missing": 12,
+      "base_stale": 7
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 743,
+     "pos": 96,
+     "neg": 647,
+     "labeled_share": 0.9207,
+     "positive_rate": 0.1292,
+     "states": {
+      "complete": 743,
+      "exit_in_window": 30,
+      "base_too_small": 15,
+      "data_missing": 12,
+      "base_stale": 7
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 2135,
+     "pos": 452,
+     "neg": 1683,
+     "labeled_share": 0.5366,
+     "positive_rate": 0.2117,
+     "states": {
+      "complete": 2135,
+      "excluded_financial": 1520,
+      "base_too_small": 114,
+      "exit_in_window": 105,
+      "data_missing": 56,
+      "base_stale": 49
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 9803,
+     "pos": 1819,
+     "neg": 7984,
+     "labeled_share": 0.8531,
+     "positive_rate": 0.1856,
+     "states": {
+      "complete": 9803,
+      "base_too_small": 984,
+      "exit_in_window": 501,
+      "data_missing": 134,
+      "base_stale": 69
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 1044,
+     "pos": 310,
+     "neg": 734,
+     "labeled_share": 0.8392,
+     "positive_rate": 0.2969,
+     "states": {
+      "complete": 1044,
+      "exit_in_window": 83,
+      "base_too_small": 47,
+      "data_missing": 39,
+      "base_stale": 31
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 1600,
+     "pos": 128,
+     "neg": 1472,
+     "labeled_share": 0.9313,
+     "positive_rate": 0.08,
+     "states": {
+      "complete": 1600,
+      "exit_in_window": 80,
+      "data_missing": 23,
+      "base_too_small": 13,
+      "base_stale": 2
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 2
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 3809,
+     "pos": 792,
+     "neg": 3017,
+     "labeled_share": 0.8879,
+     "positive_rate": 0.2079,
+     "states": {
+      "complete": 3809,
+      "exit_in_window": 265,
+      "base_too_small": 106,
+      "base_stale": 56,
+      "data_missing": 54
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 37,
+     "pos": 20,
+     "neg": 17,
+     "labeled_share": 0.5441,
+     "positive_rate": 0.5405,
+     "states": {
+      "complete": 37,
+      "base_too_small": 26,
+      "exit_in_window": 3,
+      "base_stale": 1,
+      "data_missing": 1
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 301,
+     "pos": 62,
+     "neg": 239,
+     "labeled_share": 0.8932,
+     "positive_rate": 0.206,
+     "states": {
+      "complete": 301,
+      "base_stale": 20,
+      "exit_in_window": 13,
+      "data_missing": 3
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 1785,
+     "pos": 289,
+     "neg": 1496,
+     "labeled_share": 0.8741,
+     "positive_rate": 0.1619,
+     "states": {
+      "complete": 1785,
+      "exit_in_window": 128,
+      "base_too_small": 64,
+      "data_missing": 42,
+      "base_stale": 23
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 85,
+     "pos": 13,
+     "neg": 72,
+     "labeled_share": 0.8947,
+     "positive_rate": 0.1529,
+     "states": {
+      "complete": 85,
+      "base_too_small": 6,
+      "exit_in_window": 3,
+      "data_missing": 1
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 7966,
+     "pos": 1429,
+     "neg": 6537,
+     "labeled_share": 0.7498,
+     "positive_rate": 0.1794,
+     "states": {
+      "complete": 7966,
+      "exit_in_window": 1204,
+      "base_too_small": 602,
+      "excluded_financial": 507,
+      "data_missing": 206,
+      "base_stale": 139
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 13376,
+     "pos": 2552,
+     "neg": 10824,
+     "labeled_share": 0.8658,
+     "positive_rate": 0.1908,
+     "states": {
+      "complete": 13376,
+      "excluded_financial": 1013,
+      "base_too_small": 773,
+      "data_missing": 161,
+      "base_stale": 119,
+      "exit_in_window": 7
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 4103,
+    "labels_per_company_median": 4.0,
+    "labels_per_company_max": 10,
+    "companies_with_positive": 2160,
+    "top10_company_share_of_positives": 0.0196
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "hg_biz_g36_v1": {
+   "status_counts": {
+    "complete": 18521,
+    "exit_in_window": 3923,
+    "excluded_financial": 1520,
+    "base_too_small": 1375,
+    "data_missing": 734
+   },
+   "positives": 2008,
+   "negatives": 16513,
+   "positive_rate": 0.1084,
+   "exit_types": {
+    "acquired": 2946,
+    "bankrupt": 492,
+    "delisted_other": 246,
+    "went_private": 237,
+    "unknown": 2
+   },
+   "scenario_bankrupt": {
+    "labels": 19013,
+    "positive_rate": 0.1056
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 1731,
+     "pos": 137,
+     "neg": 1594,
+     "labeled_share": 0.7282,
+     "positive_rate": 0.0791,
+     "states": {
+      "complete": 1731,
+      "exit_in_window": 379,
+      "excluded_financial": 106,
+      "data_missing": 88,
+      "base_too_small": 73
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 1740,
+     "pos": 146,
+     "neg": 1594,
+     "labeled_share": 0.7214,
+     "positive_rate": 0.0839,
+     "states": {
+      "complete": 1740,
+      "exit_in_window": 393,
+      "excluded_financial": 111,
+      "base_too_small": 94,
+      "data_missing": 74
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 1724,
+     "pos": 152,
+     "neg": 1572,
+     "labeled_share": 0.6849,
+     "positive_rate": 0.0882,
+     "states": {
+      "complete": 1724,
+      "exit_in_window": 452,
+      "excluded_financial": 127,
+      "base_too_small": 117,
+      "data_missing": 97
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 1810,
+     "pos": 175,
+     "neg": 1635,
+     "labeled_share": 0.7059,
+     "positive_rate": 0.0967,
+     "states": {
+      "complete": 1810,
+      "exit_in_window": 414,
+      "base_too_small": 149,
+      "excluded_financial": 131,
+      "data_missing": 60
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 1815,
+     "pos": 185,
+     "neg": 1630,
+     "labeled_share": 0.7137,
+     "positive_rate": 0.1019,
+     "states": {
+      "complete": 1815,
+      "exit_in_window": 397,
+      "base_too_small": 144,
+      "excluded_financial": 127,
+      "data_missing": 60
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 1800,
+     "pos": 137,
+     "neg": 1663,
+     "labeled_share": 0.7326,
+     "positive_rate": 0.0761,
+     "states": {
+      "complete": 1800,
+      "exit_in_window": 363,
+      "base_too_small": 122,
+      "excluded_financial": 116,
+      "data_missing": 56
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 1909,
+     "pos": 201,
+     "neg": 1708,
+     "labeled_share": 0.719,
+     "positive_rate": 0.1053,
+     "states": {
+      "complete": 1909,
+      "exit_in_window": 388,
+      "excluded_financial": 173,
+      "base_too_small": 124,
+      "data_missing": 61
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 1921,
+     "pos": 253,
+     "neg": 1668,
+     "labeled_share": 0.6998,
+     "positive_rate": 0.1317,
+     "states": {
+      "complete": 1921,
+      "exit_in_window": 381,
+      "excluded_financial": 211,
+      "base_too_small": 156,
+      "data_missing": 76
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 1953,
+     "pos": 329,
+     "neg": 1624,
+     "labeled_share": 0.6935,
+     "positive_rate": 0.1685,
+     "states": {
+      "complete": 1953,
+      "exit_in_window": 366,
+      "excluded_financial": 212,
+      "base_too_small": 194,
+      "data_missing": 91
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 2118,
+     "pos": 293,
+     "neg": 1825,
+     "labeled_share": 0.7091,
+     "positive_rate": 0.1383,
+     "states": {
+      "complete": 2118,
+      "exit_in_window": 390,
+      "excluded_financial": 206,
+      "base_too_small": 202,
+      "data_missing": 71
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 5417,
+     "pos": 534,
+     "neg": 4883,
+     "labeled_share": 0.5071,
+     "positive_rate": 0.0986,
+     "states": {
+      "complete": 5417,
+      "exit_in_window": 3878,
+      "base_too_small": 582,
+      "excluded_financial": 525,
+      "data_missing": 281
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 13104,
+     "pos": 1474,
+     "neg": 11630,
+     "labeled_share": 0.8515,
+     "positive_rate": 0.1125,
+     "states": {
+      "complete": 13104,
+      "excluded_financial": 995,
+      "base_too_small": 793,
+      "data_missing": 453,
+      "exit_in_window": 45
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 2979,
+     "pos": 398,
+     "neg": 2581,
+     "labeled_share": 0.5708,
+     "positive_rate": 0.1336,
+     "states": {
+      "complete": 2979,
+      "exit_in_window": 1003,
+      "base_too_small": 794,
+      "excluded_financial": 263,
+      "data_missing": 180
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 3395,
+     "pos": 441,
+     "neg": 2954,
+     "labeled_share": 0.6514,
+     "positive_rate": 0.1299,
+     "states": {
+      "complete": 3395,
+      "exit_in_window": 1029,
+      "base_too_small": 349,
+      "excluded_financial": 265,
+      "data_missing": 174
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 3796,
+     "pos": 466,
+     "neg": 3330,
+     "labeled_share": 0.7283,
+     "positive_rate": 0.1228,
+     "states": {
+      "complete": 3796,
+      "exit_in_window": 859,
+      "excluded_financial": 296,
+      "data_missing": 147,
+      "base_too_small": 114
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 4043,
+     "pos": 381,
+     "neg": 3662,
+     "labeled_share": 0.7757,
+     "positive_rate": 0.0942,
+     "states": {
+      "complete": 4043,
+      "exit_in_window": 649,
+      "excluded_financial": 326,
+      "data_missing": 114,
+      "base_too_small": 80
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 4308,
+     "pos": 322,
+     "neg": 3986,
+     "labeled_share": 0.8256,
+     "positive_rate": 0.0747,
+     "states": {
+      "complete": 4308,
+      "exit_in_window": 383,
+      "excluded_financial": 370,
+      "data_missing": 119,
+      "base_too_small": 38
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 3045,
+     "pos": 463,
+     "neg": 2582,
+     "labeled_share": 0.6037,
+     "positive_rate": 0.1521,
+     "states": {
+      "complete": 3045,
+      "exit_in_window": 837,
+      "base_too_small": 769,
+      "excluded_financial": 227,
+      "data_missing": 166
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 3241,
+     "pos": 411,
+     "neg": 2830,
+     "labeled_share": 0.6432,
+     "positive_rate": 0.1268,
+     "states": {
+      "complete": 3241,
+      "exit_in_window": 1027,
+      "base_too_small": 321,
+      "excluded_financial": 268,
+      "data_missing": 182
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 3598,
+     "pos": 402,
+     "neg": 3196,
+     "labeled_share": 0.7143,
+     "positive_rate": 0.1117,
+     "states": {
+      "complete": 3598,
+      "exit_in_window": 882,
+      "excluded_financial": 310,
+      "data_missing": 139,
+      "base_too_small": 108
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 3851,
+     "pos": 326,
+     "neg": 3525,
+     "labeled_share": 0.7642,
+     "positive_rate": 0.0847,
+     "states": {
+      "complete": 3851,
+      "exit_in_window": 711,
+      "excluded_financial": 317,
+      "data_missing": 105,
+      "base_too_small": 55
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 4075,
+     "pos": 256,
+     "neg": 3819,
+     "labeled_share": 0.8084,
+     "positive_rate": 0.0628,
+     "states": {
+      "complete": 4075,
+      "exit_in_window": 464,
+      "excluded_financial": 359,
+      "data_missing": 114,
+      "base_too_small": 29
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 711,
+     "pos": 150,
+     "neg": 561,
+     "labeled_share": 0.8144,
+     "positive_rate": 0.211,
+     "states": {
+      "complete": 711,
+      "base_too_small": 93,
+      "excluded_financial": 39,
+      "data_missing": 28,
+      "exit_in_window": 2
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 678,
+     "pos": 46,
+     "neg": 632,
+     "labeled_share": 0.8401,
+     "positive_rate": 0.0678,
+     "states": {
+      "complete": 678,
+      "exit_in_window": 100,
+      "base_too_small": 15,
+      "data_missing": 14
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 1787,
+     "pos": 139,
+     "neg": 1648,
+     "labeled_share": 0.4491,
+     "positive_rate": 0.0778,
+     "states": {
+      "complete": 1787,
+      "excluded_financial": 1520,
+      "exit_in_window": 355,
+      "data_missing": 203,
+      "base_too_small": 114
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 8711,
+     "pos": 1007,
+     "neg": 7704,
+     "labeled_share": 0.7581,
+     "positive_rate": 0.1156,
+     "states": {
+      "complete": 8711,
+      "exit_in_window": 1554,
+      "base_too_small": 984,
+      "data_missing": 242
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 825,
+     "pos": 119,
+     "neg": 706,
+     "labeled_share": 0.6632,
+     "positive_rate": 0.1442,
+     "states": {
+      "complete": 825,
+      "exit_in_window": 304,
+      "data_missing": 68,
+      "base_too_small": 47
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 1382,
+     "pos": 64,
+     "neg": 1318,
+     "labeled_share": 0.8044,
+     "positive_rate": 0.0463,
+     "states": {
+      "complete": 1382,
+      "exit_in_window": 293,
+      "data_missing": 30,
+      "base_too_small": 13
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 2
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 3231,
+     "pos": 478,
+     "neg": 2753,
+     "labeled_share": 0.7531,
+     "positive_rate": 0.1479,
+     "states": {
+      "complete": 3231,
+      "exit_in_window": 850,
+      "base_too_small": 106,
+      "data_missing": 103
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 24,
+     "pos": 6,
+     "neg": 18,
+     "labeled_share": 0.3529,
+     "positive_rate": 0.25,
+     "states": {
+      "base_too_small": 26,
+      "complete": 24,
+      "exit_in_window": 16,
+      "data_missing": 2
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 277,
+     "pos": 25,
+     "neg": 252,
+     "labeled_share": 0.822,
+     "positive_rate": 0.0903,
+     "states": {
+      "complete": 277,
+      "exit_in_window": 44,
+      "data_missing": 16
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 1531,
+     "pos": 121,
+     "neg": 1410,
+     "labeled_share": 0.7498,
+     "positive_rate": 0.079,
+     "states": {
+      "complete": 1531,
+      "exit_in_window": 395,
+      "base_too_small": 64,
+      "data_missing": 52
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 75,
+     "pos": 3,
+     "neg": 72,
+     "labeled_share": 0.7895,
+     "positive_rate": 0.04,
+     "states": {
+      "complete": 75,
+      "exit_in_window": 12,
+      "base_too_small": 6,
+      "data_missing": 2
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 5364,
+     "pos": 523,
+     "neg": 4841,
+     "labeled_share": 0.5049,
+     "positive_rate": 0.0975,
+     "states": {
+      "complete": 5364,
+      "exit_in_window": 3867,
+      "base_too_small": 602,
+      "excluded_financial": 507,
+      "data_missing": 284
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 13157,
+     "pos": 1485,
+     "neg": 11672,
+     "labeled_share": 0.8516,
+     "positive_rate": 0.1129,
+     "states": {
+      "complete": 13157,
+      "excluded_financial": 1013,
+      "base_too_small": 773,
+      "data_missing": 450,
+      "exit_in_window": 56
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 3537,
+    "labels_per_company_median": 5.0,
+    "labels_per_company_max": 10,
+    "companies_with_positive": 1024,
+    "top10_company_share_of_positives": 0.0383
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "hg_biz_g60_v1": {
+   "status_counts": {
+    "complete": 14773,
+    "exit_in_window": 5449,
+    "incomplete_window": 2781,
+    "excluded_financial": 1520,
+    "base_too_small": 1173,
+    "data_missing": 377
+   },
+   "positives": 968,
+   "negatives": 13805,
+   "positive_rate": 0.0655,
+   "exit_types": {
+    "acquired": 4071,
+    "bankrupt": 683,
+    "delisted_other": 351,
+    "went_private": 341,
+    "unknown": 3
+   },
+   "scenario_bankrupt": {
+    "labels": 15456,
+    "positive_rate": 0.0626
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 1491,
+     "pos": 99,
+     "neg": 1392,
+     "labeled_share": 0.6273,
+     "positive_rate": 0.0664,
+     "states": {
+      "complete": 1491,
+      "exit_in_window": 645,
+      "excluded_financial": 106,
+      "base_too_small": 73,
+      "data_missing": 62
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 1556,
+     "pos": 101,
+     "neg": 1455,
+     "labeled_share": 0.6451,
+     "positive_rate": 0.0649,
+     "states": {
+      "complete": 1556,
+      "exit_in_window": 602,
+      "excluded_financial": 111,
+      "base_too_small": 94,
+      "data_missing": 49
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 1580,
+     "pos": 98,
+     "neg": 1482,
+     "labeled_share": 0.6277,
+     "positive_rate": 0.062,
+     "states": {
+      "complete": 1580,
+      "exit_in_window": 648,
+      "excluded_financial": 127,
+      "base_too_small": 117,
+      "data_missing": 45
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 1622,
+     "pos": 86,
+     "neg": 1536,
+     "labeled_share": 0.6326,
+     "positive_rate": 0.053,
+     "states": {
+      "complete": 1622,
+      "exit_in_window": 622,
+      "base_too_small": 149,
+      "excluded_financial": 131,
+      "data_missing": 40
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 1625,
+     "pos": 116,
+     "neg": 1509,
+     "labeled_share": 0.639,
+     "positive_rate": 0.0714,
+     "states": {
+      "complete": 1625,
+      "exit_in_window": 603,
+      "base_too_small": 144,
+      "excluded_financial": 127,
+      "data_missing": 44
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 1618,
+     "pos": 124,
+     "neg": 1494,
+     "labeled_share": 0.6585,
+     "positive_rate": 0.0766,
+     "states": {
+      "complete": 1618,
+      "exit_in_window": 565,
+      "base_too_small": 122,
+      "excluded_financial": 116,
+      "data_missing": 36
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 1738,
+     "pos": 108,
+     "neg": 1630,
+     "labeled_share": 0.6546,
+     "positive_rate": 0.0621,
+     "states": {
+      "complete": 1738,
+      "exit_in_window": 584,
+      "excluded_financial": 173,
+      "base_too_small": 124,
+      "data_missing": 36
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 1748,
+     "pos": 104,
+     "neg": 1644,
+     "labeled_share": 0.6368,
+     "positive_rate": 0.0595,
+     "states": {
+      "complete": 1748,
+      "exit_in_window": 599,
+      "excluded_financial": 211,
+      "base_too_small": 156,
+      "data_missing": 31
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 1795,
+     "pos": 132,
+     "neg": 1663,
+     "labeled_share": 0.6374,
+     "positive_rate": 0.0735,
+     "states": {
+      "complete": 1795,
+      "exit_in_window": 581,
+      "excluded_financial": 212,
+      "base_too_small": 194,
+      "data_missing": 34
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "incomplete_window": 2781,
+      "excluded_financial": 206
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 3399,
+     "pos": 187,
+     "neg": 3212,
+     "labeled_share": 0.3182,
+     "positive_rate": 0.055,
+     "states": {
+      "exit_in_window": 5404,
+      "complete": 3399,
+      "incomplete_window": 689,
+      "base_too_small": 526,
+      "excluded_financial": 525,
+      "data_missing": 140
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 11374,
+     "pos": 781,
+     "neg": 10593,
+     "labeled_share": 0.7391,
+     "positive_rate": 0.0687,
+     "states": {
+      "complete": 11374,
+      "incomplete_window": 2092,
+      "excluded_financial": 995,
+      "base_too_small": 647,
+      "data_missing": 237,
+      "exit_in_window": 45
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 2280,
+     "pos": 123,
+     "neg": 2157,
+     "labeled_share": 0.4369,
+     "positive_rate": 0.0539,
+     "states": {
+      "complete": 2280,
+      "exit_in_window": 1365,
+      "base_too_small": 687,
+      "incomplete_window": 552,
+      "excluded_financial": 263,
+      "data_missing": 72
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 2612,
+     "pos": 207,
+     "neg": 2405,
+     "labeled_share": 0.5012,
+     "positive_rate": 0.0792,
+     "states": {
+      "complete": 2612,
+      "exit_in_window": 1399,
+      "incomplete_window": 554,
+      "base_too_small": 290,
+      "excluded_financial": 265,
+      "data_missing": 92
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 2956,
+     "pos": 214,
+     "neg": 2742,
+     "labeled_share": 0.5672,
+     "positive_rate": 0.0724,
+     "states": {
+      "complete": 2956,
+      "exit_in_window": 1240,
+      "incomplete_window": 556,
+      "excluded_financial": 296,
+      "base_too_small": 93,
+      "data_missing": 71
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 3272,
+     "pos": 228,
+     "neg": 3044,
+     "labeled_share": 0.6278,
+     "positive_rate": 0.0697,
+     "states": {
+      "complete": 3272,
+      "exit_in_window": 911,
+      "incomplete_window": 560,
+      "excluded_financial": 326,
+      "base_too_small": 73,
+      "data_missing": 70
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 3653,
+     "pos": 196,
+     "neg": 3457,
+     "labeled_share": 0.7001,
+     "positive_rate": 0.0537,
+     "states": {
+      "complete": 3653,
+      "incomplete_window": 559,
+      "exit_in_window": 534,
+      "excluded_financial": 370,
+      "data_missing": 72,
+      "base_too_small": 30
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 2371,
+     "pos": 156,
+     "neg": 2215,
+     "labeled_share": 0.4701,
+     "positive_rate": 0.0658,
+     "states": {
+      "complete": 2371,
+      "exit_in_window": 1182,
+      "base_too_small": 667,
+      "incomplete_window": 524,
+      "excluded_financial": 227,
+      "data_missing": 73
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 2494,
+     "pos": 198,
+     "neg": 2296,
+     "labeled_share": 0.4949,
+     "positive_rate": 0.0794,
+     "states": {
+      "complete": 2494,
+      "exit_in_window": 1394,
+      "incomplete_window": 516,
+      "base_too_small": 273,
+      "excluded_financial": 268,
+      "data_missing": 94
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 2817,
+     "pos": 203,
+     "neg": 2614,
+     "labeled_share": 0.5593,
+     "positive_rate": 0.0721,
+     "states": {
+      "complete": 2817,
+      "exit_in_window": 1234,
+      "incomplete_window": 521,
+      "excluded_financial": 310,
+      "base_too_small": 88,
+      "data_missing": 67
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 3086,
+     "pos": 205,
+     "neg": 2881,
+     "labeled_share": 0.6124,
+     "positive_rate": 0.0664,
+     "states": {
+      "complete": 3086,
+      "exit_in_window": 1010,
+      "incomplete_window": 521,
+      "excluded_financial": 317,
+      "data_missing": 57,
+      "base_too_small": 48
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 3434,
+     "pos": 143,
+     "neg": 3291,
+     "labeled_share": 0.6812,
+     "positive_rate": 0.0416,
+     "states": {
+      "complete": 3434,
+      "exit_in_window": 628,
+      "incomplete_window": 525,
+      "excluded_financial": 359,
+      "data_missing": 71,
+      "base_too_small": 24
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 571,
+     "pos": 63,
+     "neg": 508,
+     "labeled_share": 0.6541,
+     "positive_rate": 0.1103,
+     "states": {
+      "complete": 571,
+      "incomplete_window": 174,
+      "base_too_small": 73,
+      "excluded_financial": 39,
+      "data_missing": 15,
+      "exit_in_window": 1
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 558,
+     "pos": 42,
+     "neg": 516,
+     "labeled_share": 0.6914,
+     "positive_rate": 0.0753,
+     "states": {
+      "complete": 558,
+      "exit_in_window": 152,
+      "incomplete_window": 75,
+      "base_too_small": 15,
+      "data_missing": 7
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 1468,
+     "pos": 92,
+     "neg": 1376,
+     "labeled_share": 0.3689,
+     "positive_rate": 0.0627,
+     "states": {
+      "excluded_financial": 1520,
+      "complete": 1468,
+      "exit_in_window": 489,
+      "incomplete_window": 297,
+      "data_missing": 108,
+      "base_too_small": 97
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 7074,
+     "pos": 431,
+     "neg": 6643,
+     "labeled_share": 0.6156,
+     "positive_rate": 0.0609,
+     "states": {
+      "complete": 7074,
+      "exit_in_window": 2169,
+      "incomplete_window": 1309,
+      "base_too_small": 833,
+      "data_missing": 106
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 649,
+     "pos": 65,
+     "neg": 584,
+     "labeled_share": 0.5217,
+     "positive_rate": 0.1002,
+     "states": {
+      "complete": 649,
+      "exit_in_window": 414,
+      "incomplete_window": 107,
+      "base_too_small": 43,
+      "data_missing": 31
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 1096,
+     "pos": 31,
+     "neg": 1065,
+     "labeled_share": 0.638,
+     "positive_rate": 0.0283,
+     "states": {
+      "complete": 1096,
+      "exit_in_window": 423,
+      "incomplete_window": 168,
+      "data_missing": 20,
+      "base_too_small": 11
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 2
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 2431,
+     "pos": 222,
+     "neg": 2209,
+     "labeled_share": 0.5667,
+     "positive_rate": 0.0913,
+     "states": {
+      "complete": 2431,
+      "exit_in_window": 1159,
+      "incomplete_window": 549,
+      "base_too_small": 91,
+      "data_missing": 60
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 8,
+     "pos": 1,
+     "neg": 7,
+     "labeled_share": 0.1176,
+     "positive_rate": 0.125,
+     "states": {
+      "incomplete_window": 26,
+      "base_too_small": 22,
+      "exit_in_window": 10,
+      "complete": 8,
+      "data_missing": 2
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 233,
+     "pos": 17,
+     "neg": 216,
+     "labeled_share": 0.6914,
+     "positive_rate": 0.073,
+     "states": {
+      "complete": 233,
+      "exit_in_window": 62,
+      "incomplete_window": 36,
+      "data_missing": 6
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 1198,
+     "pos": 67,
+     "neg": 1131,
+     "labeled_share": 0.5867,
+     "positive_rate": 0.0559,
+     "states": {
+      "complete": 1198,
+      "exit_in_window": 552,
+      "incomplete_window": 201,
+      "base_too_small": 57,
+      "data_missing": 34
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 58,
+     "pos": 0,
+     "neg": 58,
+     "labeled_share": 0.6105,
+     "positive_rate": 0.0,
+     "states": {
+      "complete": 58,
+      "exit_in_window": 19,
+      "incomplete_window": 13,
+      "base_too_small": 4,
+      "data_missing": 1
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 3340,
+     "pos": 178,
+     "neg": 3162,
+     "labeled_share": 0.3144,
+     "positive_rate": 0.0533,
+     "states": {
+      "exit_in_window": 5396,
+      "complete": 3340,
+      "incomplete_window": 706,
+      "base_too_small": 533,
+      "excluded_financial": 507,
+      "data_missing": 142
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 11433,
+     "pos": 790,
+     "neg": 10643,
+     "labeled_share": 0.74,
+     "positive_rate": 0.0691,
+     "states": {
+      "complete": 11433,
+      "incomplete_window": 2075,
+      "excluded_financial": 1013,
+      "base_too_small": 640,
+      "data_missing": 235,
+      "exit_in_window": 53
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 2840,
+    "labels_per_company_median": 5.0,
+    "labels_per_company_max": 9,
+    "companies_with_positive": 466,
+    "top10_company_share_of_positives": 0.0775
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "qv_q12_v1": {
+   "status_counts": {
+    "complete": 19418,
+    "data_missing": 3371,
+    "excluded_financial": 1520,
+    "exit_in_window": 1353,
+    "base_stale": 411
+   },
+   "positives": 10654,
+   "negatives": 8764,
+   "positive_rate": 0.5487,
+   "exit_types": {
+    "acquired": 1017,
+    "bankrupt": 140,
+    "delisted_other": 113,
+    "went_private": 80,
+    "unknown": 3
+   },
+   "scenario_bankrupt": {
+    "labels": 19558,
+    "positive_rate": 0.5447
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 1808,
+     "pos": 1105,
+     "neg": 703,
+     "labeled_share": 0.7606,
+     "positive_rate": 0.6112,
+     "states": {
+      "complete": 1808,
+      "data_missing": 301,
+      "exit_in_window": 137,
+      "excluded_financial": 106,
+      "base_stale": 25
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 1840,
+     "pos": 1102,
+     "neg": 738,
+     "labeled_share": 0.7629,
+     "positive_rate": 0.5989,
+     "states": {
+      "complete": 1840,
+      "data_missing": 319,
+      "excluded_financial": 111,
+      "exit_in_window": 106,
+      "base_stale": 36
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 1900,
+     "pos": 1102,
+     "neg": 798,
+     "labeled_share": 0.7549,
+     "positive_rate": 0.58,
+     "states": {
+      "complete": 1900,
+      "data_missing": 288,
+      "exit_in_window": 150,
+      "excluded_financial": 127,
+      "base_stale": 52
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 1926,
+     "pos": 1094,
+     "neg": 832,
+     "labeled_share": 0.7512,
+     "positive_rate": 0.568,
+     "states": {
+      "complete": 1926,
+      "data_missing": 293,
+      "exit_in_window": 162,
+      "excluded_financial": 131,
+      "base_stale": 52
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 1895,
+     "pos": 1084,
+     "neg": 811,
+     "labeled_share": 0.7452,
+     "positive_rate": 0.572,
+     "states": {
+      "complete": 1895,
+      "data_missing": 317,
+      "exit_in_window": 146,
+      "excluded_financial": 127,
+      "base_stale": 58
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 1860,
+     "pos": 1074,
+     "neg": 786,
+     "labeled_share": 0.757,
+     "positive_rate": 0.5774,
+     "states": {
+      "complete": 1860,
+      "data_missing": 304,
+      "exit_in_window": 118,
+      "excluded_financial": 116,
+      "base_stale": 59
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 1960,
+     "pos": 1082,
+     "neg": 878,
+     "labeled_share": 0.7382,
+     "positive_rate": 0.552,
+     "states": {
+      "complete": 1960,
+      "data_missing": 365,
+      "excluded_financial": 173,
+      "exit_in_window": 135,
+      "base_stale": 22
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 1986,
+     "pos": 987,
+     "neg": 999,
+     "labeled_share": 0.7235,
+     "positive_rate": 0.497,
+     "states": {
+      "complete": 1986,
+      "data_missing": 386,
+      "excluded_financial": 211,
+      "exit_in_window": 128,
+      "base_stale": 34
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 2029,
+     "pos": 1076,
+     "neg": 953,
+     "labeled_share": 0.7205,
+     "positive_rate": 0.5303,
+     "states": {
+      "complete": 2029,
+      "data_missing": 402,
+      "excluded_financial": 212,
+      "exit_in_window": 139,
+      "base_stale": 34
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 2214,
+     "pos": 948,
+     "neg": 1266,
+     "labeled_share": 0.7412,
+     "positive_rate": 0.4282,
+     "states": {
+      "complete": 2214,
+      "data_missing": 396,
+      "excluded_financial": 206,
+      "exit_in_window": 132,
+      "base_stale": 39
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 7449,
+     "pos": 3363,
+     "neg": 4086,
+     "labeled_share": 0.6973,
+     "positive_rate": 0.4515,
+     "states": {
+      "complete": 7449,
+      "exit_in_window": 1297,
+      "data_missing": 1190,
+      "excluded_financial": 525,
+      "base_stale": 222
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 11969,
+     "pos": 7291,
+     "neg": 4678,
+     "labeled_share": 0.7777,
+     "positive_rate": 0.6092,
+     "states": {
+      "complete": 11969,
+      "data_missing": 2181,
+      "excluded_financial": 995,
+      "base_stale": 189,
+      "exit_in_window": 56
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 3987,
+     "pos": 1069,
+     "neg": 2918,
+     "labeled_share": 0.7639,
+     "positive_rate": 0.2681,
+     "states": {
+      "complete": 3987,
+      "data_missing": 455,
+      "exit_in_window": 369,
+      "excluded_financial": 263,
+      "base_stale": 145
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 3978,
+     "pos": 1616,
+     "neg": 2362,
+     "labeled_share": 0.7632,
+     "positive_rate": 0.4062,
+     "states": {
+      "complete": 3978,
+      "data_missing": 526,
+      "exit_in_window": 337,
+      "excluded_financial": 265,
+      "base_stale": 106
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 3895,
+     "pos": 2268,
+     "neg": 1627,
+     "labeled_share": 0.7473,
+     "positive_rate": 0.5823,
+     "states": {
+      "complete": 3895,
+      "data_missing": 668,
+      "excluded_financial": 296,
+      "exit_in_window": 281,
+      "base_stale": 72
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 3821,
+     "pos": 2674,
+     "neg": 1147,
+     "labeled_share": 0.7331,
+     "positive_rate": 0.6998,
+     "states": {
+      "complete": 3821,
+      "data_missing": 799,
+      "excluded_financial": 326,
+      "exit_in_window": 215,
+      "base_stale": 51
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 3737,
+     "pos": 3027,
+     "neg": 710,
+     "labeled_share": 0.7162,
+     "positive_rate": 0.81,
+     "states": {
+      "complete": 3737,
+      "data_missing": 923,
+      "excluded_financial": 370,
+      "exit_in_window": 151,
+      "base_stale": 37
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 3918,
+     "pos": 1147,
+     "neg": 2771,
+     "labeled_share": 0.7768,
+     "positive_rate": 0.2928,
+     "states": {
+      "complete": 3918,
+      "data_missing": 448,
+      "exit_in_window": 308,
+      "excluded_financial": 227,
+      "base_stale": 143
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 3800,
+     "pos": 1580,
+     "neg": 2220,
+     "labeled_share": 0.7541,
+     "positive_rate": 0.4158,
+     "states": {
+      "complete": 3800,
+      "data_missing": 526,
+      "exit_in_window": 350,
+      "excluded_financial": 268,
+      "base_stale": 95
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 3779,
+     "pos": 2254,
+     "neg": 1525,
+     "labeled_share": 0.7502,
+     "positive_rate": 0.5965,
+     "states": {
+      "complete": 3779,
+      "data_missing": 597,
+      "excluded_financial": 310,
+      "exit_in_window": 278,
+      "base_stale": 73
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 3640,
+     "pos": 2514,
+     "neg": 1126,
+     "labeled_share": 0.7224,
+     "positive_rate": 0.6907,
+     "states": {
+      "complete": 3640,
+      "data_missing": 800,
+      "excluded_financial": 317,
+      "exit_in_window": 233,
+      "base_stale": 49
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 3565,
+     "pos": 2879,
+     "neg": 686,
+     "labeled_share": 0.7072,
+     "positive_rate": 0.8076,
+     "states": {
+      "complete": 3565,
+      "data_missing": 902,
+      "excluded_financial": 359,
+      "exit_in_window": 182,
+      "base_stale": 33
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 716,
+     "pos": 280,
+     "neg": 436,
+     "labeled_share": 0.8202,
+     "positive_rate": 0.3911,
+     "states": {
+      "complete": 716,
+      "data_missing": 98,
+      "excluded_financial": 39,
+      "base_stale": 18,
+      "exit_in_window": 2
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 712,
+     "pos": 479,
+     "neg": 233,
+     "labeled_share": 0.8823,
+     "positive_rate": 0.6728,
+     "states": {
+      "complete": 712,
+      "data_missing": 57,
+      "exit_in_window": 30,
+      "base_stale": 8
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 913,
+     "pos": 535,
+     "neg": 378,
+     "labeled_share": 0.2295,
+     "positive_rate": 0.586,
+     "states": {
+      "excluded_financial": 1520,
+      "data_missing": 1331,
+      "complete": 913,
+      "exit_in_window": 155,
+      "base_stale": 60
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 9874,
+     "pos": 5184,
+     "neg": 4690,
+     "labeled_share": 0.8593,
+     "positive_rate": 0.525,
+     "states": {
+      "complete": 9874,
+      "data_missing": 884,
+      "exit_in_window": 544,
+      "base_stale": 189
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 776,
+     "pos": 228,
+     "neg": 548,
+     "labeled_share": 0.6238,
+     "positive_rate": 0.2938,
+     "states": {
+      "complete": 776,
+      "data_missing": 331,
+      "exit_in_window": 104,
+      "base_stale": 33
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 1488,
+     "pos": 1029,
+     "neg": 459,
+     "labeled_share": 0.8661,
+     "positive_rate": 0.6915,
+     "states": {
+      "complete": 1488,
+      "data_missing": 145,
+      "exit_in_window": 83,
+      "base_stale": 2
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 2
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 3617,
+     "pos": 2091,
+     "neg": 1526,
+     "labeled_share": 0.8431,
+     "positive_rate": 0.5781,
+     "states": {
+      "complete": 3617,
+      "data_missing": 327,
+      "exit_in_window": 277,
+      "base_stale": 69
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 49,
+     "pos": 7,
+     "neg": 42,
+     "labeled_share": 0.7206,
+     "positive_rate": 0.1429,
+     "states": {
+      "complete": 49,
+      "exit_in_window": 10,
+      "data_missing": 6,
+      "base_stale": 3
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 229,
+     "pos": 129,
+     "neg": 100,
+     "labeled_share": 0.6795,
+     "positive_rate": 0.5633,
+     "states": {
+      "complete": 229,
+      "data_missing": 75,
+      "base_stale": 20,
+      "exit_in_window": 13
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 1678,
+     "pos": 933,
+     "neg": 745,
+     "labeled_share": 0.8217,
+     "positive_rate": 0.556,
+     "states": {
+      "complete": 1678,
+      "data_missing": 203,
+      "exit_in_window": 134,
+      "base_stale": 27
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 82,
+     "pos": 39,
+     "neg": 43,
+     "labeled_share": 0.8632,
+     "positive_rate": 0.4756,
+     "states": {
+      "complete": 82,
+      "data_missing": 10,
+      "exit_in_window": 3
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 7435,
+     "pos": 3344,
+     "neg": 4091,
+     "labeled_share": 0.6998,
+     "positive_rate": 0.4498,
+     "states": {
+      "complete": 7435,
+      "exit_in_window": 1289,
+      "data_missing": 1171,
+      "excluded_financial": 507,
+      "base_stale": 222
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 11983,
+     "pos": 7310,
+     "neg": 4673,
+     "labeled_share": 0.7756,
+     "positive_rate": 0.61,
+     "states": {
+      "complete": 11983,
+      "data_missing": 2200,
+      "excluded_financial": 1013,
+      "base_stale": 189,
+      "exit_in_window": 64
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 3996,
+    "labels_per_company_median": 4.0,
+    "labels_per_company_max": 10,
+    "companies_with_positive": 2332,
+    "top10_company_share_of_positives": 0.0094
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "qv_q36_v1": {
+   "status_counts": {
+    "size_unknown": 10158,
+    "complete": 6843,
+    "data_missing": 4302,
+    "below_size_threshold": 2958,
+    "excluded_financial": 1520,
+    "exit_in_window": 167,
+    "base_stale": 125
+   },
+   "positives": 1079,
+   "negatives": 5764,
+   "positive_rate": 0.1577,
+   "exit_types": {
+    "delisted_other": 156,
+    "acquired": 11
+   },
+   "scenario_bankrupt": {
+    "labels": 6843,
+    "positive_rate": 0.1577
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 391,
+     "pos": 84,
+     "neg": 307,
+     "labeled_share": 0.1645,
+     "positive_rate": 0.2148,
+     "states": {
+      "size_unknown": 1273,
+      "complete": 391,
+      "data_missing": 359,
+      "below_size_threshold": 225,
+      "excluded_financial": 106,
+      "exit_in_window": 17,
+      "base_stale": 6
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 472,
+     "pos": 87,
+     "neg": 385,
+     "labeled_share": 0.1957,
+     "positive_rate": 0.1843,
+     "states": {
+      "size_unknown": 1196,
+      "complete": 472,
+      "data_missing": 386,
+      "below_size_threshold": 220,
+      "excluded_financial": 111,
+      "exit_in_window": 16,
+      "base_stale": 11
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 513,
+     "pos": 93,
+     "neg": 420,
+     "labeled_share": 0.2038,
+     "positive_rate": 0.1813,
+     "states": {
+      "size_unknown": 1205,
+      "complete": 513,
+      "data_missing": 399,
+      "below_size_threshold": 245,
+      "excluded_financial": 127,
+      "base_stale": 16,
+      "exit_in_window": 12
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 544,
+     "pos": 119,
+     "neg": 425,
+     "labeled_share": 0.2122,
+     "positive_rate": 0.2188,
+     "states": {
+      "size_unknown": 1183,
+      "complete": 544,
+      "data_missing": 405,
+      "below_size_threshold": 280,
+      "excluded_financial": 131,
+      "base_stale": 13,
+      "exit_in_window": 8
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 592,
+     "pos": 118,
+     "neg": 474,
+     "labeled_share": 0.2328,
+     "positive_rate": 0.1993,
+     "states": {
+      "size_unknown": 1085,
+      "complete": 592,
+      "data_missing": 417,
+      "below_size_threshold": 280,
+      "excluded_financial": 127,
+      "base_stale": 24,
+      "exit_in_window": 18
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 680,
+     "pos": 107,
+     "neg": 573,
+     "labeled_share": 0.2768,
+     "positive_rate": 0.1574,
+     "states": {
+      "size_unknown": 954,
+      "complete": 680,
+      "data_missing": 399,
+      "below_size_threshold": 276,
+      "excluded_financial": 116,
+      "base_stale": 17,
+      "exit_in_window": 15
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 754,
+     "pos": 103,
+     "neg": 651,
+     "labeled_share": 0.284,
+     "positive_rate": 0.1366,
+     "states": {
+      "size_unknown": 938,
+      "complete": 754,
+      "data_missing": 455,
+      "below_size_threshold": 310,
+      "excluded_financial": 173,
+      "exit_in_window": 19,
+      "base_stale": 6
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 842,
+     "pos": 106,
+     "neg": 736,
+     "labeled_share": 0.3067,
+     "positive_rate": 0.1259,
+     "states": {
+      "size_unknown": 870,
+      "complete": 842,
+      "data_missing": 461,
+      "below_size_threshold": 335,
+      "excluded_financial": 211,
+      "exit_in_window": 18,
+      "base_stale": 8
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 947,
+     "pos": 126,
+     "neg": 821,
+     "labeled_share": 0.3363,
+     "positive_rate": 0.1331,
+     "states": {
+      "complete": 947,
+      "size_unknown": 765,
+      "data_missing": 485,
+      "below_size_threshold": 373,
+      "excluded_financial": 212,
+      "exit_in_window": 24,
+      "base_stale": 10
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 1108,
+     "pos": 136,
+     "neg": 972,
+     "labeled_share": 0.3709,
+     "positive_rate": 0.1227,
+     "states": {
+      "complete": 1108,
+      "size_unknown": 689,
+      "data_missing": 536,
+      "below_size_threshold": 414,
+      "excluded_financial": 206,
+      "exit_in_window": 20,
+      "base_stale": 14
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "size_unknown": 10158,
+      "excluded_financial": 525
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 6843,
+     "pos": 1079,
+     "neg": 5764,
+     "labeled_share": 0.4446,
+     "positive_rate": 0.1577,
+     "states": {
+      "complete": 6843,
+      "data_missing": 4302,
+      "below_size_threshold": 2958,
+      "excluded_financial": 995,
+      "exit_in_window": 167,
+      "base_stale": 125
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "size_unknown": 2796,
+      "below_size_threshold": 2160,
+      "excluded_financial": 263
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 1207,
+     "pos": 39,
+     "neg": 1168,
+     "labeled_share": 0.2316,
+     "positive_rate": 0.0323,
+     "states": {
+      "size_unknown": 2591,
+      "complete": 1207,
+      "below_size_threshold": 798,
+      "data_missing": 314,
+      "excluded_financial": 265,
+      "base_stale": 36,
+      "exit_in_window": 1
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 1845,
+     "pos": 147,
+     "neg": 1698,
+     "labeled_share": 0.354,
+     "positive_rate": 0.0797,
+     "states": {
+      "size_unknown": 2166,
+      "complete": 1845,
+      "data_missing": 866,
+      "excluded_financial": 296,
+      "base_stale": 29,
+      "exit_in_window": 10
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 1987,
+     "pos": 394,
+     "neg": 1593,
+     "labeled_share": 0.3812,
+     "positive_rate": 0.1983,
+     "states": {
+      "complete": 1987,
+      "size_unknown": 1637,
+      "data_missing": 1223,
+      "excluded_financial": 326,
+      "base_stale": 34,
+      "exit_in_window": 5
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 1804,
+     "pos": 499,
+     "neg": 1305,
+     "labeled_share": 0.3457,
+     "positive_rate": 0.2766,
+     "states": {
+      "data_missing": 1899,
+      "complete": 1804,
+      "size_unknown": 968,
+      "excluded_financial": 370,
+      "exit_in_window": 151,
+      "base_stale": 26
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 316,
+     "pos": 4,
+     "neg": 312,
+     "labeled_share": 0.0626,
+     "positive_rate": 0.0127,
+     "states": {
+      "size_unknown": 2381,
+      "below_size_threshold": 2032,
+      "complete": 316,
+      "excluded_financial": 227,
+      "data_missing": 74,
+      "base_stale": 14
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 1125,
+     "pos": 63,
+     "neg": 1062,
+     "labeled_share": 0.2233,
+     "positive_rate": 0.056,
+     "states": {
+      "size_unknown": 2601,
+      "complete": 1125,
+      "below_size_threshold": 637,
+      "data_missing": 381,
+      "excluded_financial": 268,
+      "base_stale": 26,
+      "exit_in_window": 1
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 1625,
+     "pos": 183,
+     "neg": 1442,
+     "labeled_share": 0.3226,
+     "positive_rate": 0.1126,
+     "states": {
+      "size_unknown": 2206,
+      "complete": 1625,
+      "data_missing": 814,
+      "excluded_financial": 310,
+      "below_size_threshold": 41,
+      "base_stale": 30,
+      "exit_in_window": 11
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 1708,
+     "pos": 337,
+     "neg": 1371,
+     "labeled_share": 0.339,
+     "positive_rate": 0.1973,
+     "states": {
+      "size_unknown": 1837,
+      "complete": 1708,
+      "data_missing": 1142,
+      "excluded_financial": 317,
+      "base_stale": 26,
+      "below_size_threshold": 5,
+      "exit_in_window": 4
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 1626,
+     "pos": 462,
+     "neg": 1164,
+     "labeled_share": 0.3226,
+     "positive_rate": 0.2841,
+     "states": {
+      "data_missing": 1755,
+      "complete": 1626,
+      "size_unknown": 1133,
+      "excluded_financial": 359,
+      "exit_in_window": 146,
+      "base_stale": 21,
+      "below_size_threshold": 1
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 443,
+     "pos": 30,
+     "neg": 413,
+     "labeled_share": 0.5074,
+     "positive_rate": 0.0677,
+     "states": {
+      "complete": 443,
+      "below_size_threshold": 242,
+      "data_missing": 136,
+      "excluded_financial": 39,
+      "base_stale": 8,
+      "exit_in_window": 5
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 220,
+     "pos": 49,
+     "neg": 171,
+     "labeled_share": 0.2726,
+     "positive_rate": 0.2227,
+     "states": {
+      "size_unknown": 316,
+      "complete": 220,
+      "data_missing": 145,
+      "below_size_threshold": 120,
+      "base_stale": 4,
+      "exit_in_window": 2
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 702,
+     "pos": 47,
+     "neg": 655,
+     "labeled_share": 0.1764,
+     "positive_rate": 0.067,
+     "states": {
+      "excluded_financial": 1520,
+      "size_unknown": 888,
+      "complete": 702,
+      "data_missing": 529,
+      "below_size_threshold": 282,
+      "base_stale": 30,
+      "exit_in_window": 28
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 3293,
+     "pos": 591,
+     "neg": 2702,
+     "labeled_share": 0.2866,
+     "positive_rate": 0.1795,
+     "states": {
+      "size_unknown": 4262,
+      "complete": 3293,
+      "data_missing": 2041,
+      "below_size_threshold": 1754,
+      "exit_in_window": 99,
+      "base_stale": 42
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 303,
+     "pos": 19,
+     "neg": 284,
+     "labeled_share": 0.2436,
+     "positive_rate": 0.0627,
+     "states": {
+      "size_unknown": 731,
+      "complete": 303,
+      "below_size_threshold": 116,
+      "data_missing": 79,
+      "base_stale": 14,
+      "exit_in_window": 1
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 409,
+     "pos": 111,
+     "neg": 298,
+     "labeled_share": 0.2381,
+     "positive_rate": 0.2714,
+     "states": {
+      "size_unknown": 747,
+      "data_missing": 443,
+      "complete": 409,
+      "below_size_threshold": 114,
+      "exit_in_window": 5
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 1,
+      "below_size_threshold": 1
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 1047,
+     "pos": 180,
+     "neg": 867,
+     "labeled_share": 0.2441,
+     "positive_rate": 0.1719,
+     "states": {
+      "size_unknown": 2064,
+      "complete": 1047,
+      "data_missing": 726,
+      "below_size_threshold": 413,
+      "base_stale": 24,
+      "exit_in_window": 16
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 16,
+     "pos": 0,
+     "neg": 16,
+     "labeled_share": 0.2353,
+     "positive_rate": 0.0,
+     "states": {
+      "size_unknown": 42,
+      "complete": 16,
+      "below_size_threshold": 8,
+      "base_stale": 1,
+      "data_missing": 1
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 131,
+     "pos": 25,
+     "neg": 106,
+     "labeled_share": 0.3887,
+     "positive_rate": 0.1908,
+     "states": {
+      "complete": 131,
+      "size_unknown": 114,
+      "data_missing": 70,
+      "below_size_threshold": 19,
+      "exit_in_window": 2,
+      "base_stale": 1
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 696,
+     "pos": 56,
+     "neg": 640,
+     "labeled_share": 0.3408,
+     "positive_rate": 0.0805,
+     "states": {
+      "size_unknown": 950,
+      "complete": 696,
+      "data_missing": 260,
+      "below_size_threshold": 113,
+      "exit_in_window": 14,
+      "base_stale": 9
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 26,
+     "pos": 1,
+     "neg": 25,
+     "labeled_share": 0.2737,
+     "positive_rate": 0.0385,
+     "states": {
+      "size_unknown": 44,
+      "complete": 26,
+      "below_size_threshold": 18,
+      "data_missing": 7
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 73,
+     "pos": 1,
+     "neg": 72,
+     "labeled_share": 0.0069,
+     "positive_rate": 0.0137,
+     "states": {
+      "size_unknown": 9937,
+      "excluded_financial": 507,
+      "below_size_threshold": 91,
+      "complete": 73,
+      "data_missing": 15,
+      "base_stale": 1
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 6770,
+     "pos": 1078,
+     "neg": 5692,
+     "labeled_share": 0.4382,
+     "positive_rate": 0.1592,
+     "states": {
+      "complete": 6770,
+      "data_missing": 4287,
+      "below_size_threshold": 2867,
+      "excluded_financial": 1013,
+      "size_unknown": 221,
+      "exit_in_window": 167,
+      "base_stale": 124
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 1584,
+    "labels_per_company_median": 4.0,
+    "labels_per_company_max": 10,
+    "companies_with_positive": 305,
+    "top10_company_share_of_positives": 0.0927
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "qv_q60_v1": {
+   "status_counts": {
+    "size_unknown": 10158,
+    "complete": 6360,
+    "data_missing": 3102,
+    "below_size_threshold": 2958,
+    "incomplete_window": 1678,
+    "excluded_financial": 1520,
+    "exit_in_window": 186,
+    "base_stale": 111
+   },
+   "positives": 654,
+   "negatives": 5706,
+   "positive_rate": 0.1028,
+   "exit_types": {
+    "delisted_other": 172,
+    "acquired": 14
+   },
+   "scenario_bankrupt": {
+    "labels": 6360,
+    "positive_rate": 0.1028
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 441,
+     "pos": 58,
+     "neg": 383,
+     "labeled_share": 0.1855,
+     "positive_rate": 0.1315,
+     "states": {
+      "size_unknown": 1273,
+      "complete": 441,
+      "data_missing": 309,
+      "below_size_threshold": 225,
+      "excluded_financial": 106,
+      "exit_in_window": 17,
+      "base_stale": 6
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 529,
+     "pos": 63,
+     "neg": 466,
+     "labeled_share": 0.2193,
+     "positive_rate": 0.1191,
+     "states": {
+      "size_unknown": 1196,
+      "complete": 529,
+      "data_missing": 330,
+      "below_size_threshold": 220,
+      "excluded_financial": 111,
+      "exit_in_window": 15,
+      "base_stale": 11
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 573,
+     "pos": 73,
+     "neg": 500,
+     "labeled_share": 0.2277,
+     "positive_rate": 0.1274,
+     "states": {
+      "size_unknown": 1205,
+      "complete": 573,
+      "data_missing": 332,
+      "below_size_threshold": 245,
+      "excluded_financial": 127,
+      "exit_in_window": 19,
+      "base_stale": 16
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 627,
+     "pos": 80,
+     "neg": 547,
+     "labeled_share": 0.2445,
+     "positive_rate": 0.1276,
+     "states": {
+      "size_unknown": 1183,
+      "complete": 627,
+      "data_missing": 316,
+      "below_size_threshold": 280,
+      "excluded_financial": 131,
+      "exit_in_window": 14,
+      "base_stale": 13
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 665,
+     "pos": 71,
+     "neg": 594,
+     "labeled_share": 0.2615,
+     "positive_rate": 0.1068,
+     "states": {
+      "size_unknown": 1085,
+      "complete": 665,
+      "data_missing": 342,
+      "below_size_threshold": 280,
+      "excluded_financial": 127,
+      "base_stale": 24,
+      "exit_in_window": 20
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 756,
+     "pos": 69,
+     "neg": 687,
+     "labeled_share": 0.3077,
+     "positive_rate": 0.0913,
+     "states": {
+      "size_unknown": 954,
+      "complete": 756,
+      "data_missing": 316,
+      "below_size_threshold": 276,
+      "excluded_financial": 116,
+      "exit_in_window": 22,
+      "base_stale": 17
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 844,
+     "pos": 67,
+     "neg": 777,
+     "labeled_share": 0.3179,
+     "positive_rate": 0.0794,
+     "states": {
+      "size_unknown": 938,
+      "complete": 844,
+      "data_missing": 360,
+      "below_size_threshold": 310,
+      "excluded_financial": 173,
+      "exit_in_window": 24,
+      "base_stale": 6
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 906,
+     "pos": 76,
+     "neg": 830,
+     "labeled_share": 0.3301,
+     "positive_rate": 0.0839,
+     "states": {
+      "complete": 906,
+      "size_unknown": 870,
+      "data_missing": 391,
+      "below_size_threshold": 335,
+      "excluded_financial": 211,
+      "exit_in_window": 24,
+      "base_stale": 8
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 1019,
+     "pos": 97,
+     "neg": 922,
+     "labeled_share": 0.3619,
+     "positive_rate": 0.0952,
+     "states": {
+      "complete": 1019,
+      "size_unknown": 765,
+      "data_missing": 406,
+      "below_size_threshold": 373,
+      "excluded_financial": 212,
+      "exit_in_window": 31,
+      "base_stale": 10
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "incomplete_window": 1678,
+      "size_unknown": 689,
+      "below_size_threshold": 414,
+      "excluded_financial": 206
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "size_unknown": 10158,
+      "excluded_financial": 525
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 6360,
+     "pos": 654,
+     "neg": 5706,
+     "labeled_share": 0.4133,
+     "positive_rate": 0.1028,
+     "states": {
+      "complete": 6360,
+      "data_missing": 3102,
+      "below_size_threshold": 2958,
+      "incomplete_window": 1678,
+      "excluded_financial": 995,
+      "exit_in_window": 186,
+      "base_stale": 111
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "size_unknown": 2796,
+      "below_size_threshold": 2160,
+      "excluded_financial": 263
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 1066,
+     "pos": 11,
+     "neg": 1055,
+     "labeled_share": 0.2045,
+     "positive_rate": 0.0103,
+     "states": {
+      "size_unknown": 2591,
+      "complete": 1066,
+      "below_size_threshold": 798,
+      "incomplete_window": 280,
+      "excluded_financial": 265,
+      "data_missing": 180,
+      "base_stale": 31,
+      "exit_in_window": 1
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 1719,
+     "pos": 80,
+     "neg": 1639,
+     "labeled_share": 0.3298,
+     "positive_rate": 0.0465,
+     "states": {
+      "size_unknown": 2166,
+      "complete": 1719,
+      "data_missing": 586,
+      "incomplete_window": 413,
+      "excluded_financial": 296,
+      "base_stale": 25,
+      "exit_in_window": 7
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 1849,
+     "pos": 241,
+     "neg": 1608,
+     "labeled_share": 0.3548,
+     "positive_rate": 0.1303,
+     "states": {
+      "complete": 1849,
+      "size_unknown": 1637,
+      "data_missing": 890,
+      "incomplete_window": 477,
+      "excluded_financial": 326,
+      "base_stale": 29,
+      "exit_in_window": 4
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 1726,
+     "pos": 322,
+     "neg": 1404,
+     "labeled_share": 0.3308,
+     "positive_rate": 0.1866,
+     "states": {
+      "complete": 1726,
+      "data_missing": 1446,
+      "size_unknown": 968,
+      "incomplete_window": 508,
+      "excluded_financial": 370,
+      "exit_in_window": 174,
+      "base_stale": 26
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 267,
+     "pos": 1,
+     "neg": 266,
+     "labeled_share": 0.0529,
+     "positive_rate": 0.0037,
+     "states": {
+      "size_unknown": 2381,
+      "below_size_threshold": 2032,
+      "complete": 267,
+      "excluded_financial": 227,
+      "incomplete_window": 88,
+      "data_missing": 39,
+      "base_stale": 10
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 1020,
+     "pos": 27,
+     "neg": 993,
+     "labeled_share": 0.2024,
+     "positive_rate": 0.0265,
+     "states": {
+      "size_unknown": 2601,
+      "complete": 1020,
+      "below_size_threshold": 637,
+      "excluded_financial": 268,
+      "data_missing": 250,
+      "incomplete_window": 239,
+      "base_stale": 24
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 1542,
+     "pos": 107,
+     "neg": 1435,
+     "labeled_share": 0.3061,
+     "positive_rate": 0.0694,
+     "states": {
+      "size_unknown": 2206,
+      "complete": 1542,
+      "data_missing": 555,
+      "incomplete_window": 347,
+      "excluded_financial": 310,
+      "below_size_threshold": 41,
+      "base_stale": 27,
+      "exit_in_window": 9
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 1621,
+     "pos": 212,
+     "neg": 1409,
+     "labeled_share": 0.3217,
+     "positive_rate": 0.1308,
+     "states": {
+      "size_unknown": 1837,
+      "complete": 1621,
+      "data_missing": 824,
+      "incomplete_window": 409,
+      "excluded_financial": 317,
+      "base_stale": 23,
+      "below_size_threshold": 5,
+      "exit_in_window": 3
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 1559,
+     "pos": 293,
+     "neg": 1266,
+     "labeled_share": 0.3093,
+     "positive_rate": 0.1879,
+     "states": {
+      "complete": 1559,
+      "data_missing": 1342,
+      "size_unknown": 1133,
+      "incomplete_window": 457,
+      "excluded_financial": 359,
+      "exit_in_window": 169,
+      "base_stale": 21,
+      "below_size_threshold": 1
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 351,
+     "pos": 14,
+     "neg": 337,
+     "labeled_share": 0.4021,
+     "positive_rate": 0.0399,
+     "states": {
+      "complete": 351,
+      "below_size_threshold": 242,
+      "incomplete_window": 138,
+      "data_missing": 92,
+      "excluded_financial": 39,
+      "base_stale": 6,
+      "exit_in_window": 5
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 217,
+     "pos": 28,
+     "neg": 189,
+     "labeled_share": 0.2689,
+     "positive_rate": 0.129,
+     "states": {
+      "size_unknown": 316,
+      "complete": 217,
+      "below_size_threshold": 120,
+      "data_missing": 101,
+      "incomplete_window": 46,
+      "base_stale": 4,
+      "exit_in_window": 3
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 712,
+     "pos": 34,
+     "neg": 678,
+     "labeled_share": 0.1789,
+     "positive_rate": 0.0478,
+     "states": {
+      "excluded_financial": 1520,
+      "size_unknown": 888,
+      "complete": 712,
+      "data_missing": 330,
+      "below_size_threshold": 282,
+      "incomplete_window": 189,
+      "base_stale": 30,
+      "exit_in_window": 28
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 3045,
+     "pos": 338,
+     "neg": 2707,
+     "labeled_share": 0.265,
+     "positive_rate": 0.111,
+     "states": {
+      "size_unknown": 4262,
+      "complete": 3045,
+      "below_size_threshold": 1754,
+      "data_missing": 1517,
+      "incomplete_window": 761,
+      "exit_in_window": 120,
+      "base_stale": 32
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 287,
+     "pos": 9,
+     "neg": 278,
+     "labeled_share": 0.2307,
+     "positive_rate": 0.0314,
+     "states": {
+      "size_unknown": 731,
+      "complete": 287,
+      "below_size_threshold": 116,
+      "incomplete_window": 59,
+      "data_missing": 39,
+      "base_stale": 11,
+      "exit_in_window": 1
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 395,
+     "pos": 71,
+     "neg": 324,
+     "labeled_share": 0.2299,
+     "positive_rate": 0.1797,
+     "states": {
+      "size_unknown": 747,
+      "complete": 395,
+      "data_missing": 342,
+      "incomplete_window": 116,
+      "below_size_threshold": 114,
+      "exit_in_window": 4
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 1,
+      "below_size_threshold": 1
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 903,
+     "pos": 116,
+     "neg": 787,
+     "labeled_share": 0.2105,
+     "positive_rate": 0.1285,
+     "states": {
+      "size_unknown": 2064,
+      "complete": 903,
+      "data_missing": 547,
+      "below_size_threshold": 413,
+      "incomplete_window": 322,
+      "base_stale": 24,
+      "exit_in_window": 17
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 3,
+     "pos": 0,
+     "neg": 3,
+     "labeled_share": 0.0441,
+     "positive_rate": 0.0,
+     "states": {
+      "size_unknown": 42,
+      "incomplete_window": 14,
+      "below_size_threshold": 8,
+      "complete": 3,
+      "base_stale": 1
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 123,
+     "pos": 21,
+     "neg": 102,
+     "labeled_share": 0.365,
+     "positive_rate": 0.1707,
+     "states": {
+      "complete": 123,
+      "size_unknown": 114,
+      "data_missing": 50,
+      "incomplete_window": 27,
+      "below_size_threshold": 19,
+      "exit_in_window": 3,
+      "base_stale": 1
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 650,
+     "pos": 36,
+     "neg": 614,
+     "labeled_share": 0.3183,
+     "positive_rate": 0.0554,
+     "states": {
+      "size_unknown": 950,
+      "complete": 650,
+      "data_missing": 172,
+      "incomplete_window": 139,
+      "below_size_threshold": 113,
+      "exit_in_window": 10,
+      "base_stale": 8
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 25,
+     "pos": 1,
+     "neg": 24,
+     "labeled_share": 0.2632,
+     "positive_rate": 0.04,
+     "states": {
+      "size_unknown": 44,
+      "complete": 25,
+      "below_size_threshold": 18,
+      "incomplete_window": 5,
+      "data_missing": 3
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 63,
+     "pos": 0,
+     "neg": 63,
+     "labeled_share": 0.0059,
+     "positive_rate": 0.0,
+     "states": {
+      "size_unknown": 9937,
+      "excluded_financial": 507,
+      "below_size_threshold": 91,
+      "complete": 63,
+      "incomplete_window": 17,
+      "data_missing": 7,
+      "base_stale": 1,
+      "exit_in_window": 1
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 6297,
+     "pos": 654,
+     "neg": 5643,
+     "labeled_share": 0.4076,
+     "positive_rate": 0.1039,
+     "states": {
+      "complete": 6297,
+      "data_missing": 3095,
+      "below_size_threshold": 2867,
+      "incomplete_window": 1661,
+      "excluded_financial": 1013,
+      "size_unknown": 221,
+      "exit_in_window": 185,
+      "base_stale": 110
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 1393,
+    "labels_per_company_median": 4.0,
+    "labels_per_company_max": 9,
+    "companies_with_positive": 183,
+    "top10_company_share_of_positives": 0.1376
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "qv_deterioration36_v1": {
+   "status_counts": {
+    "size_unknown": 10158,
+    "complete": 9689,
+    "below_size_threshold": 2958,
+    "data_missing": 1520,
+    "excluded_financial": 1520,
+    "base_stale": 125,
+    "exit_in_window": 103
+   },
+   "positives": 3462,
+   "negatives": 6227,
+   "positive_rate": 0.3573,
+   "exit_types": {
+    "delisted_other": 84,
+    "acquired": 17,
+    "bankrupt": 2
+   },
+   "scenario_bankrupt": {
+    "labels": 9691,
+    "positive_rate": 0.3574
+   },
+   "by_year": {
+    "2012": {
+     "n": 2377,
+     "complete": 649,
+     "pos": 149,
+     "neg": 500,
+     "labeled_share": 0.273,
+     "positive_rate": 0.2296,
+     "states": {
+      "size_unknown": 1273,
+      "complete": 649,
+      "below_size_threshold": 225,
+      "data_missing": 109,
+      "excluded_financial": 106,
+      "exit_in_window": 9,
+      "base_stale": 6
+     }
+    },
+    "2013": {
+     "n": 2412,
+     "complete": 740,
+     "pos": 210,
+     "neg": 530,
+     "labeled_share": 0.3068,
+     "positive_rate": 0.2838,
+     "states": {
+      "size_unknown": 1196,
+      "complete": 740,
+      "below_size_threshold": 220,
+      "data_missing": 126,
+      "excluded_financial": 111,
+      "base_stale": 11,
+      "exit_in_window": 8
+     }
+    },
+    "2014": {
+     "n": 2517,
+     "complete": 779,
+     "pos": 239,
+     "neg": 540,
+     "labeled_share": 0.3095,
+     "positive_rate": 0.3068,
+     "states": {
+      "size_unknown": 1205,
+      "complete": 779,
+      "below_size_threshold": 245,
+      "data_missing": 135,
+      "excluded_financial": 127,
+      "base_stale": 16,
+      "exit_in_window": 10
+     }
+    },
+    "2015": {
+     "n": 2564,
+     "complete": 811,
+     "pos": 219,
+     "neg": 592,
+     "labeled_share": 0.3163,
+     "positive_rate": 0.27,
+     "states": {
+      "size_unknown": 1183,
+      "complete": 811,
+      "below_size_threshold": 280,
+      "data_missing": 140,
+      "excluded_financial": 131,
+      "base_stale": 13,
+      "exit_in_window": 6
+     }
+    },
+    "2016": {
+     "n": 2543,
+     "complete": 871,
+     "pos": 254,
+     "neg": 617,
+     "labeled_share": 0.3425,
+     "positive_rate": 0.2916,
+     "states": {
+      "size_unknown": 1085,
+      "complete": 871,
+      "below_size_threshold": 280,
+      "data_missing": 146,
+      "excluded_financial": 127,
+      "base_stale": 24,
+      "exit_in_window": 10
+     }
+    },
+    "2017": {
+     "n": 2457,
+     "complete": 944,
+     "pos": 375,
+     "neg": 569,
+     "labeled_share": 0.3842,
+     "positive_rate": 0.3972,
+     "states": {
+      "size_unknown": 954,
+      "complete": 944,
+      "below_size_threshold": 276,
+      "data_missing": 141,
+      "excluded_financial": 116,
+      "base_stale": 17,
+      "exit_in_window": 9
+     }
+    },
+    "2018": {
+     "n": 2655,
+     "complete": 1053,
+     "pos": 434,
+     "neg": 619,
+     "labeled_share": 0.3966,
+     "positive_rate": 0.4122,
+     "states": {
+      "complete": 1053,
+      "size_unknown": 938,
+      "below_size_threshold": 310,
+      "excluded_financial": 173,
+      "data_missing": 162,
+      "exit_in_window": 13,
+      "base_stale": 6
+     }
+    },
+    "2019": {
+     "n": 2745,
+     "complete": 1134,
+     "pos": 429,
+     "neg": 705,
+     "labeled_share": 0.4131,
+     "positive_rate": 0.3783,
+     "states": {
+      "complete": 1134,
+      "size_unknown": 870,
+      "below_size_threshold": 335,
+      "excluded_financial": 211,
+      "data_missing": 175,
+      "exit_in_window": 12,
+      "base_stale": 8
+     }
+    },
+    "2020": {
+     "n": 2816,
+     "complete": 1259,
+     "pos": 488,
+     "neg": 771,
+     "labeled_share": 0.4471,
+     "positive_rate": 0.3876,
+     "states": {
+      "complete": 1259,
+      "size_unknown": 765,
+      "below_size_threshold": 373,
+      "excluded_financial": 212,
+      "data_missing": 182,
+      "exit_in_window": 15,
+      "base_stale": 10
+     }
+    },
+    "2021": {
+     "n": 2987,
+     "complete": 1449,
+     "pos": 665,
+     "neg": 784,
+     "labeled_share": 0.4851,
+     "positive_rate": 0.4589,
+     "states": {
+      "complete": 1449,
+      "size_unknown": 689,
+      "below_size_threshold": 414,
+      "excluded_financial": 206,
+      "data_missing": 204,
+      "base_stale": 14,
+      "exit_in_window": 11
+     }
+    }
+   },
+   "by_priced": {
+    "0": {
+     "n": 10683,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "size_unknown": 10158,
+      "excluded_financial": 525
+     }
+    },
+    "1": {
+     "n": 15390,
+     "complete": 9689,
+     "pos": 3462,
+     "neg": 6227,
+     "labeled_share": 0.6296,
+     "positive_rate": 0.3573,
+     "states": {
+      "complete": 9689,
+      "below_size_threshold": 2958,
+      "data_missing": 1520,
+      "excluded_financial": 995,
+      "base_stale": 125,
+      "exit_in_window": 103
+     }
+    }
+   },
+   "by_size_mixed": {
+    "0": {
+     "n": 5219,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "size_unknown": 2796,
+      "below_size_threshold": 2160,
+      "excluded_financial": 263
+     }
+    },
+    "1": {
+     "n": 5212,
+     "complete": 1368,
+     "pos": 814,
+     "neg": 554,
+     "labeled_share": 0.2625,
+     "positive_rate": 0.595,
+     "states": {
+      "size_unknown": 2591,
+      "complete": 1368,
+      "below_size_threshold": 798,
+      "excluded_financial": 265,
+      "data_missing": 147,
+      "base_stale": 36,
+      "exit_in_window": 7
+     }
+    },
+    "2": {
+     "n": 5212,
+     "complete": 2404,
+     "pos": 1057,
+     "neg": 1347,
+     "labeled_share": 0.4612,
+     "positive_rate": 0.4397,
+     "states": {
+      "complete": 2404,
+      "size_unknown": 2166,
+      "data_missing": 306,
+      "excluded_financial": 296,
+      "base_stale": 29,
+      "exit_in_window": 11
+     }
+    },
+    "3": {
+     "n": 5212,
+     "complete": 2780,
+     "pos": 917,
+     "neg": 1863,
+     "labeled_share": 0.5334,
+     "positive_rate": 0.3299,
+     "states": {
+      "complete": 2780,
+      "size_unknown": 1637,
+      "data_missing": 423,
+      "excluded_financial": 326,
+      "base_stale": 34,
+      "exit_in_window": 12
+     }
+    },
+    "4": {
+     "n": 5218,
+     "complete": 3137,
+     "pos": 674,
+     "neg": 2463,
+     "labeled_share": 0.6012,
+     "positive_rate": 0.2149,
+     "states": {
+      "complete": 3137,
+      "size_unknown": 968,
+      "data_missing": 644,
+      "excluded_financial": 370,
+      "exit_in_window": 73,
+      "base_stale": 26
+     }
+    }
+   },
+   "by_public_float_quintile": {
+    "0.0": {
+     "n": 5044,
+     "complete": 364,
+     "pos": 231,
+     "neg": 133,
+     "labeled_share": 0.0722,
+     "positive_rate": 0.6346,
+     "states": {
+      "size_unknown": 2381,
+      "below_size_threshold": 2032,
+      "complete": 364,
+      "excluded_financial": 227,
+      "data_missing": 24,
+      "base_stale": 14,
+      "exit_in_window": 2
+     }
+    },
+    "1.0": {
+     "n": 5039,
+     "complete": 1347,
+     "pos": 690,
+     "neg": 657,
+     "labeled_share": 0.2673,
+     "positive_rate": 0.5122,
+     "states": {
+      "size_unknown": 2601,
+      "complete": 1347,
+      "below_size_threshold": 637,
+      "excluded_financial": 268,
+      "data_missing": 155,
+      "base_stale": 26,
+      "exit_in_window": 5
+     }
+    },
+    "2.0": {
+     "n": 5037,
+     "complete": 2155,
+     "pos": 862,
+     "neg": 1293,
+     "labeled_share": 0.4278,
+     "positive_rate": 0.4,
+     "states": {
+      "size_unknown": 2206,
+      "complete": 2155,
+      "excluded_financial": 310,
+      "data_missing": 284,
+      "below_size_threshold": 41,
+      "base_stale": 30,
+      "exit_in_window": 11
+     }
+    },
+    "3.0": {
+     "n": 5039,
+     "complete": 2453,
+     "pos": 808,
+     "neg": 1645,
+     "labeled_share": 0.4868,
+     "positive_rate": 0.3294,
+     "states": {
+      "complete": 2453,
+      "size_unknown": 1837,
+      "data_missing": 393,
+      "excluded_financial": 317,
+      "base_stale": 26,
+      "exit_in_window": 8,
+      "below_size_threshold": 5
+     }
+    },
+    "4.0": {
+     "n": 5041,
+     "complete": 2854,
+     "pos": 576,
+     "neg": 2278,
+     "labeled_share": 0.5662,
+     "positive_rate": 0.2018,
+     "states": {
+      "complete": 2854,
+      "size_unknown": 1133,
+      "data_missing": 601,
+      "excluded_financial": 359,
+      "exit_in_window": 72,
+      "base_stale": 21,
+      "below_size_threshold": 1
+     }
+    },
+    "nan": {
+     "n": 873,
+     "complete": 516,
+     "pos": 295,
+     "neg": 221,
+     "labeled_share": 0.5911,
+     "positive_rate": 0.5717,
+     "states": {
+      "complete": 516,
+      "below_size_threshold": 242,
+      "data_missing": 63,
+      "excluded_financial": 39,
+      "base_stale": 8,
+      "exit_in_window": 5
+     }
+    }
+   },
+   "by_sector_hist": {
+    "Didmeninė prekyba": {
+     "n": 807,
+     "complete": 339,
+     "pos": 77,
+     "neg": 262,
+     "labeled_share": 0.4201,
+     "positive_rate": 0.2271,
+     "states": {
+      "complete": 339,
+      "size_unknown": 316,
+      "below_size_threshold": 120,
+      "data_missing": 28,
+      "base_stale": 4
+     }
+    },
+    "Finansai ir nekilnojamas turtas": {
+     "n": 3979,
+     "complete": 673,
+     "pos": 222,
+     "neg": 451,
+     "labeled_share": 0.1691,
+     "positive_rate": 0.3299,
+     "states": {
+      "excluded_financial": 1520,
+      "size_unknown": 888,
+      "complete": 673,
+      "data_missing": 549,
+      "below_size_threshold": 282,
+      "exit_in_window": 37,
+      "base_stale": 30
+     }
+    },
+    "Gamyba": {
+     "n": 11491,
+     "complete": 4902,
+     "pos": 1931,
+     "neg": 2971,
+     "labeled_share": 0.4266,
+     "positive_rate": 0.3939,
+     "states": {
+      "complete": 4902,
+      "size_unknown": 4262,
+      "below_size_threshold": 1754,
+      "data_missing": 500,
+      "base_stale": 42,
+      "exit_in_window": 31
+     }
+    },
+    "Kasyba ir energetika": {
+     "n": 1244,
+     "complete": 299,
+     "pos": 190,
+     "neg": 109,
+     "labeled_share": 0.2404,
+     "positive_rate": 0.6355,
+     "states": {
+      "size_unknown": 731,
+      "complete": 299,
+      "below_size_threshold": 116,
+      "data_missing": 80,
+      "base_stale": 14,
+      "exit_in_window": 4
+     }
+    },
+    "Mažmeninė prekyba": {
+     "n": 1718,
+     "complete": 758,
+     "pos": 124,
+     "neg": 634,
+     "labeled_share": 0.4412,
+     "positive_rate": 0.1636,
+     "states": {
+      "complete": 758,
+      "size_unknown": 747,
+      "below_size_threshold": 114,
+      "data_missing": 93,
+      "exit_in_window": 6
+     }
+    },
+    "Nežinoma": {
+     "n": 2,
+     "complete": 0,
+     "pos": 0,
+     "neg": 0,
+     "labeled_share": 0.0,
+     "positive_rate": null,
+     "states": {
+      "data_missing": 1,
+      "below_size_threshold": 1
+     }
+    },
+    "Paslaugos": {
+     "n": 4290,
+     "complete": 1624,
+     "pos": 633,
+     "neg": 991,
+     "labeled_share": 0.3786,
+     "positive_rate": 0.3898,
+     "states": {
+      "size_unknown": 2064,
+      "complete": 1624,
+      "below_size_threshold": 413,
+      "data_missing": 152,
+      "base_stale": 24,
+      "exit_in_window": 13
+     }
+    },
+    "SPAC / tuščios bendrovės": {
+     "n": 68,
+     "complete": 16,
+     "pos": 12,
+     "neg": 4,
+     "labeled_share": 0.2353,
+     "positive_rate": 0.75,
+     "states": {
+      "size_unknown": 42,
+      "complete": 16,
+      "below_size_threshold": 8,
+      "base_stale": 1,
+      "data_missing": 1
+     }
+    },
+    "Statyba": {
+     "n": 337,
+     "complete": 137,
+     "pos": 24,
+     "neg": 113,
+     "labeled_share": 0.4065,
+     "positive_rate": 0.1752,
+     "states": {
+      "complete": 137,
+      "size_unknown": 114,
+      "data_missing": 61,
+      "below_size_threshold": 19,
+      "exit_in_window": 5,
+      "base_stale": 1
+     }
+    },
+    "Transportas, ryšiai, komunalinės": {
+     "n": 2042,
+     "complete": 913,
+     "pos": 241,
+     "neg": 672,
+     "labeled_share": 0.4471,
+     "positive_rate": 0.264,
+     "states": {
+      "size_unknown": 950,
+      "complete": 913,
+      "below_size_threshold": 113,
+      "data_missing": 50,
+      "base_stale": 9,
+      "exit_in_window": 7
+     }
+    },
+    "Žemės ūkis": {
+     "n": 95,
+     "complete": 28,
+     "pos": 8,
+     "neg": 20,
+     "labeled_share": 0.2947,
+     "positive_rate": 0.2857,
+     "states": {
+      "size_unknown": 44,
+      "complete": 28,
+      "below_size_threshold": 18,
+      "data_missing": 5
+     }
+    }
+   },
+   "by_listed_now": {
+    "0.0": {
+     "n": 10624,
+     "complete": 87,
+     "pos": 63,
+     "neg": 24,
+     "labeled_share": 0.0082,
+     "positive_rate": 0.7241,
+     "states": {
+      "size_unknown": 9937,
+      "excluded_financial": 507,
+      "below_size_threshold": 91,
+      "complete": 87,
+      "base_stale": 1,
+      "data_missing": 1
+     }
+    },
+    "1.0": {
+     "n": 15449,
+     "complete": 9602,
+     "pos": 3399,
+     "neg": 6203,
+     "labeled_share": 0.6215,
+     "positive_rate": 0.354,
+     "states": {
+      "complete": 9602,
+      "below_size_threshold": 2867,
+      "data_missing": 1519,
+      "excluded_financial": 1013,
+      "size_unknown": 221,
+      "base_stale": 124,
+      "exit_in_window": 103
+     }
+    }
+   },
+   "by_company": {
+    "companies_total": 5017,
+    "companies_labeled": 1684,
+    "labels_per_company_median": 6.0,
+    "labels_per_company_max": 10,
+    "companies_with_positive": 1116,
+    "top10_company_share_of_positives": 0.0289
+   },
+   "fin_class_hist_vs_current_disagree_rows": 26
+  },
+  "_status": "ok",
+  "_seconds": 1
+ },
+ "selection": {
+  "hg_biz_g12_v1": {
+   "eligible_rows": 23178,
+   "labeled_share_by_priced": {
+    "0": 0.838,
+    "1": 0.979
+   },
+   "positive_rate_by_priced": {
+    "0": 0.1783,
+    "1": 0.1915
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.8372,
+    "1.0": 0.979
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.1794,
+    "1.0": 0.1908
+   },
+   "labeled_vs_listed_now_auc": 0.5709
+  },
+  "hg_biz_g36_v1": {
+   "eligible_rows": 23178,
+   "labeled_share_by_priced": {
+    "0": 0.5657,
+    "1": 0.9634
+   },
+   "positive_rate_by_priced": {
+    "0": 0.0986,
+    "1": 0.1125
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.5637,
+    "1.0": 0.963
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.0975,
+    "1.0": 0.1129
+   },
+   "labeled_vs_listed_now_auc": 0.6996
+  },
+  "hg_biz_g60_v1": {
+   "eligible_rows": 20599,
+   "labeled_share_by_priced": {
+    "0": 0.3801,
+    "1": 0.9758
+   },
+   "positive_rate_by_priced": {
+    "0": 0.055,
+    "1": 0.0687
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.3762,
+    "1.0": 0.9754
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.0533,
+    "1.0": 0.0691
+   },
+   "labeled_vs_listed_now_auc": 0.7996
+  },
+  "qv_q12_v1": {
+   "eligible_rows": 24553,
+   "labeled_share_by_priced": {
+    "0": 0.7333,
+    "1": 0.8315
+   },
+   "positive_rate_by_priced": {
+    "0": 0.4515,
+    "1": 0.6092
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.7349,
+    "1.0": 0.8301
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.4498,
+    "1.0": 0.61
+   },
+   "labeled_vs_listed_now_auc": 0.5476
+  },
+  "qv_q36_v1": {
+   "eligible_rows": 11437,
+   "labeled_share_by_priced": {
+    "1": 0.5983
+   },
+   "positive_rate_by_priced": {
+    "1": 0.1577
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.8202,
+    "1.0": 0.5966
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.0137,
+    "1.0": 0.1592
+   },
+   "labeled_vs_listed_now_auc": 0.6118
+  },
+  "qv_q60_v1": {
+   "eligible_rows": 9759,
+   "labeled_share_by_priced": {
+    "1": 0.6517
+   },
+   "positive_rate_by_priced": {
+    "1": 0.1028
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.875,
+    "1.0": 0.65
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.0,
+    "1.0": 0.1039
+   },
+   "labeled_vs_listed_now_auc": 0.6125
+  },
+  "qv_deterioration36_v1": {
+   "eligible_rows": 11437,
+   "labeled_share_by_priced": {
+    "1": 0.8472
+   },
+   "positive_rate_by_priced": {
+    "1": 0.3573
+   },
+   "labeled_share_by_listed_now": {
+    "0.0": 0.9775,
+    "1.0": 0.8461
+   },
+   "positive_rate_by_listed_now": {
+    "0.0": 0.7241,
+    "1.0": 0.354
+   },
+   "labeled_vs_listed_now_auc": 0.5657
+  },
+  "_status": "ok",
+  "_seconds": 0
+ },
+ "c_family": {
+  "policy": "Grąžos ir etiketės NESKAIČIUOTOS. Tik kainų prieinamumo būsenos ir išbrauktų įmonių kainų aprėptis (D1 vartai).",
+  "d1_gate": {
+   "12": {
+    "exits_in_window": 1890,
+    "exits_with_price_through_exit": 220,
+    "coverage": 0.1164,
+    "bankrupt_exits": 182,
+    "bankrupt_with_price": 4,
+    "bankrupt_coverage": 0.022,
+    "by_exit_type": {
+     "delisted_other": {
+      "n": 322,
+      "with_price": 195
+     },
+     "acquired": {
+      "n": 1273,
+      "with_price": 19
+     },
+     "bankrupt": {
+      "n": 182,
+      "with_price": 4
+     },
+     "went_private": {
+      "n": 110,
+      "with_price": 2
+     },
+     "unknown": {
+      "n": 3,
+      "with_price": 0
+     }
+    },
+    "gate_pass": false,
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "36": {
+    "exits_in_window": 5306,
+    "exits_with_price_through_exit": 570,
+    "coverage": 0.1074,
+    "bankrupt_exits": 609,
+    "bankrupt_with_price": 8,
+    "bankrupt_coverage": 0.0131,
+    "by_exit_type": {
+     "delisted_other": {
+      "n": 915,
+      "with_price": 503
+     },
+     "acquired": {
+      "n": 3472,
+      "with_price": 54
+     },
+     "went_private": {
+      "n": 301,
+      "with_price": 5
+     },
+     "bankrupt": {
+      "n": 609,
+      "with_price": 8
+     },
+     "unknown": {
+      "n": 9,
+      "with_price": 0
+     }
+    },
+    "gate_pass": false,
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "60": {
+    "exits_in_window": 8030,
+    "exits_with_price_through_exit": 833,
+    "coverage": 0.1037,
+    "bankrupt_exits": 952,
+    "bankrupt_with_price": 16,
+    "bankrupt_coverage": 0.0168,
+    "by_exit_type": {
+     "delisted_other": {
+      "n": 1389,
+      "with_price": 729
+     },
+     "acquired": {
+      "n": 5198,
+      "with_price": 82
+     },
+     "went_private": {
+      "n": 477,
+      "with_price": 6
+     },
+     "bankrupt": {
+      "n": 952,
+      "with_price": 16
+     },
+     "unknown": {
+      "n": 14,
+      "with_price": 0
+     }
+    },
+    "gate_pass": false,
+    "price_states": {
+     "price_available_at_end": 13144,
+     "not_priced_at_t": 10683,
+     "incomplete_window": 2246
+    }
+   }
+  },
+  "targets": {
+   "ret_rel_spy_12_v1": {
+    "horizon_months": 12,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "ret_rel_spy_36_v1": {
+    "horizon_months": 36,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "ret_rel_spy_60_v1": {
+    "horizon_months": 60,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 13144,
+     "not_priced_at_t": 10683,
+     "incomplete_window": 2246
+    }
+   },
+   "top_q_rel_spy_12_v1": {
+    "horizon_months": 12,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "top_q_rel_spy_36_v1": {
+    "horizon_months": 36,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "ret_rel_sector_12_v1": {
+    "horizon_months": 12,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "ret_rel_sector_36_v1": {
+    "horizon_months": 36,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "ret_rel_iwm_36_v1": {
+    "horizon_months": 36,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "ret_rel_iwm_60_v1": {
+    "horizon_months": 60,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 13144,
+     "not_priced_at_t": 10683,
+     "incomplete_window": 2246
+    }
+   },
+   "mdd50_12_v1": {
+    "horizon_months": 12,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   },
+   "underperf_severe_36_v1": {
+    "horizon_months": 36,
+    "status": "BLOCKED_BY_D1_GATE",
+    "price_states": {
+     "price_available_at_end": 15390,
+     "not_priced_at_t": 10683
+    }
+   }
+  },
+  "_status": "ok",
+  "_seconds": 8
+ },
+ "guards": [
+  {
+   "name": "V6.2 užšaldytas rinkinys nepakeistas",
+   "ok": true,
+   "detail": {
+    "stored_sha": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+    "recomputed_sha": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+    "expected": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c"
+   }
+  },
+  {
+   "name": "tikslai nėra tarp V6.2 požymių",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "name": "V6.2 lentelė – ta pati (SHA-256)",
+   "ok": true,
+   "detail": {
+    "path": "work_v6/v62_panel.csv.gz",
+    "sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+    "expected_sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+    "v62_data_version": "v6s2-v4-4dd707e2041306f1-41ae2acf",
+    "rows": 26073
+   }
+  },
+  {
+   "name": "tik kūrimo kohortos 2012–2021",
+   "ok": true,
+   "detail": [
+    2012,
+    2021
+   ]
+  },
+  {
+   "name": "duomenų versija žinoma (SHA-256 visiems šaltiniams + kainų maiša)",
+   "ok": true,
+   "detail": {
+    "companyfacts": "ebcf4d3e32db",
+    "submissions": "89fd216342d7",
+    "company_tickers_exchange": "a64333df6113",
+    "yahoo_prices": "cb8716c153f1",
+    "prices": "cb8716c153f133c0"
+   }
+  },
+  {
+   "name": "skaidymai atstatyti (faktinė kaina) ir dividendai įskaičiuoti tik į grąžą",
+   "ok": true,
+   "detail": {
+    "as_traded_2016_12": {
+     "AAPL": 115.82,
+     "NVDA": 106.74,
+     "KO": 41.46
+    },
+    "ko_total_return_gt_price_return": true
+   }
+  },
+  {
+   "name": "etiketės perskaičiuojamos iš kilmės",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "ateities įrašai po t, bazė ≤ t",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "etiketės nekinta pašalinus faktus po t + horizontas + 120 d.",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "deterministiška",
+   "ok": true,
+   "detail": 0
+  }
+ ],
+ "finished": "2026-12-07T13:11:01.421411+00:00",
+ "status": "ok"
+}
