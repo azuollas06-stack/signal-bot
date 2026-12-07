@@ -1,0 +1,54 @@
+name: InvestAI v6.3 (tikslai ir auditai – be mokymo)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Kūrimo kohortos 2012–2021 (V6.2 lentelė – artefaktas, SHA tikrinamas).
+# Jokio mokymo, H1 (2023/2024) tikslų, 2022+ kohortų, reitingų, signalų, Telegram, svetainės ar main pakeitimų.
+# Rezultatai – tik out_v6/stage3/.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v6_stage3.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  targets:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: V6.2 lentelė (pakartotinis naudojimas, ne perskaičiavimas)
+        uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Automatiniai testai (V2–V6)
+        run: |
+          mkdir -p out_v6/stage3
+          python -m pytest -q tests/ 2>&1 | tee out_v6/stage3/pytest.txt
+      - name: V6.3 tikslai
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.run_v63
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || { echo "ne V5 šaka – neįrašoma"; exit 0; }
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/stage3 || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "v6: 6.3 tikslai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
