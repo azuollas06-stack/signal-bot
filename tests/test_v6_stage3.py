@@ -164,3 +164,13 @@ def test_run_refuses_overwrite(tmp_path, monkeypatch):
     (tmp_path / "manifest.json").write_text("{}")
     monkeypatch.setattr(R, "OUT", str(tmp_path))
     assert R.main() == 2
+
+
+def test_c_price_state_current_month_is_incomplete():
+    idx = pd.date_range("2020-01-31", "2026-11-30", freq="ME")
+    px = pd.DataFrame({"close": 1.0}, index=idx)
+    cut = pd.Timestamp("2026-12-01")
+    assert R.price_state(True, pd.Timestamp("2026-12-01"), cut, px, False) == "incomplete_window"   # 2021 kohorta, 60 mėn.
+    assert R.price_state(True, pd.Timestamp("2025-12-01"), cut, px, False) == "price_available_at_end"
+    assert R.price_state(True, pd.Timestamp("2025-12-01"), cut, px[px.index < "2024-01-01"], True) == "exit_in_window"
+    assert R.price_state(False, pd.Timestamp("2025-12-01"), cut, None, False) == "not_priced_at_t"

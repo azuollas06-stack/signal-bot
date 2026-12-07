@@ -1,0 +1,1 @@
+Pirmasis V6.3 paleidimas (47824293262). Defektas: C šeimos kainų būsenose 2021 m. kohortos 60 mėn. langas (pabaiga einamajame mėnesyje) pažymėtas price_gap / exit_in_window vietoj incomplete_window. A/B etiketės nepaveiktos, bet visas paleidimas pakartotas, kad rezultatai būtų iš vieno kodo varianto. Nenaudoti.

@@ -88,6 +88,17 @@ def row_ctx(r, D):
             "px": D["prices"].get(r.tic) if isinstance(r.tic, str) else None, "exit": ex, "iv_end": (iv or {}).get("end")}
 
 
+def price_state(priced, end, cut, px, exited):
+    """C šeimos kainų būsena be grąžų. end – lango pabaigos mėnuo; cut – einamasis (nebaigtas) mėnuo."""
+    if not priced:
+        return "not_priced_at_t"
+    if end >= cut:                                       # lango pabaigos mėnuo dar nebaigtas
+        return "incomplete_window"
+    if px is not None and (px.index >= end).any():
+        return "price_available_at_end"
+    return "exit_in_window" if exited else "price_gap"
+
+
 def recompute_from_prov(tid, p):
     """Nepriklausomas etiketės perskaičiavimas tik iš išsaugotos kilmės (be faktų paieškos)."""
     v = lambda k: (p.get(k) or [None, None])[1]
@@ -345,16 +356,7 @@ def main():
                     if typ == "bankrupt":
                         bk_n += 1
                         bk_cov += int(covered)
-                if int(r.priced) != 1:
-                    st.append("not_priced_at_t")
-                elif end > cut:
-                    st.append("incomplete_window")
-                elif px is not None and (px.index >= end).any():
-                    st.append("price_available_at_end")
-                elif ex:
-                    st.append("exit_in_window")
-                else:
-                    st.append("price_gap")
+                st.append(price_state(int(r.priced) == 1, end, cut, px, ex))
             gate[m] = {"exits_in_window": ex_n, "exits_with_price_through_exit": ex_cov, "coverage": r4(ex_cov / ex_n) if ex_n else None,
                        "bankrupt_exits": bk_n, "bankrupt_with_price": bk_cov, "bankrupt_coverage": r4(bk_cov / bk_n) if bk_n else None,
                        "by_exit_type": {k: {"n": v[0], "with_price": v[1]} for k, v in by_type.items()},
