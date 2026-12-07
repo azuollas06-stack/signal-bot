@@ -1,0 +1,16 @@
+{
+ "version": "embargo_v64",
+ "approved": "2026-12-07 savininko sprendimas „INVESTAI V6.4 — RESEARCH HARDENING & D1 DATA RECOVERY“, Decision 2",
+ "rule": "embargo_years = target_horizon_years + 1 (verslo tikslams); papildomai: mokymo etiketė turi būti žinoma (available ≤ testo data) ir jos langas pasibaigęs (window_end ≤ testo data)",
+ "never_weaken": true,
+ "supersedes": "INVESTAI_V6_VALIDATION_PROTOCOL.md v1 2 sk. (E ≥ horizontas) – verslo tikslams",
+ "targets": {
+  "hg_biz_g12_v1": {"horizon_months": 12, "embargo_years": 2, "kind": "business"},
+  "hg_biz_g36_v1": {"horizon_months": 36, "embargo_years": 4, "kind": "business"},
+  "hg_biz_g60_v1": {"horizon_months": 60, "embargo_years": 6, "kind": "business"},
+  "qv_q12_v1": {"horizon_months": 12, "embargo_years": 2, "kind": "business"},
+  "qv_q36_v1": {"horizon_months": 36, "embargo_years": 4, "kind": "business"},
+  "qv_q60_v1": {"horizon_months": 60, "embargo_years": 6, "kind": "business"},
+  "qv_deterioration36_v1": {"horizon_months": 36, "embargo_years": 4, "kind": "business"}
+ }
+}
