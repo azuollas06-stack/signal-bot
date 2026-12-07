@@ -1,0 +1,57 @@
+name: InvestAI v6.5a + D1 (diagnostinis zondas ir D1 imtis)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Savininko patvirtinta 2026-12-07.
+# D1: tik SEC submissions (nemokama) + V6.2 lentelė; jokių tiekėjų užklausų. V6.5a: diagnostinis etiketės buvimo zondas –
+# ne investavimo modelis; jokių A/B/C prognozavimo modelių, reitingų ar signalų. Rezultatai – out_v6/stage5/ ir eksperimentų žurnalas.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v6_stage5.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  stage5:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Testai
+        run: |
+          mkdir -p out_v6/stage5
+          python -m pytest -q tests/ 2>&1 | tee out_v6/stage5/pytest.txt
+      - name: D1 imtis
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.d1_sample
+      - name: V6.5a diagnostinis zondas
+        run: python -m v6.probe_v65a
+      - name: Įrašyti (tik V5 šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/stage5 out_v6/experiment_log_v6.jsonl || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "v6: 6.5a zondas ir D1 imtis ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
