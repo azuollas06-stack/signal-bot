@@ -1,0 +1,259 @@
+{
+ "stage": "V6.5a",
+ "purpose": "diagnostinis etiketės buvimo zondas – ne investavimo modelis",
+ "code_commit": "0ebc0c67509ce243b0547d2eabc6454d79809f48",
+ "generated": "2026-12-07T14:27:23+00:00",
+ "feature_set": "fund_v6_tree",
+ "n_features": 115,
+ "feature_set_sha": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+ "targets_sha": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+ "states_sha": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9",
+ "hgb": {
+  "max_iter": 200,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 31,
+  "min_samples_leaf": 50,
+  "l2_regularization": 1.0,
+  "early_stopping": false,
+  "random_state": 0
+ },
+ "logit": {
+  "C": 0.1,
+  "max_iter": 3000
+ },
+ "probes": {
+  "qv_q36_v1|avail|company_disjoint|v2_allnan_guard": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 143,
+     "train_pos": 90,
+     "test_rows": 1111,
+     "test_pos": 680,
+     "train_cohorts": [
+      2012,
+      2013
+     ],
+     "hgb_dropped_all_nan": [
+      "rev_cagr5"
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 258,
+     "train_pos": 181,
+     "test_rows": 1234,
+     "test_pos": 754,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ],
+     "hgb_dropped_all_nan": []
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 342,
+     "train_pos": 222,
+     "test_rows": 1329,
+     "test_pos": 842,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ],
+     "hgb_dropped_all_nan": []
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 432,
+     "train_pos": 277,
+     "test_rows": 1466,
+     "test_pos": 947,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ],
+     "hgb_dropped_all_nan": []
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 491,
+     "train_pos": 298,
+     "test_rows": 1678,
+     "test_pos": 1108,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ],
+     "hgb_dropped_all_nan": []
+    }
+   ],
+   "rows": 11437,
+   "pos": 6843,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 6818,
+     "pos": 4331,
+     "prevalence": 0.6352,
+     "auc": 0.7531,
+     "pr_auc": 0.8401,
+     "auc_within_year": 0.7541
+    }
+   }
+  },
+  "qv_q60_v1|avail|company_disjoint|v2_allnan_guard": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 162,
+     "train_pos": 122,
+     "test_rows": 1329,
+     "test_pos": 906,
+     "train_cohorts": [
+      2012,
+      2013
+     ],
+     "hgb_dropped_all_nan": [
+      "rev_cagr5"
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 257,
+     "train_pos": 181,
+     "test_rows": 1466,
+     "test_pos": 1019,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ],
+     "hgb_dropped_all_nan": []
+    }
+   ],
+   "rows": 9759,
+   "pos": 6360,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 2795,
+     "pos": 1925,
+     "prevalence": 0.6887,
+     "auc": 0.7228,
+     "pr_auc": 0.8394,
+     "auc_within_year": 0.7234
+    }
+   }
+  },
+  "qv_deterioration36_v1|avail|company_disjoint|v2_allnan_guard": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 143,
+     "train_pos": 90,
+     "test_rows": 1111,
+     "test_pos": 944,
+     "train_cohorts": [
+      2012,
+      2013
+     ],
+     "hgb_dropped_all_nan": [
+      "rev_cagr5"
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 258,
+     "train_pos": 191,
+     "test_rows": 1234,
+     "test_pos": 1053,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ],
+     "hgb_dropped_all_nan": []
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 342,
+     "train_pos": 248,
+     "test_rows": 1329,
+     "test_pos": 1134,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ],
+     "hgb_dropped_all_nan": []
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 432,
+     "train_pos": 309,
+     "test_rows": 1466,
+     "test_pos": 1259,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ],
+     "hgb_dropped_all_nan": []
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 491,
+     "train_pos": 372,
+     "test_rows": 1678,
+     "test_pos": 1449,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ],
+     "hgb_dropped_all_nan": []
+    }
+   ],
+   "rows": 11437,
+   "pos": 9689,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 6818,
+     "pos": 5839,
+     "prevalence": 0.8564,
+     "auc": 0.9625,
+     "pr_auc": 0.99,
+     "auc_within_year": 0.958
+    }
+   }
+  }
+ },
+ "company_probes": {},
+ "importance": {},
+ "rerun_of": [
+  "qv_q36_v1|avail|company_disjoint",
+  "qv_q60_v1|avail|company_disjoint",
+  "qv_deterioration36_v1|avail|company_disjoint"
+ ],
+ "rerun_reason": "v1: ValueError HGB, kai mokymo stulpelis visas NaN; v2: tokie stulpeliai praleidžiami"
+}
