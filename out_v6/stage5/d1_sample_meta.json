@@ -1,0 +1,135 @@
+{
+ "seed": "investai-v65a-d1-sample-2026-12-07",
+ "allocation": {
+  "bankrupt": 90,
+  "acquired": 90,
+  "delisted_other": 75,
+  "went_private": 30,
+  "unknown": 15
+ },
+ "year_groups": [
+  [
+   2013,
+   2015
+  ],
+  [
+   2016,
+   2018
+  ],
+  [
+   2019,
+   2021
+  ],
+  [
+   2022,
+   2026
+  ]
+ ],
+ "size_groups": "PF kvintiliai: 0–1 small, 2–3 mid, 4 large; NaN unknown",
+ "panel_sha": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+ "submissions_last_modified": "Sat, 05 Dec 2026 23:22:07 GMT",
+ "generated": "2026-12-07T14:13:18.438652+00:00",
+ "population": {
+  "companies_with_exit": 2654,
+  "by_exit_type": {
+   "acquired": 1744,
+   "delisted_other": 396,
+   "bankrupt": 335,
+   "went_private": 161,
+   "unknown": 18
+  },
+  "by_cell": {
+   "acquired|2013-2015|large": 55,
+   "acquired|2013-2015|mid": 148,
+   "acquired|2013-2015|small": 171,
+   "acquired|2016-2018|large": 58,
+   "acquired|2016-2018|mid": 185,
+   "acquired|2016-2018|small": 182,
+   "acquired|2016-2018|unknown": 1,
+   "acquired|2019-2021|large": 42,
+   "acquired|2019-2021|mid": 160,
+   "acquired|2019-2021|small": 184,
+   "acquired|2022-2026|large": 63,
+   "acquired|2022-2026|mid": 233,
+   "acquired|2022-2026|small": 261,
+   "acquired|2022-2026|unknown": 1,
+   "bankrupt|2013-2015|large": 1,
+   "bankrupt|2013-2015|mid": 9,
+   "bankrupt|2013-2015|small": 35,
+   "bankrupt|2016-2018|mid": 12,
+   "bankrupt|2016-2018|small": 53,
+   "bankrupt|2019-2021|mid": 13,
+   "bankrupt|2019-2021|small": 73,
+   "bankrupt|2022-2026|large": 8,
+   "bankrupt|2022-2026|mid": 38,
+   "bankrupt|2022-2026|small": 92,
+   "bankrupt|2022-2026|unknown": 1,
+   "delisted_other|2013-2015|large": 5,
+   "delisted_other|2013-2015|mid": 4,
+   "delisted_other|2013-2015|small": 32,
+   "delisted_other|2016-2018|large": 8,
+   "delisted_other|2016-2018|mid": 8,
+   "delisted_other|2016-2018|small": 57,
+   "delisted_other|2019-2021|large": 34,
+   "delisted_other|2019-2021|mid": 11,
+   "delisted_other|2019-2021|small": 44,
+   "delisted_other|2022-2026|large": 52,
+   "delisted_other|2022-2026|mid": 23,
+   "delisted_other|2022-2026|small": 114,
+   "delisted_other|2022-2026|unknown": 4,
+   "unknown|2013-2015|mid": 1,
+   "unknown|2013-2015|small": 1,
+   "unknown|2016-2018|mid": 1,
+   "unknown|2016-2018|small": 2,
+   "unknown|2019-2021|small": 2,
+   "unknown|2022-2026|mid": 1,
+   "unknown|2022-2026|small": 8,
+   "unknown|2022-2026|unknown": 2,
+   "went_private|2013-2015|large": 4,
+   "went_private|2013-2015|mid": 8,
+   "went_private|2013-2015|small": 14,
+   "went_private|2016-2018|large": 1,
+   "went_private|2016-2018|mid": 10,
+   "went_private|2016-2018|small": 28,
+   "went_private|2019-2021|mid": 19,
+   "went_private|2019-2021|small": 21,
+   "went_private|2022-2026|large": 2,
+   "went_private|2022-2026|mid": 17,
+   "went_private|2022-2026|small": 37
+  },
+  "end_conf": {
+   "document": 2618,
+   "approx": 36
+  }
+ },
+ "sample": {
+  "n": 300,
+  "by_exit_type": {
+   "bankrupt": 90,
+   "acquired": 90,
+   "delisted_other": 75,
+   "went_private": 30,
+   "unknown": 15
+  },
+  "by_year_group": {
+   "2022-2026": 89,
+   "2013-2015": 72,
+   "2016-2018": 72,
+   "2019-2021": 67
+  },
+  "by_size": {
+   "small": 117,
+   "mid": 105,
+   "large": 69,
+   "unknown": 9
+  },
+  "with_any_ticker": 43,
+  "with_sec_ticker": 43,
+  "with_yahoo_ticker": 42,
+  "end_conf": {
+   "document": 283,
+   "approx": 17
+  }
+ },
+ "sha256": "9a87583c9b0e34b05e5bfc8d40b0ad68536294067835a851e7c1721049f583fc"
+}

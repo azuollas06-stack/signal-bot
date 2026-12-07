@@ -1,0 +1,7938 @@
+{
+ "stage": "V6.5a",
+ "purpose": "diagnostinis etiketės buvimo zondas – ne investavimo modelis",
+ "code_commit": "e882a57cf4676c2e3ab2d1aae8a68f96b45d5379",
+ "generated": "2026-12-07T14:13:19+00:00",
+ "feature_set": "fund_v6_tree",
+ "n_features": 115,
+ "feature_set_sha": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+ "targets_sha": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+ "states_sha": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9",
+ "hgb": {
+  "max_iter": 200,
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 31,
+  "min_samples_leaf": 50,
+  "l2_regularization": 1.0,
+  "early_stopping": false,
+  "random_state": 0
+ },
+ "logit": {
+  "C": 0.1,
+  "max_iter": 3000
+ },
+ "probes": {
+  "hg_biz_g12_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 4405,
+     "train_pos": 4060,
+     "test_rows": 2284,
+     "test_pos": 2061,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 6678,
+     "train_pos": 6129,
+     "test_rows": 2272,
+     "test_pos": 2044,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 8962,
+     "train_pos": 8190,
+     "test_rows": 2219,
+     "test_pos": 2038,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 11234,
+     "train_pos": 10234,
+     "test_rows": 2358,
+     "test_pos": 2189,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 13453,
+     "train_pos": 12272,
+     "test_rows": 2378,
+     "test_pos": 2215,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 15811,
+     "train_pos": 14461,
+     "test_rows": 2410,
+     "test_pos": 2251,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 18189,
+     "train_pos": 16676,
+     "test_rows": 2579,
+     "test_pos": 2415,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 23178,
+   "pos": 21342,
+   "best_univariate_by_year": {
+    "2015": "n_quarters_hist",
+    "2016": "n_quarters_hist",
+    "2017": "n_quarters_hist",
+    "2018": "n_quarters_hist",
+    "2019": "n_quarters_hist",
+    "2020": "n_quarters_hist",
+    "2021": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 16500,
+     "pos": 15213,
+     "prevalence": 0.922,
+     "auc": 0.7238,
+     "pr_auc": 0.9592,
+     "auc_within_year": 0.7407
+    },
+    "logit": {
+     "n": 16500,
+     "pos": 15213,
+     "prevalence": 0.922,
+     "auc": 0.7042,
+     "pr_auc": 0.9569,
+     "auc_within_year": 0.7148
+    },
+    "missing_count": {
+     "n": 16500,
+     "pos": 15213,
+     "prevalence": 0.922,
+     "auc": 0.582,
+     "pr_auc": 0.9376,
+     "auc_within_year": 0.5825
+    },
+    "size_log_public_float": {
+     "n": 16500,
+     "pos": 15213,
+     "prevalence": 0.922,
+     "auc": 0.5961,
+     "pr_auc": 0.9438,
+     "auc_within_year": 0.5976
+    },
+    "best_univariate_train": {
+     "n": 16500,
+     "pos": 15213,
+     "prevalence": 0.922,
+     "auc": 0.5545,
+     "pr_auc": 0.9377,
+     "auc_within_year": 0.596
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "size_log_public_float",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1431,
+    "ci95": [
+     0.1211,
+     0.1639
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 6054,
+      "pos": 4973,
+      "auc_hgb": 0.65,
+      "auc_hgb_within_year": 0.6526,
+      "auc_best_baseline": 0.5275,
+      "auc_best_baseline_within_year": 0.5281
+     },
+     "1": {
+      "n": 10446,
+      "pos": 10240,
+      "auc_hgb": 0.7963,
+      "auc_hgb_within_year": 0.8212,
+      "auc_best_baseline": 0.6053,
+      "auc_best_baseline_within_year": 0.6208
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 2836,
+      "pos": 2526,
+      "auc_hgb": 0.7364,
+      "auc_hgb_within_year": 0.7498,
+      "auc_best_baseline": 0.4158,
+      "auc_best_baseline_within_year": 0.4241
+     },
+     "1.0": {
+      "n": 3137,
+      "pos": 2801,
+      "auc_hgb": 0.6811,
+      "auc_hgb_within_year": 0.6902,
+      "auc_best_baseline": 0.5297,
+      "auc_best_baseline_within_year": 0.5378
+     },
+     "2.0": {
+      "n": 3290,
+      "pos": 3022,
+      "auc_hgb": 0.6851,
+      "auc_hgb_within_year": 0.7101,
+      "auc_best_baseline": 0.4953,
+      "auc_best_baseline_within_year": 0.487
+     },
+     "3.0": {
+      "n": 3344,
+      "pos": 3114,
+      "auc_hgb": 0.7007,
+      "auc_hgb_within_year": 0.7162,
+      "auc_best_baseline": 0.5294,
+      "auc_best_baseline_within_year": 0.518
+     },
+     "4.0": {
+      "n": 3327,
+      "pos": 3197,
+      "auc_hgb": 0.6696,
+      "auc_hgb_within_year": 0.7108,
+      "auc_best_baseline": 0.538,
+      "auc_best_baseline_within_year": 0.5367
+     },
+     "nan": {
+      "n": 566,
+      "pos": 553,
+      "auc_hgb": 0.8656,
+      "auc_hgb_within_year": 0.8603,
+      "auc_best_baseline": 0.4556,
+      "auc_best_baseline_within_year": 0.5
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 564,
+      "pos": 535,
+      "auc_hgb": 0.6461,
+      "auc_hgb_within_year": 0.7207,
+      "auc_best_baseline": 0.5315,
+      "auc_best_baseline_within_year": 0.6123
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1749,
+      "pos": 1601,
+      "auc_hgb": 0.7479,
+      "auc_hgb_within_year": 0.7522,
+      "auc_best_baseline": 0.6043,
+      "auc_best_baseline_within_year": 0.5974
+     },
+     "Gamyba": {
+      "n": 7381,
+      "pos": 6897,
+      "auc_hgb": 0.7007,
+      "auc_hgb_within_year": 0.7214,
+      "auc_best_baseline": 0.6012,
+      "auc_best_baseline_within_year": 0.6055
+     },
+     "Kasyba ir energetika": {
+      "n": 826,
+      "pos": 711,
+      "auc_hgb": 0.801,
+      "auc_hgb_within_year": 0.8027,
+      "auc_best_baseline": 0.6366,
+      "auc_best_baseline_within_year": 0.6565
+     },
+     "Mažmeninė prekyba": {
+      "n": 1168,
+      "pos": 1097,
+      "auc_hgb": 0.7616,
+      "auc_hgb_within_year": 0.7664,
+      "auc_best_baseline": 0.7082,
+      "auc_best_baseline_within_year": 0.7068
+     },
+     "Paslaugos": {
+      "n": 3062,
+      "pos": 2789,
+      "auc_hgb": 0.681,
+      "auc_hgb_within_year": 0.7041,
+      "auc_best_baseline": 0.5464,
+      "auc_best_baseline_within_year": 0.5422
+     },
+     "Statyba": {
+      "n": 251,
+      "pos": 223,
+      "auc_hgb": 0.9055,
+      "auc_hgb_within_year": 0.9409,
+      "auc_best_baseline": 0.5841,
+      "auc_best_baseline_within_year": 0.5306
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1395,
+      "pos": 1264,
+      "auc_hgb": 0.731,
+      "auc_hgb_within_year": 0.7486,
+      "auc_best_baseline": 0.622,
+      "auc_best_baseline_within_year": 0.6283
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2284,
+      "pos": 2061,
+      "auc_hgb": 0.725,
+      "auc_hgb_within_year": 0.725,
+      "auc_best_baseline": 0.5715,
+      "auc_best_baseline_within_year": 0.5715
+     },
+     "2016": {
+      "n": 2272,
+      "pos": 2044,
+      "auc_hgb": 0.7115,
+      "auc_hgb_within_year": 0.7115,
+      "auc_best_baseline": 0.5831,
+      "auc_best_baseline_within_year": 0.5831
+     },
+     "2017": {
+      "n": 2219,
+      "pos": 2038,
+      "auc_hgb": 0.7687,
+      "auc_hgb_within_year": 0.7687,
+      "auc_best_baseline": 0.5692,
+      "auc_best_baseline_within_year": 0.5692
+     },
+     "2018": {
+      "n": 2358,
+      "pos": 2189,
+      "auc_hgb": 0.6928,
+      "auc_hgb_within_year": 0.6928,
+      "auc_best_baseline": 0.6196,
+      "auc_best_baseline_within_year": 0.6196
+     },
+     "2019": {
+      "n": 2378,
+      "pos": 2215,
+      "auc_hgb": 0.7821,
+      "auc_hgb_within_year": 0.7821,
+      "auc_best_baseline": 0.6573,
+      "auc_best_baseline_within_year": 0.6573
+     },
+     "2020": {
+      "n": 2410,
+      "pos": 2251,
+      "auc_hgb": 0.7591,
+      "auc_hgb_within_year": 0.7591,
+      "auc_best_baseline": 0.5931,
+      "auc_best_baseline_within_year": 0.5931
+     },
+     "2021": {
+      "n": 2579,
+      "pos": 2415,
+      "auc_hgb": 0.7446,
+      "auc_hgb_within_year": 0.7446,
+      "auc_best_baseline": 0.5872,
+      "auc_best_baseline_within_year": 0.5872
+     }
+    }
+   }
+  },
+  "hg_biz_g12_v1|avail|company_disjoint": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 1002,
+     "train_pos": 717,
+     "test_rows": 2284,
+     "test_pos": 2061,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 1769,
+     "train_pos": 1313,
+     "test_rows": 2272,
+     "test_pos": 2044,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 2615,
+     "train_pos": 1953,
+     "test_rows": 2219,
+     "test_pos": 2038,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 3548,
+     "train_pos": 2753,
+     "test_rows": 2358,
+     "test_pos": 2189,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 4472,
+     "train_pos": 3544,
+     "test_rows": 2378,
+     "test_pos": 2215,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 5357,
+     "train_pos": 4272,
+     "test_rows": 2410,
+     "test_pos": 2251,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 6289,
+     "train_pos": 5048,
+     "test_rows": 2579,
+     "test_pos": 2415,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 23178,
+   "pos": 21342,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 16500,
+     "pos": 15213,
+     "prevalence": 0.922,
+     "auc": 0.6833,
+     "pr_auc": 0.9546,
+     "auc_within_year": 0.6828
+    }
+   }
+  },
+  "hg_biz_g12_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 4274,
+     "train_pos": 214,
+     "test_rows": 2207,
+     "test_pos": 146,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 6476,
+     "train_pos": 347,
+     "test_rows": 2174,
+     "test_pos": 130,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 8683,
+     "train_pos": 493,
+     "test_rows": 2147,
+     "test_pos": 109,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 10857,
+     "train_pos": 623,
+     "test_rows": 2311,
+     "test_pos": 122,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 13004,
+     "train_pos": 732,
+     "test_rows": 2332,
+     "test_pos": 117,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 15315,
+     "train_pos": 854,
+     "test_rows": 2373,
+     "test_pos": 122,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 17647,
+     "train_pos": 971,
+     "test_rows": 2533,
+     "test_pos": 118,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 22553,
+   "pos": 1211,
+   "best_univariate_by_year": {
+    "2015": "log_public_float",
+    "2016": "k8_days_since_agreement",
+    "2017": "k8_days_since_agreement",
+    "2018": "asset_g",
+    "2019": "k8_days_since_agreement",
+    "2020": "k8_days_since_agreement",
+    "2021": "k8_days_since_agreement"
+   },
+   "models": {
+    "hgb": {
+     "n": 16077,
+     "pos": 864,
+     "prevalence": 0.0537,
+     "auc": 0.6771,
+     "pr_auc": 0.1546,
+     "auc_within_year": 0.6995
+    },
+    "logit": {
+     "n": 16077,
+     "pos": 864,
+     "prevalence": 0.0537,
+     "auc": 0.6604,
+     "pr_auc": 0.1254,
+     "auc_within_year": 0.6696
+    },
+    "missing_count": {
+     "n": 16077,
+     "pos": 864,
+     "prevalence": 0.0537,
+     "auc": 0.4917,
+     "pr_auc": 0.0521,
+     "auc_within_year": 0.49
+    },
+    "size_log_public_float": {
+     "n": 16077,
+     "pos": 864,
+     "prevalence": 0.0537,
+     "auc": 0.5815,
+     "pr_auc": 0.0632,
+     "auc_within_year": 0.581
+    },
+    "best_univariate_train": {
+     "n": 16077,
+     "pos": 864,
+     "prevalence": 0.0537,
+     "auc": 0.573,
+     "pr_auc": 0.0649,
+     "auc_within_year": 0.6006
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0989,
+    "ci95": [
+     0.0772,
+     0.1223
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 5834,
+      "pos": 861,
+      "auc_hgb": 0.6091,
+      "auc_hgb_within_year": 0.6105,
+      "auc_best_baseline": 0.5348,
+      "auc_best_baseline_within_year": 0.5629
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 2715,
+      "pos": 189,
+      "auc_hgb": 0.7258,
+      "auc_hgb_within_year": 0.7356,
+      "auc_best_baseline": 0.541,
+      "auc_best_baseline_within_year": 0.5278
+     },
+     "1.0": {
+      "n": 3028,
+      "pos": 227,
+      "auc_hgb": 0.637,
+      "auc_hgb_within_year": 0.6463,
+      "auc_best_baseline": 0.5615,
+      "auc_best_baseline_within_year": 0.5828
+     },
+     "2.0": {
+      "n": 3211,
+      "pos": 189,
+      "auc_hgb": 0.5959,
+      "auc_hgb_within_year": 0.6371,
+      "auc_best_baseline": 0.569,
+      "auc_best_baseline_within_year": 0.5919
+     },
+     "3.0": {
+      "n": 3279,
+      "pos": 165,
+      "auc_hgb": 0.6409,
+      "auc_hgb_within_year": 0.6685,
+      "auc_best_baseline": 0.5773,
+      "auc_best_baseline_within_year": 0.6233
+     },
+     "4.0": {
+      "n": 3291,
+      "pos": 94,
+      "auc_hgb": 0.6168,
+      "auc_hgb_within_year": 0.6464,
+      "auc_best_baseline": 0.6202,
+      "auc_best_baseline_within_year": 0.6365
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 558,
+      "pos": 23,
+      "auc_hgb": 0.7334,
+      "auc_hgb_within_year": 0.773,
+      "auc_best_baseline": 0.5334,
+      "auc_best_baseline_within_year": 0.5877
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1677,
+      "pos": 76,
+      "auc_hgb": 0.6374,
+      "auc_hgb_within_year": 0.6431,
+      "auc_best_baseline": 0.4937,
+      "auc_best_baseline_within_year": 0.6017
+     },
+     "Gamyba": {
+      "n": 7225,
+      "pos": 328,
+      "auc_hgb": 0.6596,
+      "auc_hgb_within_year": 0.6768,
+      "auc_best_baseline": 0.5725,
+      "auc_best_baseline_within_year": 0.5908
+     },
+     "Kasyba ir energetika": {
+      "n": 776,
+      "pos": 65,
+      "auc_hgb": 0.7702,
+      "auc_hgb_within_year": 0.7853,
+      "auc_best_baseline": 0.5841,
+      "auc_best_baseline_within_year": 0.6566
+     },
+     "Mažmeninė prekyba": {
+      "n": 1151,
+      "pos": 54,
+      "auc_hgb": 0.7279,
+      "auc_hgb_within_year": 0.7416,
+      "auc_best_baseline": 0.596,
+      "auc_best_baseline_within_year": 0.6629
+     },
+     "Paslaugos": {
+      "n": 2997,
+      "pos": 208,
+      "auc_hgb": 0.6486,
+      "auc_hgb_within_year": 0.6888,
+      "auc_best_baseline": 0.5915,
+      "auc_best_baseline_within_year": 0.6016
+     },
+     "Statyba": {
+      "n": 234,
+      "pos": 11,
+      "auc_hgb": 0.8227,
+      "auc_hgb_within_year": 0.8464,
+      "auc_best_baseline": 0.6105,
+      "auc_best_baseline_within_year": 0.8072
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1358,
+      "pos": 94,
+      "auc_hgb": 0.6695,
+      "auc_hgb_within_year": 0.6929,
+      "auc_best_baseline": 0.5641,
+      "auc_best_baseline_within_year": 0.5631
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2207,
+      "pos": 146,
+      "auc_hgb": 0.73,
+      "auc_hgb_within_year": 0.73,
+      "auc_best_baseline": 0.5746,
+      "auc_best_baseline_within_year": 0.5746
+     },
+     "2016": {
+      "n": 2174,
+      "pos": 130,
+      "auc_hgb": 0.6175,
+      "auc_hgb_within_year": 0.6175,
+      "auc_best_baseline": 0.5653,
+      "auc_best_baseline_within_year": 0.5653
+     },
+     "2017": {
+      "n": 2147,
+      "pos": 109,
+      "auc_hgb": 0.6821,
+      "auc_hgb_within_year": 0.6821,
+      "auc_best_baseline": 0.5945,
+      "auc_best_baseline_within_year": 0.5945
+     },
+     "2018": {
+      "n": 2311,
+      "pos": 122,
+      "auc_hgb": 0.6982,
+      "auc_hgb_within_year": 0.6982,
+      "auc_best_baseline": 0.5864,
+      "auc_best_baseline_within_year": 0.5864
+     },
+     "2019": {
+      "n": 2332,
+      "pos": 117,
+      "auc_hgb": 0.7387,
+      "auc_hgb_within_year": 0.7387,
+      "auc_best_baseline": 0.6498,
+      "auc_best_baseline_within_year": 0.6498
+     },
+     "2020": {
+      "n": 2373,
+      "pos": 122,
+      "auc_hgb": 0.7007,
+      "auc_hgb_within_year": 0.7007,
+      "auc_best_baseline": 0.6478,
+      "auc_best_baseline_within_year": 0.6478
+     },
+     "2021": {
+      "n": 2533,
+      "pos": 118,
+      "auc_hgb": 0.7222,
+      "auc_hgb_within_year": 0.7222,
+      "auc_best_baseline": 0.5822,
+      "auc_best_baseline_within_year": 0.5822
+     }
+    }
+   }
+  },
+  "hg_biz_g12_v1|acq|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 4227,
+     "train_pos": 167,
+     "test_rows": 2178,
+     "test_pos": 117,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 6413,
+     "train_pos": 284,
+     "test_rows": 2143,
+     "test_pos": 99,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 8591,
+     "train_pos": 401,
+     "test_rows": 2131,
+     "test_pos": 93,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 10734,
+     "train_pos": 500,
+     "test_rows": 2284,
+     "test_pos": 95,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 12865,
+     "train_pos": 593,
+     "test_rows": 2291,
+     "test_pos": 76,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 15149,
+     "train_pos": 688,
+     "test_rows": 2346,
+     "test_pos": 95,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 17440,
+     "train_pos": 764,
+     "test_rows": 2510,
+     "test_pos": 95,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 22296,
+   "pos": 954,
+   "best_univariate_by_year": {
+    "2015": "asset_g",
+    "2016": "k8_days_since_agreement",
+    "2017": "k8_days_since_agreement",
+    "2018": "k8_days_since_agreement",
+    "2019": "k8_days_since_agreement",
+    "2020": "k8_days_since_agreement",
+    "2021": "k8_days_since_agreement"
+   },
+   "models": {
+    "hgb": {
+     "n": 15883,
+     "pos": 670,
+     "prevalence": 0.0422,
+     "auc": 0.6398,
+     "pr_auc": 0.095,
+     "auc_within_year": 0.6726
+    },
+    "logit": {
+     "n": 15883,
+     "pos": 670,
+     "prevalence": 0.0422,
+     "auc": 0.6373,
+     "pr_auc": 0.0744,
+     "auc_within_year": 0.6471
+    },
+    "missing_count": {
+     "n": 15883,
+     "pos": 670,
+     "prevalence": 0.0422,
+     "auc": 0.5223,
+     "pr_auc": 0.0444,
+     "auc_within_year": 0.5195
+    },
+    "size_log_public_float": {
+     "n": 15883,
+     "pos": 670,
+     "prevalence": 0.0422,
+     "auc": 0.5374,
+     "pr_auc": 0.0433,
+     "auc_within_year": 0.5365
+    },
+    "best_univariate_train": {
+     "n": 15883,
+     "pos": 670,
+     "prevalence": 0.0422,
+     "auc": 0.6034,
+     "pr_auc": 0.0602,
+     "auc_within_year": 0.611
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0616,
+    "ci95": [
+     0.036,
+     0.0861
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 5643,
+      "pos": 670,
+      "auc_hgb": 0.5893,
+      "auc_hgb_within_year": 0.5963,
+      "auc_best_baseline": 0.5556,
+      "auc_best_baseline_within_year": 0.5806
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 2625,
+      "pos": 99,
+      "auc_hgb": 0.6495,
+      "auc_hgb_within_year": 0.679,
+      "auc_best_baseline": 0.5724,
+      "auc_best_baseline_within_year": 0.564
+     },
+     "1.0": {
+      "n": 2976,
+      "pos": 175,
+      "auc_hgb": 0.6006,
+      "auc_hgb_within_year": 0.6175,
+      "auc_best_baseline": 0.601,
+      "auc_best_baseline_within_year": 0.6332
+     },
+     "2.0": {
+      "n": 3177,
+      "pos": 155,
+      "auc_hgb": 0.583,
+      "auc_hgb_within_year": 0.6317,
+      "auc_best_baseline": 0.6054,
+      "auc_best_baseline_within_year": 0.5899
+     },
+     "3.0": {
+      "n": 3266,
+      "pos": 152,
+      "auc_hgb": 0.6288,
+      "auc_hgb_within_year": 0.6562,
+      "auc_best_baseline": 0.5951,
+      "auc_best_baseline_within_year": 0.6118
+     },
+     "4.0": {
+      "n": 3286,
+      "pos": 89,
+      "auc_hgb": 0.624,
+      "auc_hgb_within_year": 0.679,
+      "auc_best_baseline": 0.6566,
+      "auc_best_baseline_within_year": 0.6743
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 552,
+      "pos": 17,
+      "auc_hgb": 0.7467,
+      "auc_hgb_within_year": 0.7918,
+      "auc_best_baseline": 0.6449,
+      "auc_best_baseline_within_year": 0.6819
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1661,
+      "pos": 60,
+      "auc_hgb": 0.6335,
+      "auc_hgb_within_year": 0.6471,
+      "auc_best_baseline": 0.5458,
+      "auc_best_baseline_within_year": 0.5899
+     },
+     "Gamyba": {
+      "n": 7166,
+      "pos": 269,
+      "auc_hgb": 0.6278,
+      "auc_hgb_within_year": 0.6572,
+      "auc_best_baseline": 0.6029,
+      "auc_best_baseline_within_year": 0.5982
+     },
+     "Kasyba ir energetika": {
+      "n": 740,
+      "pos": 29,
+      "auc_hgb": 0.6687,
+      "auc_hgb_within_year": 0.6533,
+      "auc_best_baseline": 0.597,
+      "auc_best_baseline_within_year": 0.6358
+     },
+     "Mažmeninė prekyba": {
+      "n": 1132,
+      "pos": 35,
+      "auc_hgb": 0.6645,
+      "auc_hgb_within_year": 0.7065,
+      "auc_best_baseline": 0.6364,
+      "auc_best_baseline_within_year": 0.7057
+     },
+     "Paslaugos": {
+      "n": 2967,
+      "pos": 178,
+      "auc_hgb": 0.6273,
+      "auc_hgb_within_year": 0.6876,
+      "auc_best_baseline": 0.6199,
+      "auc_best_baseline_within_year": 0.6176
+     },
+     "Statyba": {
+      "n": 233,
+      "pos": 10,
+      "auc_hgb": 0.7574,
+      "auc_hgb_within_year": 0.8037,
+      "auc_best_baseline": 0.6816,
+      "auc_best_baseline_within_year": 0.7888
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1333,
+      "pos": 69,
+      "auc_hgb": 0.6199,
+      "auc_hgb_within_year": 0.6441,
+      "auc_best_baseline": 0.5791,
+      "auc_best_baseline_within_year": 0.5987
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2178,
+      "pos": 117,
+      "auc_hgb": 0.6645,
+      "auc_hgb_within_year": 0.6645,
+      "auc_best_baseline": 0.5802,
+      "auc_best_baseline_within_year": 0.5802
+     },
+     "2016": {
+      "n": 2143,
+      "pos": 99,
+      "auc_hgb": 0.61,
+      "auc_hgb_within_year": 0.61,
+      "auc_best_baseline": 0.5546,
+      "auc_best_baseline_within_year": 0.5546
+     },
+     "2017": {
+      "n": 2131,
+      "pos": 93,
+      "auc_hgb": 0.6578,
+      "auc_hgb_within_year": 0.6578,
+      "auc_best_baseline": 0.6147,
+      "auc_best_baseline_within_year": 0.6147
+     },
+     "2018": {
+      "n": 2284,
+      "pos": 95,
+      "auc_hgb": 0.6904,
+      "auc_hgb_within_year": 0.6904,
+      "auc_best_baseline": 0.6285,
+      "auc_best_baseline_within_year": 0.6285
+     },
+     "2019": {
+      "n": 2291,
+      "pos": 76,
+      "auc_hgb": 0.6669,
+      "auc_hgb_within_year": 0.6669,
+      "auc_best_baseline": 0.6672,
+      "auc_best_baseline_within_year": 0.6672
+     },
+     "2020": {
+      "n": 2346,
+      "pos": 95,
+      "auc_hgb": 0.691,
+      "auc_hgb_within_year": 0.691,
+      "auc_best_baseline": 0.6456,
+      "auc_best_baseline_within_year": 0.6456
+     },
+     "2021": {
+      "n": 2510,
+      "pos": 95,
+      "auc_hgb": 0.7174,
+      "auc_hgb_within_year": 0.7174,
+      "auc_best_baseline": 0.583,
+      "auc_best_baseline_within_year": 0.583
+     }
+    }
+   }
+  },
+  "hg_biz_g12_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 4191,
+     "train_pos": 131,
+     "test_rows": 2138,
+     "test_pos": 77,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 6331,
+     "train_pos": 202,
+     "test_rows": 2142,
+     "test_pos": 98,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 8469,
+     "train_pos": 279,
+     "test_rows": 2110,
+     "test_pos": 72,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 10611,
+     "train_pos": 377,
+     "test_rows": 2236,
+     "test_pos": 47,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 12721,
+     "train_pos": 449,
+     "test_rows": 2261,
+     "test_pos": 46,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 14957,
+     "train_pos": 496,
+     "test_rows": 2288,
+     "test_pos": 37,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 17218,
+     "train_pos": 542,
+     "test_rows": 2461,
+     "test_pos": 46,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 21967,
+   "pos": 625,
+   "best_univariate_by_year": {
+    "2015": "n_quarters_hist",
+    "2016": "n_quarters_hist",
+    "2017": "n_quarters_hist",
+    "2018": "n_quarters_hist",
+    "2019": "n_quarters_hist",
+    "2020": "n_quarters_hist",
+    "2021": "n_quarters_hist"
+   },
+   "models": {
+    "hgb": {
+     "n": 15636,
+     "pos": 423,
+     "prevalence": 0.0271,
+     "auc": 0.8246,
+     "pr_auc": 0.542,
+     "auc_within_year": 0.8464
+    },
+    "logit": {
+     "n": 15636,
+     "pos": 423,
+     "prevalence": 0.0271,
+     "auc": 0.8331,
+     "pr_auc": 0.5051,
+     "auc_within_year": 0.8443
+    },
+    "missing_count": {
+     "n": 15636,
+     "pos": 423,
+     "prevalence": 0.0271,
+     "auc": 0.7323,
+     "pr_auc": 0.0791,
+     "auc_within_year": 0.7351
+    },
+    "size_log_public_float": {
+     "n": 15636,
+     "pos": 423,
+     "prevalence": 0.0271,
+     "auc": 0.6262,
+     "pr_auc": 0.0407,
+     "auc_within_year": 0.6388
+    },
+    "best_univariate_train": {
+     "n": 15636,
+     "pos": 423,
+     "prevalence": 0.0271,
+     "auc": 0.6599,
+     "pr_auc": 0.07,
+     "auc_within_year": 0.6654
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1113,
+    "ci95": [
+     0.0891,
+     0.1371
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 5193,
+      "pos": 220,
+      "auc_hgb": 0.8356,
+      "auc_hgb_within_year": 0.8381,
+      "auc_best_baseline": 0.7168,
+      "auc_best_baseline_within_year": 0.7176
+     },
+     "1": {
+      "n": 10443,
+      "pos": 203,
+      "auc_hgb": 0.8039,
+      "auc_hgb_within_year": 0.8473,
+      "auc_best_baseline": 0.741,
+      "auc_best_baseline_within_year": 0.7417
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 2647,
+      "pos": 121,
+      "auc_hgb": 0.7967,
+      "auc_hgb_within_year": 0.8231,
+      "auc_best_baseline": 0.7312,
+      "auc_best_baseline_within_year": 0.7283
+     },
+     "1.0": {
+      "n": 2910,
+      "pos": 109,
+      "auc_hgb": 0.7881,
+      "auc_hgb_within_year": 0.8053,
+      "auc_best_baseline": 0.7046,
+      "auc_best_baseline_within_year": 0.6976
+     },
+     "2.0": {
+      "n": 3101,
+      "pos": 79,
+      "auc_hgb": 0.8773,
+      "auc_hgb_within_year": 0.8934,
+      "auc_best_baseline": 0.7831,
+      "auc_best_baseline_within_year": 0.7924
+     },
+     "3.0": {
+      "n": 3179,
+      "pos": 65,
+      "auc_hgb": 0.7951,
+      "auc_hgb_within_year": 0.7943,
+      "auc_best_baseline": 0.73,
+      "auc_best_baseline_within_year": 0.752
+     },
+     "4.0": {
+      "n": 3233,
+      "pos": 36,
+      "auc_hgb": 0.788,
+      "auc_hgb_within_year": 0.8749,
+      "auc_best_baseline": 0.7829,
+      "auc_best_baseline_within_year": 0.8061
+     },
+     "nan": {
+      "n": 566,
+      "pos": 13,
+      "auc_hgb": 0.8341,
+      "auc_hgb_within_year": 0.8107,
+      "auc_best_baseline": 0.5214,
+      "auc_best_baseline_within_year": 0.5535
+     }
+    },
+    "sector_hist": {
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1673,
+      "pos": 72,
+      "auc_hgb": 0.8219,
+      "auc_hgb_within_year": 0.8387,
+      "auc_best_baseline": 0.6607,
+      "auc_best_baseline_within_year": 0.6757
+     },
+     "Gamyba": {
+      "n": 7053,
+      "pos": 156,
+      "auc_hgb": 0.7866,
+      "auc_hgb_within_year": 0.8187,
+      "auc_best_baseline": 0.7332,
+      "auc_best_baseline_within_year": 0.7371
+     },
+     "Kasyba ir energetika": {
+      "n": 761,
+      "pos": 50,
+      "auc_hgb": 0.8626,
+      "auc_hgb_within_year": 0.8497,
+      "auc_best_baseline": 0.6502,
+      "auc_best_baseline_within_year": 0.6215
+     },
+     "Mažmeninė prekyba": {
+      "n": 1114,
+      "pos": 17,
+      "auc_hgb": 0.808,
+      "auc_hgb_within_year": 0.8304,
+      "auc_best_baseline": 0.7774,
+      "auc_best_baseline_within_year": 0.7731
+     },
+     "Paslaugos": {
+      "n": 2854,
+      "pos": 65,
+      "auc_hgb": 0.8139,
+      "auc_hgb_within_year": 0.8251,
+      "auc_best_baseline": 0.6793,
+      "auc_best_baseline_within_year": 0.7181
+     },
+     "Statyba": {
+      "n": 240,
+      "pos": 17,
+      "auc_hgb": 1.0,
+      "auc_hgb_within_year": 1.0,
+      "auc_best_baseline": 0.9252,
+      "auc_best_baseline_within_year": 0.9435
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1301,
+      "pos": 37,
+      "auc_hgb": 0.81,
+      "auc_hgb_within_year": 0.849,
+      "auc_best_baseline": 0.6507,
+      "auc_best_baseline_within_year": 0.6671
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2138,
+      "pos": 77,
+      "auc_hgb": 0.8347,
+      "auc_hgb_within_year": 0.8347,
+      "auc_best_baseline": 0.7251,
+      "auc_best_baseline_within_year": 0.7251
+     },
+     "2016": {
+      "n": 2142,
+      "pos": 98,
+      "auc_hgb": 0.8032,
+      "auc_hgb_within_year": 0.8032,
+      "auc_best_baseline": 0.7122,
+      "auc_best_baseline_within_year": 0.7122
+     },
+     "2017": {
+      "n": 2110,
+      "pos": 72,
+      "auc_hgb": 0.9146,
+      "auc_hgb_within_year": 0.9146,
+      "auc_best_baseline": 0.7957,
+      "auc_best_baseline_within_year": 0.7957
+     },
+     "2018": {
+      "n": 2236,
+      "pos": 47,
+      "auc_hgb": 0.755,
+      "auc_hgb_within_year": 0.755,
+      "auc_best_baseline": 0.6921,
+      "auc_best_baseline_within_year": 0.6921
+     },
+     "2019": {
+      "n": 2261,
+      "pos": 46,
+      "auc_hgb": 0.8705,
+      "auc_hgb_within_year": 0.8705,
+      "auc_best_baseline": 0.7267,
+      "auc_best_baseline_within_year": 0.7267
+     },
+     "2020": {
+      "n": 2288,
+      "pos": 37,
+      "auc_hgb": 0.8645,
+      "auc_hgb_within_year": 0.8645,
+      "auc_best_baseline": 0.7242,
+      "auc_best_baseline_within_year": 0.7242
+     },
+     "2021": {
+      "n": 2461,
+      "pos": 46,
+      "auc_hgb": 0.8797,
+      "auc_hgb_within_year": 0.8797,
+      "auc_best_baseline": 0.7686,
+      "auc_best_baseline_within_year": 0.7686
+     }
+    }
+   }
+  },
+  "hg_biz_g36_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 4405,
+     "train_pos": 3471,
+     "test_rows": 2219,
+     "test_pos": 1800,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 6678,
+     "train_pos": 5195,
+     "test_rows": 2358,
+     "test_pos": 1909,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 8962,
+     "train_pos": 7005,
+     "test_rows": 2378,
+     "test_pos": 1921,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 11234,
+     "train_pos": 8820,
+     "test_rows": 2410,
+     "test_pos": 1953,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 13453,
+     "train_pos": 10620,
+     "test_rows": 2579,
+     "test_pos": 2118,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 23178,
+   "pos": 18521,
+   "best_univariate_by_year": {
+    "2017": "roa",
+    "2018": "roa",
+    "2019": "roa",
+    "2020": "roa",
+    "2021": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 11944,
+     "pos": 9701,
+     "prevalence": 0.8122,
+     "auc": 0.6828,
+     "pr_auc": 0.8962,
+     "auc_within_year": 0.6855
+    },
+    "logit": {
+     "n": 11944,
+     "pos": 9701,
+     "prevalence": 0.8122,
+     "auc": 0.6659,
+     "pr_auc": 0.8895,
+     "auc_within_year": 0.6687
+    },
+    "missing_count": {
+     "n": 11944,
+     "pos": 9701,
+     "prevalence": 0.8122,
+     "auc": 0.5855,
+     "pr_auc": 0.85,
+     "auc_within_year": 0.5857
+    },
+    "size_log_public_float": {
+     "n": 11944,
+     "pos": 9701,
+     "prevalence": 0.8122,
+     "auc": 0.5994,
+     "pr_auc": 0.8606,
+     "auc_within_year": 0.5997
+    },
+    "best_univariate_train": {
+     "n": 11944,
+     "pos": 9701,
+     "prevalence": 0.8122,
+     "auc": 0.6203,
+     "pr_auc": 0.8607,
+     "auc_within_year": 0.6212
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0643,
+    "ci95": [
+     0.0476,
+     0.0808
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 3935,
+      "pos": 1968,
+      "auc_hgb": 0.5604,
+      "auc_hgb_within_year": 0.5579,
+      "auc_best_baseline": 0.5332,
+      "auc_best_baseline_within_year": 0.5287
+     },
+     "1": {
+      "n": 8009,
+      "pos": 7733,
+      "auc_hgb": 0.6793,
+      "auc_hgb_within_year": 0.68,
+      "auc_best_baseline": 0.6073,
+      "auc_best_baseline_within_year": 0.5921
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 2048,
+      "pos": 1556,
+      "auc_hgb": 0.7026,
+      "auc_hgb_within_year": 0.7038,
+      "auc_best_baseline": 0.5841,
+      "auc_best_baseline_within_year": 0.5855
+     },
+     "1.0": {
+      "n": 2243,
+      "pos": 1638,
+      "auc_hgb": 0.623,
+      "auc_hgb_within_year": 0.6257,
+      "auc_best_baseline": 0.5863,
+      "auc_best_baseline_within_year": 0.5898
+     },
+     "2.0": {
+      "n": 2371,
+      "pos": 1875,
+      "auc_hgb": 0.64,
+      "auc_hgb_within_year": 0.6423,
+      "auc_best_baseline": 0.5978,
+      "auc_best_baseline_within_year": 0.5975
+     },
+     "3.0": {
+      "n": 2427,
+      "pos": 2032,
+      "auc_hgb": 0.6184,
+      "auc_hgb_within_year": 0.6307,
+      "auc_best_baseline": 0.589,
+      "auc_best_baseline_within_year": 0.5931
+     },
+     "4.0": {
+      "n": 2420,
+      "pos": 2176,
+      "auc_hgb": 0.636,
+      "auc_hgb_within_year": 0.6394,
+      "auc_best_baseline": 0.6346,
+      "auc_best_baseline_within_year": 0.6349
+     },
+     "nan": {
+      "n": 435,
+      "pos": 424,
+      "auc_hgb": 0.7933,
+      "auc_hgb_within_year": 0.7724,
+      "auc_best_baseline": 0.4991,
+      "auc_best_baseline_within_year": 0.4586
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 399,
+      "pos": 336,
+      "auc_hgb": 0.6373,
+      "auc_hgb_within_year": 0.6456,
+      "auc_best_baseline": 0.6406,
+      "auc_best_baseline_within_year": 0.6456
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1305,
+      "pos": 1003,
+      "auc_hgb": 0.6574,
+      "auc_hgb_within_year": 0.6565,
+      "auc_best_baseline": 0.5462,
+      "auc_best_baseline_within_year": 0.5453
+     },
+     "Gamyba": {
+      "n": 5314,
+      "pos": 4504,
+      "auc_hgb": 0.6681,
+      "auc_hgb_within_year": 0.6723,
+      "auc_best_baseline": 0.6556,
+      "auc_best_baseline_within_year": 0.6569
+     },
+     "Kasyba ir energetika": {
+      "n": 594,
+      "pos": 410,
+      "auc_hgb": 0.6881,
+      "auc_hgb_within_year": 0.6885,
+      "auc_best_baseline": 0.6065,
+      "auc_best_baseline_within_year": 0.6254
+     },
+     "Mažmeninė prekyba": {
+      "n": 798,
+      "pos": 653,
+      "auc_hgb": 0.765,
+      "auc_hgb_within_year": 0.7679,
+      "auc_best_baseline": 0.7437,
+      "auc_best_baseline_within_year": 0.7539
+     },
+     "Paslaugos": {
+      "n": 2273,
+      "pos": 1792,
+      "auc_hgb": 0.6495,
+      "auc_hgb_within_year": 0.6526,
+      "auc_best_baseline": 0.5712,
+      "auc_best_baseline_within_year": 0.5685
+     },
+     "SPAC / tuščios bendrovės": {
+      "n": 37,
+      "pos": 22,
+      "auc_hgb": 0.6455,
+      "auc_hgb_within_year": 0.5869,
+      "auc_best_baseline": 0.6152,
+      "auc_best_baseline_within_year": 0.4702
+     },
+     "Statyba": {
+      "n": 177,
+      "pos": 153,
+      "auc_hgb": 0.7933,
+      "auc_hgb_within_year": 0.783,
+      "auc_best_baseline": 0.7209,
+      "auc_best_baseline_within_year": 0.7147
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 999,
+      "pos": 787,
+      "auc_hgb": 0.6854,
+      "auc_hgb_within_year": 0.6844,
+      "auc_best_baseline": 0.563,
+      "auc_best_baseline_within_year": 0.5609
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 2219,
+      "pos": 1800,
+      "auc_hgb": 0.6555,
+      "auc_hgb_within_year": 0.6555,
+      "auc_best_baseline": 0.6145,
+      "auc_best_baseline_within_year": 0.6145
+     },
+     "2018": {
+      "n": 2358,
+      "pos": 1909,
+      "auc_hgb": 0.6815,
+      "auc_hgb_within_year": 0.6815,
+      "auc_best_baseline": 0.6073,
+      "auc_best_baseline_within_year": 0.6073
+     },
+     "2019": {
+      "n": 2378,
+      "pos": 1921,
+      "auc_hgb": 0.6786,
+      "auc_hgb_within_year": 0.6786,
+      "auc_best_baseline": 0.6052,
+      "auc_best_baseline_within_year": 0.6052
+     },
+     "2020": {
+      "n": 2410,
+      "pos": 1953,
+      "auc_hgb": 0.6767,
+      "auc_hgb_within_year": 0.6767,
+      "auc_best_baseline": 0.6335,
+      "auc_best_baseline_within_year": 0.6335
+     },
+     "2021": {
+      "n": 2579,
+      "pos": 2118,
+      "auc_hgb": 0.7294,
+      "auc_hgb_within_year": 0.7294,
+      "auc_best_baseline": 0.6431,
+      "auc_best_baseline_within_year": 0.6431
+     }
+    }
+   }
+  },
+  "hg_biz_g36_v1|avail|company_disjoint": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 1524,
+     "train_pos": 665,
+     "test_rows": 2219,
+     "test_pos": 1800,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 2477,
+     "train_pos": 1163,
+     "test_rows": 2358,
+     "test_pos": 1909,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 3449,
+     "train_pos": 1692,
+     "test_rows": 2378,
+     "test_pos": 1921,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 4379,
+     "train_pos": 2201,
+     "test_rows": 2410,
+     "test_pos": 1953,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 5330,
+     "train_pos": 2764,
+     "test_rows": 2579,
+     "test_pos": 2118,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 23178,
+   "pos": 18521,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 11944,
+     "pos": 9701,
+     "prevalence": 0.8122,
+     "auc": 0.5732,
+     "pr_auc": 0.8555,
+     "auc_within_year": 0.5735
+    }
+   }
+  },
+  "hg_biz_g36_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 4243,
+     "train_pos": 772,
+     "test_rows": 2163,
+     "test_pos": 363,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 6419,
+     "train_pos": 1224,
+     "test_rows": 2297,
+     "test_pos": 388,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 8643,
+     "train_pos": 1638,
+     "test_rows": 2302,
+     "test_pos": 381,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 10855,
+     "train_pos": 2035,
+     "test_rows": 2319,
+     "test_pos": 366,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 13018,
+     "train_pos": 2398,
+     "test_rows": 2508,
+     "test_pos": 390,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 22444,
+   "pos": 3923,
+   "best_univariate_by_year": {
+    "2017": "roa",
+    "2018": "roa",
+    "2019": "roa",
+    "2020": "roa",
+    "2021": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 11589,
+     "pos": 1888,
+     "prevalence": 0.1629,
+     "auc": 0.6932,
+     "pr_auc": 0.3055,
+     "auc_within_year": 0.695
+    },
+    "logit": {
+     "n": 11589,
+     "pos": 1888,
+     "prevalence": 0.1629,
+     "auc": 0.6677,
+     "pr_auc": 0.2758,
+     "auc_within_year": 0.6689
+    },
+    "missing_count": {
+     "n": 11589,
+     "pos": 1888,
+     "prevalence": 0.1629,
+     "auc": 0.5284,
+     "pr_auc": 0.1756,
+     "auc_within_year": 0.5321
+    },
+    "size_log_public_float": {
+     "n": 11589,
+     "pos": 1888,
+     "prevalence": 0.1629,
+     "auc": 0.6007,
+     "pr_auc": 0.1956,
+     "auc_within_year": 0.601
+    },
+    "best_univariate_train": {
+     "n": 11589,
+     "pos": 1888,
+     "prevalence": 0.1629,
+     "auc": 0.6225,
+     "pr_auc": 0.2279,
+     "auc_within_year": 0.6245
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0705,
+    "ci95": [
+     0.0539,
+     0.0881
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 3832,
+      "pos": 1864,
+      "auc_hgb": 0.5629,
+      "auc_hgb_within_year": 0.558,
+      "auc_best_baseline": 0.5303,
+      "auc_best_baseline_within_year": 0.526
+     },
+     "1": {
+      "n": 7757,
+      "pos": 24,
+      "auc_hgb": 0.5572,
+      "auc_hgb_within_year": 0.5405,
+      "auc_best_baseline": 0.6377,
+      "auc_best_baseline_within_year": 0.6233
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 1968,
+      "pos": 412,
+      "auc_hgb": 0.7116,
+      "auc_hgb_within_year": 0.7089,
+      "auc_best_baseline": 0.586,
+      "auc_best_baseline_within_year": 0.588
+     },
+     "1.0": {
+      "n": 2148,
+      "pos": 510,
+      "auc_hgb": 0.6304,
+      "auc_hgb_within_year": 0.6311,
+      "auc_best_baseline": 0.5917,
+      "auc_best_baseline_within_year": 0.5962
+     },
+     "2.0": {
+      "n": 2306,
+      "pos": 431,
+      "auc_hgb": 0.6361,
+      "auc_hgb_within_year": 0.6372,
+      "auc_best_baseline": 0.5915,
+      "auc_best_baseline_within_year": 0.5926
+     },
+     "3.0": {
+      "n": 2374,
+      "pos": 342,
+      "auc_hgb": 0.6239,
+      "auc_hgb_within_year": 0.6326,
+      "auc_best_baseline": 0.5887,
+      "auc_best_baseline_within_year": 0.5946
+     },
+     "4.0": {
+      "n": 2368,
+      "pos": 192,
+      "auc_hgb": 0.6286,
+      "auc_hgb_within_year": 0.6357,
+      "auc_best_baseline": 0.6302,
+      "auc_best_baseline_within_year": 0.6298
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 392,
+      "pos": 56,
+      "auc_hgb": 0.6425,
+      "auc_hgb_within_year": 0.6537,
+      "auc_best_baseline": 0.638,
+      "auc_best_baseline_within_year": 0.6449
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1194,
+      "pos": 191,
+      "auc_hgb": 0.6578,
+      "auc_hgb_within_year": 0.6557,
+      "auc_best_baseline": 0.5663,
+      "auc_best_baseline_within_year": 0.565
+     },
+     "Gamyba": {
+      "n": 5184,
+      "pos": 680,
+      "auc_hgb": 0.6913,
+      "auc_hgb_within_year": 0.693,
+      "auc_best_baseline": 0.6484,
+      "auc_best_baseline_within_year": 0.6507
+     },
+     "Kasyba ir energetika": {
+      "n": 569,
+      "pos": 159,
+      "auc_hgb": 0.6972,
+      "auc_hgb_within_year": 0.7011,
+      "auc_best_baseline": 0.6062,
+      "auc_best_baseline_within_year": 0.637
+     },
+     "Mažmeninė prekyba": {
+      "n": 781,
+      "pos": 128,
+      "auc_hgb": 0.7867,
+      "auc_hgb_within_year": 0.7881,
+      "auc_best_baseline": 0.7465,
+      "auc_best_baseline_within_year": 0.7586
+     },
+     "Paslaugos": {
+      "n": 2233,
+      "pos": 441,
+      "auc_hgb": 0.647,
+      "auc_hgb_within_year": 0.6465,
+      "auc_best_baseline": 0.5758,
+      "auc_best_baseline_within_year": 0.5746
+     },
+     "SPAC / tuščios bendrovės": {
+      "n": 35,
+      "pos": 13,
+      "auc_hgb": 0.5524,
+      "auc_hgb_within_year": 0.4952,
+      "auc_best_baseline": 0.6084,
+      "auc_best_baseline_within_year": 0.408
+     },
+     "Statyba": {
+      "n": 172,
+      "pos": 19,
+      "auc_hgb": 0.8194,
+      "auc_hgb_within_year": 0.8547,
+      "auc_best_baseline": 0.7747,
+      "auc_best_baseline_within_year": 0.7641
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 983,
+      "pos": 196,
+      "auc_hgb": 0.6951,
+      "auc_hgb_within_year": 0.702,
+      "auc_best_baseline": 0.557,
+      "auc_best_baseline_within_year": 0.5547
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 2163,
+      "pos": 363,
+      "auc_hgb": 0.6564,
+      "auc_hgb_within_year": 0.6564,
+      "auc_best_baseline": 0.6242,
+      "auc_best_baseline_within_year": 0.6242
+     },
+     "2018": {
+      "n": 2297,
+      "pos": 388,
+      "auc_hgb": 0.6753,
+      "auc_hgb_within_year": 0.6753,
+      "auc_best_baseline": 0.6163,
+      "auc_best_baseline_within_year": 0.6163
+     },
+     "2019": {
+      "n": 2302,
+      "pos": 381,
+      "auc_hgb": 0.6958,
+      "auc_hgb_within_year": 0.6958,
+      "auc_best_baseline": 0.6178,
+      "auc_best_baseline_within_year": 0.6178
+     },
+     "2020": {
+      "n": 2319,
+      "pos": 366,
+      "auc_hgb": 0.6952,
+      "auc_hgb_within_year": 0.6952,
+      "auc_best_baseline": 0.6303,
+      "auc_best_baseline_within_year": 0.6303
+     },
+     "2021": {
+      "n": 2508,
+      "pos": 390,
+      "auc_hgb": 0.7455,
+      "auc_hgb_within_year": 0.7455,
+      "auc_best_baseline": 0.6331,
+      "auc_best_baseline_within_year": 0.6331
+     }
+    }
+   }
+  },
+  "hg_biz_g36_v1|acq|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 4080,
+     "train_pos": 609,
+     "test_rows": 2075,
+     "test_pos": 275,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 6157,
+     "train_pos": 962,
+     "test_rows": 2186,
+     "test_pos": 277,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 8285,
+     "train_pos": 1280,
+     "test_rows": 2196,
+     "test_pos": 275,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 10408,
+     "train_pos": 1588,
+     "test_rows": 2232,
+     "test_pos": 279,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 12483,
+     "train_pos": 1863,
+     "test_rows": 2370,
+     "test_pos": 252,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 21467,
+   "pos": 2946,
+   "best_univariate_by_year": {
+    "2017": "sbc_rev",
+    "2018": "sbc_rev",
+    "2019": "sbc_rev",
+    "2020": "sbc_rev",
+    "2021": "roe"
+   },
+   "models": {
+    "hgb": {
+     "n": 11059,
+     "pos": 1358,
+     "prevalence": 0.1228,
+     "auc": 0.645,
+     "pr_auc": 0.1935,
+     "auc_within_year": 0.648
+    },
+    "logit": {
+     "n": 11059,
+     "pos": 1358,
+     "prevalence": 0.1228,
+     "auc": 0.6294,
+     "pr_auc": 0.1831,
+     "auc_within_year": 0.6282
+    },
+    "missing_count": {
+     "n": 11059,
+     "pos": 1358,
+     "prevalence": 0.1228,
+     "auc": 0.4706,
+     "pr_auc": 0.1133,
+     "auc_within_year": 0.4699
+    },
+    "size_log_public_float": {
+     "n": 11059,
+     "pos": 1358,
+     "prevalence": 0.1228,
+     "auc": 0.5566,
+     "pr_auc": 0.1307,
+     "auc_within_year": 0.5573
+    },
+    "best_univariate_train": {
+     "n": 11059,
+     "pos": 1358,
+     "prevalence": 0.1228,
+     "auc": 0.5753,
+     "pr_auc": 0.1539,
+     "auc_within_year": 0.572
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.076,
+    "ci95": [
+     0.0537,
+     0.107
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 3321,
+      "pos": 1353,
+      "auc_hgb": 0.5385,
+      "auc_hgb_within_year": 0.5332,
+      "auc_best_baseline": 0.5138,
+      "auc_best_baseline_within_year": 0.5201
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 1755,
+      "pos": 199,
+      "auc_hgb": 0.6306,
+      "auc_hgb_within_year": 0.6268,
+      "auc_best_baseline": 0.5037,
+      "auc_best_baseline_within_year": 0.5075
+     },
+     "1.0": {
+      "n": 1994,
+      "pos": 356,
+      "auc_hgb": 0.578,
+      "auc_hgb_within_year": 0.5783,
+      "auc_best_baseline": 0.5454,
+      "auc_best_baseline_within_year": 0.5393
+     },
+     "2.0": {
+      "n": 2215,
+      "pos": 340,
+      "auc_hgb": 0.6204,
+      "auc_hgb_within_year": 0.6223,
+      "auc_best_baseline": 0.5559,
+      "auc_best_baseline_within_year": 0.5565
+     },
+     "3.0": {
+      "n": 2329,
+      "pos": 297,
+      "auc_hgb": 0.6013,
+      "auc_hgb_within_year": 0.6141,
+      "auc_best_baseline": 0.6051,
+      "auc_best_baseline_within_year": 0.6029
+     },
+     "4.0": {
+      "n": 2342,
+      "pos": 166,
+      "auc_hgb": 0.5977,
+      "auc_hgb_within_year": 0.6058,
+      "auc_best_baseline": 0.6343,
+      "auc_best_baseline_within_year": 0.6324
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 381,
+      "pos": 45,
+      "auc_hgb": 0.6241,
+      "auc_hgb_within_year": 0.6077,
+      "auc_best_baseline": 0.5991,
+      "auc_best_baseline_within_year": 0.5567
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1148,
+      "pos": 145,
+      "auc_hgb": 0.6199,
+      "auc_hgb_within_year": 0.6175,
+      "auc_best_baseline": 0.5575,
+      "auc_best_baseline_within_year": 0.5741
+     },
+     "Gamyba": {
+      "n": 5010,
+      "pos": 506,
+      "auc_hgb": 0.6387,
+      "auc_hgb_within_year": 0.6426,
+      "auc_best_baseline": 0.5808,
+      "auc_best_baseline_within_year": 0.582
+     },
+     "Kasyba ir energetika": {
+      "n": 496,
+      "pos": 86,
+      "auc_hgb": 0.6149,
+      "auc_hgb_within_year": 0.6079,
+      "auc_best_baseline": 0.5656,
+      "auc_best_baseline_within_year": 0.5845
+     },
+     "Mažmeninė prekyba": {
+      "n": 722,
+      "pos": 69,
+      "auc_hgb": 0.6753,
+      "auc_hgb_within_year": 0.6744,
+      "auc_best_baseline": 0.6025,
+      "auc_best_baseline_within_year": 0.5931
+     },
+     "Paslaugos": {
+      "n": 2140,
+      "pos": 348,
+      "auc_hgb": 0.6409,
+      "auc_hgb_within_year": 0.6428,
+      "auc_best_baseline": 0.5764,
+      "auc_best_baseline_within_year": 0.5678
+     },
+     "Statyba": {
+      "n": 170,
+      "pos": 17,
+      "auc_hgb": 0.8297,
+      "auc_hgb_within_year": 0.8327,
+      "auc_best_baseline": 0.6749,
+      "auc_best_baseline_within_year": 0.6106
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 920,
+      "pos": 133,
+      "auc_hgb": 0.6455,
+      "auc_hgb_within_year": 0.6558,
+      "auc_best_baseline": 0.5599,
+      "auc_best_baseline_within_year": 0.5287
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 2075,
+      "pos": 275,
+      "auc_hgb": 0.6199,
+      "auc_hgb_within_year": 0.6199,
+      "auc_best_baseline": 0.5495,
+      "auc_best_baseline_within_year": 0.5495
+     },
+     "2018": {
+      "n": 2186,
+      "pos": 277,
+      "auc_hgb": 0.631,
+      "auc_hgb_within_year": 0.631,
+      "auc_best_baseline": 0.558,
+      "auc_best_baseline_within_year": 0.558
+     },
+     "2019": {
+      "n": 2196,
+      "pos": 275,
+      "auc_hgb": 0.639,
+      "auc_hgb_within_year": 0.639,
+      "auc_best_baseline": 0.5669,
+      "auc_best_baseline_within_year": 0.5669
+     },
+     "2020": {
+      "n": 2232,
+      "pos": 279,
+      "auc_hgb": 0.6527,
+      "auc_hgb_within_year": 0.6527,
+      "auc_best_baseline": 0.5801,
+      "auc_best_baseline_within_year": 0.5801
+     },
+     "2021": {
+      "n": 2370,
+      "pos": 252,
+      "auc_hgb": 0.6922,
+      "auc_hgb_within_year": 0.6922,
+      "auc_best_baseline": 0.6017,
+      "auc_best_baseline_within_year": 0.6017
+     }
+    }
+   }
+  },
+  "hg_biz_g36_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 3633,
+     "train_pos": 162,
+     "test_rows": 1856,
+     "test_pos": 56,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 5454,
+     "train_pos": 259,
+     "test_rows": 1970,
+     "test_pos": 61,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 7324,
+     "train_pos": 319,
+     "test_rows": 1997,
+     "test_pos": 76,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 9199,
+     "train_pos": 379,
+     "test_rows": 2044,
+     "test_pos": 91,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 11055,
+     "train_pos": 435,
+     "test_rows": 2189,
+     "test_pos": 71,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 19255,
+   "pos": 734,
+   "best_univariate_by_year": {
+    "2017": "asset_turn",
+    "2018": "asset_turn",
+    "2019": "asset_turn",
+    "2020": "n_quarters_hist",
+    "2021": "n_quarters_hist"
+   },
+   "models": {
+    "hgb": {
+     "n": 10056,
+     "pos": 355,
+     "prevalence": 0.0353,
+     "auc": 0.7737,
+     "pr_auc": 0.177,
+     "auc_within_year": 0.7806
+    },
+    "logit": {
+     "n": 10056,
+     "pos": 355,
+     "prevalence": 0.0353,
+     "auc": 0.7521,
+     "pr_auc": 0.1386,
+     "auc_within_year": 0.7622
+    },
+    "missing_count": {
+     "n": 10056,
+     "pos": 355,
+     "prevalence": 0.0353,
+     "auc": 0.7693,
+     "pr_auc": 0.1102,
+     "auc_within_year": 0.7661
+    },
+    "size_log_public_float": {
+     "n": 10056,
+     "pos": 355,
+     "prevalence": 0.0353,
+     "auc": 0.5934,
+     "pr_auc": 0.0509,
+     "auc_within_year": 0.5983
+    },
+    "best_univariate_train": {
+     "n": 10056,
+     "pos": 355,
+     "prevalence": 0.0353,
+     "auc": 0.551,
+     "pr_auc": 0.0594,
+     "auc_within_year": 0.6313
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0145,
+    "ci95": [
+     -0.0143,
+     0.0413
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 2071,
+      "pos": 103,
+      "auc_hgb": 0.7097,
+      "auc_hgb_within_year": 0.7152,
+      "auc_best_baseline": 0.7089,
+      "auc_best_baseline_within_year": 0.7055
+     },
+     "1": {
+      "n": 7985,
+      "pos": 252,
+      "auc_hgb": 0.796,
+      "auc_hgb_within_year": 0.7992,
+      "auc_best_baseline": 0.7918,
+      "auc_best_baseline_within_year": 0.7905
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 1636,
+      "pos": 80,
+      "auc_hgb": 0.776,
+      "auc_hgb_within_year": 0.7757,
+      "auc_best_baseline": 0.7682,
+      "auc_best_baseline_within_year": 0.7655
+     },
+     "1.0": {
+      "n": 1733,
+      "pos": 95,
+      "auc_hgb": 0.7527,
+      "auc_hgb_within_year": 0.7542,
+      "auc_best_baseline": 0.748,
+      "auc_best_baseline_within_year": 0.7444
+     },
+     "2.0": {
+      "n": 1940,
+      "pos": 65,
+      "auc_hgb": 0.7708,
+      "auc_hgb_within_year": 0.7568,
+      "auc_best_baseline": 0.7811,
+      "auc_best_baseline_within_year": 0.7744
+     },
+     "3.0": {
+      "n": 2085,
+      "pos": 53,
+      "auc_hgb": 0.7989,
+      "auc_hgb_within_year": 0.8025,
+      "auc_best_baseline": 0.8049,
+      "auc_best_baseline_within_year": 0.7915
+     },
+     "4.0": {
+      "n": 2228,
+      "pos": 52,
+      "auc_hgb": 0.7452,
+      "auc_hgb_within_year": 0.7656,
+      "auc_best_baseline": 0.8268,
+      "auc_best_baseline_within_year": 0.8314
+     },
+     "nan": {
+      "n": 434,
+      "pos": 10,
+      "auc_hgb": 0.7965,
+      "auc_hgb_within_year": 0.7971,
+      "auc_best_baseline": 0.7349,
+      "auc_best_baseline_within_year": 0.7294
+     }
+    },
+    "sector_hist": {
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1114,
+      "pos": 111,
+      "auc_hgb": 0.7383,
+      "auc_hgb_within_year": 0.7453,
+      "auc_best_baseline": 0.7015,
+      "auc_best_baseline_within_year": 0.7
+     },
+     "Gamyba": {
+      "n": 4634,
+      "pos": 130,
+      "auc_hgb": 0.7752,
+      "auc_hgb_within_year": 0.7871,
+      "auc_best_baseline": 0.7823,
+      "auc_best_baseline_within_year": 0.7761
+     },
+     "Kasyba ir energetika": {
+      "n": 435,
+      "pos": 25,
+      "auc_hgb": 0.7444,
+      "auc_hgb_within_year": 0.6934,
+      "auc_best_baseline": 0.7065,
+      "auc_best_baseline_within_year": 0.6388
+     },
+     "Mažmeninė prekyba": {
+      "n": 670,
+      "pos": 17,
+      "auc_hgb": 0.7435,
+      "auc_hgb_within_year": 0.8093,
+      "auc_best_baseline": 0.7504,
+      "auc_best_baseline_within_year": 0.7757
+     },
+     "Paslaugos": {
+      "n": 1832,
+      "pos": 40,
+      "auc_hgb": 0.7783,
+      "auc_hgb_within_year": 0.7449,
+      "auc_best_baseline": 0.7098,
+      "auc_best_baseline_within_year": 0.707
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 803,
+      "pos": 16,
+      "auc_hgb": 0.4502,
+      "auc_hgb_within_year": 0.5138,
+      "auc_best_baseline": 0.5756,
+      "auc_best_baseline_within_year": 0.5882
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 1856,
+      "pos": 56,
+      "auc_hgb": 0.7212,
+      "auc_hgb_within_year": 0.7212,
+      "auc_best_baseline": 0.7091,
+      "auc_best_baseline_within_year": 0.7091
+     },
+     "2018": {
+      "n": 1970,
+      "pos": 61,
+      "auc_hgb": 0.7306,
+      "auc_hgb_within_year": 0.7306,
+      "auc_best_baseline": 0.7416,
+      "auc_best_baseline_within_year": 0.7416
+     },
+     "2019": {
+      "n": 1997,
+      "pos": 76,
+      "auc_hgb": 0.7756,
+      "auc_hgb_within_year": 0.7756,
+      "auc_best_baseline": 0.7842,
+      "auc_best_baseline_within_year": 0.7842
+     },
+     "2020": {
+      "n": 2044,
+      "pos": 91,
+      "auc_hgb": 0.8096,
+      "auc_hgb_within_year": 0.8096,
+      "auc_best_baseline": 0.8023,
+      "auc_best_baseline_within_year": 0.8023
+     },
+     "2021": {
+      "n": 2189,
+      "pos": 71,
+      "auc_hgb": 0.8532,
+      "auc_hgb_within_year": 0.8532,
+      "auc_best_baseline": 0.7862,
+      "auc_best_baseline_within_year": 0.7862
+     }
+    }
+   }
+  },
+  "hg_biz_g60_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 4405,
+     "train_pos": 3047,
+     "test_rows": 2378,
+     "test_pos": 1748,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 6678,
+     "train_pos": 4627,
+     "test_rows": 2410,
+     "test_pos": 1795,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 20599,
+   "pos": 14773,
+   "best_univariate_by_year": {
+    "2019": "roa",
+    "2020": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 4788,
+     "pos": 3543,
+     "prevalence": 0.74,
+     "auc": 0.6934,
+     "pr_auc": 0.867,
+     "auc_within_year": 0.6938
+    },
+    "logit": {
+     "n": 4788,
+     "pos": 3543,
+     "prevalence": 0.74,
+     "auc": 0.6632,
+     "pr_auc": 0.8434,
+     "auc_within_year": 0.6636
+    },
+    "missing_count": {
+     "n": 4788,
+     "pos": 3543,
+     "prevalence": 0.74,
+     "auc": 0.5557,
+     "pr_auc": 0.7746,
+     "auc_within_year": 0.556
+    },
+    "size_log_public_float": {
+     "n": 4788,
+     "pos": 3543,
+     "prevalence": 0.74,
+     "auc": 0.6236,
+     "pr_auc": 0.8203,
+     "auc_within_year": 0.6236
+    },
+    "best_univariate_train": {
+     "n": 4788,
+     "pos": 3543,
+     "prevalence": 0.74,
+     "auc": 0.6496,
+     "pr_auc": 0.8192,
+     "auc_within_year": 0.6509
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0429,
+    "ci95": [
+     0.0217,
+     0.0642
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 1514,
+      "pos": 335,
+      "auc_hgb": 0.5832,
+      "auc_hgb_within_year": 0.582,
+      "auc_best_baseline": 0.5742,
+      "auc_best_baseline_within_year": 0.5711
+     },
+     "1": {
+      "n": 3274,
+      "pos": 3208,
+      "auc_hgb": 0.6829,
+      "auc_hgb_within_year": 0.6816,
+      "auc_best_baseline": 0.5813,
+      "auc_best_baseline_within_year": 0.5808
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 810,
+      "pos": 516,
+      "auc_hgb": 0.7215,
+      "auc_hgb_within_year": 0.7211,
+      "auc_best_baseline": 0.5971,
+      "auc_best_baseline_within_year": 0.6017
+     },
+     "1.0": {
+      "n": 895,
+      "pos": 576,
+      "auc_hgb": 0.6256,
+      "auc_hgb_within_year": 0.6251,
+      "auc_best_baseline": 0.6257,
+      "auc_best_baseline_within_year": 0.6263
+     },
+     "2.0": {
+      "n": 960,
+      "pos": 672,
+      "auc_hgb": 0.6293,
+      "auc_hgb_within_year": 0.6312,
+      "auc_best_baseline": 0.6069,
+      "auc_best_baseline_within_year": 0.6086
+     },
+     "3.0": {
+      "n": 989,
+      "pos": 770,
+      "auc_hgb": 0.6163,
+      "auc_hgb_within_year": 0.6181,
+      "auc_best_baseline": 0.5962,
+      "auc_best_baseline_within_year": 0.5968
+     },
+     "4.0": {
+      "n": 987,
+      "pos": 862,
+      "auc_hgb": 0.6212,
+      "auc_hgb_within_year": 0.6207,
+      "auc_best_baseline": 0.6351,
+      "auc_best_baseline_within_year": 0.6329
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 159,
+      "pos": 116,
+      "auc_hgb": 0.6546,
+      "auc_hgb_within_year": 0.6518,
+      "auc_best_baseline": 0.6644,
+      "auc_best_baseline_within_year": 0.6655
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 531,
+      "pos": 384,
+      "auc_hgb": 0.6591,
+      "auc_hgb_within_year": 0.659,
+      "auc_best_baseline": 0.5833,
+      "auc_best_baseline_within_year": 0.5839
+     },
+     "Gamyba": {
+      "n": 2111,
+      "pos": 1670,
+      "auc_hgb": 0.6773,
+      "auc_hgb_within_year": 0.678,
+      "auc_best_baseline": 0.689,
+      "auc_best_baseline_within_year": 0.6899
+     },
+     "Kasyba ir energetika": {
+      "n": 245,
+      "pos": 138,
+      "auc_hgb": 0.6719,
+      "auc_hgb_within_year": 0.6767,
+      "auc_best_baseline": 0.5729,
+      "auc_best_baseline_within_year": 0.5948
+     },
+     "Mažmeninė prekyba": {
+      "n": 299,
+      "pos": 226,
+      "auc_hgb": 0.7706,
+      "auc_hgb_within_year": 0.7666,
+      "auc_best_baseline": 0.7617,
+      "auc_best_baseline_within_year": 0.7636
+     },
+     "Paslaugos": {
+      "n": 930,
+      "pos": 640,
+      "auc_hgb": 0.6808,
+      "auc_hgb_within_year": 0.6808,
+      "auc_best_baseline": 0.6064,
+      "auc_best_baseline_within_year": 0.6051
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 414,
+      "pos": 287,
+      "auc_hgb": 0.7028,
+      "auc_hgb_within_year": 0.7041,
+      "auc_best_baseline": 0.6242,
+      "auc_best_baseline_within_year": 0.6273
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 2378,
+      "pos": 1748,
+      "auc_hgb": 0.6936,
+      "auc_hgb_within_year": 0.6936,
+      "auc_best_baseline": 0.6556,
+      "auc_best_baseline_within_year": 0.6556
+     },
+     "2020": {
+      "n": 2410,
+      "pos": 1795,
+      "auc_hgb": 0.6941,
+      "auc_hgb_within_year": 0.6941,
+      "auc_best_baseline": 0.6463,
+      "auc_best_baseline_within_year": 0.6463
+     }
+    }
+   }
+  },
+  "hg_biz_g60_v1|avail|company_disjoint": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 1870,
+     "train_pos": 592,
+     "test_rows": 2378,
+     "test_pos": 1748,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 2873,
+     "train_pos": 934,
+     "test_rows": 2410,
+     "test_pos": 1795,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 20599,
+   "pos": 14773,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 4788,
+     "pos": 3543,
+     "prevalence": 0.74,
+     "auc": 0.5888,
+     "pr_auc": 0.8149,
+     "auc_within_year": 0.5883
+    }
+   }
+  },
+  "hg_biz_g60_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 4294,
+     "train_pos": 1247,
+     "test_rows": 2347,
+     "test_pos": 599,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 6522,
+     "train_pos": 1895,
+     "test_rows": 2376,
+     "test_pos": 581,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 20222,
+   "pos": 5449,
+   "best_univariate_by_year": {
+    "2019": "roa",
+    "2020": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 4723,
+     "pos": 1180,
+     "prevalence": 0.2498,
+     "auc": 0.696,
+     "pr_auc": 0.4206,
+     "auc_within_year": 0.697
+    },
+    "logit": {
+     "n": 4723,
+     "pos": 1180,
+     "prevalence": 0.2498,
+     "auc": 0.6637,
+     "pr_auc": 0.3942,
+     "auc_within_year": 0.6641
+    },
+    "missing_count": {
+     "n": 4723,
+     "pos": 1180,
+     "prevalence": 0.2498,
+     "auc": 0.5457,
+     "pr_auc": 0.2665,
+     "auc_within_year": 0.5459
+    },
+    "size_log_public_float": {
+     "n": 4723,
+     "pos": 1180,
+     "prevalence": 0.2498,
+     "auc": 0.6286,
+     "pr_auc": 0.3106,
+     "auc_within_year": 0.6286
+    },
+    "best_univariate_train": {
+     "n": 4723,
+     "pos": 1180,
+     "prevalence": 0.2498,
+     "auc": 0.6536,
+     "pr_auc": 0.3612,
+     "auc_within_year": 0.6551
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0419,
+    "ci95": [
+     0.0218,
+     0.0635
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 1503,
+      "pos": 1168,
+      "auc_hgb": 0.5828,
+      "auc_hgb_within_year": 0.5782,
+      "auc_best_baseline": 0.5739,
+      "auc_best_baseline_within_year": 0.5708
+     },
+     "1": {
+      "n": 3220,
+      "pos": 12,
+      "auc_hgb": 0.6372,
+      "auc_hgb_within_year": 0.6623,
+      "auc_best_baseline": 0.6503,
+      "auc_best_baseline_within_year": 0.664
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 802,
+      "pos": 286,
+      "auc_hgb": 0.7146,
+      "auc_hgb_within_year": 0.7141,
+      "auc_best_baseline": 0.5999,
+      "auc_best_baseline_within_year": 0.6045
+     },
+     "1.0": {
+      "n": 879,
+      "pos": 303,
+      "auc_hgb": 0.6313,
+      "auc_hgb_within_year": 0.6325,
+      "auc_best_baseline": 0.6294,
+      "auc_best_baseline_within_year": 0.6297
+     },
+     "2.0": {
+      "n": 943,
+      "pos": 271,
+      "auc_hgb": 0.6151,
+      "auc_hgb_within_year": 0.6165,
+      "auc_best_baseline": 0.607,
+      "auc_best_baseline_within_year": 0.6094
+     },
+     "3.0": {
+      "n": 980,
+      "pos": 210,
+      "auc_hgb": 0.6284,
+      "auc_hgb_within_year": 0.6304,
+      "auc_best_baseline": 0.599,
+      "auc_best_baseline_within_year": 0.5996
+     },
+     "4.0": {
+      "n": 972,
+      "pos": 110,
+      "auc_hgb": 0.612,
+      "auc_hgb_within_year": 0.6109,
+      "auc_best_baseline": 0.6316,
+      "auc_best_baseline_within_year": 0.6285
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 157,
+      "pos": 41,
+      "auc_hgb": 0.6562,
+      "auc_hgb_within_year": 0.6466,
+      "auc_best_baseline": 0.6648,
+      "auc_best_baseline_within_year": 0.666
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 507,
+      "pos": 123,
+      "auc_hgb": 0.6708,
+      "auc_hgb_within_year": 0.6734,
+      "auc_best_baseline": 0.6176,
+      "auc_best_baseline_within_year": 0.6178
+     },
+     "Gamyba": {
+      "n": 2095,
+      "pos": 425,
+      "auc_hgb": 0.6845,
+      "auc_hgb_within_year": 0.6857,
+      "auc_best_baseline": 0.6866,
+      "auc_best_baseline_within_year": 0.6874
+     },
+     "Kasyba ir energetika": {
+      "n": 238,
+      "pos": 100,
+      "auc_hgb": 0.6827,
+      "auc_hgb_within_year": 0.6905,
+      "auc_best_baseline": 0.5712,
+      "auc_best_baseline_within_year": 0.6009
+     },
+     "Mažmeninė prekyba": {
+      "n": 299,
+      "pos": 73,
+      "auc_hgb": 0.7511,
+      "auc_hgb_within_year": 0.7485,
+      "auc_best_baseline": 0.7617,
+      "auc_best_baseline_within_year": 0.7636
+     },
+     "Paslaugos": {
+      "n": 919,
+      "pos": 279,
+      "auc_hgb": 0.6703,
+      "auc_hgb_within_year": 0.669,
+      "auc_best_baseline": 0.6101,
+      "auc_best_baseline_within_year": 0.6092
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 409,
+      "pos": 122,
+      "auc_hgb": 0.7231,
+      "auc_hgb_within_year": 0.7234,
+      "auc_best_baseline": 0.6272,
+      "auc_best_baseline_within_year": 0.63
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 2347,
+      "pos": 599,
+      "auc_hgb": 0.6997,
+      "auc_hgb_within_year": 0.6997,
+      "auc_best_baseline": 0.6583,
+      "auc_best_baseline_within_year": 0.6583
+     },
+     "2020": {
+      "n": 2376,
+      "pos": 581,
+      "auc_hgb": 0.6943,
+      "auc_hgb_within_year": 0.6943,
+      "auc_best_baseline": 0.652,
+      "auc_best_baseline_within_year": 0.652
+     }
+    }
+   }
+  },
+  "hg_biz_g60_v1|acq|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 4018,
+     "train_pos": 971,
+     "test_rows": 2156,
+     "test_pos": 408,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 6109,
+     "train_pos": 1482,
+     "test_rows": 2210,
+     "test_pos": 415,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 18844,
+   "pos": 4071,
+   "best_univariate_by_year": {
+    "2019": "sbc_rev",
+    "2020": "sbc_rev"
+   },
+   "models": {
+    "hgb": {
+     "n": 4366,
+     "pos": 823,
+     "prevalence": 0.1885,
+     "auc": 0.6345,
+     "pr_auc": 0.2666,
+     "auc_within_year": 0.6356
+    },
+    "logit": {
+     "n": 4366,
+     "pos": 823,
+     "prevalence": 0.1885,
+     "auc": 0.6225,
+     "pr_auc": 0.2651,
+     "auc_within_year": 0.6235
+    },
+    "missing_count": {
+     "n": 4366,
+     "pos": 823,
+     "prevalence": 0.1885,
+     "auc": 0.4669,
+     "pr_auc": 0.173,
+     "auc_within_year": 0.4668
+    },
+    "size_log_public_float": {
+     "n": 4366,
+     "pos": 823,
+     "prevalence": 0.1885,
+     "auc": 0.5867,
+     "pr_auc": 0.2133,
+     "auc_within_year": 0.5865
+    },
+    "best_univariate_train": {
+     "n": 4366,
+     "pos": 823,
+     "prevalence": 0.1885,
+     "auc": 0.5876,
+     "pr_auc": 0.2486,
+     "auc_within_year": 0.5875
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0481,
+    "ci95": [
+     0.0144,
+     0.08
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 1153,
+      "pos": 818,
+      "auc_hgb": 0.5464,
+      "auc_hgb_within_year": 0.5395,
+      "auc_best_baseline": 0.572,
+      "auc_best_baseline_within_year": 0.5694
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 658,
+      "pos": 142,
+      "auc_hgb": 0.6508,
+      "auc_hgb_within_year": 0.6505,
+      "auc_best_baseline": 0.5068,
+      "auc_best_baseline_within_year": 0.5091
+     },
+     "1.0": {
+      "n": 778,
+      "pos": 202,
+      "auc_hgb": 0.5587,
+      "auc_hgb_within_year": 0.5595,
+      "auc_best_baseline": 0.578,
+      "auc_best_baseline_within_year": 0.5777
+     },
+     "2.0": {
+      "n": 882,
+      "pos": 210,
+      "auc_hgb": 0.6091,
+      "auc_hgb_within_year": 0.6129,
+      "auc_best_baseline": 0.5581,
+      "auc_best_baseline_within_year": 0.5572
+     },
+     "3.0": {
+      "n": 945,
+      "pos": 175,
+      "auc_hgb": 0.5822,
+      "auc_hgb_within_year": 0.5828,
+      "auc_best_baseline": 0.6195,
+      "auc_best_baseline_within_year": 0.619
+     },
+     "4.0": {
+      "n": 956,
+      "pos": 94,
+      "auc_hgb": 0.52,
+      "auc_hgb_within_year": 0.5187,
+      "auc_best_baseline": 0.6807,
+      "auc_best_baseline_within_year": 0.6806
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 147,
+      "pos": 31,
+      "auc_hgb": 0.5987,
+      "auc_hgb_within_year": 0.5917,
+      "auc_best_baseline": 0.5235,
+      "auc_best_baseline_within_year": 0.5235
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 475,
+      "pos": 91,
+      "auc_hgb": 0.6494,
+      "auc_hgb_within_year": 0.6486,
+      "auc_best_baseline": 0.5801,
+      "auc_best_baseline_within_year": 0.5805
+     },
+     "Gamyba": {
+      "n": 1973,
+      "pos": 303,
+      "auc_hgb": 0.616,
+      "auc_hgb_within_year": 0.617,
+      "auc_best_baseline": 0.6188,
+      "auc_best_baseline_within_year": 0.6186
+     },
+     "Kasyba ir energetika": {
+      "n": 200,
+      "pos": 62,
+      "auc_hgb": 0.5811,
+      "auc_hgb_within_year": 0.5817,
+      "auc_best_baseline": 0.5812,
+      "auc_best_baseline_within_year": 0.5812
+     },
+     "Mažmeninė prekyba": {
+      "n": 263,
+      "pos": 37,
+      "auc_hgb": 0.6362,
+      "auc_hgb_within_year": 0.6395,
+      "auc_best_baseline": 0.5997,
+      "auc_best_baseline_within_year": 0.5984
+     },
+     "Paslaugos": {
+      "n": 851,
+      "pos": 211,
+      "auc_hgb": 0.6424,
+      "auc_hgb_within_year": 0.6409,
+      "auc_best_baseline": 0.588,
+      "auc_best_baseline_within_year": 0.5875
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 362,
+      "pos": 75,
+      "auc_hgb": 0.68,
+      "auc_hgb_within_year": 0.6827,
+      "auc_best_baseline": 0.5152,
+      "auc_best_baseline_within_year": 0.518
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 2156,
+      "pos": 408,
+      "auc_hgb": 0.6316,
+      "auc_hgb_within_year": 0.6316,
+      "auc_best_baseline": 0.5886,
+      "auc_best_baseline_within_year": 0.5886
+     },
+     "2020": {
+      "n": 2210,
+      "pos": 415,
+      "auc_hgb": 0.6394,
+      "auc_hgb_within_year": 0.6394,
+      "auc_best_baseline": 0.5865,
+      "auc_best_baseline_within_year": 0.5865
+     }
+    }
+   }
+  },
+  "hg_biz_g60_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 3158,
+     "train_pos": 111,
+     "test_rows": 1779,
+     "test_pos": 31,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 4783,
+     "train_pos": 156,
+     "test_rows": 1829,
+     "test_pos": 34,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 15150,
+   "pos": 377,
+   "best_univariate_by_year": {
+    "2019": "n_quarters_hist",
+    "2020": "n_quarters_hist"
+   },
+   "models": {
+    "hgb": {
+     "n": 3608,
+     "pos": 65,
+     "prevalence": 0.018,
+     "auc": 0.7495,
+     "pr_auc": 0.0752,
+     "auc_within_year": 0.7513
+    },
+    "logit": {
+     "n": 3608,
+     "pos": 65,
+     "prevalence": 0.018,
+     "auc": 0.5822,
+     "pr_auc": 0.0448,
+     "auc_within_year": 0.5844
+    },
+    "missing_count": {
+     "n": 3608,
+     "pos": 65,
+     "prevalence": 0.018,
+     "auc": 0.7367,
+     "pr_auc": 0.041,
+     "auc_within_year": 0.7359
+    },
+    "size_log_public_float": {
+     "n": 3608,
+     "pos": 65,
+     "prevalence": 0.018,
+     "auc": 0.5354,
+     "pr_auc": 0.0197,
+     "auc_within_year": 0.5365
+    },
+    "best_univariate_train": {
+     "n": 3608,
+     "pos": 65,
+     "prevalence": 0.018,
+     "auc": 0.5582,
+     "pr_auc": 0.0223,
+     "auc_within_year": 0.5597
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0154,
+    "ci95": [
+     -0.0636,
+     0.0962
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 346,
+      "pos": 11,
+      "auc_hgb": 0.8326,
+      "auc_hgb_within_year": 0.8339,
+      "auc_best_baseline": 0.748,
+      "auc_best_baseline_within_year": 0.7579
+     },
+     "1": {
+      "n": 3262,
+      "pos": 54,
+      "auc_hgb": 0.7306,
+      "auc_hgb_within_year": 0.7313,
+      "auc_best_baseline": 0.734,
+      "auc_best_baseline_within_year": 0.7307
+     }
+    },
+    "pfq": {
+     "1.0": {
+      "n": 592,
+      "pos": 16,
+      "auc_hgb": 0.6491,
+      "auc_hgb_within_year": 0.6515,
+      "auc_best_baseline": 0.68,
+      "auc_best_baseline_within_year": 0.6802
+     },
+     "2.0": {
+      "n": 689,
+      "pos": 17,
+      "auc_hgb": 0.7418,
+      "auc_hgb_within_year": 0.7369,
+      "auc_best_baseline": 0.7584,
+      "auc_best_baseline_within_year": 0.7466
+     },
+     "4.0": {
+      "n": 877,
+      "pos": 15,
+      "auc_hgb": 0.8117,
+      "auc_hgb_within_year": 0.8322,
+      "auc_best_baseline": 0.7497,
+      "auc_best_baseline_within_year": 0.7424
+     }
+    },
+    "sector_hist": {
+     "Finansai ir nekilnojamas turtas": {
+      "n": 408,
+      "pos": 24,
+      "auc_hgb": 0.7072,
+      "auc_hgb_within_year": 0.7047,
+      "auc_best_baseline": 0.5905,
+      "auc_best_baseline_within_year": 0.5835
+     },
+     "Gamyba": {
+      "n": 1686,
+      "pos": 16,
+      "auc_hgb": 0.7264,
+      "auc_hgb_within_year": 0.7345,
+      "auc_best_baseline": 0.7403,
+      "auc_best_baseline_within_year": 0.7408
+     },
+     "Paslaugos": {
+      "n": 651,
+      "pos": 11,
+      "auc_hgb": 0.7467,
+      "auc_hgb_within_year": 0.7486,
+      "auc_best_baseline": 0.5433,
+      "auc_best_baseline_within_year": 0.492
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 1779,
+      "pos": 31,
+      "auc_hgb": 0.7358,
+      "auc_hgb_within_year": 0.7358,
+      "auc_best_baseline": 0.7037,
+      "auc_best_baseline_within_year": 0.7037
+     },
+     "2020": {
+      "n": 1829,
+      "pos": 34,
+      "auc_hgb": 0.7663,
+      "auc_hgb_within_year": 0.7663,
+      "auc_best_baseline": 0.7672,
+      "auc_best_baseline_within_year": 0.7672
+     }
+    }
+   }
+  },
+  "qv_q12_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 4572,
+     "train_pos": 3648,
+     "test_rows": 2433,
+     "test_pos": 1926,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 6962,
+     "train_pos": 5548,
+     "test_rows": 2416,
+     "test_pos": 1895,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 9395,
+     "train_pos": 7474,
+     "test_rows": 2341,
+     "test_pos": 1860,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 11811,
+     "train_pos": 9369,
+     "test_rows": 2482,
+     "test_pos": 1960,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 14152,
+     "train_pos": 11229,
+     "test_rows": 2534,
+     "test_pos": 1986,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 16634,
+     "train_pos": 13189,
+     "test_rows": 2604,
+     "test_pos": 2029,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 19168,
+     "train_pos": 15175,
+     "test_rows": 2781,
+     "test_pos": 2214,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 24553,
+   "pos": 19418,
+   "best_univariate_by_year": {
+    "2015": "fcf_margin",
+    "2016": "fcf_margin",
+    "2017": "fcf_margin",
+    "2018": "fcf_margin",
+    "2019": "fcf_margin",
+    "2020": "fcf_margin",
+    "2021": "fcf_margin"
+   },
+   "models": {
+    "hgb": {
+     "n": 17591,
+     "pos": 13870,
+     "prevalence": 0.7885,
+     "auc": 0.8839,
+     "pr_auc": 0.9485,
+     "auc_within_year": 0.8863
+    },
+    "logit": {
+     "n": 17591,
+     "pos": 13870,
+     "prevalence": 0.7885,
+     "auc": 0.8685,
+     "pr_auc": 0.94,
+     "auc_within_year": 0.8692
+    },
+    "missing_count": {
+     "n": 17591,
+     "pos": 13870,
+     "prevalence": 0.7885,
+     "auc": 0.7685,
+     "pr_auc": 0.9091,
+     "auc_within_year": 0.7681
+    },
+    "size_log_public_float": {
+     "n": 17591,
+     "pos": 13870,
+     "prevalence": 0.7885,
+     "auc": 0.5338,
+     "pr_auc": 0.8096,
+     "auc_within_year": 0.5335
+    },
+    "best_univariate_train": {
+     "n": 17591,
+     "pos": 13870,
+     "prevalence": 0.7885,
+     "auc": 0.6551,
+     "pr_auc": 0.8493,
+     "auc_within_year": 0.6541
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1182,
+    "ci95": [
+     0.1081,
+     0.1276
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 6484,
+      "pos": 4630,
+      "auc_hgb": 0.7916,
+      "auc_hgb_within_year": 0.7915,
+      "auc_best_baseline": 0.682,
+      "auc_best_baseline_within_year": 0.6814
+     },
+     "1": {
+      "n": 11107,
+      "pos": 9240,
+      "auc_hgb": 0.9506,
+      "auc_hgb_within_year": 0.9512,
+      "auc_best_baseline": 0.8394,
+      "auc_best_baseline_within_year": 0.8394
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 3447,
+      "pos": 2799,
+      "auc_hgb": 0.8558,
+      "auc_hgb_within_year": 0.8572,
+      "auc_best_baseline": 0.7295,
+      "auc_best_baseline_within_year": 0.7288
+     },
+     "1.0": {
+      "n": 3392,
+      "pos": 2686,
+      "auc_hgb": 0.8321,
+      "auc_hgb_within_year": 0.8342,
+      "auc_best_baseline": 0.7075,
+      "auc_best_baseline_within_year": 0.7074
+     },
+     "2.0": {
+      "n": 3375,
+      "pos": 2686,
+      "auc_hgb": 0.8692,
+      "auc_hgb_within_year": 0.8715,
+      "auc_best_baseline": 0.7887,
+      "auc_best_baseline_within_year": 0.7886
+     },
+     "3.0": {
+      "n": 3384,
+      "pos": 2563,
+      "auc_hgb": 0.903,
+      "auc_hgb_within_year": 0.904,
+      "auc_best_baseline": 0.8303,
+      "auc_best_baseline_within_year": 0.828
+     },
+     "4.0": {
+      "n": 3351,
+      "pos": 2580,
+      "auc_hgb": 0.9206,
+      "auc_hgb_within_year": 0.9261,
+      "auc_best_baseline": 0.8597,
+      "auc_best_baseline_within_year": 0.8592
+     },
+     "nan": {
+      "n": 642,
+      "pos": 556,
+      "auc_hgb": 0.9219,
+      "auc_hgb_within_year": 0.9165,
+      "auc_best_baseline": 0.6703,
+      "auc_best_baseline_within_year": 0.6679
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 574,
+      "pos": 509,
+      "auc_hgb": 0.8124,
+      "auc_hgb_within_year": 0.8274,
+      "auc_best_baseline": 0.7224,
+      "auc_best_baseline_within_year": 0.7382
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1850,
+      "pos": 680,
+      "auc_hgb": 0.9301,
+      "auc_hgb_within_year": 0.931,
+      "auc_best_baseline": 0.8191,
+      "auc_best_baseline_within_year": 0.8202
+     },
+     "Gamyba": {
+      "n": 8177,
+      "pos": 7054,
+      "auc_hgb": 0.8412,
+      "auc_hgb_within_year": 0.8461,
+      "auc_best_baseline": 0.6786,
+      "auc_best_baseline_within_year": 0.6802
+     },
+     "Kasyba ir energetika": {
+      "n": 856,
+      "pos": 532,
+      "auc_hgb": 0.8449,
+      "auc_hgb_within_year": 0.8517,
+      "auc_best_baseline": 0.7629,
+      "auc_best_baseline_within_year": 0.7671
+     },
+     "Mažmeninė prekyba": {
+      "n": 1176,
+      "pos": 1024,
+      "auc_hgb": 0.8372,
+      "auc_hgb_within_year": 0.8389,
+      "auc_best_baseline": 0.752,
+      "auc_best_baseline_within_year": 0.759
+     },
+     "Paslaugos": {
+      "n": 3134,
+      "pos": 2621,
+      "auc_hgb": 0.8122,
+      "auc_hgb_within_year": 0.8239,
+      "auc_best_baseline": 0.6899,
+      "auc_best_baseline_within_year": 0.6908
+     },
+     "SPAC / tuščios bendrovės": {
+      "n": 60,
+      "pos": 45,
+      "auc_hgb": 0.8593,
+      "auc_hgb_within_year": 0.7099,
+      "auc_best_baseline": 0.7163,
+      "auc_best_baseline_within_year": 0.5466
+     },
+     "Statyba": {
+      "n": 251,
+      "pos": 169,
+      "auc_hgb": 0.9567,
+      "auc_hgb_within_year": 0.9575,
+      "auc_best_baseline": 0.8833,
+      "auc_best_baseline_within_year": 0.8878
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1442,
+      "pos": 1174,
+      "auc_hgb": 0.8425,
+      "auc_hgb_within_year": 0.8421,
+      "auc_best_baseline": 0.7285,
+      "auc_best_baseline_within_year": 0.7311
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2433,
+      "pos": 1926,
+      "auc_hgb": 0.8589,
+      "auc_hgb_within_year": 0.8589,
+      "auc_best_baseline": 0.7363,
+      "auc_best_baseline_within_year": 0.7363
+     },
+     "2016": {
+      "n": 2416,
+      "pos": 1895,
+      "auc_hgb": 0.8646,
+      "auc_hgb_within_year": 0.8646,
+      "auc_best_baseline": 0.7566,
+      "auc_best_baseline_within_year": 0.7566
+     },
+     "2017": {
+      "n": 2341,
+      "pos": 1860,
+      "auc_hgb": 0.895,
+      "auc_hgb_within_year": 0.895,
+      "auc_best_baseline": 0.7864,
+      "auc_best_baseline_within_year": 0.7864
+     },
+     "2018": {
+      "n": 2482,
+      "pos": 1960,
+      "auc_hgb": 0.8709,
+      "auc_hgb_within_year": 0.8709,
+      "auc_best_baseline": 0.7576,
+      "auc_best_baseline_within_year": 0.7576
+     },
+     "2019": {
+      "n": 2534,
+      "pos": 1986,
+      "auc_hgb": 0.8863,
+      "auc_hgb_within_year": 0.8863,
+      "auc_best_baseline": 0.787,
+      "auc_best_baseline_within_year": 0.787
+     },
+     "2020": {
+      "n": 2604,
+      "pos": 2029,
+      "auc_hgb": 0.9125,
+      "auc_hgb_within_year": 0.9125,
+      "auc_best_baseline": 0.7914,
+      "auc_best_baseline_within_year": 0.7914
+     },
+     "2021": {
+      "n": 2781,
+      "pos": 2214,
+      "auc_hgb": 0.9112,
+      "auc_hgb_within_year": 0.9112,
+      "auc_best_baseline": 0.7609,
+      "auc_best_baseline_within_year": 0.7609
+     }
+    }
+   }
+  },
+  "qv_q12_v1|avail|company_disjoint": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 1020,
+     "train_pos": 625,
+     "test_rows": 2433,
+     "test_pos": 1926,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 1846,
+     "train_pos": 1216,
+     "test_rows": 2416,
+     "test_pos": 1895,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 2791,
+     "train_pos": 1888,
+     "test_rows": 2341,
+     "test_pos": 1860,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 3782,
+     "train_pos": 2627,
+     "test_rows": 2482,
+     "test_pos": 1960,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 4722,
+     "train_pos": 3301,
+     "test_rows": 2534,
+     "test_pos": 1986,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 5576,
+     "train_pos": 3907,
+     "test_rows": 2604,
+     "test_pos": 2029,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 6610,
+     "train_pos": 4663,
+     "test_rows": 2781,
+     "test_pos": 2214,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 24553,
+   "pos": 19418,
+   "best_univariate_by_year": {},
+   "models": {
+    "hgb": {
+     "n": 17591,
+     "pos": 13870,
+     "prevalence": 0.7885,
+     "auc": 0.8588,
+     "pr_auc": 0.9394,
+     "auc_within_year": 0.8581
+    }
+   }
+  },
+  "qv_q12_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 3891,
+     "train_pos": 243,
+     "test_rows": 2088,
+     "test_pos": 162,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 5941,
+     "train_pos": 393,
+     "test_rows": 2041,
+     "test_pos": 146,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 8029,
+     "train_pos": 555,
+     "test_rows": 1978,
+     "test_pos": 118,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 10070,
+     "train_pos": 701,
+     "test_rows": 2095,
+     "test_pos": 135,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 12048,
+     "train_pos": 819,
+     "test_rows": 2114,
+     "test_pos": 128,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 14143,
+     "train_pos": 954,
+     "test_rows": 2168,
+     "test_pos": 139,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 16257,
+     "train_pos": 1082,
+     "test_rows": 2346,
+     "test_pos": 132,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 20771,
+   "pos": 1353,
+   "best_univariate_by_year": {
+    "2015": "asset_g",
+    "2016": "k8_days_since_agreement",
+    "2017": "k8_days_since_agreement",
+    "2018": "k8_days_since_agreement",
+    "2019": "k8_days_since_agreement",
+    "2020": "k8_days_since_agreement",
+    "2021": "k8_days_since_agreement"
+   },
+   "models": {
+    "hgb": {
+     "n": 14830,
+     "pos": 960,
+     "prevalence": 0.0647,
+     "auc": 0.7105,
+     "pr_auc": 0.2376,
+     "auc_within_year": 0.7286
+    },
+    "logit": {
+     "n": 14830,
+     "pos": 960,
+     "prevalence": 0.0647,
+     "auc": 0.6918,
+     "pr_auc": 0.2017,
+     "auc_within_year": 0.7054
+    },
+    "missing_count": {
+     "n": 14830,
+     "pos": 960,
+     "prevalence": 0.0647,
+     "auc": 0.5731,
+     "pr_auc": 0.0831,
+     "auc_within_year": 0.5739
+    },
+    "size_log_public_float": {
+     "n": 14830,
+     "pos": 960,
+     "prevalence": 0.0647,
+     "auc": 0.5357,
+     "pr_auc": 0.067,
+     "auc_within_year": 0.5348
+    },
+    "best_univariate_train": {
+     "n": 14830,
+     "pos": 960,
+     "prevalence": 0.0647,
+     "auc": 0.5917,
+     "pr_auc": 0.0881,
+     "auc_within_year": 0.6038
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1248,
+    "ci95": [
+     0.1008,
+     0.1474
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 5551,
+      "pos": 921,
+      "auc_hgb": 0.6429,
+      "auc_hgb_within_year": 0.6424,
+      "auc_best_baseline": 0.553,
+      "auc_best_baseline_within_year": 0.587
+     },
+     "1": {
+      "n": 9279,
+      "pos": 39,
+      "auc_hgb": 0.9439,
+      "auc_hgb_within_year": 0.9413,
+      "auc_best_baseline": 0.4941,
+      "auc_best_baseline_within_year": 0.4438
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 3007,
+      "pos": 208,
+      "auc_hgb": 0.7458,
+      "auc_hgb_within_year": 0.7595,
+      "auc_best_baseline": 0.5639,
+      "auc_best_baseline_within_year": 0.5585
+     },
+     "1.0": {
+      "n": 2933,
+      "pos": 247,
+      "auc_hgb": 0.6682,
+      "auc_hgb_within_year": 0.678,
+      "auc_best_baseline": 0.5897,
+      "auc_best_baseline_within_year": 0.6249
+     },
+     "2.0": {
+      "n": 2889,
+      "pos": 203,
+      "auc_hgb": 0.6696,
+      "auc_hgb_within_year": 0.6978,
+      "auc_best_baseline": 0.617,
+      "auc_best_baseline_within_year": 0.6054
+     },
+     "3.0": {
+      "n": 2739,
+      "pos": 176,
+      "auc_hgb": 0.6869,
+      "auc_hgb_within_year": 0.7034,
+      "auc_best_baseline": 0.6008,
+      "auc_best_baseline_within_year": 0.6316
+     },
+     "4.0": {
+      "n": 2706,
+      "pos": 126,
+      "auc_hgb": 0.6867,
+      "auc_hgb_within_year": 0.7175,
+      "auc_best_baseline": 0.5892,
+      "auc_best_baseline_within_year": 0.6059
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 532,
+      "pos": 23,
+      "auc_hgb": 0.7153,
+      "auc_hgb_within_year": 0.7907,
+      "auc_best_baseline": 0.5801,
+      "auc_best_baseline_within_year": 0.5987
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 786,
+      "pos": 106,
+      "auc_hgb": 0.841,
+      "auc_hgb_within_year": 0.8382,
+      "auc_best_baseline": 0.5312,
+      "auc_best_baseline_within_year": 0.5722
+     },
+     "Gamyba": {
+      "n": 7412,
+      "pos": 358,
+      "auc_hgb": 0.6545,
+      "auc_hgb_within_year": 0.6728,
+      "auc_best_baseline": 0.5791,
+      "auc_best_baseline_within_year": 0.5844
+     },
+     "Kasyba ir energetika": {
+      "n": 608,
+      "pos": 76,
+      "auc_hgb": 0.7835,
+      "auc_hgb_within_year": 0.7877,
+      "auc_best_baseline": 0.6253,
+      "auc_best_baseline_within_year": 0.6505
+     },
+     "Mažmeninė prekyba": {
+      "n": 1080,
+      "pos": 56,
+      "auc_hgb": 0.7336,
+      "auc_hgb_within_year": 0.7486,
+      "auc_best_baseline": 0.6012,
+      "auc_best_baseline_within_year": 0.6446
+     },
+     "Paslaugos": {
+      "n": 2841,
+      "pos": 220,
+      "auc_hgb": 0.6764,
+      "auc_hgb_within_year": 0.709,
+      "auc_best_baseline": 0.6131,
+      "auc_best_baseline_within_year": 0.6157
+     },
+     "Statyba": {
+      "n": 180,
+      "pos": 11,
+      "auc_hgb": 0.8575,
+      "auc_hgb_within_year": 0.8957,
+      "auc_best_baseline": 0.7023,
+      "auc_best_baseline_within_year": 0.792
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1274,
+      "pos": 100,
+      "auc_hgb": 0.6831,
+      "auc_hgb_within_year": 0.6936,
+      "auc_best_baseline": 0.5641,
+      "auc_best_baseline_within_year": 0.5802
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2088,
+      "pos": 162,
+      "auc_hgb": 0.7156,
+      "auc_hgb_within_year": 0.7156,
+      "auc_best_baseline": 0.611,
+      "auc_best_baseline_within_year": 0.611
+     },
+     "2016": {
+      "n": 2041,
+      "pos": 146,
+      "auc_hgb": 0.6404,
+      "auc_hgb_within_year": 0.6404,
+      "auc_best_baseline": 0.5665,
+      "auc_best_baseline_within_year": 0.5665
+     },
+     "2017": {
+      "n": 1978,
+      "pos": 118,
+      "auc_hgb": 0.7209,
+      "auc_hgb_within_year": 0.7209,
+      "auc_best_baseline": 0.5942,
+      "auc_best_baseline_within_year": 0.5942
+     },
+     "2018": {
+      "n": 2095,
+      "pos": 135,
+      "auc_hgb": 0.7152,
+      "auc_hgb_within_year": 0.7152,
+      "auc_best_baseline": 0.6189,
+      "auc_best_baseline_within_year": 0.6189
+     },
+     "2019": {
+      "n": 2114,
+      "pos": 128,
+      "auc_hgb": 0.7657,
+      "auc_hgb_within_year": 0.7657,
+      "auc_best_baseline": 0.6336,
+      "auc_best_baseline_within_year": 0.6336
+     },
+     "2020": {
+      "n": 2168,
+      "pos": 139,
+      "auc_hgb": 0.7619,
+      "auc_hgb_within_year": 0.7619,
+      "auc_best_baseline": 0.6389,
+      "auc_best_baseline_within_year": 0.6389
+     },
+     "2021": {
+      "n": 2346,
+      "pos": 132,
+      "auc_hgb": 0.7711,
+      "auc_hgb_within_year": 0.7711,
+      "auc_best_baseline": 0.5652,
+      "auc_best_baseline_within_year": 0.5652
+     }
+    }
+   }
+  },
+  "qv_q12_v1|acq|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 3829,
+     "train_pos": 181,
+     "test_rows": 2051,
+     "test_pos": 125,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 5854,
+     "train_pos": 306,
+     "test_rows": 2001,
+     "test_pos": 106,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 7905,
+     "train_pos": 431,
+     "test_rows": 1957,
+     "test_pos": 97,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 9906,
+     "train_pos": 537,
+     "test_rows": 2061,
+     "test_pos": 101,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 11863,
+     "train_pos": 634,
+     "test_rows": 2066,
+     "test_pos": 80,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 13924,
+     "train_pos": 735,
+     "test_rows": 2131,
+     "test_pos": 102,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 15990,
+     "train_pos": 815,
+     "test_rows": 2314,
+     "test_pos": 100,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 20435,
+   "pos": 1017,
+   "best_univariate_by_year": {
+    "2015": "asset_g",
+    "2016": "k8_days_since_agreement",
+    "2017": "k8_days_since_agreement",
+    "2018": "k8_days_since_agreement",
+    "2019": "k8_days_since_agreement",
+    "2020": "k8_days_since_agreement",
+    "2021": "k8_days_since_agreement"
+   },
+   "models": {
+    "hgb": {
+     "n": 14581,
+     "pos": 711,
+     "prevalence": 0.0488,
+     "auc": 0.6701,
+     "pr_auc": 0.1389,
+     "auc_within_year": 0.6999
+    },
+    "logit": {
+     "n": 14581,
+     "pos": 711,
+     "prevalence": 0.0488,
+     "auc": 0.6659,
+     "pr_auc": 0.1136,
+     "auc_within_year": 0.6803
+    },
+    "missing_count": {
+     "n": 14581,
+     "pos": 711,
+     "prevalence": 0.0488,
+     "auc": 0.53,
+     "pr_auc": 0.0542,
+     "auc_within_year": 0.5319
+    },
+    "size_log_public_float": {
+     "n": 14581,
+     "pos": 711,
+     "prevalence": 0.0488,
+     "auc": 0.5029,
+     "pr_auc": 0.0457,
+     "auc_within_year": 0.502
+    },
+    "best_univariate_train": {
+     "n": 14581,
+     "pos": 711,
+     "prevalence": 0.0488,
+     "auc": 0.5988,
+     "pr_auc": 0.0666,
+     "auc_within_year": 0.6072
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0927,
+    "ci95": [
+     0.0687,
+     0.1172
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 5338,
+      "pos": 708,
+      "auc_hgb": 0.6221,
+      "auc_hgb_within_year": 0.6292,
+      "auc_best_baseline": 0.5565,
+      "auc_best_baseline_within_year": 0.5834
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 2911,
+      "pos": 112,
+      "auc_hgb": 0.7011,
+      "auc_hgb_within_year": 0.7365,
+      "auc_best_baseline": 0.5711,
+      "auc_best_baseline_within_year": 0.5574
+     },
+     "1.0": {
+      "n": 2868,
+      "pos": 182,
+      "auc_hgb": 0.6412,
+      "auc_hgb_within_year": 0.6588,
+      "auc_best_baseline": 0.5964,
+      "auc_best_baseline_within_year": 0.6301
+     },
+     "2.0": {
+      "n": 2847,
+      "pos": 161,
+      "auc_hgb": 0.636,
+      "auc_hgb_within_year": 0.6749,
+      "auc_best_baseline": 0.6075,
+      "auc_best_baseline_within_year": 0.5969
+     },
+     "3.0": {
+      "n": 2722,
+      "pos": 159,
+      "auc_hgb": 0.6578,
+      "auc_hgb_within_year": 0.6819,
+      "auc_best_baseline": 0.5991,
+      "auc_best_baseline_within_year": 0.6233
+     },
+     "4.0": {
+      "n": 2677,
+      "pos": 97,
+      "auc_hgb": 0.5982,
+      "auc_hgb_within_year": 0.6551,
+      "auc_best_baseline": 0.6389,
+      "auc_best_baseline_within_year": 0.6534
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 526,
+      "pos": 17,
+      "auc_hgb": 0.6964,
+      "auc_hgb_within_year": 0.7115,
+      "auc_best_baseline": 0.6462,
+      "auc_best_baseline_within_year": 0.6857
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 747,
+      "pos": 67,
+      "auc_hgb": 0.8195,
+      "auc_hgb_within_year": 0.8234,
+      "auc_best_baseline": 0.5371,
+      "auc_best_baseline_within_year": 0.5858
+     },
+     "Gamyba": {
+      "n": 7341,
+      "pos": 287,
+      "auc_hgb": 0.6227,
+      "auc_hgb_within_year": 0.6524,
+      "auc_best_baseline": 0.5922,
+      "auc_best_baseline_within_year": 0.5862
+     },
+     "Kasyba ir energetika": {
+      "n": 566,
+      "pos": 34,
+      "auc_hgb": 0.707,
+      "auc_hgb_within_year": 0.6967,
+      "auc_best_baseline": 0.5984,
+      "auc_best_baseline_within_year": 0.6245
+     },
+     "Mažmeninė prekyba": {
+      "n": 1060,
+      "pos": 36,
+      "auc_hgb": 0.7037,
+      "auc_hgb_within_year": 0.7294,
+      "auc_best_baseline": 0.6353,
+      "auc_best_baseline_within_year": 0.7089
+     },
+     "Paslaugos": {
+      "n": 2806,
+      "pos": 185,
+      "auc_hgb": 0.659,
+      "auc_hgb_within_year": 0.709,
+      "auc_best_baseline": 0.618,
+      "auc_best_baseline_within_year": 0.6167
+     },
+     "Statyba": {
+      "n": 179,
+      "pos": 10,
+      "auc_hgb": 0.8201,
+      "auc_hgb_within_year": 0.8379,
+      "auc_best_baseline": 0.6749,
+      "auc_best_baseline_within_year": 0.7761
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1244,
+      "pos": 70,
+      "auc_hgb": 0.6434,
+      "auc_hgb_within_year": 0.6621,
+      "auc_best_baseline": 0.5704,
+      "auc_best_baseline_within_year": 0.5965
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2051,
+      "pos": 125,
+      "auc_hgb": 0.6468,
+      "auc_hgb_within_year": 0.6468,
+      "auc_best_baseline": 0.5826,
+      "auc_best_baseline_within_year": 0.5826
+     },
+     "2016": {
+      "n": 2001,
+      "pos": 106,
+      "auc_hgb": 0.6485,
+      "auc_hgb_within_year": 0.6485,
+      "auc_best_baseline": 0.558,
+      "auc_best_baseline_within_year": 0.558
+     },
+     "2017": {
+      "n": 1957,
+      "pos": 97,
+      "auc_hgb": 0.7076,
+      "auc_hgb_within_year": 0.7076,
+      "auc_best_baseline": 0.6032,
+      "auc_best_baseline_within_year": 0.6032
+     },
+     "2018": {
+      "n": 2061,
+      "pos": 101,
+      "auc_hgb": 0.6921,
+      "auc_hgb_within_year": 0.6921,
+      "auc_best_baseline": 0.6285,
+      "auc_best_baseline_within_year": 0.6285
+     },
+     "2019": {
+      "n": 2066,
+      "pos": 80,
+      "auc_hgb": 0.6911,
+      "auc_hgb_within_year": 0.6911,
+      "auc_best_baseline": 0.6656,
+      "auc_best_baseline_within_year": 0.6656
+     },
+     "2020": {
+      "n": 2131,
+      "pos": 102,
+      "auc_hgb": 0.753,
+      "auc_hgb_within_year": 0.753,
+      "auc_best_baseline": 0.63,
+      "auc_best_baseline_within_year": 0.63
+     },
+     "2021": {
+      "n": 2314,
+      "pos": 100,
+      "auc_hgb": 0.7507,
+      "auc_hgb_within_year": 0.7507,
+      "auc_best_baseline": 0.583,
+      "auc_best_baseline_within_year": 0.583
+     }
+    }
+   }
+  },
+  "qv_q12_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2015,
+     "train_rows": 4329,
+     "train_pos": 681,
+     "test_rows": 2271,
+     "test_pos": 345,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2016,
+     "train_rows": 6569,
+     "train_pos": 1021,
+     "test_rows": 2270,
+     "test_pos": 375,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2017,
+     "train_rows": 8840,
+     "train_pos": 1366,
+     "test_rows": 2223,
+     "test_pos": 363,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 11110,
+     "train_pos": 1741,
+     "test_rows": 2347,
+     "test_pos": 387,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 13333,
+     "train_pos": 2104,
+     "test_rows": 2406,
+     "test_pos": 420,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 15680,
+     "train_pos": 2491,
+     "test_rows": 2465,
+     "test_pos": 436,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 18086,
+     "train_pos": 2911,
+     "test_rows": 2649,
+     "test_pos": 435,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019
+     ]
+    }
+   ],
+   "rows": 23200,
+   "pos": 3782,
+   "best_univariate_by_year": {
+    "2015": "fcf_margin",
+    "2016": "fcf_margin",
+    "2017": "fcf_margin",
+    "2018": "fcf_margin",
+    "2019": "fcf_margin",
+    "2020": "fcf_margin",
+    "2021": "fcf_margin"
+   },
+   "models": {
+    "hgb": {
+     "n": 16631,
+     "pos": 2761,
+     "prevalence": 0.166,
+     "auc": 0.9524,
+     "pr_auc": 0.8706,
+     "auc_within_year": 0.9537
+    },
+    "logit": {
+     "n": 16631,
+     "pos": 2761,
+     "prevalence": 0.166,
+     "auc": 0.9413,
+     "pr_auc": 0.8485,
+     "auc_within_year": 0.9416
+    },
+    "missing_count": {
+     "n": 16631,
+     "pos": 2761,
+     "prevalence": 0.166,
+     "auc": 0.8364,
+     "pr_auc": 0.4528,
+     "auc_within_year": 0.8363
+    },
+    "size_log_public_float": {
+     "n": 16631,
+     "pos": 2761,
+     "prevalence": 0.166,
+     "auc": 0.5582,
+     "pr_auc": 0.1936,
+     "auc_within_year": 0.5576
+    },
+    "best_univariate_train": {
+     "n": 16631,
+     "pos": 2761,
+     "prevalence": 0.166,
+     "auc": 0.694,
+     "pr_auc": 0.3818,
+     "auc_within_year": 0.6922
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1174,
+    "ci95": [
+     0.1067,
+     0.1292
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "0": {
+      "n": 5563,
+      "pos": 933,
+      "auc_hgb": 0.9441,
+      "auc_hgb_within_year": 0.9453,
+      "auc_best_baseline": 0.8315,
+      "auc_best_baseline_within_year": 0.8311
+     },
+     "1": {
+      "n": 11068,
+      "pos": 1828,
+      "auc_hgb": 0.9563,
+      "auc_hgb_within_year": 0.9576,
+      "auc_best_baseline": 0.8393,
+      "auc_best_baseline_within_year": 0.8393
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 3239,
+      "pos": 440,
+      "auc_hgb": 0.9264,
+      "auc_hgb_within_year": 0.9243,
+      "auc_best_baseline": 0.8155,
+      "auc_best_baseline_within_year": 0.8123
+     },
+     "1.0": {
+      "n": 3145,
+      "pos": 459,
+      "auc_hgb": 0.9256,
+      "auc_hgb_within_year": 0.929,
+      "auc_best_baseline": 0.7936,
+      "auc_best_baseline_within_year": 0.7937
+     },
+     "2.0": {
+      "n": 3172,
+      "pos": 486,
+      "auc_hgb": 0.9605,
+      "auc_hgb_within_year": 0.9609,
+      "auc_best_baseline": 0.87,
+      "auc_best_baseline_within_year": 0.87
+     },
+     "3.0": {
+      "n": 3208,
+      "pos": 645,
+      "auc_hgb": 0.9667,
+      "auc_hgb_within_year": 0.9678,
+      "auc_best_baseline": 0.8928,
+      "auc_best_baseline_within_year": 0.8923
+     },
+     "4.0": {
+      "n": 3225,
+      "pos": 645,
+      "auc_hgb": 0.9681,
+      "auc_hgb_within_year": 0.97,
+      "auc_best_baseline": 0.9027,
+      "auc_best_baseline_within_year": 0.9015
+     },
+     "nan": {
+      "n": 642,
+      "pos": 86,
+      "auc_hgb": 0.929,
+      "auc_hgb_within_year": 0.9262,
+      "auc_best_baseline": 0.6703,
+      "auc_best_baseline_within_year": 0.6679
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 551,
+      "pos": 42,
+      "auc_hgb": 0.9235,
+      "auc_hgb_within_year": 0.9233,
+      "auc_best_baseline": 0.8602,
+      "auc_best_baseline_within_year": 0.8565
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 1744,
+      "pos": 1064,
+      "auc_hgb": 0.9456,
+      "auc_hgb_within_year": 0.9465,
+      "auc_best_baseline": 0.826,
+      "auc_best_baseline_within_year": 0.8277
+     },
+     "Gamyba": {
+      "n": 7819,
+      "pos": 765,
+      "auc_hgb": 0.9337,
+      "auc_hgb_within_year": 0.9375,
+      "auc_best_baseline": 0.7704,
+      "auc_best_baseline_within_year": 0.7715
+     },
+     "Kasyba ir energetika": {
+      "n": 780,
+      "pos": 248,
+      "auc_hgb": 0.8843,
+      "auc_hgb_within_year": 0.9006,
+      "auc_best_baseline": 0.795,
+      "auc_best_baseline_within_year": 0.8104
+     },
+     "Mažmeninė prekyba": {
+      "n": 1120,
+      "pos": 96,
+      "auc_hgb": 0.898,
+      "auc_hgb_within_year": 0.895,
+      "auc_best_baseline": 0.8271,
+      "auc_best_baseline_within_year": 0.8394
+     },
+     "Paslaugos": {
+      "n": 2914,
+      "pos": 293,
+      "auc_hgb": 0.9281,
+      "auc_hgb_within_year": 0.9421,
+      "auc_best_baseline": 0.8028,
+      "auc_best_baseline_within_year": 0.8092
+     },
+     "Statyba": {
+      "n": 240,
+      "pos": 71,
+      "auc_hgb": 0.9769,
+      "auc_hgb_within_year": 0.9789,
+      "auc_best_baseline": 0.9232,
+      "auc_best_baseline_within_year": 0.9305
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 1342,
+      "pos": 168,
+      "auc_hgb": 0.9342,
+      "auc_hgb_within_year": 0.9332,
+      "auc_best_baseline": 0.8166,
+      "auc_best_baseline_within_year": 0.8181
+     }
+    },
+    "year": {
+     "2015": {
+      "n": 2271,
+      "pos": 345,
+      "auc_hgb": 0.9465,
+      "auc_hgb_within_year": 0.9465,
+      "auc_best_baseline": 0.8367,
+      "auc_best_baseline_within_year": 0.8367
+     },
+     "2016": {
+      "n": 2270,
+      "pos": 375,
+      "auc_hgb": 0.939,
+      "auc_hgb_within_year": 0.939,
+      "auc_best_baseline": 0.8279,
+      "auc_best_baseline_within_year": 0.8279
+     },
+     "2017": {
+      "n": 2223,
+      "pos": 363,
+      "auc_hgb": 0.9598,
+      "auc_hgb_within_year": 0.9598,
+      "auc_best_baseline": 0.8495,
+      "auc_best_baseline_within_year": 0.8495
+     },
+     "2018": {
+      "n": 2347,
+      "pos": 387,
+      "auc_hgb": 0.9511,
+      "auc_hgb_within_year": 0.9511,
+      "auc_best_baseline": 0.8247,
+      "auc_best_baseline_within_year": 0.8247
+     },
+     "2019": {
+      "n": 2406,
+      "pos": 420,
+      "auc_hgb": 0.945,
+      "auc_hgb_within_year": 0.945,
+      "auc_best_baseline": 0.845,
+      "auc_best_baseline_within_year": 0.845
+     },
+     "2020": {
+      "n": 2465,
+      "pos": 436,
+      "auc_hgb": 0.9632,
+      "auc_hgb_within_year": 0.9632,
+      "auc_best_baseline": 0.8506,
+      "auc_best_baseline_within_year": 0.8506
+     },
+     "2021": {
+      "n": 2649,
+      "pos": 435,
+      "auc_hgb": 0.9685,
+      "auc_hgb_within_year": 0.9685,
+      "auc_best_baseline": 0.821,
+      "auc_best_baseline_within_year": 0.821
+     }
+    }
+   }
+  },
+  "qv_q36_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 1658,
+     "train_pos": 863,
+     "test_rows": 1111,
+     "test_pos": 680,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 2598,
+     "train_pos": 1376,
+     "test_rows": 1234,
+     "test_pos": 754,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 3568,
+     "train_pos": 1920,
+     "test_rows": 1329,
+     "test_pos": 842,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 4619,
+     "train_pos": 2512,
+     "test_rows": 1466,
+     "test_pos": 947,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 5730,
+     "train_pos": 3192,
+     "test_rows": 1678,
+     "test_pos": 1108,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 11437,
+   "pos": 6843,
+   "best_univariate_by_year": {
+    "2017": "roa",
+    "2018": "roa",
+    "2019": "roa",
+    "2020": "roa",
+    "2021": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 6818,
+     "pos": 4331,
+     "prevalence": 0.6352,
+     "auc": 0.8209,
+     "pr_auc": 0.8881,
+     "auc_within_year": 0.8224
+    },
+    "logit": {
+     "n": 6818,
+     "pos": 4331,
+     "prevalence": 0.6352,
+     "auc": 0.8035,
+     "pr_auc": 0.8747,
+     "auc_within_year": 0.8039
+    },
+    "missing_count": {
+     "n": 6818,
+     "pos": 4331,
+     "prevalence": 0.6352,
+     "auc": 0.5263,
+     "pr_auc": 0.675,
+     "auc_within_year": 0.5275
+    },
+    "size_log_public_float": {
+     "n": 6818,
+     "pos": 4331,
+     "prevalence": 0.6352,
+     "auc": 0.648,
+     "pr_auc": 0.7419,
+     "auc_within_year": 0.648
+    },
+    "best_univariate_train": {
+     "n": 6818,
+     "pos": 4331,
+     "prevalence": 0.6352,
+     "auc": 0.7082,
+     "pr_auc": 0.8053,
+     "auc_within_year": 0.7085
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1139,
+    "ci95": [
+     0.0968,
+     0.1292
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 6818,
+      "pos": 4331,
+      "auc_hgb": 0.8209,
+      "auc_hgb_within_year": 0.8224,
+      "auc_best_baseline": 0.7082,
+      "auc_best_baseline_within_year": 0.7085
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 288,
+      "pos": 238,
+      "auc_hgb": 0.8765,
+      "auc_hgb_within_year": 0.8819,
+      "auc_best_baseline": 0.6781,
+      "auc_best_baseline_within_year": 0.6759
+     },
+     "1.0": {
+      "n": 967,
+      "pos": 740,
+      "auc_hgb": 0.8246,
+      "auc_hgb_within_year": 0.8212,
+      "auc_best_baseline": 0.7308,
+      "auc_best_baseline_within_year": 0.7285
+     },
+     "2.0": {
+      "n": 1474,
+      "pos": 1042,
+      "auc_hgb": 0.7923,
+      "auc_hgb_within_year": 0.7934,
+      "auc_best_baseline": 0.6616,
+      "auc_best_baseline_within_year": 0.6629
+     },
+     "3.0": {
+      "n": 1701,
+      "pos": 1065,
+      "auc_hgb": 0.7777,
+      "auc_hgb_within_year": 0.7797,
+      "auc_best_baseline": 0.6539,
+      "auc_best_baseline_within_year": 0.656
+     },
+     "4.0": {
+      "n": 2030,
+      "pos": 957,
+      "auc_hgb": 0.8118,
+      "auc_hgb_within_year": 0.8166,
+      "auc_best_baseline": 0.6886,
+      "auc_best_baseline_within_year": 0.6903
+     },
+     "nan": {
+      "n": 358,
+      "pos": 289,
+      "auc_hgb": 0.8407,
+      "auc_hgb_within_year": 0.8304,
+      "auc_best_baseline": 0.7667,
+      "auc_best_baseline_within_year": 0.766
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 202,
+      "pos": 131,
+      "auc_hgb": 0.7622,
+      "auc_hgb_within_year": 0.7715,
+      "auc_best_baseline": 0.6901,
+      "auc_best_baseline_within_year": 0.6925
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 783,
+      "pos": 437,
+      "auc_hgb": 0.7172,
+      "auc_hgb_within_year": 0.7214,
+      "auc_best_baseline": 0.607,
+      "auc_best_baseline_within_year": 0.6111
+     },
+     "Gamyba": {
+      "n": 3208,
+      "pos": 2086,
+      "auc_hgb": 0.8374,
+      "auc_hgb_within_year": 0.8381,
+      "auc_best_baseline": 0.7309,
+      "auc_best_baseline_within_year": 0.7291
+     },
+     "Kasyba ir energetika": {
+      "n": 236,
+      "pos": 176,
+      "auc_hgb": 0.7245,
+      "auc_hgb_within_year": 0.7362,
+      "auc_best_baseline": 0.4795,
+      "auc_best_baseline_within_year": 0.5105
+     },
+     "Mažmeninė prekyba": {
+      "n": 471,
+      "pos": 271,
+      "auc_hgb": 0.7725,
+      "auc_hgb_within_year": 0.7737,
+      "auc_best_baseline": 0.6624,
+      "auc_best_baseline_within_year": 0.6614
+     },
+     "Paslaugos": {
+      "n": 1175,
+      "pos": 687,
+      "auc_hgb": 0.8602,
+      "auc_hgb_within_year": 0.8608,
+      "auc_best_baseline": 0.7639,
+      "auc_best_baseline_within_year": 0.7623
+     },
+     "Statyba": {
+      "n": 120,
+      "pos": 82,
+      "auc_hgb": 0.8867,
+      "auc_hgb_within_year": 0.8923,
+      "auc_best_baseline": 0.7121,
+      "auc_best_baseline_within_year": 0.7209
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 583,
+      "pos": 427,
+      "auc_hgb": 0.8499,
+      "auc_hgb_within_year": 0.8551,
+      "auc_best_baseline": 0.7128,
+      "auc_best_baseline_within_year": 0.7271
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 1111,
+      "pos": 680,
+      "auc_hgb": 0.8085,
+      "auc_hgb_within_year": 0.8085,
+      "auc_best_baseline": 0.7168,
+      "auc_best_baseline_within_year": 0.7168
+     },
+     "2018": {
+      "n": 1234,
+      "pos": 754,
+      "auc_hgb": 0.8085,
+      "auc_hgb_within_year": 0.8085,
+      "auc_best_baseline": 0.7144,
+      "auc_best_baseline_within_year": 0.7144
+     },
+     "2019": {
+      "n": 1329,
+      "pos": 842,
+      "auc_hgb": 0.8111,
+      "auc_hgb_within_year": 0.8111,
+      "auc_best_baseline": 0.7039,
+      "auc_best_baseline_within_year": 0.7039
+     },
+     "2020": {
+      "n": 1466,
+      "pos": 947,
+      "auc_hgb": 0.8423,
+      "auc_hgb_within_year": 0.8423,
+      "auc_best_baseline": 0.7106,
+      "auc_best_baseline_within_year": 0.7106
+     },
+     "2021": {
+      "n": 1678,
+      "pos": 1108,
+      "auc_hgb": 0.8332,
+      "auc_hgb_within_year": 0.8332,
+      "auc_best_baseline": 0.7003,
+      "auc_best_baseline_within_year": 0.7003
+     }
+    }
+   }
+  },
+  "qv_q36_v1|avail|company_disjoint": {
+   "status": "failed",
+   "error": "ValueError: window shape cannot be larger than input array shape",
+   "traceback": "ads, backend=\"threading\")(\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 2098, in __call__\n    return output if self.return_generator else list(output)\n                                                ^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1704, in _get_outputs\n    yield from self._retrieve()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1806, in _retrieve\n    self._raise_error_fast()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1885, in _raise_error_fast\n    error_job.get_result(self.timeout)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 780, in get_result\n    return self._return_or_raise()\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 795, in _return_or_raise\n    raise self._result\nValueError: window shape cannot be larger than input array shape\n"
+  },
+  "qv_q36_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 896,
+     "train_pos": 33,
+     "test_rows": 695,
+     "test_pos": 15,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 1421,
+     "train_pos": 45,
+     "test_rows": 773,
+     "test_pos": 19,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 1973,
+     "train_pos": 53,
+     "test_rows": 860,
+     "test_pos": 18,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 2583,
+     "train_pos": 71,
+     "test_rows": 971,
+     "test_pos": 24,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 3278,
+     "train_pos": 86,
+     "test_rows": 1128,
+     "test_pos": 20,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 7010,
+   "pos": 167,
+   "best_univariate_by_year": {
+    "2017": "ttm_cfo",
+    "2018": "ttm_cfo",
+    "2019": "ttm_cfo",
+    "2020": "log_public_float",
+    "2021": "log_public_float"
+   },
+   "models": {
+    "hgb": {
+     "n": 4427,
+     "pos": 96,
+     "prevalence": 0.0217,
+     "auc": 0.9149,
+     "pr_auc": 0.3649,
+     "auc_within_year": 0.9195
+    },
+    "logit": {
+     "n": 4427,
+     "pos": 96,
+     "prevalence": 0.0217,
+     "auc": 0.8952,
+     "pr_auc": 0.2702,
+     "auc_within_year": 0.8947
+    },
+    "missing_count": {
+     "n": 4427,
+     "pos": 96,
+     "prevalence": 0.0217,
+     "auc": 0.5226,
+     "pr_auc": 0.0216,
+     "auc_within_year": 0.5188
+    },
+    "size_log_public_float": {
+     "n": 4427,
+     "pos": 96,
+     "prevalence": 0.0217,
+     "auc": 0.9175,
+     "pr_auc": 0.2625,
+     "auc_within_year": 0.9183
+    },
+    "best_univariate_train": {
+     "n": 4427,
+     "pos": 96,
+     "prevalence": 0.0217,
+     "auc": 0.747,
+     "pr_auc": 0.1506,
+     "auc_within_year": 0.9186
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0009,
+    "ci95": [
+     -0.0386,
+     0.0461
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 4427,
+      "pos": 96,
+      "auc_hgb": 0.9149,
+      "auc_hgb_within_year": 0.9195,
+      "auc_best_baseline": 0.747,
+      "auc_best_baseline_within_year": 0.9186
+     }
+    },
+    "pfq": {
+     "4.0": {
+      "n": 1044,
+      "pos": 87,
+      "auc_hgb": 0.8036,
+      "auc_hgb_within_year": 0.8055,
+      "auc_best_baseline": 0.645,
+      "auc_best_baseline_within_year": 0.7984
+     }
+    },
+    "sector_hist": {
+     "Gamyba": {
+      "n": 2153,
+      "pos": 67,
+      "auc_hgb": 0.9539,
+      "auc_hgb_within_year": 0.9604,
+      "auc_best_baseline": 0.8006,
+      "auc_best_baseline_within_year": 0.9564
+     },
+     "Paslaugos": {
+      "n": 698,
+      "pos": 11,
+      "auc_hgb": 0.9116,
+      "auc_hgb_within_year": 0.9439,
+      "auc_best_baseline": 0.7085,
+      "auc_best_baseline_within_year": 0.8815
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 695,
+      "pos": 15,
+      "auc_hgb": 0.9467,
+      "auc_hgb_within_year": 0.9467,
+      "auc_best_baseline": 0.8945,
+      "auc_best_baseline_within_year": 0.8945
+     },
+     "2018": {
+      "n": 773,
+      "pos": 19,
+      "auc_hgb": 0.8936,
+      "auc_hgb_within_year": 0.8936,
+      "auc_best_baseline": 0.8897,
+      "auc_best_baseline_within_year": 0.8897
+     },
+     "2019": {
+      "n": 860,
+      "pos": 18,
+      "auc_hgb": 0.8886,
+      "auc_hgb_within_year": 0.8886,
+      "auc_best_baseline": 0.8903,
+      "auc_best_baseline_within_year": 0.8903
+     },
+     "2020": {
+      "n": 971,
+      "pos": 24,
+      "auc_hgb": 0.9091,
+      "auc_hgb_within_year": 0.9091,
+      "auc_best_baseline": 0.9174,
+      "auc_best_baseline_within_year": 0.9174
+     },
+     "2021": {
+      "n": 1128,
+      "pos": 20,
+      "auc_hgb": 0.9532,
+      "auc_hgb_within_year": 0.9532,
+      "auc_best_baseline": 0.9758,
+      "auc_best_baseline_within_year": 0.9758
+     }
+    }
+   }
+  },
+  "qv_q36_v1|acq|walk_forward": {
+   "status": "skipped",
+   "reason": "nepakanka klasių ar metų",
+   "rows": 6854,
+   "pos": 11
+  },
+  "qv_q36_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 1625,
+     "train_pos": 762,
+     "test_rows": 1096,
+     "test_pos": 416,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 2553,
+     "train_pos": 1177,
+     "test_rows": 1215,
+     "test_pos": 461,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 3515,
+     "train_pos": 1595,
+     "test_rows": 1311,
+     "test_pos": 469,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 4548,
+     "train_pos": 2036,
+     "test_rows": 1442,
+     "test_pos": 495,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 5644,
+     "train_pos": 2452,
+     "test_rows": 1658,
+     "test_pos": 550,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 11270,
+   "pos": 4427,
+   "best_univariate_by_year": {
+    "2017": "roa",
+    "2018": "roa",
+    "2019": "roa",
+    "2020": "roa",
+    "2021": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 6722,
+     "pos": 2391,
+     "prevalence": 0.3557,
+     "auc": 0.8187,
+     "pr_auc": 0.6993,
+     "auc_within_year": 0.8204
+    },
+    "logit": {
+     "n": 6722,
+     "pos": 2391,
+     "prevalence": 0.3557,
+     "auc": 0.8004,
+     "pr_auc": 0.6651,
+     "auc_within_year": 0.8007
+    },
+    "missing_count": {
+     "n": 6722,
+     "pos": 2391,
+     "prevalence": 0.3557,
+     "auc": 0.5265,
+     "pr_auc": 0.3625,
+     "auc_within_year": 0.5277
+    },
+    "size_log_public_float": {
+     "n": 6722,
+     "pos": 2391,
+     "prevalence": 0.3557,
+     "auc": 0.6373,
+     "pr_auc": 0.4712,
+     "auc_within_year": 0.6374
+    },
+    "best_univariate_train": {
+     "n": 6722,
+     "pos": 2391,
+     "prevalence": 0.3557,
+     "auc": 0.7065,
+     "pr_auc": 0.5316,
+     "auc_within_year": 0.7067
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1137,
+    "ci95": [
+     0.0978,
+     0.1292
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 6722,
+      "pos": 2391,
+      "auc_hgb": 0.8187,
+      "auc_hgb_within_year": 0.8204,
+      "auc_best_baseline": 0.7065,
+      "auc_best_baseline_within_year": 0.7067
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 288,
+      "pos": 50,
+      "auc_hgb": 0.8672,
+      "auc_hgb_within_year": 0.8769,
+      "auc_best_baseline": 0.6781,
+      "auc_best_baseline_within_year": 0.6759
+     },
+     "1.0": {
+      "n": 967,
+      "pos": 227,
+      "auc_hgb": 0.8241,
+      "auc_hgb_within_year": 0.8211,
+      "auc_best_baseline": 0.7308,
+      "auc_best_baseline_within_year": 0.7285
+     },
+     "2.0": {
+      "n": 1472,
+      "pos": 430,
+      "auc_hgb": 0.7977,
+      "auc_hgb_within_year": 0.7987,
+      "auc_best_baseline": 0.6627,
+      "auc_best_baseline_within_year": 0.6643
+     },
+     "3.0": {
+      "n": 1699,
+      "pos": 634,
+      "auc_hgb": 0.7773,
+      "auc_hgb_within_year": 0.7793,
+      "auc_best_baseline": 0.6544,
+      "auc_best_baseline_within_year": 0.6563
+     },
+     "4.0": {
+      "n": 1943,
+      "pos": 986,
+      "auc_hgb": 0.811,
+      "auc_hgb_within_year": 0.8161,
+      "auc_best_baseline": 0.6892,
+      "auc_best_baseline_within_year": 0.6908
+     },
+     "nan": {
+      "n": 353,
+      "pos": 64,
+      "auc_hgb": 0.8396,
+      "auc_hgb_within_year": 0.8284,
+      "auc_best_baseline": 0.7618,
+      "auc_best_baseline_within_year": 0.7608
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 200,
+      "pos": 69,
+      "auc_hgb": 0.7702,
+      "auc_hgb_within_year": 0.7766,
+      "auc_best_baseline": 0.6993,
+      "auc_best_baseline_within_year": 0.6999
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 777,
+      "pos": 340,
+      "auc_hgb": 0.7276,
+      "auc_hgb_within_year": 0.7319,
+      "auc_best_baseline": 0.6095,
+      "auc_best_baseline_within_year": 0.6141
+     },
+     "Gamyba": {
+      "n": 3141,
+      "pos": 1055,
+      "auc_hgb": 0.8343,
+      "auc_hgb_within_year": 0.8353,
+      "auc_best_baseline": 0.7281,
+      "auc_best_baseline_within_year": 0.7257
+     },
+     "Kasyba ir energetika": {
+      "n": 235,
+      "pos": 59,
+      "auc_hgb": 0.7069,
+      "auc_hgb_within_year": 0.7192,
+      "auc_best_baseline": 0.4734,
+      "auc_best_baseline_within_year": 0.5049
+     },
+     "Mažmeninė prekyba": {
+      "n": 471,
+      "pos": 200,
+      "auc_hgb": 0.7652,
+      "auc_hgb_within_year": 0.7669,
+      "auc_best_baseline": 0.6624,
+      "auc_best_baseline_within_year": 0.6614
+     },
+     "Paslaugos": {
+      "n": 1164,
+      "pos": 477,
+      "auc_hgb": 0.8582,
+      "auc_hgb_within_year": 0.8582,
+      "auc_best_baseline": 0.7651,
+      "auc_best_baseline_within_year": 0.7629
+     },
+     "Statyba": {
+      "n": 118,
+      "pos": 36,
+      "auc_hgb": 0.8733,
+      "auc_hgb_within_year": 0.8748,
+      "auc_best_baseline": 0.6972,
+      "auc_best_baseline_within_year": 0.703
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 576,
+      "pos": 149,
+      "auc_hgb": 0.8482,
+      "auc_hgb_within_year": 0.8549,
+      "auc_best_baseline": 0.7106,
+      "auc_best_baseline_within_year": 0.7264
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 1096,
+      "pos": 416,
+      "auc_hgb": 0.8013,
+      "auc_hgb_within_year": 0.8013,
+      "auc_best_baseline": 0.7158,
+      "auc_best_baseline_within_year": 0.7158
+     },
+     "2018": {
+      "n": 1215,
+      "pos": 461,
+      "auc_hgb": 0.8143,
+      "auc_hgb_within_year": 0.8143,
+      "auc_best_baseline": 0.716,
+      "auc_best_baseline_within_year": 0.716
+     },
+     "2019": {
+      "n": 1311,
+      "pos": 469,
+      "auc_hgb": 0.8096,
+      "auc_hgb_within_year": 0.8096,
+      "auc_best_baseline": 0.7013,
+      "auc_best_baseline_within_year": 0.7013
+     },
+     "2020": {
+      "n": 1442,
+      "pos": 495,
+      "auc_hgb": 0.8427,
+      "auc_hgb_within_year": 0.8427,
+      "auc_best_baseline": 0.7076,
+      "auc_best_baseline_within_year": 0.7076
+     },
+     "2021": {
+      "n": 1658,
+      "pos": 550,
+      "auc_hgb": 0.8267,
+      "auc_hgb_within_year": 0.8267,
+      "auc_best_baseline": 0.6973,
+      "auc_best_baseline_within_year": 0.6973
+     }
+    }
+   }
+  },
+  "qv_q60_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 1658,
+     "train_pos": 970,
+     "test_rows": 1329,
+     "test_pos": 906,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 2598,
+     "train_pos": 1543,
+     "test_rows": 1466,
+     "test_pos": 1019,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 9759,
+   "pos": 6360,
+   "best_univariate_by_year": {
+    "2019": "roa",
+    "2020": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 2795,
+     "pos": 1925,
+     "prevalence": 0.6887,
+     "auc": 0.7856,
+     "pr_auc": 0.8866,
+     "auc_within_year": 0.789
+    },
+    "logit": {
+     "n": 2795,
+     "pos": 1925,
+     "prevalence": 0.6887,
+     "auc": 0.7584,
+     "pr_auc": 0.868,
+     "auc_within_year": 0.7598
+    },
+    "missing_count": {
+     "n": 2795,
+     "pos": 1925,
+     "prevalence": 0.6887,
+     "auc": 0.5348,
+     "pr_auc": 0.7255,
+     "auc_within_year": 0.5349
+    },
+    "size_log_public_float": {
+     "n": 2795,
+     "pos": 1925,
+     "prevalence": 0.6887,
+     "auc": 0.6665,
+     "pr_auc": 0.8017,
+     "auc_within_year": 0.6664
+    },
+    "best_univariate_train": {
+     "n": 2795,
+     "pos": 1925,
+     "prevalence": 0.6887,
+     "auc": 0.7116,
+     "pr_auc": 0.8366,
+     "auc_within_year": 0.7133
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0757,
+    "ci95": [
+     0.0547,
+     0.0967
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 2795,
+      "pos": 1925,
+      "auc_hgb": 0.7856,
+      "auc_hgb_within_year": 0.789,
+      "auc_best_baseline": 0.7116,
+      "auc_best_baseline_within_year": 0.7133
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 116,
+      "pos": 104,
+      "auc_hgb": 0.8237,
+      "auc_hgb_within_year": 0.8065,
+      "auc_best_baseline": 0.6298,
+      "auc_best_baseline_within_year": 0.6203
+     },
+     "1.0": {
+      "n": 399,
+      "pos": 328,
+      "auc_hgb": 0.7669,
+      "auc_hgb_within_year": 0.7723,
+      "auc_best_baseline": 0.7477,
+      "auc_best_baseline_within_year": 0.7471
+     },
+     "2.0": {
+      "n": 618,
+      "pos": 478,
+      "auc_hgb": 0.7619,
+      "auc_hgb_within_year": 0.768,
+      "auc_best_baseline": 0.6451,
+      "auc_best_baseline_within_year": 0.653
+     },
+     "3.0": {
+      "n": 710,
+      "pos": 485,
+      "auc_hgb": 0.7205,
+      "auc_hgb_within_year": 0.7333,
+      "auc_best_baseline": 0.653,
+      "auc_best_baseline_within_year": 0.6592
+     },
+     "4.0": {
+      "n": 836,
+      "pos": 438,
+      "auc_hgb": 0.7608,
+      "auc_hgb_within_year": 0.7635,
+      "auc_best_baseline": 0.7037,
+      "auc_best_baseline_within_year": 0.7057
+     },
+     "nan": {
+      "n": 116,
+      "pos": 92,
+      "auc_hgb": 0.8125,
+      "auc_hgb_within_year": 0.7927,
+      "auc_best_baseline": 0.7364,
+      "auc_best_baseline_within_year": 0.7486
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 83,
+      "pos": 59,
+      "auc_hgb": 0.7302,
+      "auc_hgb_within_year": 0.7443,
+      "auc_best_baseline": 0.7203,
+      "auc_best_baseline_within_year": 0.7288
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 325,
+      "pos": 203,
+      "auc_hgb": 0.6581,
+      "auc_hgb_within_year": 0.6559,
+      "auc_best_baseline": 0.5736,
+      "auc_best_baseline_within_year": 0.5742
+     },
+     "Gamyba": {
+      "n": 1309,
+      "pos": 930,
+      "auc_hgb": 0.8085,
+      "auc_hgb_within_year": 0.8114,
+      "auc_best_baseline": 0.7325,
+      "auc_best_baseline_within_year": 0.7329
+     },
+     "Kasyba ir energetika": {
+      "n": 90,
+      "pos": 74,
+      "auc_hgb": 0.6926,
+      "auc_hgb_within_year": 0.6915,
+      "auc_best_baseline": 0.5448,
+      "auc_best_baseline_within_year": 0.5766
+     },
+     "Mažmeninė prekyba": {
+      "n": 183,
+      "pos": 115,
+      "auc_hgb": 0.639,
+      "auc_hgb_within_year": 0.6566,
+      "auc_best_baseline": 0.6811,
+      "auc_best_baseline_within_year": 0.6928
+     },
+     "Paslaugos": {
+      "n": 496,
+      "pos": 307,
+      "auc_hgb": 0.8381,
+      "auc_hgb_within_year": 0.8418,
+      "auc_best_baseline": 0.7757,
+      "auc_best_baseline_within_year": 0.7758
+     },
+     "Statyba": {
+      "n": 49,
+      "pos": 34,
+      "auc_hgb": 0.8471,
+      "auc_hgb_within_year": 0.8447,
+      "auc_best_baseline": 0.7294,
+      "auc_best_baseline_within_year": 0.7479
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 248,
+      "pos": 194,
+      "auc_hgb": 0.7987,
+      "auc_hgb_within_year": 0.8089,
+      "auc_best_baseline": 0.679,
+      "auc_best_baseline_within_year": 0.7028
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 1329,
+      "pos": 906,
+      "auc_hgb": 0.78,
+      "auc_hgb_within_year": 0.78,
+      "auc_best_baseline": 0.7116,
+      "auc_best_baseline_within_year": 0.7116
+     },
+     "2020": {
+      "n": 1466,
+      "pos": 1019,
+      "auc_hgb": 0.7972,
+      "auc_hgb_within_year": 0.7972,
+      "auc_best_baseline": 0.7148,
+      "auc_best_baseline_within_year": 0.7148
+     }
+    }
+   }
+  },
+  "qv_q60_v1|avail|company_disjoint": {
+   "status": "failed",
+   "error": "ValueError: window shape cannot be larger than input array shape",
+   "traceback": "ads, backend=\"threading\")(\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 2098, in __call__\n    return output if self.return_generator else list(output)\n                                                ^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1704, in _get_outputs\n    yield from self._retrieve()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1806, in _retrieve\n    self._raise_error_fast()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1885, in _raise_error_fast\n    error_job.get_result(self.timeout)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 780, in get_result\n    return self._return_or_raise()\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 795, in _return_or_raise\n    raise self._result\nValueError: window shape cannot be larger than input array shape\n"
+  },
+  "qv_q60_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 1002,
+     "train_pos": 32,
+     "test_rows": 930,
+     "test_pos": 24,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 1594,
+     "train_pos": 51,
+     "test_rows": 1050,
+     "test_pos": 31,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 6546,
+   "pos": 186,
+   "best_univariate_by_year": {
+    "2019": "log_public_float",
+    "2020": "log_public_float"
+   },
+   "models": {
+    "hgb": {
+     "n": 1980,
+     "pos": 55,
+     "prevalence": 0.0278,
+     "auc": 0.9352,
+     "pr_auc": 0.4345,
+     "auc_within_year": 0.9342
+    },
+    "logit": {
+     "n": 1980,
+     "pos": 55,
+     "prevalence": 0.0278,
+     "auc": 0.8932,
+     "pr_auc": 0.3195,
+     "auc_within_year": 0.8922
+    },
+    "missing_count": {
+     "n": 1980,
+     "pos": 55,
+     "prevalence": 0.0278,
+     "auc": 0.5544,
+     "pr_auc": 0.0354,
+     "auc_within_year": 0.5539
+    },
+    "size_log_public_float": {
+     "n": 1980,
+     "pos": 55,
+     "prevalence": 0.0278,
+     "auc": 0.9047,
+     "pr_auc": 0.2798,
+     "auc_within_year": 0.9032
+    },
+    "best_univariate_train": {
+     "n": 1980,
+     "pos": 55,
+     "prevalence": 0.0278,
+     "auc": 0.9047,
+     "pr_auc": 0.2798,
+     "auc_within_year": 0.9032
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "size_log_public_float",
+    "metric": "auc_within_year",
+    "delta_auc": 0.031,
+    "ci95": [
+     -0.0123,
+     0.0758
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 1980,
+      "pos": 55,
+      "auc_hgb": 0.9352,
+      "auc_hgb_within_year": 0.9342,
+      "auc_best_baseline": 0.9047,
+      "auc_best_baseline_within_year": 0.9032
+     }
+    },
+    "pfq": {
+     "4.0": {
+      "n": 487,
+      "pos": 49,
+      "auc_hgb": 0.8401,
+      "auc_hgb_within_year": 0.8321,
+      "auc_best_baseline": 0.8147,
+      "auc_best_baseline_within_year": 0.813
+     }
+    },
+    "sector_hist": {
+     "Gamyba": {
+      "n": 969,
+      "pos": 39,
+      "auc_hgb": 0.9682,
+      "auc_hgb_within_year": 0.9676,
+      "auc_best_baseline": 0.9283,
+      "auc_best_baseline_within_year": 0.9277
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 930,
+      "pos": 24,
+      "auc_hgb": 0.9329,
+      "auc_hgb_within_year": 0.9329,
+      "auc_best_baseline": 0.8825,
+      "auc_best_baseline_within_year": 0.8825
+     },
+     "2020": {
+      "n": 1050,
+      "pos": 31,
+      "auc_hgb": 0.9353,
+      "auc_hgb_within_year": 0.9353,
+      "auc_best_baseline": 0.9215,
+      "auc_best_baseline_within_year": 0.9215
+     }
+    }
+   }
+  },
+  "qv_q60_v1|acq|walk_forward": {
+   "status": "skipped",
+   "reason": "nepakanka klasių ar metų",
+   "rows": 6374,
+   "pos": 14
+  },
+  "qv_q60_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2019,
+     "train_rows": 1626,
+     "train_pos": 656,
+     "test_rows": 1305,
+     "test_pos": 399,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 2547,
+     "train_pos": 1004,
+     "test_rows": 1435,
+     "test_pos": 416,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    }
+   ],
+   "rows": 9573,
+   "pos": 3213,
+   "best_univariate_by_year": {
+    "2019": "roa",
+    "2020": "roa"
+   },
+   "models": {
+    "hgb": {
+     "n": 2740,
+     "pos": 815,
+     "prevalence": 0.2974,
+     "auc": 0.7774,
+     "pr_auc": 0.588,
+     "auc_within_year": 0.7807
+    },
+    "logit": {
+     "n": 2740,
+     "pos": 815,
+     "prevalence": 0.2974,
+     "auc": 0.7505,
+     "pr_auc": 0.5343,
+     "auc_within_year": 0.7521
+    },
+    "missing_count": {
+     "n": 2740,
+     "pos": 815,
+     "prevalence": 0.2974,
+     "auc": 0.5335,
+     "pr_auc": 0.3194,
+     "auc_within_year": 0.5336
+    },
+    "size_log_public_float": {
+     "n": 2740,
+     "pos": 815,
+     "prevalence": 0.2974,
+     "auc": 0.6506,
+     "pr_auc": 0.4137,
+     "auc_within_year": 0.6504
+    },
+    "best_univariate_train": {
+     "n": 2740,
+     "pos": 815,
+     "prevalence": 0.2974,
+     "auc": 0.7073,
+     "pr_auc": 0.48,
+     "auc_within_year": 0.7087
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "best_univariate_train",
+    "metric": "auc_within_year",
+    "delta_auc": 0.072,
+    "ci95": [
+     0.051,
+     0.0936
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 2740,
+      "pos": 815,
+      "auc_hgb": 0.7774,
+      "auc_hgb_within_year": 0.7807,
+      "auc_best_baseline": 0.7073,
+      "auc_best_baseline_within_year": 0.7087
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 116,
+      "pos": 12,
+      "auc_hgb": 0.8429,
+      "auc_hgb_within_year": 0.8365,
+      "auc_best_baseline": 0.6298,
+      "auc_best_baseline_within_year": 0.6203
+     },
+     "1.0": {
+      "n": 399,
+      "pos": 71,
+      "auc_hgb": 0.7643,
+      "auc_hgb_within_year": 0.767,
+      "auc_best_baseline": 0.7477,
+      "auc_best_baseline_within_year": 0.7471
+     },
+     "2.0": {
+      "n": 616,
+      "pos": 138,
+      "auc_hgb": 0.7577,
+      "auc_hgb_within_year": 0.7648,
+      "auc_best_baseline": 0.6479,
+      "auc_best_baseline_within_year": 0.6561
+     },
+     "3.0": {
+      "n": 709,
+      "pos": 224,
+      "auc_hgb": 0.7255,
+      "auc_hgb_within_year": 0.7367,
+      "auc_best_baseline": 0.6555,
+      "auc_best_baseline_within_year": 0.6615
+     },
+     "4.0": {
+      "n": 787,
+      "pos": 349,
+      "auc_hgb": 0.7579,
+      "auc_hgb_within_year": 0.7599,
+      "auc_best_baseline": 0.6996,
+      "auc_best_baseline_within_year": 0.7006
+     },
+     "nan": {
+      "n": 113,
+      "pos": 21,
+      "auc_hgb": 0.7867,
+      "auc_hgb_within_year": 0.7778,
+      "auc_best_baseline": 0.7267,
+      "auc_best_baseline_within_year": 0.7341
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 81,
+      "pos": 22,
+      "auc_hgb": 0.7142,
+      "auc_hgb_within_year": 0.7195,
+      "auc_best_baseline": 0.7311,
+      "auc_best_baseline_within_year": 0.7351
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 320,
+      "pos": 117,
+      "auc_hgb": 0.6502,
+      "auc_hgb_within_year": 0.6455,
+      "auc_best_baseline": 0.5774,
+      "auc_best_baseline_within_year": 0.5777
+     },
+     "Gamyba": {
+      "n": 1270,
+      "pos": 340,
+      "auc_hgb": 0.796,
+      "auc_hgb_within_year": 0.7978,
+      "auc_best_baseline": 0.723,
+      "auc_best_baseline_within_year": 0.7231
+     },
+     "Kasyba ir energetika": {
+      "n": 90,
+      "pos": 16,
+      "auc_hgb": 0.7027,
+      "auc_hgb_within_year": 0.71,
+      "auc_best_baseline": 0.5448,
+      "auc_best_baseline_within_year": 0.5766
+     },
+     "Mažmeninė prekyba": {
+      "n": 183,
+      "pos": 68,
+      "auc_hgb": 0.6464,
+      "auc_hgb_within_year": 0.663,
+      "auc_best_baseline": 0.6811,
+      "auc_best_baseline_within_year": 0.6928
+     },
+     "Paslaugos": {
+      "n": 491,
+      "pos": 184,
+      "auc_hgb": 0.8405,
+      "auc_hgb_within_year": 0.8442,
+      "auc_best_baseline": 0.7808,
+      "auc_best_baseline_within_year": 0.7806
+     },
+     "Statyba": {
+      "n": 47,
+      "pos": 13,
+      "auc_hgb": 0.8326,
+      "auc_hgb_within_year": 0.8216,
+      "auc_best_baseline": 0.6923,
+      "auc_best_baseline_within_year": 0.715
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 246,
+      "pos": 52,
+      "auc_hgb": 0.7888,
+      "auc_hgb_within_year": 0.8028,
+      "auc_best_baseline": 0.6723,
+      "auc_best_baseline_within_year": 0.6977
+     }
+    },
+    "year": {
+     "2019": {
+      "n": 1305,
+      "pos": 399,
+      "auc_hgb": 0.7775,
+      "auc_hgb_within_year": 0.7775,
+      "auc_best_baseline": 0.706,
+      "auc_best_baseline_within_year": 0.706
+     },
+     "2020": {
+      "n": 1435,
+      "pos": 416,
+      "auc_hgb": 0.7836,
+      "auc_hgb_within_year": 0.7836,
+      "auc_best_baseline": 0.7111,
+      "auc_best_baseline_within_year": 0.7111
+     }
+    }
+   }
+  },
+  "qv_deterioration36_v1|avail|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 1658,
+     "train_pos": 1389,
+     "test_rows": 1111,
+     "test_pos": 944,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 2598,
+     "train_pos": 2168,
+     "test_rows": 1234,
+     "test_pos": 1053,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 3568,
+     "train_pos": 2979,
+     "test_rows": 1329,
+     "test_pos": 1134,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 4619,
+     "train_pos": 3850,
+     "test_rows": 1466,
+     "test_pos": 1259,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 5730,
+     "train_pos": 4794,
+     "test_rows": 1678,
+     "test_pos": 1449,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 11437,
+   "pos": 9689,
+   "best_univariate_by_year": {
+    "2017": "q_rev",
+    "2018": "q_rev",
+    "2019": "op_consistency",
+    "2020": "op_consistency",
+    "2021": "op_consistency"
+   },
+   "models": {
+    "hgb": {
+     "n": 6818,
+     "pos": 5839,
+     "prevalence": 0.8564,
+     "auc": 0.9683,
+     "pr_auc": 0.99,
+     "auc_within_year": 0.9671
+    },
+    "logit": {
+     "n": 6818,
+     "pos": 5839,
+     "prevalence": 0.8564,
+     "auc": 0.9502,
+     "pr_auc": 0.9827,
+     "auc_within_year": 0.9532
+    },
+    "missing_count": {
+     "n": 6818,
+     "pos": 5839,
+     "prevalence": 0.8564,
+     "auc": 0.8786,
+     "pr_auc": 0.977,
+     "auc_within_year": 0.8793
+    },
+    "size_log_public_float": {
+     "n": 6818,
+     "pos": 5839,
+     "prevalence": 0.8564,
+     "auc": 0.5625,
+     "pr_auc": 0.8791,
+     "auc_within_year": 0.562
+    },
+    "best_univariate_train": {
+     "n": 6818,
+     "pos": 5839,
+     "prevalence": 0.8564,
+     "auc": 0.5917,
+     "pr_auc": 0.891,
+     "auc_within_year": 0.6396
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0878,
+    "ci95": [
+     0.072,
+     0.1019
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 6818,
+      "pos": 5839,
+      "auc_hgb": 0.9683,
+      "auc_hgb_within_year": 0.9671,
+      "auc_best_baseline": 0.8786,
+      "auc_best_baseline_within_year": 0.8793
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 288,
+      "pos": 265,
+      "auc_hgb": 0.9593,
+      "auc_hgb_within_year": 0.9401,
+      "auc_best_baseline": 0.8885,
+      "auc_best_baseline_within_year": 0.8902
+     },
+     "1.0": {
+      "n": 967,
+      "pos": 860,
+      "auc_hgb": 0.9409,
+      "auc_hgb_within_year": 0.9408,
+      "auc_best_baseline": 0.8447,
+      "auc_best_baseline_within_year": 0.8444
+     },
+     "2.0": {
+      "n": 1474,
+      "pos": 1279,
+      "auc_hgb": 0.9531,
+      "auc_hgb_within_year": 0.9495,
+      "auc_best_baseline": 0.9159,
+      "auc_best_baseline_within_year": 0.9141
+     },
+     "3.0": {
+      "n": 1701,
+      "pos": 1443,
+      "auc_hgb": 0.9778,
+      "auc_hgb_within_year": 0.9758,
+      "auc_best_baseline": 0.9337,
+      "auc_best_baseline_within_year": 0.9336
+     },
+     "4.0": {
+      "n": 2030,
+      "pos": 1674,
+      "auc_hgb": 0.9792,
+      "auc_hgb_within_year": 0.9781,
+      "auc_best_baseline": 0.9186,
+      "auc_best_baseline_within_year": 0.9187
+     },
+     "nan": {
+      "n": 358,
+      "pos": 318,
+      "auc_hgb": 0.968,
+      "auc_hgb_within_year": 0.9778,
+      "auc_best_baseline": 0.7053,
+      "auc_best_baseline_within_year": 0.7456
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 202,
+      "pos": 191,
+      "auc_hgb": 0.9852,
+      "auc_hgb_within_year": 0.9859,
+      "auc_best_baseline": 0.9415,
+      "auc_best_baseline_within_year": 0.9544
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 783,
+      "pos": 394,
+      "auc_hgb": 0.9362,
+      "auc_hgb_within_year": 0.9387,
+      "auc_best_baseline": 0.8711,
+      "auc_best_baseline_within_year": 0.8709
+     },
+     "Gamyba": {
+      "n": 3208,
+      "pos": 2910,
+      "auc_hgb": 0.9741,
+      "auc_hgb_within_year": 0.9746,
+      "auc_best_baseline": 0.8645,
+      "auc_best_baseline_within_year": 0.8649
+     },
+     "Kasyba ir energetika": {
+      "n": 236,
+      "pos": 179,
+      "auc_hgb": 0.9585,
+      "auc_hgb_within_year": 0.9602,
+      "auc_best_baseline": 0.8481,
+      "auc_best_baseline_within_year": 0.8511
+     },
+     "Mažmeninė prekyba": {
+      "n": 471,
+      "pos": 429,
+      "auc_hgb": 0.9689,
+      "auc_hgb_within_year": 0.9653,
+      "auc_best_baseline": 0.9192,
+      "auc_best_baseline_within_year": 0.9227
+     },
+     "Paslaugos": {
+      "n": 1175,
+      "pos": 1072,
+      "auc_hgb": 0.9675,
+      "auc_hgb_within_year": 0.9678,
+      "auc_best_baseline": 0.854,
+      "auc_best_baseline_within_year": 0.8552
+     },
+     "Statyba": {
+      "n": 120,
+      "pos": 82,
+      "auc_hgb": 0.9634,
+      "auc_hgb_within_year": 0.9614,
+      "auc_best_baseline": 0.9307,
+      "auc_best_baseline_within_year": 0.9296
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 583,
+      "pos": 549,
+      "auc_hgb": 0.9208,
+      "auc_hgb_within_year": 0.9374,
+      "auc_best_baseline": 0.8026,
+      "auc_best_baseline_within_year": 0.8164
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 1111,
+      "pos": 944,
+      "auc_hgb": 0.9301,
+      "auc_hgb_within_year": 0.9301,
+      "auc_best_baseline": 0.8886,
+      "auc_best_baseline_within_year": 0.8886
+     },
+     "2018": {
+      "n": 1234,
+      "pos": 1053,
+      "auc_hgb": 0.9459,
+      "auc_hgb_within_year": 0.9459,
+      "auc_best_baseline": 0.8618,
+      "auc_best_baseline_within_year": 0.8618
+     },
+     "2019": {
+      "n": 1329,
+      "pos": 1134,
+      "auc_hgb": 0.9717,
+      "auc_hgb_within_year": 0.9717,
+      "auc_best_baseline": 0.8969,
+      "auc_best_baseline_within_year": 0.8969
+     },
+     "2020": {
+      "n": 1466,
+      "pos": 1259,
+      "auc_hgb": 0.9884,
+      "auc_hgb_within_year": 0.9884,
+      "auc_best_baseline": 0.8935,
+      "auc_best_baseline_within_year": 0.8935
+     },
+     "2021": {
+      "n": 1678,
+      "pos": 1449,
+      "auc_hgb": 0.985,
+      "auc_hgb_within_year": 0.985,
+      "auc_best_baseline": 0.8598,
+      "auc_best_baseline_within_year": 0.8598
+     }
+    }
+   }
+  },
+  "qv_deterioration36_v1|avail|company_disjoint": {
+   "status": "failed",
+   "error": "ValueError: window shape cannot be larger than input array shape",
+   "traceback": "ads, backend=\"threading\")(\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/utils/parallel.py\", line 91, in __call__\n    return super().__call__(iterable_with_config_and_warning_filters)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 2098, in __call__\n    return output if self.return_generator else list(output)\n                                                ^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1704, in _get_outputs\n    yield from self._retrieve()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1806, in _retrieve\n    self._raise_error_fast()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 1885, in _raise_error_fast\n    error_job.get_result(self.timeout)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 780, in get_result\n    return self._return_or_raise()\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/joblib/parallel.py\", line 795, in _return_or_raise\n    raise self._result\nValueError: window shape cannot be larger than input array shape\n"
+  },
+  "qv_deterioration36_v1|exit|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2018,
+     "train_rows": 2195,
+     "train_pos": 27,
+     "test_rows": 1066,
+     "test_pos": 13,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 3012,
+     "train_pos": 33,
+     "test_rows": 1146,
+     "test_pos": 12,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 3893,
+     "train_pos": 43,
+     "test_rows": 1274,
+     "test_pos": 15,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 4846,
+     "train_pos": 52,
+     "test_rows": 1460,
+     "test_pos": 11,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 9792,
+   "pos": 103,
+   "best_univariate_by_year": {
+    "2018": "log_public_float",
+    "2019": "accruals",
+    "2020": "accruals",
+    "2021": "log_public_float"
+   },
+   "models": {
+    "hgb": {
+     "n": 4946,
+     "pos": 51,
+     "prevalence": 0.0103,
+     "auc": 0.9859,
+     "pr_auc": 0.837,
+     "auc_within_year": 0.9862
+    },
+    "logit": {
+     "n": 4946,
+     "pos": 51,
+     "prevalence": 0.0103,
+     "auc": 0.9905,
+     "pr_auc": 0.7748,
+     "auc_within_year": 0.992
+    },
+    "missing_count": {
+     "n": 4946,
+     "pos": 51,
+     "prevalence": 0.0103,
+     "auc": 0.8482,
+     "pr_auc": 0.0423,
+     "auc_within_year": 0.8498
+    },
+    "size_log_public_float": {
+     "n": 4946,
+     "pos": 51,
+     "prevalence": 0.0103,
+     "auc": 0.7414,
+     "pr_auc": 0.0643,
+     "auc_within_year": 0.7476
+    },
+    "best_univariate_train": {
+     "n": 4946,
+     "pos": 51,
+     "prevalence": 0.0103,
+     "auc": 0.6094,
+     "pr_auc": 0.0319,
+     "auc_within_year": 0.7647
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.1364,
+    "ci95": [
+     0.0937,
+     0.1843
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 4946,
+      "pos": 51,
+      "auc_hgb": 0.9859,
+      "auc_hgb_within_year": 0.9862,
+      "auc_best_baseline": 0.8482,
+      "auc_best_baseline_within_year": 0.8498
+     }
+    },
+    "pfq": {
+     "4.0": {
+      "n": 1428,
+      "pos": 35,
+      "auc_hgb": 0.9983,
+      "auc_hgb_within_year": 0.9985,
+      "auc_best_baseline": 0.8987,
+      "auc_best_baseline_within_year": 0.8954
+     }
+    },
+    "sector_hist": {
+     "Finansai ir nekilnojamas turtas": {
+      "n": 349,
+      "pos": 18,
+      "auc_hgb": 0.994,
+      "auc_hgb_within_year": 0.9946,
+      "auc_best_baseline": 0.9164,
+      "auc_best_baseline_within_year": 0.9165
+     },
+     "Gamyba": {
+      "n": 2427,
+      "pos": 19,
+      "auc_hgb": 0.9997,
+      "auc_hgb_within_year": 0.9993,
+      "auc_best_baseline": 0.8469,
+      "auc_best_baseline_within_year": 0.8428
+     }
+    },
+    "year": {
+     "2018": {
+      "n": 1066,
+      "pos": 13,
+      "auc_hgb": 0.9438,
+      "auc_hgb_within_year": 0.9438,
+      "auc_best_baseline": 0.8256,
+      "auc_best_baseline_within_year": 0.8256
+     },
+     "2019": {
+      "n": 1146,
+      "pos": 12,
+      "auc_hgb": 0.9986,
+      "auc_hgb_within_year": 0.9986,
+      "auc_best_baseline": 0.8717,
+      "auc_best_baseline_within_year": 0.8717
+     },
+     "2020": {
+      "n": 1274,
+      "pos": 15,
+      "auc_hgb": 0.9952,
+      "auc_hgb_within_year": 0.9952,
+      "auc_best_baseline": 0.8656,
+      "auc_best_baseline_within_year": 0.8656
+     },
+     "2021": {
+      "n": 1460,
+      "pos": 11,
+      "auc_hgb": 0.9996,
+      "auc_hgb_within_year": 0.9996,
+      "auc_best_baseline": 0.8366,
+      "auc_best_baseline_within_year": 0.8366
+     }
+    }
+   }
+  },
+  "qv_deterioration36_v1|acq|walk_forward": {
+   "status": "skipped",
+   "reason": "nepakanka klasių ar metų",
+   "rows": 9706,
+   "pos": 17
+  },
+  "qv_deterioration36_v1|data|walk_forward": {
+   "status": "ok",
+   "folds": [
+    {
+     "test_year": 2017,
+     "train_rows": 1641,
+     "train_pos": 252,
+     "test_rows": 1102,
+     "test_pos": 158,
+     "train_cohorts": [
+      2012,
+      2013
+     ]
+    },
+    {
+     "test_year": 2018,
+     "train_rows": 2571,
+     "train_pos": 403,
+     "test_rows": 1221,
+     "test_pos": 168,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014
+     ]
+    },
+    {
+     "test_year": 2019,
+     "train_rows": 3535,
+     "train_pos": 556,
+     "test_rows": 1317,
+     "test_pos": 183,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015
+     ]
+    },
+    {
+     "test_year": 2020,
+     "train_rows": 4576,
+     "train_pos": 726,
+     "test_rows": 1451,
+     "test_pos": 192,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016
+     ]
+    },
+    {
+     "test_year": 2021,
+     "train_rows": 5678,
+     "train_pos": 884,
+     "test_rows": 1667,
+     "test_pos": 218,
+     "train_cohorts": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017
+     ]
+    }
+   ],
+   "rows": 11334,
+   "pos": 1645,
+   "best_univariate_by_year": {
+    "2017": "op_consistency",
+    "2018": "op_consistency",
+    "2019": "op_consistency",
+    "2020": "op_consistency",
+    "2021": "op_consistency"
+   },
+   "models": {
+    "hgb": {
+     "n": 6758,
+     "pos": 919,
+     "prevalence": 0.136,
+     "auc": 0.9636,
+     "pr_auc": 0.919,
+     "auc_within_year": 0.9625
+    },
+    "logit": {
+     "n": 6758,
+     "pos": 919,
+     "prevalence": 0.136,
+     "auc": 0.9496,
+     "pr_auc": 0.9042,
+     "auc_within_year": 0.9535
+    },
+    "missing_count": {
+     "n": 6758,
+     "pos": 919,
+     "prevalence": 0.136,
+     "auc": 0.8807,
+     "pr_auc": 0.4433,
+     "auc_within_year": 0.8814
+    },
+    "size_log_public_float": {
+     "n": 6758,
+     "pos": 919,
+     "prevalence": 0.136,
+     "auc": 0.5505,
+     "pr_auc": 0.1523,
+     "auc_within_year": 0.5501
+    },
+    "best_univariate_train": {
+     "n": 6758,
+     "pos": 919,
+     "prevalence": 0.136,
+     "auc": 0.6656,
+     "pr_auc": 0.198,
+     "auc_within_year": 0.6646
+    }
+   },
+   "hgb_vs_best_baseline": {
+    "baseline": "missing_count",
+    "metric": "auc_within_year",
+    "delta_auc": 0.0811,
+    "ci95": [
+     0.064,
+     0.097
+    ],
+    "bootstrap": "įmonių klasteriai, 300"
+   },
+   "subgroups": {
+    "priced": {
+     "1": {
+      "n": 6758,
+      "pos": 919,
+      "auc_hgb": 0.9636,
+      "auc_hgb_within_year": 0.9625,
+      "auc_best_baseline": 0.8807,
+      "auc_best_baseline_within_year": 0.8814
+     }
+    },
+    "pfq": {
+     "0.0": {
+      "n": 288,
+      "pos": 23,
+      "auc_hgb": 0.9513,
+      "auc_hgb_within_year": 0.9376,
+      "auc_best_baseline": 0.8885,
+      "auc_best_baseline_within_year": 0.8902
+     },
+     "1.0": {
+      "n": 962,
+      "pos": 102,
+      "auc_hgb": 0.9409,
+      "auc_hgb_within_year": 0.9435,
+      "auc_best_baseline": 0.8521,
+      "auc_best_baseline_within_year": 0.8532
+     },
+     "2.0": {
+      "n": 1468,
+      "pos": 189,
+      "auc_hgb": 0.9485,
+      "auc_hgb_within_year": 0.9446,
+      "auc_best_baseline": 0.9148,
+      "auc_best_baseline_within_year": 0.9129
+     },
+     "3.0": {
+      "n": 1698,
+      "pos": 255,
+      "auc_hgb": 0.9733,
+      "auc_hgb_within_year": 0.9715,
+      "auc_best_baseline": 0.9331,
+      "auc_best_baseline_within_year": 0.9331
+     },
+     "4.0": {
+      "n": 1988,
+      "pos": 314,
+      "auc_hgb": 0.9701,
+      "auc_hgb_within_year": 0.9697,
+      "auc_best_baseline": 0.921,
+      "auc_best_baseline_within_year": 0.9215
+     },
+     "nan": {
+      "n": 354,
+      "pos": 36,
+      "auc_hgb": 0.9722,
+      "auc_hgb_within_year": 0.9805,
+      "auc_best_baseline": 0.7171,
+      "auc_best_baseline_within_year": 0.75
+     }
+    },
+    "sector_hist": {
+     "Didmeninė prekyba": {
+      "n": 202,
+      "pos": 11,
+      "auc_hgb": 0.9862,
+      "auc_hgb_within_year": 0.9929,
+      "auc_best_baseline": 0.9415,
+      "auc_best_baseline_within_year": 0.9544
+     },
+     "Finansai ir nekilnojamas turtas": {
+      "n": 763,
+      "pos": 369,
+      "auc_hgb": 0.9316,
+      "auc_hgb_within_year": 0.9364,
+      "auc_best_baseline": 0.8687,
+      "auc_best_baseline_within_year": 0.8686
+     },
+     "Gamyba": {
+      "n": 3186,
+      "pos": 276,
+      "auc_hgb": 0.9676,
+      "auc_hgb_within_year": 0.9684,
+      "auc_best_baseline": 0.8655,
+      "auc_best_baseline_within_year": 0.8662
+     },
+     "Kasyba ir energetika": {
+      "n": 234,
+      "pos": 55,
+      "auc_hgb": 0.941,
+      "auc_hgb_within_year": 0.9418,
+      "auc_best_baseline": 0.8459,
+      "auc_best_baseline_within_year": 0.8491
+     },
+     "Mažmeninė prekyba": {
+      "n": 471,
+      "pos": 42,
+      "auc_hgb": 0.9698,
+      "auc_hgb_within_year": 0.967,
+      "auc_best_baseline": 0.9192,
+      "auc_best_baseline_within_year": 0.9227
+     },
+     "Paslaugos": {
+      "n": 1165,
+      "pos": 93,
+      "auc_hgb": 0.9621,
+      "auc_hgb_within_year": 0.9639,
+      "auc_best_baseline": 0.8576,
+      "auc_best_baseline_within_year": 0.8579
+     },
+     "Statyba": {
+      "n": 116,
+      "pos": 34,
+      "auc_hgb": 0.9695,
+      "auc_hgb_within_year": 0.966,
+      "auc_best_baseline": 0.9527,
+      "auc_best_baseline_within_year": 0.9529
+     },
+     "Transportas, ryšiai, komunalinės": {
+      "n": 581,
+      "pos": 32,
+      "auc_hgb": 0.9244,
+      "auc_hgb_within_year": 0.9363,
+      "auc_best_baseline": 0.7986,
+      "auc_best_baseline_within_year": 0.8073
+     }
+    },
+    "year": {
+     "2017": {
+      "n": 1102,
+      "pos": 158,
+      "auc_hgb": 0.9188,
+      "auc_hgb_within_year": 0.9188,
+      "auc_best_baseline": 0.8914,
+      "auc_best_baseline_within_year": 0.8914
+     },
+     "2018": {
+      "n": 1221,
+      "pos": 168,
+      "auc_hgb": 0.9393,
+      "auc_hgb_within_year": 0.9393,
+      "auc_best_baseline": 0.8646,
+      "auc_best_baseline_within_year": 0.8646
+     },
+     "2019": {
+      "n": 1317,
+      "pos": 183,
+      "auc_hgb": 0.9691,
+      "auc_hgb_within_year": 0.9691,
+      "auc_best_baseline": 0.8986,
+      "auc_best_baseline_within_year": 0.8986
+     },
+     "2020": {
+      "n": 1451,
+      "pos": 192,
+      "auc_hgb": 0.9868,
+      "auc_hgb_within_year": 0.9868,
+      "auc_best_baseline": 0.8956,
+      "auc_best_baseline_within_year": 0.8956
+     },
+     "2021": {
+      "n": 1667,
+      "pos": 218,
+      "auc_hgb": 0.9821,
+      "auc_hgb_within_year": 0.9821,
+      "auc_best_baseline": 0.8609,
+      "auc_best_baseline_within_year": 0.8609
+     }
+    }
+   }
+  }
+ },
+ "company_probes": {
+  "priced": {
+   "rows": 26073,
+   "pos": 15390,
+   "split": "GroupKFold(5) pagal įmonę",
+   "models": {
+    "hgb": {
+     "n": 26073,
+     "pos": 15390,
+     "prevalence": 0.5903,
+     "auc": 0.7689,
+     "pr_auc": 0.8333,
+     "auc_within_year": 0.7551
+    },
+    "logit": {
+     "n": 26073,
+     "pos": 15390,
+     "prevalence": 0.5903,
+     "auc": 0.7409,
+     "pr_auc": 0.8069,
+     "auc_within_year": 0.7234
+    },
+    "missing_count": {
+     "n": 26073,
+     "pos": 15390,
+     "prevalence": 0.5903,
+     "auc": 0.5292,
+     "pr_auc": 0.6261,
+     "auc_within_year": 0.5256
+    }
+   }
+  },
+  "listed_now": {
+   "rows": 26073,
+   "pos": 15449,
+   "split": "GroupKFold(5) pagal įmonę",
+   "models": {
+    "hgb": {
+     "n": 26073,
+     "pos": 15449,
+     "prevalence": 0.5925,
+     "auc": 0.7646,
+     "pr_auc": 0.8241,
+     "auc_within_year": 0.7509
+    },
+    "logit": {
+     "n": 26073,
+     "pos": 15449,
+     "prevalence": 0.5925,
+     "auc": 0.7387,
+     "pr_auc": 0.804,
+     "auc_within_year": 0.7214
+    },
+    "missing_count": {
+     "n": 26073,
+     "pos": 15449,
+     "prevalence": 0.5925,
+     "auc": 0.5298,
+     "pr_auc": 0.629,
+     "auc_within_year": 0.5264
+    }
+   }
+  }
+ },
+ "importance": {
+  "hg_biz_g12_v1": {
+   "test_year": 2021,
+   "top": [
+    [
+     "log_public_float",
+     0.0399
+    ],
+    [
+     "ttm_rev",
+     0.0269
+    ],
+    [
+     "k8_days_since_agreement",
+     0.009
+    ],
+    [
+     "n_quarters_hist",
+     0.0064
+    ],
+    [
+     "sbc_rev",
+     0.0061
+    ],
+    [
+     "k8_neutral_90d",
+     0.0059
+    ],
+    [
+     "q_gm_chg_pp_yoy",
+     0.0051
+    ],
+    [
+     "eq_issue_assets",
+     0.0048
+    ],
+    [
+     "capex_to_dep",
+     0.0038
+    ],
+    [
+     "q_rev",
+     0.0036
+    ],
+    [
+     "conc_ar_top1",
+     0.0034
+    ],
+    [
+     "k8_days_since_auditor_change",
+     0.0033
+    ]
+   ]
+  },
+  "hg_biz_g36_v1": {
+   "test_year": 2021,
+   "top": [
+    [
+     "log_public_float",
+     0.0701
+    ],
+    [
+     "ttm_rev",
+     0.0095
+    ],
+    [
+     "asset_turn",
+     0.0086
+    ],
+    [
+     "k8_days_since_agreement",
+     0.0076
+    ],
+    [
+     "ni_g",
+     0.0072
+    ],
+    [
+     "dio_chg",
+     0.007
+    ],
+    [
+     "k8_days_since_listing_deficiency",
+     0.0064
+    ],
+    [
+     "ttm_sbc",
+     0.0054
+    ],
+    [
+     "dilution",
+     0.0053
+    ],
+    [
+     "rev_cagr5",
+     0.0052
+    ],
+    [
+     "roic",
+     0.0051
+    ],
+    [
+     "q_rev",
+     0.0046
+    ]
+   ]
+  },
+  "hg_biz_g60_v1": {
+   "test_year": 2020,
+   "top": [
+    [
+     "log_public_float",
+     0.0534
+    ],
+    [
+     "k8_days_since_agreement",
+     0.0107
+    ],
+    [
+     "sbc_rev",
+     0.0071
+    ],
+    [
+     "ttm_cfo",
+     0.0069
+    ],
+    [
+     "ni_g",
+     0.0063
+    ],
+    [
+     "q_nm",
+     0.0063
+    ],
+    [
+     "q_rev",
+     0.0055
+    ],
+    [
+     "accruals",
+     0.0053
+    ],
+    [
+     "k8_days_since_listing_deficiency",
+     0.005
+    ],
+    [
+     "roa",
+     0.0049
+    ],
+    [
+     "dio_chg",
+     0.0045
+    ],
+    [
+     "roe",
+     0.0043
+    ]
+   ]
+  },
+  "qv_q12_v1": {
+   "test_year": 2021,
+   "top": [
+    [
+     "ttm_fcf",
+     0.0219
+    ],
+    [
+     "q_om",
+     0.015
+    ],
+    [
+     "ttm_rev",
+     0.0109
+    ],
+    [
+     "log_public_float",
+     0.0075
+    ],
+    [
+     "ttm_capex",
+     0.0066
+    ],
+    [
+     "roic",
+     0.0032
+    ],
+    [
+     "op_margin",
+     0.0021
+    ],
+    [
+     "k8_neutral_90d",
+     0.0021
+    ],
+    [
+     "capex_to_dep",
+     0.0021
+    ],
+    [
+     "k8_days_since_agreement",
+     0.0016
+    ],
+    [
+     "fcf_positive",
+     0.0015
+    ],
+    [
+     "current_ratio",
+     0.0013
+    ]
+   ]
+  },
+  "qv_q36_v1": {
+   "test_year": 2021,
+   "top": [
+    [
+     "roic_proxy",
+     0.0641
+    ],
+    [
+     "ttm_rev",
+     0.0149
+    ],
+    [
+     "ttm_fcf",
+     0.0133
+    ],
+    [
+     "fcf_minus_sbc_margin",
+     0.0058
+    ],
+    [
+     "log_public_float",
+     0.0053
+    ],
+    [
+     "op_margin",
+     0.0043
+    ],
+    [
+     "rev_cagr5",
+     0.0036
+    ],
+    [
+     "q_om_chg_pp_yoy",
+     0.0034
+    ],
+    [
+     "fcf_margin",
+     0.0031
+    ],
+    [
+     "q_om",
+     0.003
+    ],
+    [
+     "q_debt_lt",
+     0.0029
+    ],
+    [
+     "roic",
+     0.0023
+    ]
+   ]
+  },
+  "qv_q60_v1": {
+   "test_year": 2020,
+   "top": [
+    [
+     "roic_proxy",
+     0.0406
+    ],
+    [
+     "fcf_minus_sbc_margin",
+     0.0127
+    ],
+    [
+     "op_margin",
+     0.011
+    ],
+    [
+     "ttm_rev",
+     0.0106
+    ],
+    [
+     "fcf_margin",
+     0.0096
+    ],
+    [
+     "q_rev",
+     0.0068
+    ],
+    [
+     "ttm_fcf",
+     0.0059
+    ],
+    [
+     "log_public_float",
+     0.0048
+    ],
+    [
+     "k8_days_since_agreement",
+     0.0042
+    ],
+    [
+     "cash_conv",
+     0.004
+    ],
+    [
+     "roa",
+     0.0038
+    ],
+    [
+     "capex_to_dep",
+     0.0036
+    ]
+   ]
+  },
+  "qv_deterioration36_v1": {
+   "test_year": 2021,
+   "top": [
+    [
+     "op_margin",
+     0.1097
+    ],
+    [
+     "ttm_rev",
+     0.0101
+    ],
+    [
+     "accruals",
+     0.0013
+    ],
+    [
+     "sbc_rev",
+     0.0011
+    ],
+    [
+     "q_cash",
+     0.001
+    ],
+    [
+     "gm_stab",
+     0.0009
+    ],
+    [
+     "q_om_chg_pp_yoy",
+     0.0009
+    ],
+    [
+     "q_gm",
+     0.0008
+    ],
+    [
+     "rnd_int",
+     0.0007
+    ],
+    [
+     "current_ratio_chg",
+     0.0006
+    ],
+    [
+     "rule_of_40",
+     0.0005
+    ],
+    [
+     "debt_equity",
+     0.0004
+    ]
+   ]
+  }
+ }
+}
