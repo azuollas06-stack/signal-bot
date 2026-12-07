@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Patvirtinimas | „INVESTAI — CREDIT OPTIMIZATION + V6.3 EXECUTION“ (2026-12-07) + atsakymai dėl 2 formuluočių (14:4x) |
+| Patvirtinimas | „INVESTAI — CREDIT OPTIMIZATION + V6.3 EXECUTION“ (2026-12-07) + savininko atsakymai dėl 2 formuluočių (tą pačią dieną) |
 | Šaka / kodas | `investai-v5-hybrid-intelligence`; `261753a` (tikslai, CLAUDE.md), `109aafb` (C būsenų pataisa) |
 | Galutinis paleidimas | GitHub Actions `47826282132` (2026-12-07 13:04–13:11 UTC) |
 | Duomenys | V6.2 lentelė pakartotinai panaudota (artefaktas, SHA-256 `133511da…eefe9`, 26 073 eil.); etiketėms – SEC/Yahoo `v6s3-v4-4dd707e2041306f1-cb8716c1` |
