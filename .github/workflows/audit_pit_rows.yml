@@ -1,0 +1,55 @@
+name: InvestAI auditas – PIT eilučių įrodymai ir poveikis (kūrimas; H1 neliečiama)
+
+# Tik audito šakoje (investai-c4-pit-audit). Nemokami SEC duomenys. Jokio mokymo, prognozių, E3 / E4, H1 failų.
+on:
+  push:
+    branches: [investai-c4-pit-audit]
+    paths: [".github/workflows/audit_pit_rows.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: V6.5b išsaugotos testo metų prognozės (kūrimas)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v65b-pred-*
+          path: work_v65b
+          merge-multiple: true
+          run-id: 48500743738
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: PIT eilučių auditas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.audit_pit_rows --pred-dir work_v65b --out out_audit/pit_rows
+      - name: Įrašyti (tik audito šakoje; be prognozių)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-c4-pit-audit" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_audit/pit_rows || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auditas: PIT eilučių įrodymai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
