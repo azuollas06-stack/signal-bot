@@ -1,0 +1,16 @@
+{
+ "python": "3.12.16",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+ "runner_os": "Linux",
+ "libs": {
+  "numpy": "2.5.3",
+  "pandas": "3.1.2",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1",
+  "xgboost": "3.4.1",
+  "lightgbm": "4.7.0",
+  "catboost": "1.2.10"
+ },
+ "seed": 0,
+ "threads": 4
+}
