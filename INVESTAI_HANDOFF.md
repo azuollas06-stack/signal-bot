@@ -1,4 +1,4 @@
-# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po H1 E2)
+# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po H1 E3 – NO-GO)
 
 ## Kur esame
 - **Šaka:** `investai-v5-hybrid-intelligence` (produkcija – `main`, neliesti).
@@ -79,6 +79,8 @@
   - Sprendimai S1–S6 priimti (2026-12-10).
   - **E1 ATLIKTA (2026-12-10):** registruota v4 (`b7f6cbb6…`) ir `v6/h1_stats.py` (`236f53ef…`). Žr. `INVESTAI_H1_E1_REGISTRATION.md`, `out_v6/h1_registration/e1_manifest.json`, E1 commit `4920ebd` (žymos nusiųsti nepavyko – proxy 403). Keisti negalima (testas `tests/test_v6_h1_e1.py`).
   - **E2 ATLIKTA (2026-12-10, run 48589238601):** modeliai mokyti tik ≤ 2021 ir užšaldyti `out_v6/h1_models/` (manifestas `dc6eee5f…`; XGBoost eta 0,03 / gylis 6 / mcw 5, 98 iter.; 11 ablacijų; pars_logit; HGB / LGBM / CatBoost; IPW). Nuokrypis: IPW kopijų Δ 8,7e-5 > 1e-9 (diagnostika: 5 / 6 runnerių – bitų tapatumas). Ataskaita `INVESTAI_H1_E2_REPORT.md`. Keisti negalima (`tests/test_v6_h1_e2.py`).
+  - **IPW nuokrypis priimtas** (2026-12-10 18:49): all_ok = false nekeičiamas; E4 IPW žymėti „su E2 atkuriamumo nuokrypiu“; IPW tik papildomai.
+  - **E3 – NO-GO (2026-12-10, run 48605474238):** kritinės patikros nepraėjo – 2021 atkuriamumas (1 trūkstama eilutė, 8-K požymiai ~7 įmonėse dėl SEC submissions versijos, `pfq` 2 eilutės) ir PIT `n_quarters_hist` (0 vietoje NaN, 2 / 1 000). Užantspauduoti H1 failai NEĮRAŠYTI. Ataskaita `INVESTAI_H1_E3_REPORT.md` (variantai A1 / C1). Laukiama savininko sprendimo.
   - S7 = B: C6 = robustiškumo kriterijus; D6 = grupių indėlio diagnostika (ne kriterijus).
   - Holm m = 48 (DeLong).
   - ΔPR-AUC – M1, procentilių PI 0,3125 % (galutinis auditas: klaida ≤ 0,0053, sankirta 0 / 4 000).
@@ -95,7 +97,7 @@
 
 ## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
 1. **D1:** savininkas patikrina gavėjus ir tekstą (`INVESTAI_V65_D1_PROVIDER_INQUIRIES.md`) ir leidžia siųsti (be pirkimo).
-2. **H1:** E1 ir E2 atlikta → savininko sprendimas dėl IPW nuokrypio → E3 (iki ~2027-01-05 dėl `v62-panel`) (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
+2. **H1:** E1, E2 atlikta; E3 – NO-GO → savininko sprendimas dėl A1 / C1 → E3 pakartojimas (iki ~2027-01-05 dėl `v62-panel` ir V6.2 FS&Notes artefaktų) → E4 (vienkartinis atvėrimas).
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
 **V7 planavimas:** `INVESTAI_V7_RESEARCH_SPEC_DRAFT.md` – G0 (kryptis) patvirtinta 2026-12-10; EV/Sales ir atvirkštinė DCF – lūkesčių aproksimacijos (augimas → grąža, papildoma vertė prieš lūkesčius, D1, perspektyvinis testas). Įgyvendinimas – tik su atskiru leidimu. Prioritetas 1 – perspektyvinis 2026-12-31 snapshot'as (E2 modeliai užšaldyti; snapshot'as iki 2027-03-31; V7 kodas – tik su atskiru leidimu).
