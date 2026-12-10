@@ -1,0 +1,576 @@
+{
+ "feature": "eq_issue_assets",
+ "manifest_sha256": "dc6eee5fa90ff1b67629305f30500f21e285bd0d38baf6df72ba753a744a7c08",
+ "models": {
+  "xgb": {
+   "splits": 18,
+   "equivalent": 4,
+   "thresholds_min": 6.296034e-07,
+   "nonequivalent_examples": [
+    {
+     "Tree": 14,
+     "Split": 0.18427455,
+     "Yes": "14-93",
+     "No": "14-94",
+     "Missing": "14-94"
+    },
+    {
+     "Tree": 15,
+     "Split": 0.10517537,
+     "Yes": "15-95",
+     "No": "15-96",
+     "Missing": "15-96"
+    },
+    {
+     "Tree": 18,
+     "Split": 0.0001967948,
+     "Yes": "18-49",
+     "No": "18-50",
+     "Missing": "18-50"
+    },
+    {
+     "Tree": 21,
+     "Split": 0.07560174,
+     "Yes": "21-47",
+     "No": "21-48",
+     "Missing": "21-48"
+    },
+    {
+     "Tree": 26,
+     "Split": 6.296034e-07,
+     "Yes": "26-75",
+     "No": "26-76",
+     "Missing": "26-76"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.04030182957649231
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_augimas": {
+   "splits": 28,
+   "equivalent": 14,
+   "thresholds_min": -9.416639e-06,
+   "nonequivalent_examples": [
+    {
+     "Tree": 18,
+     "Split": 0.0004062354,
+     "Yes": "18-39",
+     "No": "18-40",
+     "Missing": "18-40"
+    },
+    {
+     "Tree": 24,
+     "Split": 0.0016319929,
+     "Yes": "24-93",
+     "No": "24-94",
+     "Missing": "24-94"
+    },
+    {
+     "Tree": 26,
+     "Split": 6.296034e-07,
+     "Yes": "26-103",
+     "No": "26-104",
+     "Missing": "26-104"
+    },
+    {
+     "Tree": 26,
+     "Split": 0.27774358,
+     "Yes": "26-107",
+     "No": "26-108",
+     "Missing": "26-108"
+    },
+    {
+     "Tree": 27,
+     "Split": 0.27774358,
+     "Yes": "27-105",
+     "No": "27-106",
+     "Missing": "27-106"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.031534016132354736
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_kokybė": {
+   "splits": 29,
+   "equivalent": 12,
+   "thresholds_min": -9.416639e-06,
+   "nonequivalent_examples": [
+    {
+     "Tree": 2,
+     "Split": 6.296034e-07,
+     "Yes": "2-45",
+     "No": "2-46",
+     "Missing": "2-46"
+    },
+    {
+     "Tree": 8,
+     "Split": 0.0001967948,
+     "Yes": "8-49",
+     "No": "8-50",
+     "Missing": "8-50"
+    },
+    {
+     "Tree": 18,
+     "Split": 0.0013672825,
+     "Yes": "18-23",
+     "No": "18-24",
+     "Missing": "18-24"
+    },
+    {
+     "Tree": 33,
+     "Split": 0.0006025499,
+     "Yes": "33-87",
+     "No": "33-88",
+     "Missing": "33-88"
+    },
+    {
+     "Tree": 35,
+     "Split": 6.296034e-07,
+     "Yes": "35-95",
+     "No": "35-96",
+     "Missing": "35-96"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.06022721529006958
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_sveikata": {
+   "splits": 23,
+   "equivalent": 11,
+   "thresholds_min": 0.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 16,
+     "Split": 6.296034e-07,
+     "Yes": "16-87",
+     "No": "16-88",
+     "Missing": "16-88"
+    },
+    {
+     "Tree": 21,
+     "Split": 0.07560174,
+     "Yes": "21-47",
+     "No": "21-48",
+     "Missing": "21-48"
+    },
+    {
+     "Tree": 26,
+     "Split": 6.296034e-07,
+     "Yes": "26-93",
+     "No": "26-94",
+     "Missing": "26-94"
+    },
+    {
+     "Tree": 48,
+     "Split": 0.095285416,
+     "Yes": "48-63",
+     "No": "48-64",
+     "Missing": "48-64"
+    },
+    {
+     "Tree": 59,
+     "Split": 0.0,
+     "Yes": "59-11",
+     "No": "59-12",
+     "Missing": "59-11"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.03529477119445801
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_praskiedimas": {
+   "uses_feature": false
+  },
+  "xgb_ab1_koncentracija": {
+   "splits": 26,
+   "equivalent": 7,
+   "thresholds_min": 6.296034e-07,
+   "nonequivalent_examples": [
+    {
+     "Tree": 4,
+     "Split": 0.033759564,
+     "Yes": "4-45",
+     "No": "4-46",
+     "Missing": "4-46"
+    },
+    {
+     "Tree": 4,
+     "Split": 6.296034e-07,
+     "Yes": "4-93",
+     "No": "4-94",
+     "Missing": "4-94"
+    },
+    {
+     "Tree": 8,
+     "Split": 0.0001967948,
+     "Yes": "8-47",
+     "No": "8-48",
+     "Missing": "8-48"
+    },
+    {
+     "Tree": 27,
+     "Split": 0.0016716907,
+     "Yes": "27-55",
+     "No": "27-56",
+     "Missing": "27-56"
+    },
+    {
+     "Tree": 28,
+     "Split": 0.0035116153,
+     "Yes": "28-71",
+     "No": "28-72",
+     "Missing": "28-72"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.04885557293891907
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_8-K": {
+   "splits": 33,
+   "equivalent": 11,
+   "thresholds_min": 6.296034e-07,
+   "nonequivalent_examples": [
+    {
+     "Tree": 1,
+     "Split": 6.296034e-07,
+     "Yes": "1-51",
+     "No": "1-52",
+     "Missing": "1-52"
+    },
+    {
+     "Tree": 4,
+     "Split": 0.033759564,
+     "Yes": "4-45",
+     "No": "4-46",
+     "Missing": "4-46"
+    },
+    {
+     "Tree": 16,
+     "Split": 6.296034e-07,
+     "Yes": "16-93",
+     "No": "16-94",
+     "Missing": "16-94"
+    },
+    {
+     "Tree": 18,
+     "Split": 0.0013672825,
+     "Yes": "18-23",
+     "No": "18-24",
+     "Missing": "18-24"
+    },
+    {
+     "Tree": 19,
+     "Split": 0.0010608368,
+     "Yes": "19-45",
+     "No": "19-46",
+     "Missing": "19-46"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.05823647975921631
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_ketvirtiniai": {
+   "splits": 27,
+   "equivalent": 14,
+   "thresholds_min": 6.296034e-07,
+   "nonequivalent_examples": [
+    {
+     "Tree": 14,
+     "Split": 0.18427455,
+     "Yes": "14-93",
+     "No": "14-94",
+     "Missing": "14-94"
+    },
+    {
+     "Tree": 18,
+     "Split": 0.0001967948,
+     "Yes": "18-49",
+     "No": "18-50",
+     "Missing": "18-50"
+    },
+    {
+     "Tree": 20,
+     "Split": 0.00035498757,
+     "Yes": "20-49",
+     "No": "20-50",
+     "Missing": "20-50"
+    },
+    {
+     "Tree": 20,
+     "Split": 0.1329582,
+     "Yes": "20-99",
+     "No": "20-100",
+     "Missing": "20-100"
+    },
+    {
+     "Tree": 22,
+     "Split": 0.02195154,
+     "Yes": "22-85",
+     "No": "22-86",
+     "Missing": "22-86"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.03564858436584473
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_sąveika": {
+   "splits": 20,
+   "equivalent": 7,
+   "thresholds_min": -0.00025221313,
+   "nonequivalent_examples": [
+    {
+     "Tree": 7,
+     "Split": 6.296034e-07,
+     "Yes": "7-107",
+     "No": "7-108",
+     "Missing": "7-108"
+    },
+    {
+     "Tree": 12,
+     "Split": 0.0001967948,
+     "Yes": "12-91",
+     "No": "12-92",
+     "Missing": "12-92"
+    },
+    {
+     "Tree": 36,
+     "Split": -0.00025221313,
+     "Yes": "36-57",
+     "No": "36-58",
+     "Missing": "36-57"
+    },
+    {
+     "Tree": 42,
+     "Split": 8.255834e-05,
+     "Yes": "42-37",
+     "No": "42-38",
+     "Missing": "42-38"
+    },
+    {
+     "Tree": 43,
+     "Split": 0.0,
+     "Yes": "43-21",
+     "No": "43-22",
+     "Missing": "43-21"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.04699486494064331
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_dydis": {
+   "splits": 19,
+   "equivalent": 9,
+   "thresholds_min": -0.00025221313,
+   "nonequivalent_examples": [
+    {
+     "Tree": 36,
+     "Split": -0.00025221313,
+     "Yes": "36-57",
+     "No": "36-58",
+     "Missing": "36-57"
+    },
+    {
+     "Tree": 42,
+     "Split": 8.255834e-05,
+     "Yes": "42-37",
+     "No": "42-38",
+     "Missing": "42-38"
+    },
+    {
+     "Tree": 47,
+     "Split": 0.033759564,
+     "Yes": "47-99",
+     "No": "47-100",
+     "Missing": "47-100"
+    },
+    {
+     "Tree": 65,
+     "Split": 0.56554747,
+     "Yes": "65-75",
+     "No": "65-76",
+     "Missing": "65-76"
+    },
+    {
+     "Tree": 71,
+     "Split": 0.27774358,
+     "Yes": "71-79",
+     "No": "71-80",
+     "Missing": "71-80"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.026879340410232544
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_istorija": {
+   "splits": 27,
+   "equivalent": 10,
+   "thresholds_min": -0.0012489887,
+   "nonequivalent_examples": [
+    {
+     "Tree": 7,
+     "Split": 6.296034e-07,
+     "Yes": "7-109",
+     "No": "7-110",
+     "Missing": "7-110"
+    },
+    {
+     "Tree": 11,
+     "Split": 0.002732471,
+     "Yes": "11-97",
+     "No": "11-98",
+     "Missing": "11-98"
+    },
+    {
+     "Tree": 34,
+     "Split": -0.0012489887,
+     "Yes": "34-109",
+     "No": "34-110",
+     "Missing": "34-109"
+    },
+    {
+     "Tree": 36,
+     "Split": -0.00025221313,
+     "Yes": "36-57",
+     "No": "36-58",
+     "Missing": "36-57"
+    },
+    {
+     "Tree": 40,
+     "Split": 0.033759564,
+     "Yes": "40-93",
+     "No": "40-94",
+     "Missing": "40-94"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.030198097229003906
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_new_v6": {
+   "splits": 36,
+   "equivalent": 13,
+   "thresholds_min": 0.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 2,
+     "Split": 6.296034e-07,
+     "Yes": "2-47",
+     "No": "2-48",
+     "Missing": "2-48"
+    },
+    {
+     "Tree": 5,
+     "Split": 6.296034e-07,
+     "Yes": "5-89",
+     "No": "5-90",
+     "Missing": "5-90"
+    },
+    {
+     "Tree": 6,
+     "Split": 0.06191613,
+     "Yes": "6-85",
+     "No": "6-86",
+     "Missing": "6-86"
+    },
+    {
+     "Tree": 8,
+     "Split": 0.0001967948,
+     "Yes": "8-47",
+     "No": "8-48",
+     "Missing": "8-48"
+    },
+    {
+     "Tree": 10,
+     "Split": 6.296034e-07,
+     "Yes": "10-85",
+     "No": "10-86",
+     "Missing": "10-86"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.06019368767738342
+   },
+   "equivalent_all": false
+  },
+  "hgb": {
+   "splits": 0,
+   "equivalent": 0,
+   "nonequivalent_examples": [],
+   "uses_feature": true,
+   "equivalent_all": true
+  },
+  "lgbm": {
+   "splits": 7,
+   "equivalent": 7,
+   "missing_types": {
+    "NaN": 7
+   },
+   "nonequivalent_examples": [],
+   "uses_feature": true,
+   "equivalent_all": true
+  },
+  "cat": {
+   "nan_mode": "Min",
+   "n_borders": 0,
+   "min_border": null,
+   "equivalent_all_borders": true,
+   "note": "tikrinamos visos požymio ribos (konservatyviau nei tik naudojamos skaidymuose)",
+   "uses_feature": true,
+   "equivalent_all": true
+  },
+  "pars_logit": {
+   "uses_feature": false
+  },
+  "ipw_availability": {
+   "uses_feature": true,
+   "median_fill": 0.0,
+   "winsor_lo": -4.1761506521967445e-05,
+   "has_missing_indicator": true,
+   "linear_predictor_delta_zero_minus_nan": 0.3359029740790721,
+   "equivalent": false,
+   "equivalent_all": false
+  }
+ },
+ "sealed_opened": []
+}

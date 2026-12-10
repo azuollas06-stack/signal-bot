@@ -165,9 +165,10 @@ def main(argv=None):
     from .h1_guard import SealedReadGuard, is_sealed
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out_audit/c1_model_equivalence.json")
+    ap.add_argument("--feature", default=FEATURE)
     a = ap.parse_args(argv)
     with SealedReadGuard() as g:
-        res = {"feature": FEATURE, "manifest_sha256": E2.V.sha256(MANIFEST), "models": zero_nan_equivalence()}
+        res = {"feature": a.feature, "manifest_sha256": E2.V.sha256(MANIFEST), "models": zero_nan_equivalence(feature=a.feature)}
         res["sealed_opened"] = sorted(p for p in set(g.opened) if is_sealed(p))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     json.dump(res, open(a.out, "w"), ensure_ascii=False, indent=1, default=str)
