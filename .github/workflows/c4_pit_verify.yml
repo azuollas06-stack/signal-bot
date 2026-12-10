@@ -2,6 +2,7 @@ name: InvestAI C4 – dviguba PIT patikra (kūrimo eilutės; be mokymo)
 
 # Tik šakoje investai-c4-impl. Nemokami SEC bulk failai (laikinas 1 d. artefaktas, NE archyvas). Jokio mokymo, prognozių,
 # H1, E3 / E4. Į repo – tik suvestinės (out_c4/), be šaltinio duomenų.
+# 2 paleidimas: companyfacts įkeliami po vieną įmonę (1 paleidimas nutrūko – runner'io atmintis).
 on:
   push:
     branches: [investai-c4-impl]

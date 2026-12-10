@@ -90,15 +90,27 @@ def fetch(out):
 
 
 def load_cf(ciks):
-    import orjson
-    want = {f"CIK{int(c):010d}.json": int(c) for c in ciks}
-    res = {}
-    with zipfile.ZipFile(os.path.join(WORK, "companyfacts.zip")) as z:
-        for n in z.namelist():
-            c = want.get(n)
-            if c is not None:
-                res[c] = orjson.loads(z.read(n))
-    return res
+    """Grąžina vienetinę (vienos įmonės) talpyklą su .get(cik).
+
+    Atminčiai taupyti: vienu metu laikomas tik vienos įmonės JSON (eilutės
+    apdorojamos sugrupuotos pagal CIK). Rezultatai identiški pilnam įkėlimui."""
+    return _LazyCF({int(c) for c in ciks})
+
+
+class _LazyCF:
+    def __init__(self, ciks):
+        self.z = zipfile.ZipFile(os.path.join(WORK, "companyfacts.zip"))
+        names = set(self.z.namelist())
+        self.names = {c: f"CIK{c:010d}.json" for c in ciks if f"CIK{c:010d}.json" in names}
+        self.cur = (None, None)
+
+    def get(self, cik):
+        import orjson
+        cik = int(cik)
+        if self.cur[0] != cik:
+            n = self.names.get(cik)
+            self.cur = (cik, None if n is None else orjson.loads(self.z.read(n)))
+        return self.cur[1]
 
 
 # ---------------------------------------------------------------- faktų požymiai
@@ -106,7 +118,7 @@ def facts(year, out):
     from v6 import targets_v6 as TV
     M = set(model_features())
     panel = pd.read_csv(PANEL, low_memory=False)
-    P = panel[panel.year == year].reset_index(drop=True)
+    P = panel[panel.year == year].sort_values(["cik", "t"], kind="stable").reset_index(drop=True)
     T = pd.read_csv(TARGETS, low_memory=False)
     T = T[T.year == year].set_index(["cik", "t"])
     cfs = load_cf(P.cik.unique())
