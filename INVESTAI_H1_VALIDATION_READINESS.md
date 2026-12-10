@@ -270,4 +270,41 @@ Visa tai užfiksuota juodraštyje **prieš** bet kokius H1 duomenis.
 - visi auditai vykdyti `SealedReadGuard` viduje: užantspauduotų failų atverta 0, repo duomenų failų – 0;
 - užantspauduotų kelių pakeitimų git'e – 0.
 
-**STOP.** E1 commit'as nedarytas. E2, E3 ir E4 nevykdyti. H1 rezultatų neatvėriau. Laukiu sprendimo S7 ir jūsų patvirtinimo E1.
+## 13. Galutinis metodikos etapas (2026-12-10)
+
+**S7 = B (savininko sprendimas).**
+- **C6** – modelio robustiškumo kriterijus: abliuotas XGBoost − parsimoninis logit (11 grupių × 2 kohortos).
+- **D6** – grupių indėlio diagnostika: pilnas − abliuotas, ne kriterijus, be teiginių apie grupių vertę.
+- **Holm m = 48** (4 C1 + 22 C6 + 22 D6).
+
+**Galutinis ΔPR-AUC auditas – vienas etapas.**
+- **Taisyklė užfiksuota prieš rezultatus:** `28b219c`.
+- **Scenarijai:**
+  - pilna H0;
+  - dalinė H0 su nesukeičiamu etalonu;
+  - maža imtis (n = 300, 10 %);
+  - galia.
+- **Struktūra:** 4 000 simuliacijų, B = 2 000, 2 kohortos su 70 % bendrų įmonių, 2 koreliuoti etalonai.
+
+| Metodas | Rezultatas | Išvada |
+|---|---|---|
+| M1 – procentilių 0,3125 % | 0,0029–0,0053; sankirta 0 / 4 000; galia 0,79 | **Pasirinktas** |
+| M2 – BCa | iki 0,0098 | Netinkamas |
+| M3 – ypač konservatyvus | Tinkamas; galia 0,64 | Nereikalingas |
+
+**Likęs apribojimas:** M1 klaida mažoje imtyje iki 1,7× nominalo (riba 2×). C1 sankirtos klaida ≤ ~0,005.
+
+**Galutinis E1 kandidatas:** `INVESTAI_H1_PREREGISTRATION_DRAFT.md` v4.
+- Rizikos R1–R10 – 9 skyriuje.
+- GO / NO-GO – 10 skyriuje:
+  - E1 – **GO** po patvirtinimo;
+  - E2 ir E3 – GO po atskirų patvirtinimų;
+  - E4 dabar – **NO-GO**.
+
+**Tolesnis statistinės metodikos tobulinimas nerekomenduojamas.**
+
+**H1 neskaitytas:**
+- visi auditai vykdyti `SealedReadGuard` viduje – užantspauduotų failų atverta 0;
+- užantspauduotų kelių pakeitimų git'e – 0.
+
+**STOP.** E1 commit'as nedarytas. E2, E3 ir E4 nevykdyti. Laukiu jūsų patvirtinimo E1.

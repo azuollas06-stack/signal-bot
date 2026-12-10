@@ -7,8 +7,11 @@ Iš anksto registruojama (E1 kandidatas, laukia savininko) H1 vertinimo statisti
   * ΔAUC p – porinis DeLong (1988) testas (Sun & Xu 2014; vidutiniai rangai), vienpusis;
   * ΔPR-AUC p – centruotas Wald testas su porinio bootstrap SE: z = Δ̂ / SE*, p = 1 − Φ(z);
   * 95 % PI – porinio bootstrap procentilių intervalas;
-  * C1: XGBoost prieš etalonus; C6: pilnas XGBoost − abliuotas XGBoost (grupės indėlis) – ir/ar robustiškumas (S7 sprendimas);
-  * Holm (α = 0,05) šeima `family(c6_rule)`; sprendimo taisyklės `decide(R, c6_rule)`.
+  * C1: XGBoost prieš etalonus (ΔAUC – Holm; ΔPR-AUC – PI sąlygos, PRAUC_METHOD);
+  * C6 (S7 = B, savininko sprendimas 2026-12-10): MODELIO ROBUSTIŠKUMO kriterijus – pašalinus bet kurią AB-1 grupę, abliuotas
+    XGBoost vis dar lenkia parsimoninį logit; D6 – grupių indėlio (pilnas − abliuotas) DIAGNOSTIKA, ne sprendimo kriterijus ir ne
+    įrodymas, kad grupė prideda vertės;
+  * Holm (α = 0,05) šeima `family()` (m = 48); sprendimo taisyklės `decide(R)`.
 Necentruoto bootstrap pasiskirstymo uodega (#{Δ* ≤ 0}) NENAUDOJAMA kaip p reikšmė.
 """
 import hashlib
@@ -28,11 +31,7 @@ STRONGEST = "pars_logit"                     # fiksuotas iš kūrimo (V6.5b) –
 PRIMARY_BASELINE = "last_growth"
 AB1_GROUPS = ["augimas", "kokybė", "sveikata", "praskiedimas", "koncentracija", "8-K", "ketvirtiniai", "sąveika", "dydis", "istorija",
               "new_v6"]
-# S7 (savininko sprendimas, dar neužfiksuotas): C6 taisyklė
-#   "contribution_all" – C6 = visų 11 grupių indėlis (pilnas − abliuotas) reikšmingas; Holm m = 30
-#   "robustness_gate"  – C6 vartai = V6.5b robustiškumas (abliuotas − parsimoninis logit, 11 grupių); grupių indėlis
-#                        (pilnas − abliuotas, 11 grupių) – testuojamas ir pateikiamas, bet ne vartai; Holm m = 52
-C6_RULES = ("contribution_all", "robustness_gate")
+C6_RULE = "robustness_gate"                 # S7 = B (savininko sprendimas 2026-12-10)
 MIN_POS, MIN_NEG, MIN_AVAIL = 30, 30, 0.70  # S5
 SUB_MIN_POS, SUB_MIN_NEG = 30, 5            # C4
 PREC_MARGIN, MIN_DELTA_AUC = 0.03, 0.02     # C2, F
@@ -46,6 +45,10 @@ PRAUC_FALLBACK_CI_LEVEL = 1 - 0.05 / 8
 # Taisyklės taikymo rezultatas (`h1_stats_audit_v2.json`, 2026-12-10): ΔPR-AUC bootstrap Wald I rūšies klaida n = 300 – 0,0632 > 0,06
 # (n = 2 000 – 0,0578, Wilson [0,0517; 0,0646]) → taikoma atsarginė schema. DeLong (maks. 0,0504) ir Wald ΔAUC (0,0508) – patikimi.
 PRAUC_MODE = "fallback_bonferroni_ci"
+# GALUTINIS ΔPR-AUC metodas (`h1_prauc_final_audit.json`; taisyklė užfiksuota prieš paleidimą, commit 28b219c): M1 procentilių PI,
+# vienpusis lygis 0,003125 – tinkamas (atskiros sąlygos klaida 0,0029–0,0053 ≤ 0,00625; sankirtos klaidingas patvirtinimas 0 / 4 000,
+# Wilson ≤ 0,001; galia 0,79). M2 BCa – netinkamas (iki 0,0098). M3 – tinkamas, bet nereikalingas (galia 0,64).
+PRAUC_METHOD = "percentile_bonf"
 
 
 def ab(g):
@@ -53,39 +56,64 @@ def ab(g):
 
 
 # ---------------------------------------------------------------- hipotezių šeima
-def family(c6_rule):
-    """Holm šeima (tik p reikšmės turinčios hipotezės).
-    C1 (4): XGBoost − {parsimoninis logit, last_growth}, ΔAUC (DeLong) × 2 kohortos. ΔPR-AUC – ne Holm šeimoje (PRAUC_MODE):
-            C1 ΔPR-AUC sąlyga = porinio bootstrap Bonferroni 99,375 % PI apatinė riba > 0 (`prauc_conditions()`).
-    C6 indėlis (22): pilnas XGBoost − abliuotas XGBoost (ΔAUC = AUC_pilnas − AUC_abliuotas) × 11 grupių × 2 kohortos.
-    C6R robustiškumas (22, tik „robustness_gate“): abliuotas XGBoost − parsimoninis logit × 11 × 2.
-    m = 26 („contribution_all“) arba 48 („robustness_gate“)."""
-    if c6_rule not in C6_RULES:
-        raise ValueError(f"C6 taisyklė turi būti viena iš {C6_RULES} (savininko sprendimas S7)")
+def family():
+    """Holm šeima (α = 0,05; m = 48), tik DeLong ΔAUC hipotezės:
+    C1 (4): XGBoost − {parsimoninis logit, last_growth} × 2 kohortos;
+    C6 (22) – robustiškumas (sprendimo kriterijus): abliuotas XGBoost − parsimoninis logit × 11 grupių × 2 kohortos;
+    D6 (22) – grupių indėlio diagnostika (ne kriterijus): pilnas XGBoost − abliuotas XGBoost × 11 × 2.
+    D6 įtraukta į Holm šeimą (konservatyvu: didesnis m griežtina C1 ir C6)."""
     H = []
     for c in COHORTS:
         for b in (STRONGEST, PRIMARY_BASELINE):
             H.append({"id": f"C1|{c}|{PRIMARY}|{b}|auc", "criterion": "C1", "cohort": c, "model": PRIMARY, "baseline": b, "metric": "auc",
                       "test": "delong"})
         for g in AB1_GROUPS:
-            H.append({"id": f"C6|{c}|{PRIMARY}|{ab(g)}|auc", "criterion": "C6", "cohort": c, "model": PRIMARY, "baseline": ab(g),
-                      "metric": "auc", "test": "delong", "group": g})
-        if c6_rule == "robustness_gate":
-            for g in AB1_GROUPS:
-                H.append({"id": f"C6R|{c}|{ab(g)}|{STRONGEST}|auc", "criterion": "C6R", "cohort": c, "model": ab(g), "baseline": STRONGEST,
-                          "metric": "auc", "test": "delong", "group": g})
+            H.append({"id": f"C6|{c}|{ab(g)}|{STRONGEST}|auc", "criterion": "C6", "cohort": c, "model": ab(g), "baseline": STRONGEST,
+                      "metric": "auc", "test": "delong", "group": g, "role": "robustiškumas (kriterijus)"})
+        for g in AB1_GROUPS:
+            H.append({"id": f"D6|{c}|{PRIMARY}|{ab(g)}|auc", "criterion": "D6", "cohort": c, "model": PRIMARY, "baseline": ab(g),
+                      "metric": "auc", "test": "delong", "group": g, "role": "grupės indėlio diagnostika (ne kriterijus)"})
     return H
 
 
+PRAUC_LEVELS = {"percentile_bonf": 0.003125, "bca_bonf": 0.003125, "percentile_ultra": 0.000625}
+
+
 def prauc_conditions():
-    """C1 ΔPR-AUC sąlygos (4, ne Holm): XGBoost − {parsimoninis logit, last_growth} × 2 kohortos; Bonferroni PI apatinė riba > 0."""
+    """C1 ΔPR-AUC sąlygos (4, ne Holm): XGBoost − {parsimoninis logit, last_growth} × 2 kohortos; vienpusė apatinė riba > 0."""
     return [{"id": f"C1PR|{c}|{PRIMARY}|{b}|prauc", "criterion": "C1", "cohort": c, "model": PRIMARY, "baseline": b, "metric": "prauc",
-             "test": "bootstrap_bonferroni_ci", "ci_level": PRAUC_FALLBACK_CI_LEVEL} for c in COHORTS for b in (STRONGEST, PRIMARY_BASELINE)]
+             "method": PRAUC_METHOD, "one_sided_level": PRAUC_LEVELS[PRAUC_METHOD]} for c in COHORTS for b in (STRONGEST, PRIMARY_BASELINE)]
 
 
 def bonferroni_ci(d, level=PRAUC_FALLBACK_CI_LEVEL):
     q = (1 - level) / 2
     return [float(np.quantile(d, q)), float(np.quantile(d, 1 - q))]
+
+
+def jackknife_ap_delta(y, s1, s2):
+    """Leave-one-company-out ΔAP (kohortoje įmonė = 1 eilutė)."""
+    y = np.asarray(y).astype(int)
+    W = 1.0 - np.eye(len(y))
+    return _Sorted(s1).batch(y, W)[1] - _Sorted(s2).batch(y, W)[1]
+
+
+def bca_lower(d_star, d_hat, jack, alpha):
+    """Vienpusė BCa (Efron 1987) apatinė riba: z0 iš bootstrap, pagreitis iš jackknife."""
+    p0 = np.clip((np.asarray(d_star) < d_hat).mean(), 1e-6, 1 - 1e-6)
+    z0 = norm.ppf(p0)
+    m = np.mean(jack)
+    num, den = ((m - jack) ** 3).sum(), 6.0 * (((m - jack) ** 2).sum()) ** 1.5
+    a = num / den if den > 0 else 0.0
+    za = norm.ppf(alpha)
+    return float(np.quantile(d_star, norm.cdf(z0 + (z0 + za) / (1 - a * (z0 + za)))))
+
+
+def prauc_lower_bound(d_star, d_hat=None, jack=None, method=None):
+    method = method or PRAUC_METHOD
+    lvl = PRAUC_LEVELS[method]
+    if method == "bca_bonf":
+        return bca_lower(d_star, d_hat, jack, lvl)
+    return float(np.quantile(d_star, lvl))
 
 
 # ---------------------------------------------------------------- DeLong
@@ -243,17 +271,17 @@ def holm(ps):
 
 
 # ---------------------------------------------------------------- sprendimo taisyklės
-def decide(R, c6_rule):
+def decide(R):
     """R['cohorts'][c]: gates, counts, metrics, tests (hipotezės ID → delta, ci95, p; ΔPR-AUC sąlygos ID → delta, ci_bonferroni),
-    subgroups, bounds. Holm taikomas visai `family(c6_rule)` šeimai kartu. C1 ir C6 vertinami atskirai."""
-    fam = family(c6_rule)
+    subgroups, bounds. Holm taikomas visai `family()` šeimai kartu (m = 48). C1 ir C6 vertinami atskirai; D6 – tik diagnostika."""
+    fam = family()
     ids = [h["id"] for h in fam]
     tests = {}
     for c in COHORTS:
         tests.update(R["cohorts"][c]["tests"])
     missing = [i for i in ids if i not in tests]
     padj = dict(zip(ids, holm([tests[i]["p"] for i in ids]))) if not missing else {}
-    out = {"c6_rule": c6_rule, "holm_m": len(ids), "missing_hypotheses": missing, "p_holm": padj, "cohorts": {}}
+    out = {"c6_rule": C6_RULE, "prauc_method": PRAUC_METHOD, "holm_m": len(ids), "missing_hypotheses": missing, "p_holm": padj, "cohorts": {}}
     insufficient, reasons, all_pass = bool(missing), (["trūksta hipotezių"] if missing else []), not missing
     rej = lambda i: bool(i in padj and padj[i] <= ALPHA and tests[i]["ci95"][0] > 0)
     for c in COHORTS:
@@ -271,17 +299,20 @@ def decide(R, c6_rule):
         if any(x is None for x in prc):
             insufficient = True
             reasons.append(f"{c}: trūksta ΔPR-AUC sąlygų")
-        c1_pr = all(x is not None and x["ci_bonferroni"][0] > 0 for x in prc)
+        c1_pr = all(x is not None and x["lower_bound"] > 0 for x in prc)
         c1 = c1_auc and c1_pr
         mm, bm = r["metrics"][PRIMARY], r["metrics"][STRONGEST]
         c2 = mm["p10"] >= bm["p10"] + PREC_MARGIN and mm["p25"] >= bm["p25"] + PREC_MARGIN
         worse = [s["name"] for s in r["subgroups"] if s["pos"] >= SUB_MIN_POS and s["neg"] >= SUB_MIN_NEG and s["ci95"][1] < 0]
-        contrib = {gname: rej(f"C6|{c}|{PRIMARY}|{ab(gname)}|auc") for gname in AB1_GROUPS}
-        robust = {gname: rej(f"C6R|{c}|{ab(gname)}|{STRONGEST}|auc") for gname in AB1_GROUPS} if c6_rule == "robustness_gate" else None
-        c6 = all(contrib.values()) if c6_rule == "contribution_all" else all(robust.values())
+        c6 = all(rej(f"C6|{c}|{ab(gname)}|{STRONGEST}|auc") for gname in AB1_GROUPS)
+        diag = {gname: {"delta": tests.get(f"D6|{c}|{PRIMARY}|{ab(gname)}|auc", {}).get("delta"),
+                        "ci95": tests.get(f"D6|{c}|{PRIMARY}|{ab(gname)}|auc", {}).get("ci95"),
+                        "p_holm": padj.get(f"D6|{c}|{PRIMARY}|{ab(gname)}|auc")} for gname in AB1_GROUPS}
         f = tests.get(f"C1|{c}|{PRIMARY}|{STRONGEST}|auc", {}).get("delta", -1) >= MIN_DELTA_AUC
         crit = {"C1": c1, "C2": c2, "C4": not worse, "C5": c5, "C6": c6, "F": f}
-        out["cohorts"][c] = {"criteria": crit, "group_contribution_proven": contrib, "robustness": robust,
+        out["cohorts"][c] = {"criteria": crit,
+                             "d6_group_contribution_diagnostic": {"note": "Diagnostika, ne sprendimo kriterijus; neįrodo, kad grupė prideda vertės.",
+                                                                  "groups": diag},
                              "subgroups_significantly_worse": worse, "gates_ok": ok_gates, "sample_ok": n_ok}
         all_pass &= all(crit.values())
     out["label"] = "INSUFFICIENT EVIDENCE" if insufficient else ("ACCEPTED (ribota išorinė laiko validacija)" if all_pass else "NOT PROVEN")

@@ -1,0 +1,325 @@
+{
+ "generated": "2026-12-10T14:55:17+00:00",
+ "purpose": "Galutinis ΔPR-AUC sąlygų auditas – tik sintetiniai duomenys; H1 nenaudotas",
+ "rule": {
+  "valid_max": 0.00625,
+  "levels": {
+   "percentile_bonf": 0.003125,
+   "bca_bonf": 0.003125,
+   "percentile_ultra": 0.000625
+  },
+  "order": [
+   "percentile_bonf",
+   "bca_bonf"
+  ],
+  "last_resort": "percentile_ultra"
+ },
+ "settings": {
+  "sims_null": 4000,
+  "sims_power": 1000,
+  "B": 2000,
+  "n": 600,
+  "overlap": 0.7
+ },
+ "scenarios": [
+  {
+   "n": 600,
+   "overlap": 0.7,
+   "logit0": -1.6,
+   "rho": 0.5,
+   "a_m": 1.0,
+   "a_b2": 1.0,
+   "noise_b1": "normal",
+   "kind": "H0",
+   "name": "Pilna H0: abu etalonai = modelis (sukeičiami), priklausomos kohortos",
+   "a_b1": 1.0,
+   "null_b1": true,
+   "null_b2": true,
+   "seed": 51,
+   "sims": 4000,
+   "B": 2000,
+   "results": {
+    "percentile_bonf": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00287,
+       "wilson95": [
+        0.0019,
+        0.0043
+       ]
+      },
+      "b2": {
+       "rate_per_condition": 0.00413,
+       "wilson95": [
+        0.0029,
+        0.0058
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    },
+    "bca_bonf": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00462,
+       "wilson95": [
+        0.0034,
+        0.0064
+       ]
+      },
+      "b2": {
+       "rate_per_condition": 0.006,
+       "wilson95": [
+        0.0045,
+        0.0079
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    },
+    "percentile_ultra": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00075,
+       "wilson95": [
+        0.0003,
+        0.0016
+       ]
+      },
+      "b2": {
+       "rate_per_condition": 0.001,
+       "wilson95": [
+        0.0005,
+        0.002
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    }
+   },
+   "seconds": 1777.4
+  },
+  {
+   "n": 600,
+   "overlap": 0.7,
+   "logit0": -1.6,
+   "rho": 0.5,
+   "a_m": 1.0,
+   "a_b2": 0.6,
+   "noise_b1": "t3",
+   "kind": "H0",
+   "name": "Dalinė H0: b1 = modelis (nesukeičiamas, t3, kalibruotas AP), b2 silpnesnis",
+   "null_b1": true,
+   "null_b2": false,
+   "seed": 52,
+   "a_b1": 1.0008266414981337,
+   "sims": 4000,
+   "B": 2000,
+   "results": {
+    "percentile_bonf": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00313,
+       "wilson95": [
+        0.0021,
+        0.0046
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    },
+    "bca_bonf": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.0045,
+       "wilson95": [
+        0.0033,
+        0.0062
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    },
+    "percentile_ultra": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00112,
+       "wilson95": [
+        0.0006,
+        0.0021
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    }
+   },
+   "seconds": 1776.8
+  },
+  {
+   "n": 300,
+   "overlap": 0.7,
+   "logit0": -2.4,
+   "rho": 0.5,
+   "a_m": 1.0,
+   "a_b2": 1.0,
+   "noise_b1": "normal",
+   "kind": "H0",
+   "name": "Pilna H0: n = 300, 10 % dažnis",
+   "a_b1": 1.0,
+   "null_b1": true,
+   "null_b2": true,
+   "seed": 53,
+   "sims": 4000,
+   "B": 2000,
+   "results": {
+    "percentile_bonf": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00375,
+       "wilson95": [
+        0.0026,
+        0.0053
+       ]
+      },
+      "b2": {
+       "rate_per_condition": 0.00525,
+       "wilson95": [
+        0.0039,
+        0.0071
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    },
+    "bca_bonf": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00887,
+       "wilson95": [
+        0.007,
+        0.0112
+       ]
+      },
+      "b2": {
+       "rate_per_condition": 0.00975,
+       "wilson95": [
+        0.0078,
+        0.0122
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    },
+    "percentile_ultra": {
+     "single": {
+      "b1": {
+       "rate_per_condition": 0.00075,
+       "wilson95": [
+        0.0003,
+        0.0016
+       ]
+      },
+      "b2": {
+       "rate_per_condition": 0.00225,
+       "wilson95": [
+        0.0014,
+        0.0036
+       ]
+      }
+     },
+     "conjunction_rate": 0.0,
+     "conjunction_wilson95": [
+      0.0,
+      0.001
+     ]
+    }
+   },
+   "seconds": 662.2
+  },
+  {
+   "n": 600,
+   "overlap": 0.7,
+   "logit0": -1.6,
+   "rho": 0.5,
+   "a_m": 1.5,
+   "a_b2": 0.8,
+   "noise_b1": "normal",
+   "kind": "power",
+   "name": "Galia: modelis stipresnis už abu etalonus",
+   "a_b1": 1.0,
+   "null_b1": false,
+   "null_b2": false,
+   "seed": 54,
+   "sims": 1000,
+   "B": 2000,
+   "results": {
+    "percentile_bonf": {
+     "single": {},
+     "conjunction_rate": 0.792,
+     "conjunction_wilson95": [
+      0.7657,
+      0.816
+     ]
+    },
+    "bca_bonf": {
+     "single": {},
+     "conjunction_rate": 0.796,
+     "conjunction_wilson95": [
+      0.7699,
+      0.8198
+     ]
+    },
+    "percentile_ultra": {
+     "single": {},
+     "conjunction_rate": 0.643,
+     "conjunction_wilson95": [
+      0.6128,
+      0.6721
+     ]
+    }
+   },
+   "seconds": 455.7
+  }
+ ],
+ "valid": {
+  "percentile_bonf": true,
+  "bca_bonf": false,
+  "percentile_ultra": true
+ },
+ "chosen": "percentile_bonf",
+ "sealed_files_opened": [],
+ "repo_files_opened": [],
+ "seconds": 2452.1
+}

@@ -1,27 +1,21 @@
-# INVESTAI H1 – išankstinė registracija: E1 KANDIDATAS v3 (JUODRAŠTIS; NEPATVIRTINTA, nevykdoma)
+# INVESTAI H1 – išankstinė registracija: GALUTINIS E1 KANDIDATAS (JUODRAŠTIS; NEPATVIRTINTA, nevykdoma)
 
-- **Data:** 2026-12-10. Versija 3 – C6 perdarytas, PR-AUC testas patikrintas, bendri bootstrap indeksai.
-- **Statusas: E1 KANDIDATAS – laukia savininko galutinio patvirtinimo ir sprendimo S7.**
+- **Data:** 2026-12-10. Versija 4 – galutinė metodika (S1–S7 priimti; PR-AUC metodika užbaigta).
+- **Statusas: GALUTINIS E1 KANDIDATAS – laukia savininko patvirtinimo.**
   - Šis failas nėra E1 commit'as.
-  - Iki E1 nevykdoma: nėra E2 mokymo, E3 materializavimo ar E4 atvėrimo.
-- **Susiję failai:**
-  - `INVESTAI_H1_VALIDATION_READINESS.md` (11–12 sk.);
-  - `v6/h1_stats.py`;
-  - `out_v6/h1_readiness/h1_stats_audit_v2.json`;
-  - `out_v6/h1_readiness/h1_stats_tail_audit.json`.
+  - E1 = atskiras commit'as po patvirtinimo, **prieš** bet kokį H1 duomenų materializavimą.
+  - E2, E3 ir E4 – kiekvienas su atskiru patvirtinimu.
+- **Statistikos kodas:** `v6/h1_stats.py`.
+- **Įrodymai:** `out_v6/h1_readiness/` (`h1_stats_audit_v2.json`, `h1_stats_tail_audit.json`, `h1_prauc_final_audit.json`, `h1_readiness_audit.json`).
+- **Pasirengimo auditas:** `INVESTAI_H1_VALIDATION_READINESS.md`.
 
-## 0. Metodikos pakeitimai ir jų priežastys
+## 0. Metodikos istorija (visi pakeitimai daryti BE H1 duomenų)
 
-| # | v2 | v3 | Priežastis |
-|---|---|---|---|
-| 1 | C6: abliuotas XGBoost − parsimoninis logit | **C6: pilnas XGBoost − abliuotas XGBoost** (ΔAUC = AUC_pilnas − AUC_abliuotas), porinis DeLong, tos pačios įmonės | v2 palyginimas rodė tik **robustiškumą**: abliuotas modelis vis dar lenkia etaloną. Jis **neįrodo**, kad grupė prideda vertės (savininko nurodymas). Dabar C6 tikrina tikrą indėlį ir yra aiškiai atskirtas nuo C1 (C1 – modelis prieš etalonus) |
-| 2 | C6 taisyklė „visos grupės“ | **S7 – savininko sprendimas** (A arba B, 6 sk.) | Kūrimo (V6.5b, ne H1) duomenys: indėlis stabilus tik grupėms „augimas“ (+0,0225, 7 / 7 metų) ir „8-K“ (+0,0097, 7 / 7). Kitų 9 grupių indėlis −0,0003…+0,0027. Taisyklė „visos 11 reikšmingos“ neišsilaikytų net kūrimo duomenyse |
-| 3 | ΔPR-AUC – bootstrap Wald p, Holm šeimoje | **ΔPR-AUC – atsarginė schema:** porinio bootstrap Bonferroni 99,375 % PI apatinė riba > 0, ne Holm šeimoje | Iš anksto užfiksuota validumo taisyklė (commit `04266cc`, prieš rezultatus): I rūšies klaida ≤ 0,06 kiekviename tinkamame H0. PR-AUC Wald: n = 300 – **0,0632**; n = 2 000 – 0,0578 [0,0517; 0,0646]; maži α – 1,3–1,5× nominalo |
-| 4 | Holm m = 30 | **m = 26** (S7 A) arba **48** (S7 B) | 4 ΔPR-AUC hipotezės išimtos pagal 3 pakeitimą. B variante pridedamos 22 robustiškumo hipotezės. Struktūra „8 C1 + 22 C6“ pasikeitė dėl iš anksto užfiksuotos atsarginės schemos, ne dėl pasirinkimo |
-| 5 | Bootstrap atskirai kiekvienam palyginimui | **Vienas CIK ėmimas kohortai** (`cohort_bootstrap`) visoms hipotezėms, pogrupiams ir `acquired_unknown` ribų rinkiniams | Identiški CIK indeksai. Ėmimų SHA-256 įrašomas į rezultatus. Testas tikrina, kad indeksai nepriklauso nuo hipotezių sąrašo |
-| 6 | – | Vektorizuotas bootstrap | Rezultatai identiški sklearn kiekvienam pakartojimui (≤ 2e-16) – greičiau, ta pati statistika |
-
-Visi pakeitimai daryti **be H1 duomenų** – tik su sintetiniais ir kūrimo (V6.5b) duomenimis.
+| Versija | Pakeitimas | Priežastis |
+|---|---|---|
+| v2 | S1–S6. p reikšmė: necentruota bootstrap uodega → DeLong (ΔAUC) ir bootstrap Wald (ΔPR-AUC). Holm 38 → 30 | Uodega nėra automatiškai validi p reikšmė; skaičiavimo klaida (8 C1, ne 16) |
+| v3 | C6: abliuotas − etalonas → pilnas − abliuotas. ΔPR-AUC Wald → Bonferroni PI. Vienas CIK ėmimas | v2 C6 neįrodė indėlio. Wald PR-AUC I rūšies klaida 0,0632 > 0,06 (taisyklė užfiksuota prieš rezultatus, `04266cc`). Identiški indeksai |
+| **v4** | **S7 = B:** C6 = **modelio robustiškumas** (sprendimo kriterijus); grupių indėlis = **D6 diagnostika** (ne kriterijus). **ΔPR-AUC galutinis metodas – M1** (procentilių PI, vienpusis 0,003125) | Savininko sprendimas. Galutinis PR-AUC auditas su dalinėmis H0 ir priklausomomis sąlygomis (taisyklė užfiksuota prieš rezultatus, `28b219c`) |
 
 ## 1. Paskirtis ir klasifikacija
 
@@ -34,12 +28,13 @@ Visi pakeitimai daryti **be H1 duomenų** – tik su sintetiniais ir kūrimo (V6
   - Jokios akcijų grąžos, portfelių, reitingų ar signalų.
   - Kainų tikslai lieka užantspauduoti.
 
-## 2. Apimtis (S1)
+## 2. Apimtis
 
-- Tik `hg_biz_g12_v1`.
-- `qv_q12_v1` neįtraukiamas; etiketės užantspauduotos.
-- 36 / 60 mėn. tikslai nesubrendę.
-- Kohorta 2022 nenaudojama.
+| # | Sprendimas |
+|---|---|
+| S1 | Tik `hg_biz_g12_v1`; `qv_q12_v1` neįtraukiamas, jo etiketės užantspauduotos |
+| – | 36 / 60 mėn. tikslai nesubrendę; kohorta 2022 nenaudojama |
+| S4 | Yahoo kainų pogrupis praleidžiamas |
 
 ## 3. Užšaldyti artefaktai (SHA-256)
 
@@ -58,117 +53,97 @@ Visi pakeitimai daryti **be H1 duomenų** – tik su sintetiniais ir kūrimo (V6
 | `v6/experiments_v65b.py` (commit `184a507`) | `4aa1c7e6eb372b0e8af6c4ccde7c21861697b801ecb4bf2ac150e448aa4bc8d8` |
 | `INVESTAI_V65B_PREREGISTRATION.md` | `06b7698b022b71fcc276a339f64876466787d0f44765202c9048636e6c09ef61` |
 | `out_v6/stage5b/results_v65b.json` | `7826c1298386ce52cd7933fb94735c1de4c94f1666c38f9042180d44a52771e7` |
-| `v6/h1_stats.py` (v3 kandidatas; galutinis – E1 commit'e) | `e67995b767fca036ccf5f76776ccc2f4e9c90a34ece8e9ca4d6d0333607c6c5b` |
+| **`v6/h1_stats.py` (galutinė statistika)** | `236f53efc0c9487b12c7cd7d869afce978e9ea3c3bd988504ae70826f1bdb82c` |
 | `v6/h1_guard.py` | `9dcd4508ec10a7ba79dd5934550edfaa5a0dfe65e86efa6ad4b89ec93c603c81` |
 | `out_v6/h1_readiness/h1_stats_audit_v2.json` | `2849cb37d84142f13539a04bd483722c1a18d1ad148b54f36f3aeba974ddcf8e` |
 | `out_v6/h1_readiness/h1_stats_tail_audit.json` | `af3f10b7e72dcf14d0f1858abc79283a83711c464aaf0c122c9ad90f2cc96e4d` |
+| `out_v6/h1_readiness/h1_prauc_final_audit.json` | `7f36924e123e0913db440eea348553b526fa37de5f8105e4194a179c3e51c0c1` |
+
+E1 commit'e šis failas ir `v6/h1_stats.py` užfiksuojami su laiko žyma. Po E1 juos keisti galima tik nauja registracija.
 
 ## 4. Užšaldyta modelio specifikacija (S2, S6)
 
-**Algoritmai:** pirminis – XGBoost; HGB, LightGBM ir CatBoost – antriniai, aprašomieji.
+- **Algoritmai:** pirminis – **XGBoost**; HGB, LightGBM, CatBoost – antriniai, aprašomieji.
+- **Parametrai:** tinkleliai, ankstyvas sustabdymas, sėkla, gijos, versijos ir `fund_v6_tree` (115) – kaip V6.5b.
+- **Mokymas (S2 A):** vienas modelis ≤ 2021; vidinė validacija – 2021, vidinis mokymas ≤ 2019; abiem kohortoms.
+- **AB-1 ablacijų XGBoost (11):** pirminio konfigūracija ir iteracijų skaičius.
+  - Pašalinama požymių: augimas 19, kokybė 25, sveikata 14, praskiedimas 3, koncentracija 5, 8-K 28, ketvirtiniai 16, sąveika 3, dydis 1, istorija 1, nauji V6 25.
+  - Rinkiniai skirtingi, ne no-op.
+- **Etalonai:**
+  - parsimoninis logit (7 požymiai, L2, C = 0,1, ≤ 2021) – **stipriausias, fiksuotas iš kūrimo**;
+  - `last_growth` – pirminis;
+  - ženklai iš ≤ 2021.
+- **E2:** visi modeliai su SHA-256 įrašomi **prieš** E3.
 
-**Mokymo parametrai:** tinkleliai, ankstyvas sustabdymas, sėkla, gijos, versijos ir `fund_v6_tree` (115) – kaip V6.5b.
+## 5. H1 duomenys (E3)
 
-**Mokymas (S2 A):**
-- vienas modelis, mokytas ≤ 2021;
-- vidinė validacija – 2021, vidinis mokymas ≤ 2019;
-- naudojamas abiem kohortoms.
-
-**AB-1 ablacijų XGBoost modeliai (11):**
-- Pirminio modelio konfigūracija ir iteracijų skaičius.
-- Pašalinama požymių pagal grupę:
-
-  | Grupė | Pašalinama požymių |
-  |---|---|
-  | augimas | 19 |
-  | kokybė | 25 |
-  | sveikata | 14 |
-  | praskiedimas | 3 |
-  | koncentracija | 5 |
-  | 8-K | 28 |
-  | ketvirtiniai | 16 |
-  | sąveika | 3 |
-  | dydis | 1 |
-  | istorija | 1 |
-  | nauji V6 | 25 |
-
-- Visi rinkiniai skirtingi, nė vienas nėra no-op (testas).
-
-**Etalonas – parsimoninis logit** (7 požymiai, C = 0,1, L2), mokytas ≤ 2021.
-
-**E2:** visi modeliai įrašomi su SHA-256 **prieš** E3.
-
-## 5. H1 duomenys (E3) ir etiketės
-
-**Atkuriamumo ir PIT vartai, kaip v2:**
-- 2021 kohorta perskaičiuota = užšaldyta lentelė (|Δ| ≤ 1e-9);
-- `filed ≤ t`;
-- `cik` unikalus kohortoje.
-
-**Būsenos ir etiketės** skaičiuojamos užšaldytu `targets_v6.py`.
-- Etikečių reikšmės užantspauduotos iki E4.
+- **Vartai:**
+  - 2021 kohortos atkuriamumas (|Δ| ≤ 1e-9);
+  - PIT (`filed ≤ t`);
+  - `cik` unikalus kohortoje;
+  - požymių poslinkio ataskaita.
+- **Etiketės** – užšaldytu `targets_v6.py`; reikšmės užantspauduotos iki E4.
 - **Viešinama tik:** SHA, būsenų skaičiai, prieinamumas pagal dydį, sektorių ir išėjimo tipą, S5 slenksčių TAIP / NE.
+- **`acquired_unknown`** 0 / 1 ribos. Trūkstama ≠ 0. IPW – tik papildomai.
 
-**Kiti nustatymai:**
-- `acquired_unknown` 0 / 1 ribos (C5);
-- trūkstama ≠ 0;
-- IPW – tik papildomai;
-- **S4:** kainų pogrupis praleidžiamas.
+## 6. Statistika
 
-## 6. Hipotezės, testai ir Holm šeima
-
-### 6.1 Porinis įmonių bootstrap (visoms PI)
-- **Vienas `cohort_bootstrap` iškvietimas kohortai:** B = 10 000, PCG64 sėkla (20231231 / 20241231). Įmonės (CIK) imamos su grąžinimu iš visų kohortos vertinimo eilučių sąjungos (`complete` ∪ `acquired_unknown`).
-- **Tie patys svoriai** taikomi visiems rinkiniams (pagrindinis, ribos L / U, pogrupiai) ir visiems balams (modelis, 11 ablacijų, etalonai).
+### 6.1 Porinis įmonių bootstrap
+- **Vienas `cohort_bootstrap` iškvietimas kohortai:**
+  - B = 10 000; PCG64 sėkla 20231231 / 20241231;
+  - imama iš (`complete` ∪ `acquired_unknown`) CIK;
+  - tie patys svoriai visiems rinkiniams (pagrindinis, L / U, pogrupiai) ir balams.
 - **Ėmimų SHA-256** įrašomas.
 - **95 % PI** – procentilių.
-- **Išsigimę pakartojimai** (be vienos klasės) skaičiuojami. Jei jų > 1 %, tai INSUFFICIENT EVIDENCE.
+- **Išsigimę pakartojimai > 1 %** → INSUFFICIENT EVIDENCE.
 
-### 6.2 p reikšmės
-- **ΔAUC – porinis DeLong** (vienpusis, H0: Δ ≤ 0):
-  - Var(Δ) = S₁₁ + S₂₂ − 2·S₁₂, S = Cov(V10)/m + Cov(V01)/n;
-  - patikrinta su tiesioginiu skaičiavimu (≤ 3e-18);
-  - DeLong / bootstrap dispersija = 0,995.
-- **ΔPR-AUC – p reikšmė nenaudojama** (6.4).
+### 6.2 Holm šeima (α = 0,05; **m = 48**; `h1_stats.family()`)
 
-### 6.3 Holm šeima (α = 0,05)
+Hipotezės kiekvienai kohortai c ∈ {2023-12-31, 2024-12-31}:
 
-**C1 – modelis prieš etalonus (4 hipotezės):** kiekvienai kohortai `C1|c|xgb|pars_logit|auc`, `C1|c|xgb|last_growth|auc` – DeLong.
+| Grupė | Kiekis | Hipotezės | Vaidmuo |
+|---|---|---|---|
+| **C1** | 2 × 2 | `C1\|c\|xgb\|pars_logit\|auc`, `C1\|c\|xgb\|last_growth\|auc` – XGBoost − etalonas, ΔAUC | Sprendimo kriterijus |
+| **C6** | 11 × 2 | `C6\|c\|xgb_ab1_<g>\|pars_logit\|auc` – **abliuotas XGBoost − parsimoninis logit** | **MODELIO ROBUSTIŠKUMO kriterijus:** pranašumas prieš stipriausią etaloną išlieka pašalinus bet kurią vieną grupę |
+| **D6** | 11 × 2 | `D6\|c\|xgb\|xgb_ab1_<g>\|auc` – **pilnas − abliuotas XGBoost** | **Grupės indėlio DIAGNOSTIKA, ne kriterijus.** Rezultatas niekada nekeičia išvados. **Netvirtinama, kad kuri nors grupė įrodo papildomą vertę** – pateikiami tik Δ, PI ir Holm p. D6 įtraukta į Holm šeimą konservatyviai (didesnis m griežtina C1 ir C6) |
 
-**C6 – grupės indėlis (22):** kiekvienai kohortai ir grupei `C6|c|xgb|xgb_ab1_<g>|auc`.
-- Kryptis: **ΔAUC = AUC(pilnas XGBoost) − AUC(abliuotas XGBoost)**; H0: Δ ≤ 0.
-- DeLong ant tų pačių įmonių.
+- **Testas:** visos 48 hipotezės – vienpusis porinis **DeLong**, H0: Δ ≤ 0.
+- **„Atmesta“:** Holm p ≤ 0,05 **ir** bootstrap 95 % PI apatinė riba > 0.
 
-**C6R – robustiškumas (22, tik S7 B):** `C6R|c|xgb_ab1_<g>|pars_logit|auc` – abliuotas XGBoost − parsimoninis logit (V6.5b C6 prasmė).
+### 6.3 ΔPR-AUC sąlygos (ne Holm šeimoje)
+- **4 sąlygos:** `C1PR|c|xgb|{pars_logit, last_growth}|prauc`.
+- **Galutinis metodas M1:** įvykdyta, jei porinio bootstrap Δ*_PR-AUC **0,3125 % kvantilis > 0** (Bonferroni 99,375 % PI apatinė riba).
+- **p reikšmė nenaudojama**, nes PR-AUC Wald testas nepatikimas.
 
-**Šeimos dydis:**
+### 6.4 Statistikos validumo įrodymai (tik sintetiniai duomenys)
 
-| S7 variantas | Hipotezės | m |
+| Testas / metodas | Įrodymas | Išvada |
 |---|---|---|
-| A | 4 + 22 | **26** |
-| B | 4 + 22 + 22 | **48** |
+| DeLong ΔAUC | 8 H0 × 5 000 sim.: 0,046–0,050; maži α: 0,96–1,24× nominalo (MC intervalai apima nominalą); = tiesioginis skaičiavimas (3e-18); Var / bootstrap Var 0,995 | Patikimas |
+| Bootstrap Wald ΔPR-AUC | iki 0,0632 (n = 300); maži α 1,3–1,5× | **Nenaudojamas** |
+| M1 – ΔPR-AUC procentilių PI | Galutinis auditas (4 000 sim. / scenarijų, B = 2 000, 2 kohortos su 70 % bendrų įmonių, 2 koreliuoti etalonai) – žr. žemiau | **Pasirinktas** pagal iš anksto užfiksuotą taisyklę |
+| M2 – BCa | iki 0,0098 | Netinkamas |
+| M3 – ypač konservatyvus | 0,0008–0,0023; galia 0,64 | Tinkamas, bet nepasirinktas |
 
-Visos išvardytos `h1_stats.family()`. Testas tikrina, kad jos unikalios ir kad C6 nenaudoja C1 etalonų.
+**M1 galutinio audito rezultatai:**
+- atskiros sąlygos klaida pilnoje, dalinėje (nesukeičiamoje) ir mažos imties (n = 300, 10 %) H0: 0,0029–0,0053 (≤ 0,00625);
+- 4 sąlygų sankirtos klaidingas patvirtinimas – **0 / 4 000** (Wilson ≤ 0,001);
+- galia (visos alternatyvos) – 0,79.
 
-**Hipotezė „atmesta“**, jei Holm p ≤ 0,05 **ir** porinio bootstrap 95 % PI apatinė riba > 0.
+**Kas lieka (apribojimas, neslepiamas):**
+- M1 atskiros sąlygos klaida mažoje imtyje siekia **1,7× nominalo** (0,0053 prieš 0,003125). Ji telpa į iš anksto nustatytą ribą 2×.
+- C1 sprendimas yra sankirtos testas (reikia visų sąlygų), todėl klaidingo C1 patvirtinimo tikimybė ≤ didžiausia vienos sąlygos klaida ≈ 0,005 < 0,05.
 
-### 6.4 ΔPR-AUC sąlygos (ne Holm šeimoje)
+### 6.5 Pagrindinės prielaidos
+- **Įmonės kohortoje laikomos nepriklausomomis.** Bendri skerspjūvio šokai paklaidoje neatsispindi.
+- **2 kohortos** – metų ir režimų neapibrėžties įvertinti neįmanoma.
 
-**4 sąlygos:** `C1PR|c|xgb|{pars_logit, last_growth}|prauc`. Įvykdyta, jei porinio bootstrap **Bonferroni 99,375 %** PI (0,3125 % kvantilis) apatinė riba > 0.
-
-**Validumas (`h1_stats_tail_audit.json`):**
-- faktinė vienpusė klaida esant nominaliam 0,003125: n = 300 – 0,00325 (1,04×), n = 800 – 0,0044 (1,41×; Wilson [0,0033; 0,0059]);
-- net su šiuo pertekliumi 4 sąlygų bendra klaidos tikimybė ≤ 4 × 0,0044 ≈ 0,018 < 0,05;
-- C1 reikalauja **visų** sąlygų (sankirtos testas), o tai tik didina griežtumą.
-
-**Alternatyvos (neįvertintos, ne šiai registracijai):** studentizuotas bootstrap-t, logit transformacija.
-
-## 7. Sprendimo taisyklės (`h1_stats.decide(R, c6_rule)`, testuota)
+## 7. Sprendimo taisyklės (`h1_stats.decide(R)`, testuota)
 
 **INSUFFICIENT EVIDENCE** – bent viena sąlyga kurioje nors kohortoje:
-- < 30 teigiamų arba < 30 neigiamų;
+- < 30 teigiamų arba < 30 neigiamų (S5);
 - prieinamumas < 70 % (S5);
-- nepraėję vartai (atkuriamumas, PIT, užšaldymas prieš materializavimą, `cik` unikalumas, bootstrap);
+- nepraėję vartai;
 - trūksta hipotezės ar ΔPR-AUC sąlygos;
 - C5 nestabilus.
 
@@ -176,71 +151,68 @@ Visos išvardytos `h1_stats.family()`. Testas tikrina, kad jos unikalios ir kad 
 
 | Kriterijus | Taisyklė |
 |---|---|
-| **C1** (modelis prieš etalonus) | 2 ΔAUC hipotezės atmestos **ir** 2 ΔPR-AUC sąlygos įvykdytos |
-| **C2** | XGBoost P@10 % ≥ parsimoninio logit + 0,03 **ir** P@25 ≥ parsimoninio logit + 0,03 (taškiniai, be lubų išimčių) |
-| **C4** | Pogrupiai: PF kvintilis, sektorius, istorija; pakankamas – ≥ 30 teig. ir ≥ 5 neig. Nė viename pakankamame XGBoost − parsimoninis logit ΔAUC PI viršutinė riba < 0 |
-| **C5** | `acquired_unknown` 0 / 1 ribose „PI apatinė riba > 0“ ir Δ ženklas nesikeičia (nestabilu → INSUFFICIENT) |
-| **C6** (požymių grupės) | Žr. žemiau – priklauso nuo S7 |
-| **F** | XGBoost − parsimoninis logit ΔAUC ≥ 0,02 |
+| **C1** | 2 ΔAUC hipotezės atmestos **ir** 2 ΔPR-AUC sąlygos įvykdytos |
+| **C2** | XGBoost P@10 % ≥ parsimoninio logit + 0,03 **ir** P@25 ≥ parsimoninio logit + 0,03 |
+| **C4** | Pogrupiai (PF kvintilis, sektorius, istorija; pakankamas – ≥ 30 teig. ir ≥ 5 neig.): nė viename ΔAUC PI viršutinė riba < 0 |
+| **C5** | `acquired_unknown` 0 / 1 ribos nekeičia išvados ir ženklo |
+| **C6** | Visos 11 robustiškumo hipotezių atmestos |
+| **F** | ΔAUC prieš parsimoninį logit ≥ 0,02 |
 | **C3, C7** | Netaikomi. C3 pakeičia reikalavimas, kad praeitų abi kohortos |
 
-**C6 pagal S7:**
-- **S7 A – „contribution_all“:** C6 įvykdytas, jei **visų 11** indėlio hipotezių (pilnas − abliuotas) atmestos.
-  - Tikrina kiekvienos grupės papildomą vertę.
-  - **Rizika:** kūrimo duomenyse 9 iš 11 grupių indėlis ≈ 0, todėl C6 beveik neabejotinai nepavyktų, nepriklausomai nuo to, ar modelis veikia.
-- **S7 B – „robustness_gate“:** C6 vartai = **visos 11 C6R** hipotezių atmestos (pašalinus bet kurią grupę, modelis vis dar lenkia stipriausią etaloną).
-  - Tai V6.5b C6 prasmė.
-  - Grupių indėlio hipotezės (C6) testuojamos su Holm ir pateikiamos kaip atskiras rezultatas („indėlis įrodytas“ / „neįrodytas“ kiekvienai grupei), bet **nėra vartai**.
+**D6** pateikiama atskirai kaip diagnostika – sprendimui įtakos neturi.
 
 **Išvados:**
-- **ACCEPTED (ribota išorinė laiko validacija)** – nėra INSUFFICIENT ir **abiejose** kohortose C1, C2, C4, C5, C6 ir F įvykdyti.
+- **ACCEPTED (ribota išorinė laiko validacija)** – nėra INSUFFICIENT ir abiejose kohortose C1, C2, C4, C5, C6 ir F įvykdyti.
 - **NOT PROVEN** – kitaip.
-- **Privaloma formuluotė:** „ribota išorinė laiko validacija (2 kohortos) turimų etikečių imtyje; ne pilnas V6.4 patvirtinimas; ne visos rinkos įrodymas; ne akcijų grąžos prognozė“.
+- **Privaloma formuluotė:** „ribota išorinė laiko validacija (2 kohortos) turimų etikečių imtyje; ne pilnas V6.4 patvirtinimas; ne visos rinkos įrodymas; ne akcijų grąžos prognozė; D6 – diagnostika, ne grupių vertės įrodymas“.
 
-## 8. Statistikos validumo įrodymai (tik sintetiniai duomenys)
+## 8. Jautrumo analizės ir vykdymas
 
-**Simuliacija:** 8 H0 scenarijai × 5 000 simuliacijų, B = 2 000, vienpusis α = 0,05.
+**Jautrumo analizės (sprendimų nekeičia):**
+- įmonių atskyrimas;
+- antriniai algoritmai;
+- bendras AUC;
+- IPW;
+- prieinamumo mechanizmas;
+- požymių poslinkis;
+- stipriausias etalonas H1 (aprašomai).
 
-| Testas | I rūšies klaida (tinkamuose H0) | Išvada |
-|---|---|---|
-| DeLong ΔAUC | 0,0462–0,0504 | Patikimas |
-| Wald ΔAUC | 0,0454–0,0508 | Patikimas |
-| Wald ΔPR-AUC | 0,0480–**0,0632** | **Nepatikimas** – atsarginė schema |
+**Vykdymas:**
+- E4 – vieną kartą; pakartojimas tik dėl techninės klaidos.
+- Bet koks nuokrypis → „su nuokrypiu“, ne ACCEPTED.
 
-- **Scenarijai:** normalus, t3, 8 % dažnis, n = 300, n = 2 000, H1 artimas (n = 2 000, 15 %, AUC ≈ 0,84), nesukeičiami H0 (vienodas AP / AUC).
-- **Maži α (Holm sritis):** DeLong 0,96–1,24× nominalo (MC intervalai apima nominalą); PR-AUC Wald 1,3–1,5×.
-- **Galia:**
+## 9. Likusios rizikos (neišspręstos – priimamos arba valdomos)
 
-  | Scenarijus | DeLong | Wald PR-AUC |
-  |---|---|---|
-  | n = 800, ΔAUC ≈ 0,05 | 0,907 | 0,852 |
-  | H1 artimas, mažas skirtumas | 0,454 | 0,398 |
+| # | Rizika | Poveikis | Valdymas |
+|---|---|---|---|
+| R1 | Tik 2 kohortos | Ne pilnas patvirtinimas; režimų neapibrėžtis neįvertinama | Klasifikacija „ribota“; abi kohortos turi praeiti |
+| R2 | Žinių lygmeniu H1 nėra aklas (autoriaus žinios, AI ataskaitos, botas) | Galimas netiesioginis šališkumas projektuojant | Specifikacija užšaldyta iš kūrimo; jokių pakeitimų po E1 |
+| R3 | Dalinis persidengimas: kūrimo 36 / 60 mėn. etiketės apima 2024–2025 m. | Informacija apie H1 laikotarpį yra kūrimo artefaktuose | `g12` atrankai nenaudota; atskleista |
+| R4 | Atrankos šališkumas: `g12` balas susijęs su etikečių trūkumu; D1 neišspręstas | Rezultatas tik turimų etikečių imčiai | Ribos, prieinamumo ataskaita, IPW papildomai; formuluotė |
+| R5 | Įmonių pasikartojimas su kūrimo mokymu | Galimas pervertinimas | Įmonių atskyrimo jautrumas |
+| R6 | Skerspjūvio priklausomybė (bendri šokai) | PI gali būti per siauri | Atskleista; konservatyvūs slenksčiai (Holm m = 48, F ≥ 0,02) |
+| R7 | M1 PR-AUC sąlygos klaida iki 1,7× nominalo mažose imtyse | Nedidelis | Telpa į 2× ribą; C1 sankirtos klaida ≤ 0,005 |
+| R8 | Galia mažiems skirtumams ribota (H1 artimas, mažas skirtumas – 0,40–0,45) | Mažas tikras pranašumas gali likti NOT PROVEN | Priimta: konservatyvumas svarbiau už ACCEPTED |
+| R9 | `v62-panel` artefaktas galioja iki ~2027-01-05 | E2 reikia lentelės | E2 atlikti iki tol arba atkurti (SHA turi sutapti) |
+| R10 | XBRL aprėpties pokyčiai 2023–2024 m. | Požymių poslinkis | Poslinkio ataskaita E3, prieš E4 |
 
-- **Apribojimas:** įmonės kohortoje laikomos nepriklausomomis; bendri skerspjūvio šokai neįvertinami; 2 kohortos.
+## 10. GO / NO-GO
 
-## 9. Jautrumo analizės, vykdymas, apribojimai
-
-Kaip v2: įmonių atskyrimas, antriniai algoritmai, bendras AUC, IPW, prieinamumas, poslinkis.
-- **E4** – vienkartinis.
-- **Nuokrypis** → „su nuokrypiu“.
-- **Žinių lygmeniu H1 nėra aklas.**
-- **Dalinis kūrimo etikečių persidengimas.**
-
-## 10. Etapai ir sprendimai
-
-| Etapas | Statusas |
+| Veiksmas | Rekomendacija |
 |---|---|
-| E1 | **Nepatvirtinta** – laukia S7 ir galutinio patvirtinimo |
-| E2 | Laukia atskiro patvirtinimo |
-| E3 | Laukia atskiro patvirtinimo |
-| E4 | Laukia atskiro patvirtinimo |
+| **E1** – šio dokumento ir `v6/h1_stats.py` commit su laiko žyma | **GO** (po savininko patvirtinimo). Metodika užbaigta; tolesnis statistinis tobulinimas nerekomenduojamas |
+| **E2** – modelių užšaldymas (mokymas tik 2012–2021) | **GO po E1** ir atskiro patvirtinimo; iki ~2027-01-05 |
+| **E3** – H1 požymiai ir būsenos (etiketės užantspauduotos) | **GO po E2** ir atskiro patvirtinimo |
+| **E4** – H1 atvėrimas | **NO-GO dabar.** Tik po E1–E3 ir atskiro patvirtinimo |
+
+## 11. Savininko sprendimai
 
 | # | Sprendimas |
 |---|---|
 | S1 | `qv_q12_v1` neįtraukiamas |
-| S2 | A |
-| S3 | Porinis CIK bootstrap B = 10 000; ΔAUC – DeLong; ΔPR-AUC – Bonferroni PI (atsarginė schema, 6.4) |
+| S2 | A – vienas ≤ 2021 modelis |
+| S3 | Porinis CIK bootstrap B = 10 000; ΔAUC – DeLong; ΔPR-AUC – M1 |
 | S4 | Kainų pogrupis praleidžiamas |
 | S5 | ≥ 30 / ≥ 30 / ≥ 70 % |
 | S6 | XGBoost pirminis |
-| **S7** | **NEPRIIMTAS:** C6 taisyklė A („contribution_all“, m = 26) ar B („robustness_gate“, m = 48) |
+| S7 | **B** – C6 = robustiškumas; D6 – diagnostika |

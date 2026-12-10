@@ -77,11 +77,12 @@
   - Etapai E1–E4 – kiekvienas su atskiru patvirtinimu.
   - Atvėrimas dabar – **NO-GO**.
   - Sprendimai S1–S6 priimti (2026-12-10).
-  - **E1 kandidatas v3** (`INVESTAI_H1_PREREGISTRATION_DRAFT.md`) – laukia **S7** ir patvirtinimo.
-  - C6 = pilnas − abliuotas XGBoost (grupės indėlis).
-  - ΔAUC – DeLong; ΔPR-AUC – Bonferroni 99,375 % PI (iš anksto užfiksuota atsarginė schema, nes PR-AUC Wald I rūšies klaida 0,063 > 0,06).
+  - **Galutinis E1 kandidatas v4** (`INVESTAI_H1_PREREGISTRATION_DRAFT.md`) – laukia **E1 patvirtinimo**.
+  - S7 = B: C6 = robustiškumo kriterijus; D6 = grupių indėlio diagnostika (ne kriterijus).
+  - Holm m = 48 (DeLong).
+  - ΔPR-AUC – M1, procentilių PI 0,3125 % (galutinis auditas: klaida ≤ 0,0053, sankirta 0 / 4 000).
   - Vienas CIK ėmimas kohortai.
-  - Holm m = 26 (S7 A) arba 48 (S7 B).
+  - Metodika užbaigta – tolesnis tobulinimas nerekomenduojamas.
 - **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 314 įrašų, tik papildomas.
 - **D1 imtis:** tik 43/300 turi tickerį – sutapdinimas su tiekėjais pagal CIK ir pavadinimą.
 
@@ -93,7 +94,7 @@
 
 ## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
 1. **D1:** savininkas patikrina gavėjus ir tekstą (`INVESTAI_V65_D1_PROVIDER_INQUIRIES.md`) ir leidžia siųsti (be pirkimo).
-2. **H1:** E1 patvirtinimas (kandidatas paruoštas) → E1 (galutinė registracija, commit) → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
+2. **H1:** E1 patvirtinimas (galutinis kandidatas v4 paruoštas) → E1 (galutinė registracija, commit) → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
 Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.

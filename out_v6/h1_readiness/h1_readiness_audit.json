@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-10T13:53:35+00:00",
+ "generated": "2026-12-10T14:57:27+00:00",
  "today": "2026-12-10",
  "purpose": "H1 pasirengimo auditas – tik metaduomenys; H1 rezultatai neatverti",
  "h1_cohorts": [
   "2023-12-31",
   "2024-12-31"
  ],
- "git_head": "6d3083eb342851918bd1f06e69cc23826b082d58",
+ "git_head": "28b219ce446e4dadb45b28fce85092a2f58fb9b8",
  "sha256": {
   "feature_set": "885181319961a98d820d743bebdbc6d06e5deb6fd737582edc9e250df7cc5fe3",
   "feature_registry": "e4cdae4054e3898a3a6e447362cfe91b54373eabb0f88304a84f73a246320438",
@@ -57,7 +57,7 @@
    ]
   },
   "v65b_max_test_year": 2021,
-  "experiment_log_records": 314,
+  "experiment_log_records": 315,
   "experiment_log_cohort_years_max": 2021,
   "experiment_log_h1_date_strings": 0,
   "v62_v63_code_dev_only_guards": {

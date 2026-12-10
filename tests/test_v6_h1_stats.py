@@ -1,5 +1,5 @@
-"""H1 S3 metodika (v2): Holm šeima (30 / 52) be dublikatų, C6 = pilnas − abliuotas XGBoost, DeLong (kovariacija, simetrija),
-vienas bendras CIK ėmimas visoms hipotezėms ir rinkiniams, deterministiškumas, centruotas Wald, sprendimo taisyklės (abi S7 versijos),
+"""H1 S3 metodika (galutinė): Holm šeima m = 48 (C1, C6 robustiškumas, D6 diagnostika), ΔPR-AUC apatinės ribos, DeLong,
+vienas bendras CIK ėmimas visoms hipotezėms ir rinkiniams, deterministiškumas, centruotas Wald, sprendimo taisyklės (C6 = B),
 simuliacinio audito įrašai. Tik sintetiniai duomenys – jokių H1 failų."""
 import copy
 import json
@@ -17,43 +17,43 @@ from v6.h1_stats_audit import slow_delong
 AUDIT_V2 = os.path.join(REPO, "out_v6", "h1_readiness", "h1_stats_audit_v2.json")
 
 
-# ---------------------------------------------------------------- šeima ir C6 kryptis
-def test_family_contribution_rule_has_26_unique_and_c6_is_full_minus_ablated():
-    F = S.family("contribution_all")
+# ---------------------------------------------------------------- šeima: C1, C6 (robustiškumas), D6 (diagnostika)
+def test_family_final_b_has_48_unique_with_c6_robustness_and_d6_diagnostic():
+    assert S.C6_RULE == "robustness_gate"
+    F = S.family()
     ids = [h["id"] for h in F]
-    assert len(ids) == 26 and len(set(ids)) == 26                       # 4 C1 ΔAUC + 22 C6 (ΔPR-AUC – atsarginė schema, ne Holm)
+    assert len(ids) == 48 and len(set(ids)) == 48
     for c in S.COHORTS:
         c1 = [h for h in F if h["cohort"] == c and h["criterion"] == "C1"]
         c6 = [h for h in F if h["cohort"] == c and h["criterion"] == "C6"]
-        assert len(c1) == 2 and len(c6) == 11
+        d6 = [h for h in F if h["cohort"] == c and h["criterion"] == "D6"]
+        assert len(c1) == 2 and len(c6) == 11 and len(d6) == 11
         assert {(h["baseline"], h["metric"]) for h in c1} == {(b, "auc") for b in ("pars_logit", "last_growth")}
-        assert all(h["model"] == "xgb" and h["baseline"] == f"xgb_ab1_{h['group']}" and h["metric"] == "auc" for h in c6)
-        assert {h["group"] for h in c6} == set(S.AB1_GROUPS)
-    assert not {h["baseline"] for h in F if h["criterion"] == "C6"} & {"pars_logit", "last_growth"}   # C6 atskirtas nuo C1
+        assert all(h["model"] == f"xgb_ab1_{h['group']}" and h["baseline"] == "pars_logit" and "robustiškumas" in h["role"] for h in c6)
+        assert all(h["model"] == "xgb" and h["baseline"] == f"xgb_ab1_{h['group']}" and "ne kriterijus" in h["role"] for h in d6)
+        assert {h["group"] for h in c6} == {h["group"] for h in d6} == set(S.AB1_GROUPS)
     assert {(h["metric"], h["test"]) for h in F} == {("auc", "delong")}
 
 
-def test_prauc_conditions_are_bonferroni_ci_outside_holm():
+def test_prauc_conditions_outside_holm_and_lower_bounds():
     P = S.prauc_conditions()
     assert len(P) == 4 and len({p["id"] for p in P}) == 4 and S.PRAUC_MODE == "fallback_bonferroni_ci"
-    assert not {p["id"] for p in P} & {h["id"] for h in S.family("contribution_all")}
-    d = np.linspace(-1, 1, 100001)
-    lo, hi = S.bonferroni_ci(d)
-    assert abs(lo - np.quantile(d, 0.003125)) < 1e-12 and abs(hi - np.quantile(d, 0.996875)) < 1e-12
+    assert not {p["id"] for p in P} & {h["id"] for h in S.family()} and S.PRAUC_METHOD in S.PRAUC_LEVELS
+    d = np.random.default_rng(0).normal(0.01, 0.02, 20000)
+    assert abs(S.prauc_lower_bound(d, method="percentile_bonf") - np.quantile(d, 0.003125)) < 1e-12
+    assert abs(S.prauc_lower_bound(d, method="percentile_ultra") - np.quantile(d, 0.000625)) < 1e-12
+    jack = np.random.default_rng(1).normal(0, 1, 500)                   # simetriškas → a ≈ 0
+    assert abs(S.bca_lower(d, float(np.median(d)), jack, 0.003125) - np.quantile(d, 0.003125)) < 2e-3
 
 
-def test_family_robustness_rule_has_48_unique():
-    F = S.family("robustness_gate")
-    ids = [h["id"] for h in F]
-    assert len(ids) == 48 and len(set(ids)) == 48
-    assert sum(h["criterion"] == "C6R" for h in F) == 22 and sum(h["criterion"] == "C6" for h in F) == 22
-    assert all(h["model"] == f"xgb_ab1_{h['group']}" and h["baseline"] == "pars_logit" for h in F if h["criterion"] == "C6R")
-
-
-def test_family_requires_explicit_owner_rule():
-    for bad in (None, "", "all"):
-        with pytest.raises(ValueError):
-            S.family(bad)
+def test_jackknife_ap_matches_direct():
+    rng = np.random.default_rng(4)
+    y = (rng.random(80) < 0.3).astype(int)
+    s1, s2 = y + rng.standard_normal(80), 0.5 * y + rng.standard_normal(80)
+    jk = S.jackknife_ap_delta(y, s1, s2)
+    for i in (0, 17, 79):
+        m = np.arange(80) != i
+        assert abs(jk[i] - (average_precision_score(y[m], s1[m]) - average_precision_score(y[m], s2[m]))) < 1e-12
 
 
 def test_ab1_ablations_for_primary_are_distinct_and_not_noop():
@@ -167,10 +167,10 @@ def test_wald_is_centred_and_uncentred_tail_not_used_in_decisions():
     assert S.TYPE1_MAX == 0.06 and abs(S.PRAUC_FALLBACK_CI_LEVEL - 0.99375) < 1e-12
 
 
-# ---------------------------------------------------------------- sprendimo taisyklės
-def _passing(rule):
-    tests = {h["id"]: {"delta": 0.08, "ci95": [0.05, 0.11], "p": 1e-6} for h in S.family(rule)}
-    tests.update({p["id"]: {"delta": 0.08, "ci_bonferroni": [0.02, 0.14]} for p in S.prauc_conditions()})
+# ---------------------------------------------------------------- sprendimo taisyklės (C6 = B)
+def _passing():
+    tests = {h["id"]: {"delta": 0.08, "ci95": [0.05, 0.11], "p": 1e-6} for h in S.family()}
+    tests.update({p["id"]: {"delta": 0.08, "lower_bound": 0.02} for p in S.prauc_conditions()})
     coh = {"gates": {"repro_ok": True, "pit_ok": True, "models_frozen_before_materialization": True, "cik_unique": True, "bootstrap_ok": True},
            "counts": {"pos": 300, "neg": 1700, "availability": 0.9},
            "metrics": {"xgb": {"p10": 0.6, "p25": 0.8}, "pars_logit": {"p10": 0.5, "p25": 0.7}},
@@ -182,47 +182,40 @@ def _passing(rule):
     return R
 
 
-@pytest.mark.parametrize("rule", S.C6_RULES)
-def test_decision_rules_common(rule):
-    assert S.decide(_passing(rule), rule)["label"].startswith("ACCEPTED")
+def test_decision_rules():
+    assert S.decide(_passing())["label"].startswith("ACCEPTED")
     c = S.COHORTS[1]
-    for mutate in (lambda R: R["cohorts"][c]["tests"].__setitem__(f"C1PR|{c}|xgb|last_growth|prauc", {"delta": 0.01, "ci_bonferroni": [-0.01, 0.03]}),
+    for mutate in (lambda R: R["cohorts"][c]["tests"].__setitem__(f"C1PR|{c}|xgb|last_growth|prauc", {"delta": 0.01, "lower_bound": -0.01}),
                    lambda R: R["cohorts"][c]["tests"].__setitem__(f"C1|{c}|xgb|last_growth|auc", {"delta": 0.03, "ci95": [0.01, 0.05], "p": 0.2}),
                    lambda R: R["cohorts"][c]["metrics"]["xgb"].__setitem__("p25", 0.72),
                    lambda R: R["cohorts"][c]["subgroups"].append({"name": "sector=X", "pos": 40, "neg": 100, "ci95": [-0.2, -0.01]}),
+                   lambda R: R["cohorts"][c]["tests"].__setitem__(f"C6|{c}|xgb_ab1_augimas|pars_logit|auc", {"delta": 0.004, "ci95": [-0.01, 0.02], "p": 0.3}),
                    lambda R: R["cohorts"][c]["tests"].__setitem__(f"C1|{c}|xgb|pars_logit|auc", {"delta": 0.015, "ci95": [0.01, 0.02], "p": 1e-6})):
-        R = _passing(rule)
+        R = _passing()
         mutate(R)
-        assert S.decide(R, rule)["label"] == "NOT PROVEN"
+        assert S.decide(R)["label"] == "NOT PROVEN"
     for mutate in (lambda R: R["cohorts"][c]["counts"].__setitem__("pos", 29),
                    lambda R: R["cohorts"][c]["counts"].__setitem__("neg", 29),
                    lambda R: R["cohorts"][c]["counts"].__setitem__("availability", 0.69),
                    lambda R: R["cohorts"][c]["gates"].__setitem__("cik_unique", False),
                    lambda R: R["cohorts"][c]["bounds"].__setitem__("U", {"delta": 0.02, "ci95": [-0.01, 0.05]}),
-                   lambda R: R["cohorts"][c]["tests"].pop(f"C6|{c}|xgb|xgb_ab1_dydis|auc"),
+                   lambda R: R["cohorts"][c]["tests"].pop(f"D6|{c}|xgb|xgb_ab1_dydis|auc"),
                    lambda R: R["cohorts"][c]["tests"].pop(f"C1PR|{c}|xgb|pars_logit|prauc")):
-        R = _passing(rule)
+        R = _passing()
         mutate(R)
-        assert S.decide(R, rule)["label"] == "INSUFFICIENT EVIDENCE"
+        assert S.decide(R)["label"] == "INSUFFICIENT EVIDENCE"
 
 
-def test_c6_contribution_rule_requires_every_group():
+def test_d6_diagnostic_never_changes_decision_and_makes_no_value_claim():
     c = S.COHORTS[0]
-    R = _passing("contribution_all")
-    R["cohorts"][c]["tests"][f"C6|{c}|xgb|xgb_ab1_istorija|auc"] = {"delta": 0.001, "ci95": [-0.002, 0.004], "p": 0.3}
-    out = S.decide(R, "contribution_all")
-    assert out["label"] == "NOT PROVEN" and not out["cohorts"][c]["criteria"]["C6"] and out["cohorts"][c]["criteria"]["C1"]
-    assert out["cohorts"][c]["group_contribution_proven"]["istorija"] is False
-
-
-def test_c6_robustness_rule_gates_on_robustness_and_reports_contribution():
-    c = S.COHORTS[0]
-    R = _passing("robustness_gate")
-    R["cohorts"][c]["tests"][f"C6|{c}|xgb|xgb_ab1_istorija|auc"] = {"delta": 0.001, "ci95": [-0.002, 0.004], "p": 0.3}
-    out = S.decide(R, "robustness_gate")
-    assert out["label"].startswith("ACCEPTED") and out["cohorts"][c]["group_contribution_proven"]["istorija"] is False
-    R["cohorts"][c]["tests"][f"C6R|{c}|xgb_ab1_augimas|pars_logit|auc"] = {"delta": 0.004, "ci95": [-0.01, 0.02], "p": 0.3}
-    assert S.decide(R, "robustness_gate")["label"] == "NOT PROVEN"
+    R = _passing()
+    for g in S.AB1_GROUPS:                                                # joks grupės indėlis nereikšmingas
+        R["cohorts"][c]["tests"][f"D6|{c}|xgb|xgb_ab1_{g}|auc"] = {"delta": 0.0, "ci95": [-0.01, 0.01], "p": 0.5}
+    out = S.decide(R)
+    assert out["label"].startswith("ACCEPTED") and out["cohorts"][c]["criteria"]["C6"]
+    d = out["cohorts"][c]["d6_group_contribution_diagnostic"]
+    assert "ne sprendimo kriterijus" in d["note"] and set(d["groups"]) == set(S.AB1_GROUPS)
+    assert "proven" not in json.dumps(out) and "įrodyt" not in json.dumps(out, ensure_ascii=False).replace("neįrodo", "")
 
 
 def test_holm_matches_manual_and_v65b():
@@ -258,3 +251,16 @@ def test_stats_tail_audit_record():
     r = json.load(open(os.path.join(REPO, "out_v6", "h1_readiness", "h1_stats_tail_audit.json")))
     assert r["sealed_files_opened"] == [] and r["repo_files_opened"] == [] and r["alphas"] == [0.05, 0.01, 0.003125, 0.0017]
     assert all(s["sims"] >= 10000 and s["B"] >= 2000 and "prauc_fallback_bonferroni_ci" in s["results"] for s in r["scenarios"])
+
+
+def test_prauc_final_audit_rule_reproduces_chosen_method():
+    from v6 import h1_prauc_final_audit as FA
+    r = json.load(open(os.path.join(REPO, "out_v6", "h1_readiness", "h1_prauc_final_audit.json")))
+    assert r["sealed_files_opened"] == [] and r["repo_files_opened"] == []
+    assert r["rule"]["valid_max"] == FA.VALID_MAX == 0.00625 and r["rule"]["order"] == FA.ORDER
+    valid, chosen = FA.choose(r["scenarios"])
+    assert valid == r["valid"] and chosen == r["chosen"] == S.PRAUC_METHOD
+    assert S.PRAUC_LEVELS[S.PRAUC_METHOD] == FA.LEVELS[chosen]
+    for sc in r["scenarios"]:
+        if sc["kind"] == "H0":
+            assert sc["results"][chosen]["conjunction_rate"] <= FA.VALID_MAX
