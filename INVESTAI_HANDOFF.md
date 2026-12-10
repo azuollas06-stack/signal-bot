@@ -1,8 +1,8 @@
-# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po V6.5b)
+# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po V6.5b savininko sprendimų)
 
 ## Kur esame
 - **Šaka:** `investai-v5-hybrid-intelligence` (produkcija – `main`, neliesti).
-- **Baigta:** V6.5b – `hg_biz_g12_v1` ir `qv_q12_v1` eksperimentai (`INVESTAI_V65B_REPORT.md`). **Laukiama savininko peržiūros.** V6.5c ir kiti etapai nepradėti.
+- **Baigta:** V6.5b ir savininko sprendimai (2026-12-10); papildomas aprašomasis bendras AUC. **Laukiama savininko peržiūros** prieš H1 pasirengimą. V6.5c ir kiti etapai nepradėti.
 - **Taisyklės:** `CLAUDE.md`.
 - **Savininko sprendimai:** `INVESTAI_V64_OWNER_DECISIONS.md`.
 
@@ -60,18 +60,29 @@
     - `q12` – žemas balas → dažniau trūksta duomenų.
   - **IPW (papildoma)** išvados nekeičia, bet neidentifikuojamų mechanizmų nesprendžia.
   - **SHA** prieš ir po sutampa; testai – 279 passed.
-- **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 310 įrašų, tik papildomas.
+- **Savininko sprendimai (2026-12-10; `INVESTAI_V65B_REPORT.md` 15 sk.):**
+  - `hg_biz_g12_v1` – ACCEPTED (turimų etikečių kūrimo imtyje, ne visai rinkai);
+  - `qv_q12_v1` – NOT PROVEN; P@25 lieka privalomas, atgal nekeičiamas;
+  - statistika – variantas A: Holm korekcija metinio t testo p, bootstrap p – informacija, metų vidurkis – pagrindinis rodiklis;
+  - trapumas: tik 7 metiniai stebėjimai.
+- **Bendras AUC (aprašomasis, 16 sk.):** iš išsaugotų prognozių, be mokymo.
+  - `g12` boosting – 0,829–0,835 (metų vidurkis 0,838–0,843);
+  - `q12` – 0,920–0,921;
+  - parsimoninio logit bendras AUC neskaičiuotas (reikėtų mokyti);
+  - prognozių artefaktai baigia galioti 2026-12-13.
+- **H1:** tik 2 kohortos (2023, 2024) – ribota išorinė laiko validacija; rezultatų neatverti iki registracijos ir atskiro patvirtinimo.
+- **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 312 įrašų, tik papildomas.
 - **D1 imtis:** tik 43/300 turi tickerį – sutapdinimas su tiekėjais pagal CIK ir pavadinimą.
 
 ## Neišspręsta
 1. **D1** – išbrauktų įmonių kainos (C šeima, B ilgų tikslų visata, įsigijimų rezultatai). Imtis ir juodraščiai paruošti; gavėjus ir siuntimą tvirtina savininkas.
-2. **`qv_q12_v1` C2 (P@25 lubos)** ir V6.5b operacionalizacijos [O] – savininko sprendimas. Keisti galima tik nauja registracija su nauju įrodymu, ne perskaičiuojant šiuos rezultatus.
+2. ~~`qv_q12_v1` C2 ir operacionalizacijos~~ – išspręsta 2026-12-10: P@25 lieka privalomas V6.5b; metodika – variantas A. Kitokia QV metrika – tik nauja registracija prieš naują testo imtį.
 3. **`ps_own_hist20` PIT testo artefaktas** (V6.2).
 4. **Akcijų skaičiaus šaltinio** (dei + Yahoo skaidymai) patikimumas `qv_q36` / `qv_q60`.
 
 ## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
 1. **D1:** savininkas patikrina gavėjus ir tekstą (`INVESTAI_V65_D1_PROVIDER_INQUIRIES.md`) ir leidžia siųsti (be pirkimo).
-2. **Savininko V6.5b peržiūra** (`INVESTAI_V65B_REPORT.md` 12 sk. klausimai).
+2. **H1 pasirengimas** (`INVESTAI_H1_VALIDATION_READINESS.md` + nauja H1 registracija) – be H1 rezultatų atvėrimo; tik po savininko patvirtinimo.
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
 Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.

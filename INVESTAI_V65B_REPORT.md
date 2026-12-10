@@ -3,7 +3,7 @@
 - **Data:** 2026-12-10. Savininko patvirtinimas – 2026-12-10.
 - **Kodas:** `v6/experiments_v65b.py`, commit `184a507` (išankstinė registracija – `INVESTAI_V65B_PREREGISTRATION.md`, tame pačiame commit'e, prieš paleidimą).
 - **Paleidimas:** GitHub Actions 48500743738.
-- **Rezultatai:** `out_v6/stage5b/results_v65b.json`. Eksperimentų žurnalas – `out_v6/experiment_log_v6.jsonl`: +270 įrašų, iš viso 310; pirmi 40 sutampa baitas į baitą.
+- **Rezultatai:** `out_v6/stage5b/results_v65b.json`; papildomas aprašomasis bendras AUC – `pooled_auc_v65b.json`. Eksperimentų žurnalas – `out_v6/experiment_log_v6.jsonl`: +270 įrašų, iš viso 310; pirmi 40 sutampa baitas į baitą.
 
 > **Svarbu skaityti pirmiausia**
 > - Tai **tiriamasis** rezultatas kūrimo kohortose 2012–2021. Šios kohortos jau matytos V2–V5 etapuose. H1 holdout neatidarytas.
@@ -12,6 +12,8 @@
 >   - `hg_biz_g12_v1`: etiketė prieinama 92,2 % tinkamų testo eilučių;
 >   - `qv_q12_v1`: 78,8 %.
 > - Atrankos zondas su tuo pačiu požymių rinkiniu (V6.5a): kainų buvimo AUC 0,769 > 0,65. **Rezultatai žymimi kaip galimai atrankos paveikti.**
+> - **Statistinė išvada remiasi tik 7 metiniais stebėjimais (2015–2021), todėl yra trapi.** Ji negali būti aiškinama kaip plataus, visos rinkos patvirtinimas (žr. 15 skyrių).
+> - **Savininko sprendimai (2026-12-10)** – 15 skyrius. Aprašomasis bendras AUC – 16 skyrius.
 
 ## 0. Santrauka
 
@@ -609,5 +611,96 @@ Testų nesilpninta ir netrinta.
 | `184a507` | Išankstinė registracija, eksperimentų kodas, testai, workflow, V6.5a formuluotės pataisa |
 | `de69690` | CI rezultatai (suvestinės, SHA, pytest, žurnalas) |
 | Paskutinis | Ši ataskaita ir handoff |
+
+## 15. Savininko sprendimai (2026-12-10)
+
+**V6.5b išvados:**
+- **`hg_biz_g12_v1` – ACCEPTED.** Atitiko užregistruotus V6.5b kriterijus kūrimo imtyje, kurioje yra turimos etiketės. Tai **nėra** veikimo visoje rinkoje įrodymas.
+- **`qv_q12_v1` – PREDICTIVE VALUE NOT PROVEN** pagal užregistruotus kriterijus.
+  - P@25 reikalavimas šiam baigtam eksperimentui lieka privalomas; atgal nekeičiamas.
+  - Kitokia metrika būsimam QV eksperimentui galima tik su nauja išankstine registracija prieš atveriant naują testo imtį.
+
+**Statistinė metodika (variantas A).** Patikrinta pagal laiko žyma pažymėtą registraciją: `184a507`, 2026-12-10 08:01:19 UTC. Paleidimas 48500743738 sukurtas 08:01:27 UTC.
+- Holm korekcijos įvestis lieka metinio t testo p reikšmės, kaip užregistruota.
+- Bootstrap p – tik informacijai.
+- Pagrindinis rodiklis – metų vidurkis.
+- Visos požymių grupių ablacijos – privalomos.
+- Bootstrap pagal kohortos metus – privalomas.
+- Registracija atgal nekeičiama, priėmimas kita procedūra neperskaičiuojamas.
+- **Neatitikimo pastaba.** Savininko pirminiame aprašyme t testo p buvo pavadintos „papildomomis“. Registracijoje jos yra Holm įvestis. Neatitikimas užfiksuotas ir išspręstas pasirinkus variantą A (registracija galioja tokia, kokia buvo).
+- Informacijai: su 2 000 bootstrap kartų mažiausia empirinė p = 0,0005 > Holm slenkstis 0,05 / 196 = 0,000255. Todėl Holm korekcija su bootstrap p negalėtų atmesti nė vienos hipotezės (0 / 196). Tai procedūros skiriamosios gebos riba, ne naujas rezultatas.
+
+**Apribojimas – statistinis trapumas:**
+- Visa išvada remiasi **7 metiniais stebėjimais** (testo metai 2015–2021).
+- t testas turi 6 laisvės laipsnius. Bootstrap pagal metus imama tik iš 7 blokų, todėl PI gali būti per siauri, ypač jei metų efektai koreliuoti (režimai).
+- Kohortos 2012–2021 jau matytos V2–V5 etapuose; tai **tiriamasis** rezultatas.
+- Rezultatas galioja **turimų etikečių imčiai** (`g12` – 92,2 %, `q12` – 78,8 % tinkamų eilučių), ne visai rinkai.
+- **Jo negalima aiškinti kaip plataus patvirtinimo visoje rinkoje.**
+
+**H1 (būsimai registracijai):**
+- H1 turi **tik dvi kohortas – 2023 ir 2024**. Tai **ribota išorinė laiko validacija**, ne pilnas statistinis patvirtinimas pagal V6.4 kriterijus.
+- Kur taikoma, išsaugoma V6.5b statistinė metodika.
+- H1 rezultatai neatveriami, kol atskirai nepatvirtinta registracija ir pasirengimo patikra.
+
+## 16. Papildomas APRAŠOMASIS rodiklis: bendras (eilutėmis pasvertas) out-of-fold AUC
+
+**Leidimas ir šaltinis.** Savininko sprendimas 2, 2026-12-10. Kodas – `v6/pooled_v65b.py`, paleidimas 48529838287, rezultatai – `out_v6/stage5b/pooled_auc_v65b.json`.
+- Skaičiuota **tik iš jau išsaugotų** V6.5b prognozių (paleidimas 48500743738, artefaktai `v65b-pred-*`).
+- Modeliai nemokyti, V6.5b nepaleistas iš naujo.
+- H1 duomenys nenaudoti (kodas tikrina, kad kohortos – tik 2012–2021).
+
+**Prognozės nepakeistos:**
+- 12 failų SHA-256 ir eilučių skaičiai užfiksuoti JSON;
+- testas tikrina, kad failai po skaičiavimo baitas į baitą tie patys.
+
+**Atkuriamumo kontrolė.** Iš tų pačių prognozių perskaičiuotas metų vidurkio AUC **tiksliai sutampa** su `results_v65b.json` visiems 6 algoritmams ir 6 taisyklių etalonams (leistinas nuokrypis ≤ 1e-4). Kitaip kodas būtų sustojęs.
+
+**Šis rodiklis yra tik aprašomasis.** Jis nekeičia jokio priėmimo sprendimo. Pagrindinis rodiklis lieka metų vidurkis.
+
+**`hg_biz_g12_v1`:**
+
+| Balas | Metų vidurkio AUC (pagrindinis) | Bendras AUC (aprašomasis) | Skirtumas | Bendras AUC iš metų procentilių | Bendras PR-AUC |
+|---|---|---|---|---|---|
+| Logit | 0,793 | 0,781 | −0,012 | 0,768 | 0,504 |
+| RF | 0,838 | 0,833 | −0,004 | 0,815 | 0,573 |
+| HGB | 0,842 | 0,833 | −0,009 | 0,818 | 0,573 |
+| XGBoost | 0,843 | 0,835 | −0,007 | 0,820 | 0,574 |
+| LightGBM | 0,839 | 0,832 | −0,007 | 0,815 | 0,566 |
+| CatBoost | 0,838 | 0,829 | −0,009 | 0,816 | 0,570 |
+| last_growth (etalonas) | 0,628 | 0,616 | −0,012 | 0,613 | 0,335 |
+| accel (etalonas) | 0,575 | 0,580 | +0,005 | 0,592 | 0,253 |
+| dydis (etalonas) | 0,581 | 0,576 | −0,005 | 0,575 | 0,248 |
+
+n = 15213, teigiamų 3078. Teigiamų dalis pagal metus: 2015 – 12,5 %, 2016 – 17,3 %, 2017 – 19,0 %, 2018 – 14,7 %, 2019 – 12,6 %, 2020 – 30,0 %, 2021 – 33,2 %.
+
+**`qv_q12_v1`:**
+
+| Balas | Metų vidurkio AUC (pagrindinis) | Bendras AUC (aprašomasis) | Skirtumas | Bendras AUC iš metų procentilių | Bendras PR-AUC |
+|---|---|---|---|---|---|
+| Logit | 0,911 | 0,909 | −0,002 | 0,906 | 0,907 |
+| RF | 0,921 | 0,917 | −0,003 | 0,916 | 0,916 |
+| HGB | 0,923 | 0,921 | −0,002 | 0,918 | 0,924 |
+| XGBoost | 0,923 | 0,921 | −0,002 | 0,919 | 0,920 |
+| LightGBM | 0,923 | 0,921 | −0,002 | 0,918 | 0,923 |
+| CatBoost | 0,923 | 0,920 | −0,002 | 0,918 | 0,920 |
+| kokybės taisyklė (etalonas) | 0,842 | 0,839 | −0,003 | 0,838 | 0,829 |
+| FCF maržos taisyklė (etalonas) | 0,811 | 0,811 | ≈ 0 | 0,808 | 0,744 |
+| Piotroski aprox. (etalonas) | 0,797 | 0,798 | +0,001 | 0,795 | 0,771 |
+
+n = 13870, teigiamų 7345. Teigiamų dalis pagal metus: 2015 – 56,8 %, 2016 – 57,2 %, 2017 – 57,7 %, 2018 – 55,2 %, 2019 – 49,7 %, 2020 – 53,0 %, 2021 – 42,8 %.
+
+**Ko nepateikta:** parsimoninio logit (stipriausio etalono) bendras AUC. Jo balai nebuvo išsaugoti, o jiems gauti reikėtų iš naujo mokyti modelį (draudžiama). Bendras skirtumas prieš stipriausią etaloną todėl **neskaičiuotas**.
+
+**Kaip metų balų pasiskirstymas veikia bendrą AUC:**
+- **Skirtingi modeliai.** Kiekvieniems testo metams naudojamas atskirai apmokytas modelis, todėl balų skalė tarp metų skiriasi. Bendras AUC lygina ir skirtingų metų įmones tarpusavyje – tai ne tas pats klausimas kaip rikiavimas vienoje kohortoje.
+- **Skirtingas teigiamų dažnis.** `g12`: 12,5–19,0 % 2015–2019 m., o 2020–2021 m. – 30,0–33,2 %. Jei balai nepakankamai „pakyla“ dažnesnių teigiamų metais, bendras AUC būna mažesnis už metų vidurkį.
+- **Stebėta:** visų `g12` modelių bendras AUC 0,004–0,012 mažesnis už metų vidurkį; `q12` – 0,002–0,003 mažesnis.
+- **Bendras AUC iš metų procentilių** (kiekvieni metai paversti procentiliais) pašalina skalės skirtumus, bet ir metų lygio informaciją, todėl yra dar mažesnis (`g12` HGB 0,818). Vadinasi, neapdoroti balai dalį metų lygio skirtumų atspindi, bet ne visus.
+- **Bendras PR-AUC** priklauso nuo bendro teigiamų dažnio, todėl tiesiogiai nelyginamas su metų vidurkio PR-AUC.
+- **Išvada (aprašomoji).** Modelių ir taisyklių etalonų santykis bendrame AUC toks pat kaip metų vidurkyje:
+  - `g12`: boosting 0,829–0,835, `last_growth` 0,616;
+  - `q12`: boosting 0,920–0,921, kokybės taisyklė 0,839.
+
+**Eksperimentų žurnalas:** +2 įrašai (`pooled_auc_descriptive`), iš viso 312; ankstesni 310 nepakeisti. SHA prieš ir po sutampa (`sha_pooled_before.json`, `sha_pooled_after.json`). Testai – 281 passed (`pytest_pooled.txt`).
 
 **STOP.** V6.5c ir kiti etapai nepradėti. Laukiu savininko peržiūros.
