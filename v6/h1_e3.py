@@ -241,6 +241,13 @@ def compare_frames(a, b, cols, key=("cik", "t"), tol=REPRO_TOL):
             mx = None
             bad = int((xa[both].astype(str) != xb[both].astype(str)).sum())
         out["columns"][c] = {"mismatch": bad, "nan_pattern_diff": nan_diff, "max_abs_diff": mx, "ok": bad == 0 and nan_diff == 0}
+        if not out["columns"][c]["ok"]:                            # tik kūrimo (2021) eilutės – pavyzdžiai diagnostikai
+            if numeric:
+                dif = (na != nb) | (~na & ~nb & ((num_a - num_b).abs() > tol))
+            else:
+                dif = (na != nb) | (~na & ~nb & (xa.astype(str) != xb.astype(str)))
+            out["columns"][c]["examples"] = [[k, str(u), str(v)] for k, u, v in zip(m._k[dif].head(5), xa[dif].head(5), xb[dif].head(5))]
+    out["only_a_examples"], out["only_b_examples"] = sorted(map("|".join, ka - kb))[:10], sorted(map("|".join, kb - ka))[:10]
     out["rowset_ok"] = out["only_a"] == 0 and out["only_b"] == 0
     out["all_ok"] = bool(out["rowset_ok"] and all(v["ok"] for v in out["columns"].values()))
     out["failing_columns"] = sorted(c for c, v in out["columns"].items() if not v["ok"])
@@ -300,7 +307,7 @@ def pit_checks(panel, D, ev, filings, nt_frame, nt_seen, model_feats):
         for a, b in parts:
             for c in a.columns:
                 xa, xb = a[c], b[c]
-                if xa.dtype == object or xb.dtype == object:
+                if not (pd.api.types.is_numeric_dtype(xa) and pd.api.types.is_numeric_dtype(xb)):
                     n = int((xa.astype(str) != xb.astype(str)).sum())
                 else:
                     n = int(((xa - xb).abs() > 1e-9).sum() + (xa.isna() != xb.isna()).sum())
@@ -415,6 +422,27 @@ def model_features():
 
 # ---------------------------------------------------------------- pagrindinis
 def build(sealed_dir=SEALED, out_dir=OUT):
+    """Visada įrašo suvestinę (ir klaidos atveju); kritinės patikros nepraėjus – užantspauduoti failai neįrašomi."""
+    import traceback
+    os.makedirs(out_dir, exist_ok=True)
+    res = {}
+    try:
+        res = _build(sealed_dir, out_dir, res)
+    except Exception as e:                                         # klaida = NO-GO; suvestinė vis tiek įrašoma
+        res["error"] = f"{type(e).__name__}: {e}"
+        res["traceback"] = traceback.format_exc()[-4000:]
+        res.setdefault("critical", {})["no_error"] = False
+        res["critical_all_ok"] = False
+        res["finished"] = now()
+    try:
+        assert_no_label_info(res)
+    except AssertionError as e:
+        res = {"error": f"suvestinė neįrašyta: {e}", "critical_all_ok": False, "critical": {"label_info_guard": False}}
+    json.dump(res, open(os.path.join(out_dir, "e3_summary.json"), "w"), ensure_ascii=False, indent=1, default=str)
+    return res
+
+
+def _build(sealed_dir, out_dir, res):
     from v2 import guards as G2
     from v4 import features_v4 as F4M
     from v4 import run_v4 as R4
@@ -422,11 +450,10 @@ def build(sealed_dir=SEALED, out_dir=OUT):
     from . import features_v6 as FV
     from . import nt_filings as NT
     from .experiments_v65b import FORBIDDEN_FEATURES
-    os.makedirs(out_dir, exist_ok=True)
     today = dt.date.today()
-    res = {"stage": "H1 E3 – H1 požymiai ir būsenos (etiketės užantspauduotos)", "started": now(), "today": today.isoformat(),
+    res.update({"stage": "H1 E3 – H1 požymiai ir būsenos (etiketės užantspauduotos)", "started": now(), "today": today.isoformat(),
            "owner_approval": "PATVIRTINU IPW nuokrypį su išlygomis ir E3 – GO (2026-12-10 18:49 Europe/Vilnius)",
-           "cohorts": H1_YEARS, "repro_cohort": REPRO_YEAR, "target": TID, "predictions_computed": False, "labels_read": False}
+           "cohorts": H1_YEARS, "repro_cohort": REPRO_YEAR, "target": TID, "predictions_computed": False, "labels_read": False})
     with SealedReadGuard() as guard:
         res["sha_before"] = sha_report()
         if not res["sha_before"]["all_match"]:
@@ -463,7 +490,10 @@ def build(sealed_dir=SEALED, out_dir=OUT):
         S64 = pd.read_csv(STATES_V64, low_memory=False)
         res["R4_states_2021"] = compare_frames(S21, S64[S64.year == REPRO_YEAR], [f"{TID}__status_v64"])
         del S21
-        log("atkuriamumas", res["R1_R2_panel_2021"]["all_ok"], res["R3_targets_2021"]["all_ok"], res["R4_states_2021"]["all_ok"])
+        for k in ("R1_R2_panel_2021", "R3_targets_2021", "R4_states_2021"):
+            x = res[k]
+            log("atkuriamumas", k, x["all_ok"], {"rows_a": x["rows_a"], "rows_b": x["rows_b"], "only_a": x["only_a"], "only_b": x["only_b"],
+                                                 "failing": len(x["failing_columns"])})
 
         # ---- PIT, datos, unikalumas, kokybė
         nt, seen = NT.parse_zip(D["man"]["submissions"]["path"], sorted(set(panel.cik.astype(int))))
@@ -521,8 +551,6 @@ def build(sealed_dir=SEALED, out_dir=OUT):
     res["finished"] = now()
     res["code"] = {p: V.sha256(p) for p in ("v6/h1_e3.py", "v6/run_v62.py", "v6/run_v63.py", "v6/targets_v6.py", "v6/survivorship_v64.py",
                                              "v6/features_v6.py", "v6/formulas.py", "v4/run_v4.py", "v5/run_stage2.py", "v3/dataset.py")}
-    assert_no_label_info(res)
-    json.dump(res, open(os.path.join(out_dir, "e3_summary.json"), "w"), ensure_ascii=False, indent=1, default=str)
     return res
 
 

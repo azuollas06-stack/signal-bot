@@ -3,6 +3,7 @@ name: InvestAI H1 E3 (H1 požymiai ir būsenos – etiketės užantspauduotos)
 # Savininko patvirtinta 2026-12-10 18:49 („E3 – GO“). Tik V5 šakoje. Tik 2023 ir 2024 H1 kohortų požymiai ir būsenos
 # (+ 2021 kohorta tik atkuriamumo vartams). Modeliai nevykdomi, prognozės neskaičiuojamos, etiketės neatveriamos. E4 nevykdomas.
 # Užantspauduoti H1 failai (out_v6/h1) įrašomi tik jei visos kritinės patikros praėjo; suvestinė – out_v6/h1_e3.
+# Paleidimas 2: pataisyta PIT palyginimo klaida (pandas StringDtype); suvestinė įrašoma ir klaidos atveju; 2021 neatitikimų pavyzdžiai.
 on:
   push:
     branches: [investai-v5-hybrid-intelligence]
