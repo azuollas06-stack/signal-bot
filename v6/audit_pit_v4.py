@@ -34,9 +34,24 @@ def classify(a, b, tol=1e-9):
     return "value_diff" if abs(float(a) - float(b)) > tol * max(1.0, abs(float(a))) else None
 
 
+def truncate_strict(s, t):
+    """Kaip `truncate_facts`, bet serijos be nė vieno fakto (filed ≤ t) PAŠALINAMOS. `truncate_facts` palieka tuščius sąrašus,
+    todėl patikros „ar serija egzistuoja“ (`is not None`) lieka aklos ateities faktams (pvz., `eq_issue_assets`)."""
+    ts = t.isoformat()
+    out = {}
+    for k, v in s.items():
+        if isinstance(v, dict):
+            out[k] = {kk: [x for x in (vv or []) if x[2] <= ts] for kk, vv in v.items()}
+            out[k] = {kk: vv for kk, vv in out[k].items() if vv}
+        else:
+            out[k] = v
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out_audit/pit_v4_dev.json")
+    ap.add_argument("--strict", action="store_true", help="tuščios serijos pašalinamos (truncate_strict)")
     a = ap.parse_args(argv)
     from v2 import settings as S2
     from v2 import sources as SRC
@@ -49,7 +64,8 @@ def main(argv=None):
     feats = set()
     for v in json.load(open("out_v6/h1_models/feature_lists.json")).values():
         feats |= set(v["features"])
-    res = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "scope": "kūrimo 2012–2021 eilutės (V6.2 lentelė)"}
+    res = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "scope": "kūrimo 2012–2021 eilutės (V6.2 lentelė)",
+           "truncation": "strict (tuščios serijos pašalintos)" if a.strict else "truncate_facts (kaip V6.2 / E3)"}
     with SealedReadGuard() as g:
         F5.extend_xbrl()
         FV.extend_xbrl()
@@ -68,12 +84,17 @@ def main(argv=None):
                 continue
             n += 1
             td = dt.date.fromisoformat(r.t)
-            st = truncate_facts(s, td)
+            st = truncate_strict(s, td) if a.strict else truncate_facts(s, td)
             row = r._asdict()
             for src, fn in (("v4_extra", lambda q: F4M.extra(q, td, r.mcap, None, row)),
                             ("v6_fund", lambda q: FV.fund_features(q, r.t)[0]),
                             ("v3_fin", lambda q: FT3.row(FT3.features_fin(q, td, r.mcap)[0] or {}))):
-                A, B = fn(s), fn(st)
+                try:
+                    A, B = fn(s), fn(st)
+                except Exception as e:                        # griežtas apkarpymas gali išmesti KeyError – registruojama
+                    errs = res.setdefault("errors", {})
+                    errs[f"{src}|{type(e).__name__}"] = errs.get(f"{src}|{type(e).__name__}", 0) + 1
+                    continue
                 for k in set(A) | set(B):
                     c = classify(A.get(k), B.get(k))
                     if c:
