@@ -1,0 +1,69 @@
+{
+ "retrieved": "2026-12-10",
+ "rows": 300,
+ "confidence": {
+  "HIGH": 150,
+  "NONE": 89,
+  "MEDIUM": 57,
+  "LOW": 4
+ },
+ "confidence_by_exit_type": {
+  "acquired": {
+   "HIGH": 52,
+   "NONE": 28,
+   "MEDIUM": 10
+  },
+  "bankrupt": {
+   "HIGH": 43,
+   "NONE": 32,
+   "MEDIUM": 15
+  },
+  "delisted_other": {
+   "MEDIUM": 28,
+   "HIGH": 28,
+   "NONE": 15,
+   "LOW": 4
+  },
+  "unknown": {
+   "HIGH": 8,
+   "NONE": 4,
+   "MEDIUM": 3
+  },
+  "went_private": {
+   "HIGH": 19,
+   "NONE": 10,
+   "MEDIUM": 1
+  }
+ },
+ "confidence_by_year_group": {
+  "2013-2015": {
+   "NONE": 38,
+   "HIGH": 27,
+   "MEDIUM": 4,
+   "LOW": 3
+  },
+  "2016-2018": {
+   "NONE": 33,
+   "HIGH": 32,
+   "MEDIUM": 6,
+   "LOW": 1
+  },
+  "2019-2021": {
+   "HIGH": 31,
+   "MEDIUM": 21,
+   "NONE": 15
+  },
+  "2022-2026": {
+   "HIGH": 60,
+   "MEDIUM": 26,
+   "NONE": 3
+  }
+ },
+ "had_sec_ticker_before": 43,
+ "with_any_xbrl_ticker": 207,
+ "multi_symbol": 52,
+ "errors": 0,
+ "originals_unchanged": true,
+ "rows_dropped": 0,
+ "sealed_opened": []
+}
