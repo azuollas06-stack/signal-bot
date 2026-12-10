@@ -1,0 +1,164 @@
+{
+ "ciks": {
+  "1308161": {
+   "name": "TWENTY-FIRST CENTURY FOX, INC.",
+   "pages": 1,
+   "panel_2012": [
+    {
+     "cik": 1308161,
+     "t": "2012-12-31",
+     "year": 2012,
+     "k8_total_90d": 48.0,
+     "k8_total_365d": 230.0,
+     "k8_any_3y": 1.0
+    }
+   ],
+   "api_now_k8_total_365d_2012": 230.0,
+   "events_2012": 230,
+   "events_2012_non_amend": 230,
+   "events_2012_unique_accession": 230,
+   "events_2012_forms": {
+    "8-K": 230
+   },
+   "full_index_2012_by_q": {
+    "1": 57,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "936402": {
+   "name": "Shire plc",
+   "pages": 1,
+   "panel_2012": [
+    {
+     "cik": 936402,
+     "t": "2012-12-31",
+     "year": 2012,
+     "k8_total_90d": 45.0,
+     "k8_total_365d": 86.0,
+     "k8_any_3y": 1.0
+    }
+   ],
+   "api_now_k8_total_365d_2012": 86.0,
+   "events_2012": 86,
+   "events_2012_non_amend": 86,
+   "events_2012_unique_accession": 86,
+   "events_2012_forms": {
+    "8-K": 86
+   },
+   "full_index_2012_by_q": {
+    "1": 16,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "1101215": {
+   "name": "BREAD FINANCIAL HOLDINGS, INC.",
+   "pages": 1,
+   "panel_2012": [
+    {
+     "cik": 1101215,
+     "t": "2012-12-31",
+     "year": 2012,
+     "k8_total_90d": 18.0,
+     "k8_total_365d": 67.0,
+     "k8_any_3y": 1.0
+    }
+   ],
+   "api_now_k8_total_365d_2012": 67.0,
+   "events_2012": 67,
+   "events_2012_non_amend": 67,
+   "events_2012_unique_accession": 67,
+   "events_2012_forms": {
+    "8-K": 67
+   },
+   "full_index_2012_by_q": {
+    "1": 15,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  },
+  "1335190": {
+   "name": "MAGNUM HUNTER RESOURCES CORP",
+   "pages": 1,
+   "panel_2012": [
+    {
+     "cik": 1335190,
+     "t": "2012-12-31",
+     "year": 2012,
+     "k8_total_90d": 17.0,
+     "k8_total_365d": 51.0,
+     "k8_any_3y": 1.0
+    }
+   ],
+   "api_now_k8_total_365d_2012": 51.0,
+   "events_2012": 52,
+   "events_2012_non_amend": 51,
+   "events_2012_unique_accession": 52,
+   "events_2012_forms": {
+    "8-K": 51,
+    "8-K/A": 1
+   },
+   "full_index_2012_by_q": {
+    "1": 9,
+    "2": 0,
+    "3": 0,
+    "4": 0
+   }
+  }
+ },
+ "full_index_2012": {
+  "1": {
+   "total_8k_lines": 19348,
+   "header": [
+    "Description:           Master Index of EDGAR Dissemination Feed by Form Type",
+    "Last Data Received:    March 31, 2012",
+    "Comments:              webmaster@sec.gov"
+   ],
+   "1308161": 57,
+   "936402": 16,
+   "1101215": 15,
+   "1335190": 9
+  },
+  "2": {
+   "total_8k_lines": 0,
+   "header": [
+    "Description:           Master Index of EDGAR Dissemination Feed by Form Type",
+    "Last Data Received:    June 30, 2012",
+    "Comments:              webmaster@sec.gov"
+   ],
+   "1308161": 0,
+   "936402": 0,
+   "1101215": 0,
+   "1335190": 0
+  },
+  "3": {
+   "total_8k_lines": 0,
+   "header": [
+    "Description:           Master Index of EDGAR Dissemination Feed by Form Type",
+    "Last Data Received:    September 30, 2012",
+    "Comments:              webmaster@sec.gov"
+   ],
+   "1308161": 0,
+   "936402": 0,
+   "1101215": 0,
+   "1335190": 0
+  },
+  "4": {
+   "total_8k_lines": 0,
+   "header": [
+    "Description:           Master Index of EDGAR Dissemination Feed by Form Type",
+    "Last Data Received:    December 31, 2012",
+    "Comments:              webmaster@sec.gov"
+   ],
+   "1308161": 0,
+   "936402": 0,
+   "1101215": 0,
+   "1335190": 0
+  }
+ },
+ "sealed_opened": []
+}
