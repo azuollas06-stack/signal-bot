@@ -199,7 +199,7 @@ Tai rizikos, ne sprendimai:
    - dalis mechanizmų (įsigijimai, `acquired_unknown`) priklauso nuo neišmatuotų rezultatų.
 
    Tai savininko sprendimas.
-3. `g36`, `g60` ir QV 36/60 mėn. tikslams stiprus įmonių pasikartojimo efektas (−0,07…−0,11). Būsimas vertinimas turėtų turėti įmonių atskyrimo jautrumą.
+3. `g36`, `g60` ir QV 36/60 mėn. tikslams stiprus įmonių pasikartojimo efektas: atskyrus įmones, AUC **sumažėja 0,066–0,112 punkto** (galutinis AUC 0,574–0,754). Būsimas vertinimas turėtų turėti įmonių atskyrimo jautrumą.
 
 ## 6. Nepavykę eksperimentai (išsaugoti)
 
@@ -242,7 +242,7 @@ Tai rizikos, ne sprendimai:
 1. Etikečių prieinamumas visiems 7 tikslams nuspėjamas iš PIT požymių gerokai geriau nei paprasti etalonai. Visi `avail` Δ > 0; PI neapima 0.
 2. Prieinamumas monotoniškai susijęs su dydžiu; įmonės be dabartinės kainos praranda etiketes daug dažniau (išlikimo šališkumas).
 3. Išėjimas ir įsigijimas nėra atsitiktiniai (AUC 0,64–0,73) – trūkumas ne MCAR.
-4. Dalis nuspėjamumo – tos pačios įmonės pasikartojimas (atskyrus įmones, AUC krenta 0,01–0,11).
+4. Dalis nuspėjamumo – tos pačios įmonės pasikartojimas: atskyrus įmones, AUC **sumažėja 0,009–0,112 punkto**; galutinis AUC – 0,574–0,958 (žr. 10 skyrių).
 5. QV `data` trūkumas daugiausia mechaninis (tie patys finansiniai laukai).
 6. Verslo tikslų (g36, g60) `data` trūkumą pakankamai paaiškina trūkumų skaičius.
 
@@ -263,3 +263,23 @@ Tai rizikos, ne sprendimai:
 | Paskutinis | ataskaitos ir handoff (SHA – galutinėje žinutėje) |
 
 **STOP.** V6.5b nepradėtas. Reikia aiškaus savininko patvirtinimo.
+
+## 10. Pataisa (2026-12-10): įmonių atskyrimo rezultatų formuluotė
+
+Ankstesnėje santraukoje (handoff ir galutinėje žinutėje) buvo parašyta „atskyrus įmones, AUC sumažėja iki 0,11“. **Tai klaidinga formuluotė.** AUC nesumažėjo *iki* 0,11; jis sumažėjo *0,009–0,112 punkto*. Skaičiai 4 skyriaus lentelėje buvo teisingi.
+
+Patikrinta iš `out_v6/stage5/probe_v65a.json` ir `probe_v65a_rerun_v2.json` (HGB, AUC metų viduje, mechanizmas `avail`):
+
+| Tikslas | (a) Galutinis AUC atskyrus įmones | (b) Standartinis walk-forward AUC | (a) − (b) pokytis, AUC punktais | (c) Skirtumas nuo etalono atskyrus įmones |
+|---|---|---|---|---|
+| `hg_biz_g12_v1` | 0,6828 | 0,7407 | −0,0579 | neskaičiuota |
+| `hg_biz_g36_v1` | 0,5735 | 0,6855 | −0,1120 | neskaičiuota |
+| `hg_biz_g60_v1` | 0,5883 | 0,6938 | −0,1055 | neskaičiuota |
+| `qv_q12_v1` | 0,8581 | 0,8863 | −0,0282 | neskaičiuota |
+| `qv_q36_v1` (v2) | 0,7541 | 0,8224 | −0,0683 | neskaičiuota |
+| `qv_q60_v1` (v2) | 0,7234 | 0,7890 | −0,0656 | neskaičiuota |
+| `qv_deterioration36_v1` (v2) | 0,9580 | 0,9671 | −0,0091 | neskaičiuota |
+
+- **(c) V6.5a neskaičiuota:** etalonai nebuvo permokyti be testo įmonių. Standartinio walk-forward skirtumas nuo etalono (3 skyrius) atskyrus įmones netaikytinas.
+- **Stebėjimas, ne išvada:** `g36` HGB AUC atskyrus įmones (0,574) yra žemesnis už standartinio walk-forward geriausią etaloną (0,621). Tiesiogiai šių skaičių lyginti negalima, nes etalonas buvo mokytas be įmonių atskyrimo.
+- **V6.5b** (c) skaičiuoja `hg_biz_g12_v1` ir `qv_q12_v1` tikslams: etalonai taip pat permokomi be testo įmonių.

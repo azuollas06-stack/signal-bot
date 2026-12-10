@@ -1,0 +1,121 @@
+name: InvestAI v6.5b (A ir B pagrindiniai tikslai)
+
+# Tik rankinis paleidimas, tik V5 šakoje. Savininko patvirtinta 2026-12-10.
+# Tik hg_biz_g12_v1 ir qv_q12_v1; jokių kitų tikslų, C šeimos, reitingų ar signalų; jokių mokamų API.
+# Įmonių lygio prognozės – tik trumpalaikiai artefaktai tarp darbų (3 d.), į repo nerašomos. Į repo – tik suvestinės.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v6_stage5b.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  pre:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: SHA prieš eksperimentus
+        run: python -m v6.experiments_v65b sha --out out_v6/stage5b/sha_before.json
+      - name: Testai
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ 2>&1 | tee out_v6/stage5b/pytest.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v65b-pre
+          path: out_v6/stage5b/
+          retention-days: 3
+
+  models:
+    needs: pre
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [hg_biz_g12_v1, qv_q12_v1]
+        algo: [logit, rf, hgb, xgb, lgbm, cat]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Modelis ${{ matrix.target }} / ${{ matrix.algo }}
+        run: python -m v6.experiments_v65b job --target ${{ matrix.target }} --algo ${{ matrix.algo }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v65b-pred-${{ matrix.target }}-${{ matrix.algo }}
+          path: work_v65b/
+          retention-days: 3
+          if-no-files-found: warn
+
+  aggregate:
+    needs: [pre, models]
+    if: always() && needs.pre.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v65b-pred-*
+          path: work_v65b
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: v65b-pre
+          path: out_v6/stage5b
+      - name: Agregavimas, statistika, priėmimo kriterijai
+        run: python -m v6.experiments_v65b aggregate
+      - name: SHA po eksperimentų
+        if: always()
+        run: python -m v6.experiments_v65b sha --out out_v6/stage5b/sha_after.json
+      - name: Įrašyti (tik V5 šakoje; be įmonių prognozių)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/stage5b out_v6/experiment_log_v6.jsonl || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "v6: 6.5b rezultatai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1

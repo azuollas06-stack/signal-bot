@@ -42,7 +42,7 @@
   - etikečių prieinamumas nuspėjamas iš PIT požymių (AUC metų viduje 0,69–0,97, visi Δ prieš etalonus > 0);
   - prieinamumas didėja su dydžiu; be dabartinės kainos – g36 50 % prieš 97 % (išlikimo šališkumas);
   - išėjimai ir įsigijimai ne MCAR;
-  - atskyrus įmones, AUC krenta iki 0,11 (pasikartojimas).
+  - atskyrus įmones, AUC sumažėja 0,009–0,112 punkto; galutinis AUC 0,574–0,958 (pasikartojimas; pataisa – `INVESTAI_V65A_REPORT.md` 10 sk.).
 - **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 40 įrašų, tik papildomas.
 - **D1 imtis:** tik 43/300 turi tickerį – sutapdinimas su tiekėjais pagal CIK ir pavadinimą.
 
