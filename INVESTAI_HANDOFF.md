@@ -97,4 +97,6 @@
 2. **H1:** E1 atlikta → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
+**V7 planavimas:** `INVESTAI_V7_RESEARCH_SPEC_DRAFT.md` – tik juodraštis (augimas → grąža, papildoma vertė prieš lūkesčius, D1, perspektyvinis testas). Įgyvendinimas – tik su atskiru leidimu. Prioritetas 1 – perspektyvinis 2026-12-31 snapshot'as (reikia H1 E2; snapshot'as iki 2027-03-31).
+
 Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.
