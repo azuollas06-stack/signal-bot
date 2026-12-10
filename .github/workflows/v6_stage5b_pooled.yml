@@ -1,0 +1,58 @@
+name: InvestAI v6.5b pooled AUC (aprašomasis)
+
+# Savininko leidimas 2026-12-10 (sprendimas 2). Tik skaito V6.5b paleidimo 48500743738 prognozes – jokio mokymo, jokio V6.5b
+# pakartojimo, jokių H1 duomenų. Įmonių lygio prognozės į repo nerašomos; į repo – tik suvestinė.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  pooled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v65b-pred-*
+          path: work_v65b
+          merge-multiple: true
+          run-id: 48500743738
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: SHA prieš
+        run: python -m v6.experiments_v65b sha --out out_v6/stage5b/sha_pooled_before.json
+      - name: Testai
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ 2>&1 | tee out_v6/stage5b/pytest_pooled.txt
+      - name: Bendras AUC (aprašomasis)
+        run: python -m v6.pooled_v65b
+      - name: SHA po
+        if: always()
+        run: python -m v6.experiments_v65b sha --out out_v6/stage5b/sha_pooled_after.json
+      - name: Įrašyti (tik V5 šakoje; be įmonių prognozių)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/stage5b out_v6/experiment_log_v6.jsonl || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "v6: 6.5b pooled AUC (aprašomasis) ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
