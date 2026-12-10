@@ -20,14 +20,41 @@ PANEL = os.getenv("V6_PANEL", "work_v6/v62_panel.csv.gz")
 QUARTERS = [(y, q) for y in range(2008, 2022) for q in (1, 2, 3, 4)]
 
 
+QC = {}
+
+
+def _parse(txt):
+    """form.idx: po brūkšnių eilutės – fiksuoto pločio įrašai; forma – pirmas žodis, CIK – trečias nuo galo, data – antra nuo galo.
+    Patikrinama, ar failas pilnas (paskutinė eilutė – failo kelias)."""
+    lines = txt.splitlines()
+    try:
+        start = next(i for i, l in enumerate(lines) if l.startswith("-----")) + 1
+    except StopIteration:
+        return [], {"no_separator": True}
+    rows, forms = [], {}
+    for l in lines[start:]:
+        tok = l.split()
+        if len(tok) < 4:
+            continue
+        forms[tok[0]] = forms.get(tok[0], 0) + 1
+        if tok[0] == "8-K":
+            rows.append((int(tok[-3]), tok[-2]))
+    last = lines[-1] if lines else ""
+    return rows, {"records": sum(forms.values()), "n_8k": len(rows), "last_line_ok": last.strip().endswith(".txt"),
+                  "top_forms": sorted(forms.items(), key=lambda x: -x[1])[:3]}
+
+
 def index_8k():
     rows = []
     for y, q in QUARTERS:
-        txt = get(f"https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.idx").content.decode("latin-1")
-        for line in txt.splitlines():
-            if line.startswith("8-K "):
-                tok = line.split()
-                rows.append((int(tok[-3]), tok[-2]))
+        for attempt in range(3):
+            txt = get(f"https://www.sec.gov/Archives/edgar/full-index/{y}/QTR{q}/form.idx").content.decode("latin-1")
+            r, qc = _parse(txt)
+            qc["bytes"], qc["attempt"] = len(txt), attempt + 1
+            if r and qc.get("last_line_ok"):
+                break
+        QC[f"{y}Q{q}"] = qc
+        rows += r
     return pd.DataFrame(rows, columns=["cik", "date"]).assign(date=lambda d: pd.to_datetime(d.date))
 
 
@@ -44,7 +71,7 @@ def counts(idx, keys):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="out_audit/k8_fullindex_dev.json")
+    ap.add_argument("--out", default="out_audit/k8_fullindex_dev_v2.json")
     a = ap.parse_args(argv)
     feats = set()
     for v in json.load(open("out_v6/h1_models/feature_lists.json")).values():
@@ -68,6 +95,8 @@ def main(argv=None):
         big = c.assign(d=c.k8_total_365d - c.fi_365)
         res["largest_365d_mismatches"] = big.reindex(big.d.abs().sort_values(ascending=False).index).head(15)[
             ["cik", "t", "k8_total_365d", "fi_365"]].to_dict("records")
+        res["index_quality"] = QC
+        res["index_complete"] = all(v.get("n_8k", 0) > 0 and v.get("last_line_ok") for v in QC.values())
         res["sealed_opened"] = sorted(x for x in set(g.opened) if is_sealed(x))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     json.dump(res, open(a.out, "w"), ensure_ascii=False, indent=1, default=str)

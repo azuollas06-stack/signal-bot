@@ -1,4 +1,4 @@
-name: InvestAI auditas – 8-K vs EDGAR full-index (kūrimas; H1 neliečiama)
+name: InvestAI auditas – 8-K vs EDGAR full-index v2 (kūrimas; H1 neliečiama)
 
 # Tik audito šakoje. Nemokami SEC duomenys (per-CIK submissions / companyfacts, EDGAR full-index) ir viena Yahoo eilutė.
 # Jokio mokymo, prognozių, E3 / E4, H1 failų. Rezultatas – tik out_audit/a1_sec_diag.json.
@@ -36,7 +36,7 @@ jobs:
       - name: 8-K full-index
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python -m v6.audit_k8_fullindex --out out_audit/k8_fullindex_dev.json
+        run: python -m v6.audit_k8_fullindex --out out_audit/k8_fullindex_dev_v2.json
       - name: Įrašyti (tik audito šakoje)
         if: always()
         run: |
