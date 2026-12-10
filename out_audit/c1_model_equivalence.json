@@ -1,0 +1,542 @@
+{
+ "feature": "n_quarters_hist",
+ "manifest_sha256": "dc6eee5fa90ff1b67629305f30500f21e285bd0d38baf6df72ba753a744a7c08",
+ "models": {
+  "xgb": {
+   "splits": 79,
+   "equivalent": 0,
+   "thresholds_min": 11.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 3,
+     "Split": 41.0,
+     "Yes": "3-45",
+     "No": "3-46",
+     "Missing": "3-46"
+    },
+    {
+     "Tree": 5,
+     "Split": 39.0,
+     "Yes": "5-41",
+     "No": "5-42",
+     "Missing": "5-42"
+    },
+    {
+     "Tree": 6,
+     "Split": 46.0,
+     "Yes": "6-27",
+     "No": "6-28",
+     "Missing": "6-28"
+    },
+    {
+     "Tree": 7,
+     "Split": 15.0,
+     "Yes": "7-57",
+     "No": "7-58",
+     "Missing": "7-58"
+    },
+    {
+     "Tree": 9,
+     "Split": 43.0,
+     "Yes": "9-57",
+     "No": "9-58",
+     "Missing": "9-58"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.21910560131072998
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_augimas": {
+   "splits": 117,
+   "equivalent": 0,
+   "thresholds_min": 9.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 1,
+     "Split": 43.0,
+     "Yes": "1-23",
+     "No": "1-24",
+     "Missing": "1-24"
+    },
+    {
+     "Tree": 3,
+     "Split": 47.0,
+     "Yes": "3-57",
+     "No": "3-58",
+     "Missing": "3-58"
+    },
+    {
+     "Tree": 3,
+     "Split": 46.0,
+     "Yes": "3-87",
+     "No": "3-88",
+     "Missing": "3-88"
+    },
+    {
+     "Tree": 8,
+     "Split": 34.0,
+     "Yes": "8-89",
+     "No": "8-90",
+     "Missing": "8-90"
+    },
+    {
+     "Tree": 9,
+     "Split": 43.0,
+     "Yes": "9-97",
+     "No": "9-98",
+     "Missing": "9-98"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.2959747016429901
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_kokybė": {
+   "splits": 97,
+   "equivalent": 0,
+   "thresholds_min": 16.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 0,
+     "Split": 43.0,
+     "Yes": "0-51",
+     "No": "0-52",
+     "Missing": "0-52"
+    },
+    {
+     "Tree": 0,
+     "Split": 41.0,
+     "Yes": "0-85",
+     "No": "0-86",
+     "Missing": "0-86"
+    },
+    {
+     "Tree": 0,
+     "Split": 19.0,
+     "Yes": "0-99",
+     "No": "0-100",
+     "Missing": "0-100"
+    },
+    {
+     "Tree": 3,
+     "Split": 41.0,
+     "Yes": "3-85",
+     "No": "3-86",
+     "Missing": "3-86"
+    },
+    {
+     "Tree": 4,
+     "Split": 46.0,
+     "Yes": "4-57",
+     "No": "4-58",
+     "Missing": "4-58"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.23833075165748596
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_sveikata": {
+   "splits": 96,
+   "equivalent": 0,
+   "thresholds_min": 3.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 4,
+     "Split": 46.0,
+     "Yes": "4-55",
+     "No": "4-56",
+     "Missing": "4-56"
+    },
+    {
+     "Tree": 5,
+     "Split": 39.0,
+     "Yes": "5-41",
+     "No": "5-42",
+     "Missing": "5-42"
+    },
+    {
+     "Tree": 5,
+     "Split": 14.0,
+     "Yes": "5-93",
+     "No": "5-94",
+     "Missing": "5-94"
+    },
+    {
+     "Tree": 6,
+     "Split": 43.0,
+     "Yes": "6-27",
+     "No": "6-28",
+     "Missing": "6-28"
+    },
+    {
+     "Tree": 7,
+     "Split": 15.0,
+     "Yes": "7-57",
+     "No": "7-58",
+     "Missing": "7-58"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.23781701922416687
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_praskiedimas": {
+   "splits": 96,
+   "equivalent": 0,
+   "thresholds_min": 18.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 0,
+     "Split": 42.0,
+     "Yes": "0-41",
+     "No": "0-42",
+     "Missing": "0-42"
+    },
+    {
+     "Tree": 1,
+     "Split": 39.0,
+     "Yes": "1-41",
+     "No": "1-42",
+     "Missing": "1-42"
+    },
+    {
+     "Tree": 1,
+     "Split": 41.0,
+     "Yes": "1-45",
+     "No": "1-46",
+     "Missing": "1-46"
+    },
+    {
+     "Tree": 1,
+     "Split": 43.0,
+     "Yes": "1-57",
+     "No": "1-58",
+     "Missing": "1-58"
+    },
+    {
+     "Tree": 3,
+     "Split": 43.0,
+     "Yes": "3-89",
+     "No": "3-90",
+     "Missing": "3-90"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.22437411546707153
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_koncentracija": {
+   "splits": 100,
+   "equivalent": 0,
+   "thresholds_min": 4.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 0,
+     "Split": 42.0,
+     "Yes": "0-61",
+     "No": "0-62",
+     "Missing": "0-62"
+    },
+    {
+     "Tree": 0,
+     "Split": 23.0,
+     "Yes": "0-103",
+     "No": "0-104",
+     "Missing": "0-104"
+    },
+    {
+     "Tree": 1,
+     "Split": 41.0,
+     "Yes": "1-81",
+     "No": "1-82",
+     "Missing": "1-82"
+    },
+    {
+     "Tree": 1,
+     "Split": 43.0,
+     "Yes": "1-103",
+     "No": "1-104",
+     "Missing": "1-104"
+    },
+    {
+     "Tree": 2,
+     "Split": 43.0,
+     "Yes": "2-91",
+     "No": "2-92",
+     "Missing": "2-92"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.2018992006778717
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_8-K": {
+   "splits": 91,
+   "equivalent": 0,
+   "thresholds_min": 11.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 1,
+     "Split": 39.0,
+     "Yes": "1-39",
+     "No": "1-40",
+     "Missing": "1-40"
+    },
+    {
+     "Tree": 1,
+     "Split": 41.0,
+     "Yes": "1-45",
+     "No": "1-46",
+     "Missing": "1-46"
+    },
+    {
+     "Tree": 2,
+     "Split": 43.0,
+     "Yes": "2-55",
+     "No": "2-56",
+     "Missing": "2-56"
+    },
+    {
+     "Tree": 3,
+     "Split": 43.0,
+     "Yes": "3-27",
+     "No": "3-28",
+     "Missing": "3-28"
+    },
+    {
+     "Tree": 5,
+     "Split": 19.0,
+     "Yes": "5-55",
+     "No": "5-56",
+     "Missing": "5-56"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.23275253176689148
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_ketvirtiniai": {
+   "splits": 109,
+   "equivalent": 0,
+   "thresholds_min": 12.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 0,
+     "Split": 43.0,
+     "Yes": "0-23",
+     "No": "0-24",
+     "Missing": "0-24"
+    },
+    {
+     "Tree": 0,
+     "Split": 42.0,
+     "Yes": "0-33",
+     "No": "0-34",
+     "Missing": "0-34"
+    },
+    {
+     "Tree": 2,
+     "Split": 35.0,
+     "Yes": "2-65",
+     "No": "2-66",
+     "Missing": "2-66"
+    },
+    {
+     "Tree": 2,
+     "Split": 43.0,
+     "Yes": "2-95",
+     "No": "2-96",
+     "Missing": "2-96"
+    },
+    {
+     "Tree": 3,
+     "Split": 43.0,
+     "Yes": "3-55",
+     "No": "3-56",
+     "Missing": "3-56"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.25224295258522034
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_sąveika": {
+   "splits": 91,
+   "equivalent": 0,
+   "thresholds_min": 15.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 0,
+     "Split": 42.0,
+     "Yes": "0-41",
+     "No": "0-42",
+     "Missing": "0-42"
+    },
+    {
+     "Tree": 1,
+     "Split": 42.0,
+     "Yes": "1-33",
+     "No": "1-34",
+     "Missing": "1-34"
+    },
+    {
+     "Tree": 1,
+     "Split": 43.0,
+     "Yes": "1-101",
+     "No": "1-102",
+     "Missing": "1-102"
+    },
+    {
+     "Tree": 2,
+     "Split": 43.0,
+     "Yes": "2-55",
+     "No": "2-56",
+     "Missing": "2-56"
+    },
+    {
+     "Tree": 4,
+     "Split": 46.0,
+     "Yes": "4-57",
+     "No": "4-58",
+     "Missing": "4-58"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.265281081199646
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_dydis": {
+   "splits": 92,
+   "equivalent": 0,
+   "thresholds_min": 3.0,
+   "nonequivalent_examples": [
+    {
+     "Tree": 0,
+     "Split": 42.0,
+     "Yes": "0-41",
+     "No": "0-42",
+     "Missing": "0-42"
+    },
+    {
+     "Tree": 1,
+     "Split": 42.0,
+     "Yes": "1-33",
+     "No": "1-34",
+     "Missing": "1-34"
+    },
+    {
+     "Tree": 1,
+     "Split": 43.0,
+     "Yes": "1-101",
+     "No": "1-102",
+     "Missing": "1-102"
+    },
+    {
+     "Tree": 2,
+     "Split": 43.0,
+     "Yes": "2-55",
+     "No": "2-56",
+     "Missing": "2-56"
+    },
+    {
+     "Tree": 3,
+     "Split": 43.0,
+     "Yes": "3-27",
+     "No": "3-28",
+     "Missing": "3-28"
+    }
+   ],
+   "uses_feature": true,
+   "empirical": {
+    "rows": 20000,
+    "max_abs_diff": 0.21210399270057678
+   },
+   "equivalent_all": false
+  },
+  "xgb_ab1_istorija": {
+   "uses_feature": false
+  },
+  "xgb_ab1_new_v6": {
+   "uses_feature": false
+  },
+  "hgb": {
+   "splits": 15,
+   "equivalent": 13,
+   "nonequivalent_examples": [
+    {
+     "iter": 1,
+     "threshold": 14.5,
+     "missing_go_to_left": 0
+    },
+    {
+     "iter": 9,
+     "threshold": 27.5,
+     "missing_go_to_left": 0
+    }
+   ],
+   "uses_feature": true,
+   "equivalent_all": false
+  },
+  "lgbm": {
+   "splits": 71,
+   "equivalent": 71,
+   "missing_types": {
+    "None": 71
+   },
+   "nonequivalent_examples": [],
+   "uses_feature": true,
+   "equivalent_all": true
+  },
+  "cat": {
+   "nan_mode": "Min",
+   "n_borders": 0,
+   "min_border": null,
+   "equivalent_all_borders": true,
+   "note": "tikrinamos visos požymio ribos (konservatyviau nei tik naudojamos skaidymuose)",
+   "uses_feature": true,
+   "equivalent_all": true
+  },
+  "pars_logit": {
+   "uses_feature": false
+  },
+  "ipw_availability": {
+   "uses_feature": true,
+   "median_fill": 23.0,
+   "winsor_lo": 2.0,
+   "has_missing_indicator": true,
+   "linear_predictor_delta_zero_minus_nan": 5.153835575503177,
+   "equivalent": false,
+   "equivalent_all": false
+  }
+ },
+ "sealed_opened": []
+}

@@ -1,0 +1,48 @@
+name: InvestAI auditas – 8-K vs EDGAR full-index (kūrimas; H1 neliečiama)
+
+# Tik audito šakoje. Nemokami SEC duomenys (per-CIK submissions / companyfacts, EDGAR full-index) ir viena Yahoo eilutė.
+# Jokio mokymo, prognozių, E3 / E4, H1 failų. Rezultatas – tik out_audit/a1_sec_diag.json.
+on:
+  push:
+    branches: [investai-overnight-audit]
+    paths: [".github/workflows/audit_k8_fullindex.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: 8-K full-index
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.audit_k8_fullindex --out out_audit/k8_fullindex_dev.json
+      - name: Įrašyti (tik audito šakoje)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-overnight-audit" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_audit || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Auditas: 8-K full-index ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
