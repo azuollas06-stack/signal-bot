@@ -1,0 +1,1343 @@
+{
+ "generated": "2026-12-10T18:25:46+00:00",
+ "rows": 26073,
+ "index_8k_rows": 1006113,
+ "model_features": {
+  "k8_total_365d": true,
+  "k8_total_90d": false,
+  "k8_any_3y": true
+ },
+ "by_year": {
+  "2012": {
+   "rows": 2377,
+   "k8_total_365d_mismatch": 2367,
+   "panel_lower": 0,
+   "panel_higher": 2367,
+   "k8_total_90d_mismatch": 2334,
+   "k8_any_3y_mismatch": 20,
+   "abs_diff_365_p99": 28.0
+  },
+  "2013": {
+   "rows": 2412,
+   "k8_total_365d_mismatch": 8,
+   "panel_lower": 2,
+   "panel_higher": 6,
+   "k8_total_90d_mismatch": 4,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2014": {
+   "rows": 2517,
+   "k8_total_365d_mismatch": 11,
+   "panel_lower": 5,
+   "panel_higher": 6,
+   "k8_total_90d_mismatch": 6,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2015": {
+   "rows": 2564,
+   "k8_total_365d_mismatch": 14,
+   "panel_lower": 3,
+   "panel_higher": 11,
+   "k8_total_90d_mismatch": 3,
+   "k8_any_3y_mismatch": 1,
+   "abs_diff_365_p99": 0.0
+  },
+  "2016": {
+   "rows": 2543,
+   "k8_total_365d_mismatch": 9,
+   "panel_lower": 3,
+   "panel_higher": 6,
+   "k8_total_90d_mismatch": 0,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2017": {
+   "rows": 2457,
+   "k8_total_365d_mismatch": 14,
+   "panel_lower": 2,
+   "panel_higher": 12,
+   "k8_total_90d_mismatch": 3,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2018": {
+   "rows": 2655,
+   "k8_total_365d_mismatch": 12,
+   "panel_lower": 1,
+   "panel_higher": 11,
+   "k8_total_90d_mismatch": 5,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2019": {
+   "rows": 2745,
+   "k8_total_365d_mismatch": 20,
+   "panel_lower": 5,
+   "panel_higher": 15,
+   "k8_total_90d_mismatch": 8,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2020": {
+   "rows": 2816,
+   "k8_total_365d_mismatch": 21,
+   "panel_lower": 5,
+   "panel_higher": 16,
+   "k8_total_90d_mismatch": 6,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  },
+  "2021": {
+   "rows": 2987,
+   "k8_total_365d_mismatch": 19,
+   "panel_lower": 6,
+   "panel_higher": 13,
+   "k8_total_90d_mismatch": 8,
+   "k8_any_3y_mismatch": 0,
+   "abs_diff_365_p99": 0.0
+  }
+ },
+ "total": {
+  "rows": 26073,
+  "k8_total_365d_mismatch": 2495,
+  "panel_lower": 32,
+  "panel_higher": 2463,
+  "k8_total_90d_mismatch": 2377,
+  "k8_any_3y_mismatch": 21
+ },
+ "largest_365d_mismatches": [
+  {
+   "cik": 1308161,
+   "t": "2012-12-31",
+   "k8_total_365d": 230.0,
+   "fi_365": 57
+  },
+  {
+   "cik": 936402,
+   "t": "2012-12-31",
+   "k8_total_365d": 86.0,
+   "fi_365": 16
+  },
+  {
+   "cik": 1101215,
+   "t": "2012-12-31",
+   "k8_total_365d": 67.0,
+   "fi_365": 15
+  },
+  {
+   "cik": 1335190,
+   "t": "2012-12-31",
+   "k8_total_365d": 51.0,
+   "fi_365": 9
+  },
+  {
+   "cik": 1316631,
+   "t": "2012-12-31",
+   "k8_total_365d": 59.0,
+   "fi_365": 18
+  },
+  {
+   "cik": 1326160,
+   "t": "2012-12-31",
+   "k8_total_365d": 42.0,
+   "fi_365": 8
+  },
+  {
+   "cik": 1364541,
+   "t": "2012-12-31",
+   "k8_total_365d": 44.0,
+   "fi_365": 10
+  },
+  {
+   "cik": 1099219,
+   "t": "2012-12-31",
+   "k8_total_365d": 40.0,
+   "fi_365": 6
+  },
+  {
+   "cik": 1410997,
+   "t": "2012-12-31",
+   "k8_total_365d": 43.0,
+   "fi_365": 9
+  },
+  {
+   "cik": 72903,
+   "t": "2012-12-31",
+   "k8_total_365d": 42.0,
+   "fi_365": 10
+  },
+  {
+   "cik": 1360604,
+   "t": "2012-12-31",
+   "k8_total_365d": 37.0,
+   "fi_365": 6
+  },
+  {
+   "cik": 354190,
+   "t": "2012-12-31",
+   "k8_total_365d": 44.0,
+   "fi_365": 13
+  },
+  {
+   "cik": 1232582,
+   "t": "2012-12-31",
+   "k8_total_365d": 41.0,
+   "fi_365": 10
+  },
+  {
+   "cik": 1004724,
+   "t": "2012-12-31",
+   "k8_total_365d": 40.0,
+   "fi_365": 9
+  },
+  {
+   "cik": 1076700,
+   "t": "2012-12-31",
+   "k8_total_365d": 36.0,
+   "fi_365": 5
+  }
+ ],
+ "index_quality": {
+  "2008Q1": {
+   "records": 328710,
+   "n_8k": 23692,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     137896
+    ],
+    [
+     "SC",
+     48198
+    ],
+    [
+     "8-K",
+     23692
+    ]
+   ],
+   "bytes": 51279217,
+   "attempt": 1
+  },
+  "2008Q2": {
+   "records": 267722,
+   "n_8k": 23835,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     125179
+    ],
+    [
+     "8-K",
+     23835
+    ],
+    [
+     "3",
+     10671
+    ]
+   ],
+   "bytes": 41765088,
+   "attempt": 1
+  },
+  "2008Q3": {
+   "records": 220734,
+   "n_8k": 21446,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     94794
+    ],
+    [
+     "8-K",
+     21446
+    ],
+    [
+     "3",
+     8742
+    ]
+   ],
+   "bytes": 34434965,
+   "attempt": 1
+  },
+  "2008Q4": {
+   "records": 219670,
+   "n_8k": 21950,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     98431
+    ],
+    [
+     "8-K",
+     21950
+    ],
+    [
+     "SC",
+     9619
+    ]
+   ],
+   "bytes": 34268980,
+   "attempt": 1
+  },
+  "2009Q1": {
+   "records": 300076,
+   "n_8k": 21011,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     119394
+    ],
+    [
+     "SC",
+     46268
+    ],
+    [
+     "8-K",
+     21011
+    ]
+   ],
+   "bytes": 46812313,
+   "attempt": 1
+  },
+  "2009Q2": {
+   "records": 229347,
+   "n_8k": 20896,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     98497
+    ],
+    [
+     "8-K",
+     20896
+    ],
+    [
+     "10-Q",
+     8540
+    ]
+   ],
+   "bytes": 35778588,
+   "attempt": 1
+  },
+  "2009Q3": {
+   "records": 200689,
+   "n_8k": 19458,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     81519
+    ],
+    [
+     "8-K",
+     19458
+    ],
+    [
+     "10-Q",
+     8294
+    ]
+   ],
+   "bytes": 31307945,
+   "attempt": 1
+  },
+  "2009Q4": {
+   "records": 208398,
+   "n_8k": 20599,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     87703
+    ],
+    [
+     "8-K",
+     20599
+    ],
+    [
+     "10-Q",
+     8189
+    ]
+   ],
+   "bytes": 32510548,
+   "attempt": 1
+  },
+  "2010Q1": {
+   "records": 300561,
+   "n_8k": 19918,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     123591
+    ],
+    [
+     "SC",
+     39728
+    ],
+    [
+     "8-K",
+     19918
+    ]
+   ],
+   "bytes": 46887973,
+   "attempt": 1
+  },
+  "2010Q2": {
+   "records": 255202,
+   "n_8k": 21994,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     107288
+    ],
+    [
+     "8-K",
+     21994
+    ],
+    [
+     "3",
+     8881
+    ]
+   ],
+   "bytes": 39811968,
+   "attempt": 1
+  },
+  "2010Q3": {
+   "records": 203929,
+   "n_8k": 18686,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     80113
+    ],
+    [
+     "8-K",
+     18686
+    ],
+    [
+     "3",
+     8138
+    ]
+   ],
+   "bytes": 31813385,
+   "attempt": 1
+  },
+  "2010Q4": {
+   "records": 220072,
+   "n_8k": 19844,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     93839
+    ],
+    [
+     "8-K",
+     19844
+    ],
+    [
+     "3",
+     8217
+    ]
+   ],
+   "bytes": 34331692,
+   "attempt": 1
+  },
+  "2011Q1": {
+   "records": 307651,
+   "n_8k": 20339,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     127515
+    ],
+    [
+     "SC",
+     37805
+    ],
+    [
+     "8-K",
+     20339
+    ]
+   ],
+   "bytes": 47994013,
+   "attempt": 1
+  },
+  "2011Q2": {
+   "records": 262224,
+   "n_8k": 22184,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     107366
+    ],
+    [
+     "8-K",
+     22184
+    ],
+    [
+     "3",
+     8481
+    ]
+   ],
+   "bytes": 40907400,
+   "attempt": 1
+  },
+  "2011Q3": {
+   "records": 207149,
+   "n_8k": 17822,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     77993
+    ],
+    [
+     "8-K",
+     17822
+    ],
+    [
+     "10-Q",
+     7728
+    ]
+   ],
+   "bytes": 32315705,
+   "attempt": 1
+  },
+  "2011Q4": {
+   "records": 202629,
+   "n_8k": 18479,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     80870
+    ],
+    [
+     "8-K",
+     18479
+    ],
+    [
+     "10-Q",
+     7654
+    ]
+   ],
+   "bytes": 31610585,
+   "attempt": 1
+  },
+  "2012Q1": {
+   "records": 309510,
+   "n_8k": 19348,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     127013
+    ],
+    [
+     "SC",
+     37599
+    ],
+    [
+     "8-K",
+     19348
+    ]
+   ],
+   "bytes": 48284017,
+   "attempt": 1
+  },
+  "2012Q2": {
+   "records": 0,
+   "n_8k": 0,
+   "last_line_ok": false,
+   "top_forms": [],
+   "bytes": 457,
+   "attempt": 3
+  },
+  "2012Q3": {
+   "records": 0,
+   "n_8k": 0,
+   "last_line_ok": false,
+   "top_forms": [],
+   "bytes": 462,
+   "attempt": 3
+  },
+  "2012Q4": {
+   "records": 0,
+   "n_8k": 0,
+   "last_line_ok": false,
+   "top_forms": [],
+   "bytes": 461,
+   "attempt": 3
+  },
+  "2013Q1": {
+   "records": 303618,
+   "n_8k": 18878,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     124857
+    ],
+    [
+     "SC",
+     39156
+    ],
+    [
+     "8-K",
+     18878
+    ]
+   ],
+   "bytes": 47364865,
+   "attempt": 1
+  },
+  "2013Q2": {
+   "records": 257663,
+   "n_8k": 21268,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     105984
+    ],
+    [
+     "8-K",
+     21268
+    ],
+    [
+     "3",
+     8678
+    ]
+   ],
+   "bytes": 40195884,
+   "attempt": 1
+  },
+  "2013Q3": {
+   "records": 213039,
+   "n_8k": 17542,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     81878
+    ],
+    [
+     "8-K",
+     17542
+    ],
+    [
+     "3",
+     7933
+    ]
+   ],
+   "bytes": 33234545,
+   "attempt": 1
+  },
+  "2013Q4": {
+   "records": 216286,
+   "n_8k": 18681,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     87415
+    ],
+    [
+     "8-K",
+     18681
+    ],
+    [
+     "3",
+     7526
+    ]
+   ],
+   "bytes": 33741076,
+   "attempt": 1
+  },
+  "2014Q1": {
+   "records": 311705,
+   "n_8k": 18731,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     128967
+    ],
+    [
+     "SC",
+     39790
+    ],
+    [
+     "8-K",
+     18731
+    ]
+   ],
+   "bytes": 48626437,
+   "attempt": 1
+  },
+  "2014Q2": {
+   "records": 252374,
+   "n_8k": 21259,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     104946
+    ],
+    [
+     "8-K",
+     21259
+    ],
+    [
+     "3",
+     9440
+    ]
+   ],
+   "bytes": 39370800,
+   "attempt": 1
+  },
+  "2014Q3": {
+   "records": 212397,
+   "n_8k": 18066,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     78141
+    ],
+    [
+     "8-K",
+     18066
+    ],
+    [
+     "3",
+     8769
+    ]
+   ],
+   "bytes": 33134393,
+   "attempt": 1
+  },
+  "2014Q4": {
+   "records": 220417,
+   "n_8k": 18874,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     88400
+    ],
+    [
+     "8-K",
+     18874
+    ],
+    [
+     "3",
+     8575
+    ]
+   ],
+   "bytes": 34385512,
+   "attempt": 1
+  },
+  "2015Q1": {
+   "records": 318647,
+   "n_8k": 19252,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     131274
+    ],
+    [
+     "SC",
+     41221
+    ],
+    [
+     "8-K",
+     19252
+    ]
+   ],
+   "bytes": 49709389,
+   "attempt": 1
+  },
+  "2015Q2": {
+   "records": 260019,
+   "n_8k": 21213,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     106183
+    ],
+    [
+     "8-K",
+     21213
+    ],
+    [
+     "3",
+     9768
+    ]
+   ],
+   "bytes": 40563420,
+   "attempt": 1
+  },
+  "2015Q3": {
+   "records": 206985,
+   "n_8k": 17771,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     78325
+    ],
+    [
+     "8-K",
+     17771
+    ],
+    [
+     "3",
+     8090
+    ]
+   ],
+   "bytes": 32290121,
+   "attempt": 1
+  },
+  "2015Q4": {
+   "records": 209840,
+   "n_8k": 18171,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     82124
+    ],
+    [
+     "8-K",
+     18171
+    ],
+    [
+     "SC",
+     6706
+    ]
+   ],
+   "bytes": 32735500,
+   "attempt": 1
+  },
+  "2016Q1": {
+   "records": 308901,
+   "n_8k": 18209,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     124732
+    ],
+    [
+     "SC",
+     42001
+    ],
+    [
+     "8-K",
+     18209
+    ]
+   ],
+   "bytes": 48189013,
+   "attempt": 1
+  },
+  "2016Q2": {
+   "records": 243896,
+   "n_8k": 20377,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     101131
+    ],
+    [
+     "8-K",
+     20377
+    ],
+    [
+     "3",
+     7644
+    ]
+   ],
+   "bytes": 38048232,
+   "attempt": 1
+  },
+  "2016Q3": {
+   "records": 201643,
+   "n_8k": 17046,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     75302
+    ],
+    [
+     "8-K",
+     17046
+    ],
+    [
+     "424B2",
+     7271
+    ]
+   ],
+   "bytes": 31456769,
+   "attempt": 1
+  },
+  "2016Q4": {
+   "records": 198630,
+   "n_8k": 16989,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     78950
+    ],
+    [
+     "8-K",
+     16989
+    ],
+    [
+     "424B2",
+     7261
+    ]
+   ],
+   "bytes": 30986740,
+   "attempt": 1
+  },
+  "2017Q1": {
+   "records": 311816,
+   "n_8k": 17914,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     128181
+    ],
+    [
+     "SC",
+     39710
+    ],
+    [
+     "8-K",
+     17914
+    ]
+   ],
+   "bytes": 48643753,
+   "attempt": 1
+  },
+  "2017Q2": {
+   "records": 256486,
+   "n_8k": 19861,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     102229
+    ],
+    [
+     "8-K",
+     19861
+    ],
+    [
+     "424B2",
+     9321
+    ]
+   ],
+   "bytes": 40012272,
+   "attempt": 1
+  },
+  "2017Q3": {
+   "records": 199182,
+   "n_8k": 15939,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     69313
+    ],
+    [
+     "8-K",
+     15939
+    ],
+    [
+     "424B2",
+     9415
+    ]
+   ],
+   "bytes": 31072855,
+   "attempt": 1
+  },
+  "2017Q4": {
+   "records": 203885,
+   "n_8k": 17071,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     76849
+    ],
+    [
+     "8-K",
+     17071
+    ],
+    [
+     "424B2",
+     9698
+    ]
+   ],
+   "bytes": 31806520,
+   "attempt": 1
+  },
+  "2018Q1": {
+   "records": 304883,
+   "n_8k": 17367,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     124344
+    ],
+    [
+     "SC",
+     38914
+    ],
+    [
+     "8-K",
+     17367
+    ]
+   ],
+   "bytes": 47562205,
+   "attempt": 1
+  },
+  "2018Q2": {
+   "records": 249261,
+   "n_8k": 19050,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     100934
+    ],
+    [
+     "8-K",
+     19050
+    ],
+    [
+     "424B2",
+     11736
+    ]
+   ],
+   "bytes": 38885172,
+   "attempt": 1
+  },
+  "2018Q3": {
+   "records": 195646,
+   "n_8k": 15471,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     72402
+    ],
+    [
+     "8-K",
+     15471
+    ],
+    [
+     "424B2",
+     11454
+    ]
+   ],
+   "bytes": 30521237,
+   "attempt": 1
+  },
+  "2018Q4": {
+   "records": 200186,
+   "n_8k": 16293,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     77562
+    ],
+    [
+     "8-K",
+     16293
+    ],
+    [
+     "424B2",
+     11624
+    ]
+   ],
+   "bytes": 31229476,
+   "attempt": 1
+  },
+  "2019Q1": {
+   "records": 297106,
+   "n_8k": 16449,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     122931
+    ],
+    [
+     "SC",
+     38718
+    ],
+    [
+     "8-K",
+     16449
+    ]
+   ],
+   "bytes": 46348993,
+   "attempt": 1
+  },
+  "2019Q2": {
+   "records": 249599,
+   "n_8k": 18635,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     99600
+    ],
+    [
+     "8-K",
+     18635
+    ],
+    [
+     "424B2",
+     12804
+    ]
+   ],
+   "bytes": 38937900,
+   "attempt": 1
+  },
+  "2019Q3": {
+   "records": 198462,
+   "n_8k": 15346,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     70321
+    ],
+    [
+     "8-K",
+     15346
+    ],
+    [
+     "424B2",
+     12941
+    ]
+   ],
+   "bytes": 30960533,
+   "attempt": 1
+  },
+  "2019Q4": {
+   "records": 206600,
+   "n_8k": 15997,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     71861
+    ],
+    [
+     "8-K",
+     15997
+    ],
+    [
+     "424B2",
+     14970
+    ]
+   ],
+   "bytes": 32230060,
+   "attempt": 1
+  },
+  "2020Q1": {
+   "records": 324904,
+   "n_8k": 17631,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     127601
+    ],
+    [
+     "SC",
+     38093
+    ],
+    [
+     "8-K",
+     17631
+    ]
+   ],
+   "bytes": 50685481,
+   "attempt": 1
+  },
+  "2020Q2": {
+   "records": 265509,
+   "n_8k": 21647,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     97346
+    ],
+    [
+     "8-K",
+     21647
+    ],
+    [
+     "424B2",
+     15891
+    ]
+   ],
+   "bytes": 41419860,
+   "attempt": 1
+  },
+  "2020Q3": {
+   "records": 221732,
+   "n_8k": 16248,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     71621
+    ],
+    [
+     "424B2",
+     16386
+    ],
+    [
+     "8-K",
+     16248
+    ]
+   ],
+   "bytes": 34590653,
+   "attempt": 1
+  },
+  "2020Q4": {
+   "records": 233423,
+   "n_8k": 16803,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     79706
+    ],
+    [
+     "424B2",
+     17800
+    ],
+    [
+     "8-K",
+     16803
+    ]
+   ],
+   "bytes": 36414448,
+   "attempt": 1
+  },
+  "2021Q1": {
+   "records": 361314,
+   "n_8k": 18499,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     133902
+    ],
+    [
+     "SC",
+     42271
+    ],
+    [
+     "424B2",
+     23001
+    ]
+   ],
+   "bytes": 56365441,
+   "attempt": 1
+  },
+  "2021Q2": {
+   "records": 300165,
+   "n_8k": 20514,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     110413
+    ],
+    [
+     "424B2",
+     22072
+    ],
+    [
+     "8-K",
+     20514
+    ]
+   ],
+   "bytes": 46826196,
+   "attempt": 1
+  },
+  "2021Q3": {
+   "records": 252246,
+   "n_8k": 17080,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     80058
+    ],
+    [
+     "424B2",
+     22694
+    ],
+    [
+     "8-K",
+     17080
+    ]
+   ],
+   "bytes": 39350837,
+   "attempt": 1
+  },
+  "2021Q4": {
+   "records": 258325,
+   "n_8k": 18470,
+   "last_line_ok": true,
+   "top_forms": [
+    [
+     "4",
+     84790
+    ],
+    [
+     "424B2",
+     23713
+    ],
+    [
+     "8-K",
+     18470
+    ]
+   ],
+   "bytes": 40299160,
+   "attempt": 1
+  }
+ },
+ "index_complete": false,
+ "sealed_opened": []
+}
