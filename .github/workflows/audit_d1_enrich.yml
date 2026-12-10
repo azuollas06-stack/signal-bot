@@ -1,6 +1,7 @@
 name: InvestAI auditas – D1 identifikatorių praturtinimas (nemokami SEC)
 
 # Tik audito šakoje (investai-c4-pit-audit). Nemokami SEC duomenys. Jokio mokymo, prognozių, E3 / E4, H1 failų.
+# Paleidimas 2: pataisyta originalų patikra (pandas 3 NaN palyginimas); rezultatai įrašomi prieš patikrą.
 on:
   push:
     branches: [investai-c4-pit-audit]

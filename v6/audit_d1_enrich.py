@@ -123,8 +123,12 @@ def main(argv=None):
             e["enr_source"] = "SEC submissions JSON + EDGAR filing index / XBRL instance (dei:TradingSymbol)"
             recs.append(e)
         E = pd.concat([d.reset_index(drop=True), pd.DataFrame(recs)], axis=1)
-        assert len(E) == len(d) and (E[d.columns].astype(str).values == d.astype(str).values).all()      # originalai nepakeisti
-        E.to_csv(os.path.join(a.out, "d1_sample_enriched.csv"), index=False)
+        E.to_csv(os.path.join(a.out, "d1_sample_enriched.csv"), index=False)            # pirmiausia įrašoma (darbas neprarandamas)
+        try:                                                                            # originalūs laukai nepakeisti (NaN == NaN)
+            pd.testing.assert_frame_equal(E[list(d.columns)], d.reset_index(drop=True))
+            originals_ok = len(E) == len(d)
+        except AssertionError:
+            originals_ok = False
         summ = {"retrieved": today, "rows": int(len(E)),
                 "confidence": E.enr_confidence.value_counts().to_dict(),
                 "confidence_by_exit_type": {k: z.enr_confidence.value_counts().to_dict() for k, z in E.groupby("exit_type")},
@@ -133,6 +137,7 @@ def main(argv=None):
                 "with_any_xbrl_ticker": int(E.enr_hist_tickers_xbrl.notna().sum()),
                 "multi_symbol": int(E.enr_hist_tickers_xbrl.fillna("").str.contains(r"\|").sum()),
                 "errors": int(E.get("enr_error", pd.Series(dtype=str)).notna().sum()),
+                "originals_unchanged": bool(originals_ok), "rows_dropped": int(len(d) - len(E)),
                 "sealed_opened": sorted(x for x in set(g.opened) if is_sealed(x))}
     json.dump(summ, open(os.path.join(a.out, "d1_enrichment_summary.json"), "w"), ensure_ascii=False, indent=1)
     print(json.dumps(summ, ensure_ascii=False))
