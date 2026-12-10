@@ -11,7 +11,7 @@
 
 - **Turinio commit:** `a10d2ee`.
 - **Manifestas:** `out_v6/h1_registration/e1_manifest.json` – visų registruotų, įrodymų ir užšaldytų artefaktų SHA.
-- **Laiko žyma:** commit'as ir anotuota git žyma `investai-h1-e1`.
+- **Laiko žyma:** E1 commit'as `4920ebd` (2026-12-10 17:25:23 +02:00), nusiųstas į nuotolinę šaką `investai-v5-hybrid-intelligence`. Git žymos (`investai-h1-e1`) nusiųsti nepavyko – aplinkos proxy atmetė (HTTP 403, prieigos politika); neapeinama. Galima sukurti savininkui, jei reikia.
 
 **Patikros prieš E1 – visos praėjo:**
 - registruotų failų SHA = pateikti savininkui;
