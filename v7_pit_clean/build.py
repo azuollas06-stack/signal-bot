@@ -1,4 +1,4 @@
-"""C4 požymių skaičiavimas iš PIT faktų (`pit_clean_v1`).
+"""C4 požymių skaičiavimas iš PIT faktų (`pit_clean_v2` = v1 + savininko sprendimai S2–S5).
 
 Architektūra (`INVESTAI_C4_IMPLEMENTATION_REPORT.md` 2 sk.):
   1. `asof.asof_cf` – faktai, žinomi t (latest ≤ t, griežti vienetai, kilmė);
@@ -9,7 +9,9 @@ Architektūra (`INVESTAI_C4_IMPLEMENTATION_REPORT.md` 2 sk.):
      V6.2 lentelėje + V6.2 maskavimai (`accel`, `gm_up`);
   5. pakeitimai (overrides) defektiniams požymiams: `eq_issue_assets`, `eq_issue_mcap`, `acq_int` (trūksta → NaN; 0 tik pateiktas);
      jautrumo variantas `eq_issue_assets__prior0` (0, jei sąvoka pateikta ankstesniame laikotarpyje IR tas faktas pateiktas ≤ t);
-  6. sąveikos – užšaldyta `v6.features_v6.interactions` (NaN plinta).
+  6. S2 griežta semantika (`strict.py`): 13 faktų požymių, `runway_burn_y`, sąveikos ir `conc_disclosed` – trūksta → NaN;
+     užšaldyta semantika – variantai `__v62sem` (jautrumo);
+  7. sąveikos – užšaldyta `v6.features_v6.interactions` (NaN plinta).
 Kapitalizacija (Yahoo) C4 modelio požymiams nenaudojama: V3 funkcijai reikalingas argumentas pakeičiamas fiksuota reikšme
 (`MCAP_SENTINEL`); nepriklausomybė tikrinama perskaičiuojant su kita reikšme (`MCAP_SENTINEL_2`).
 """
@@ -18,7 +20,9 @@ import math
 
 import numpy as np
 
-FEATURE_VERSION = "pit_clean_v1"
+from . import strict as ST
+
+FEATURE_VERSION = "pit_clean_v2"   # v2 = v1 + savininko sprendimai S2–S5 (2026-12-11): griežta semantika pagrindinė
 MCAP_SENTINEL, MCAP_SENTINEL_2 = 1.0e9, 3.7e7
 _EXT = {"done": False}
 
@@ -126,6 +130,7 @@ def fact_features(s, t, mcap=MCAP_SENTINEL, clean=True):
         "not_applicable" if assets is not None and not ok_a else ("missing_no_period" if T.get("eq_issue") else "missing_no_facts"))
     status["n_quarters_hist"] = "value" if not _none(out.get("n_quarters_hist")) else "missing_no_facts"
     res = {k: _num(v) if not isinstance(v, (list, str, dict)) else v for k, v in out.items()}
+    ST.apply_fact(res, s, t)                         # S2: griežta semantika pagrindinė; užšaldyta → `__v62sem`
     res["__status"] = "ok"
     res["__status_eq_issue_assets"] = status["eq_issue_assets"]
     res["__status_n_quarters_hist"] = status["n_quarters_hist"]
@@ -133,8 +138,9 @@ def fact_features(s, t, mcap=MCAP_SENTINEL, clean=True):
 
 
 def interactions(df):
+    """Sąveikos: pagrindinės – iš griežtų stulpelių; `__v62sem` – iš užšaldytos semantikos (S2)."""
     from v6 import features_v6 as FV
-    return FV.interactions(df)
+    return ST.apply_interactions(df, FV.interactions)
 
 
 def k8_clean(ev, keys, seen_ciks):
@@ -150,8 +156,10 @@ def fsn_clean(filings, keys):
     """FS&Notes: užšaldytas `FSN.features`; `conc_disclosed` – kaip V6.2 (no_data → 0) IR C4 variantas `__nan_nodata` (no_data → NaN)."""
     from v5 import fsn_concentration as FSN
     C = FSN.features(filings, keys)
-    C["conc_disclosed"] = (C.conc_status == "disclosed").astype(float)
-    C["conc_disclosed__nan_nodata"] = C.conc_disclosed.where(C.conc_status != "no_data")
+    frozen = (C.conc_status == "disclosed").astype(float)
+    C["conc_disclosed__v62sem"] = frozen                                   # užšaldyta: no_data → 0 (jautrumo, S2)
+    C["conc_disclosed"] = frozen.where(C.conc_status != "no_data")          # S2: pagrindinė – no_data → NaN
+    C["conc_disclosed__nan_nodata"] = C["conc_disclosed"]                   # v1 pavadinimas (suderinamumui)
     return C
 
 

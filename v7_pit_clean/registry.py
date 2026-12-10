@@ -12,6 +12,7 @@ import math
 
 from . import asof as A
 from . import build as B
+from . import strict as ST
 
 OUT = "v7_pit_clean/feature_registry.json"
 V62_REG = "out_v6/stage2/feature_registry_v6.json"
@@ -173,10 +174,8 @@ def build():
             dep = {"growth_x_profitable": ["rev_g", "fcf_margin"], "accruals_x_growth": ["accruals", "rev_g"],
                    "burn_x_low_runway": ["burn_to_cash", "runway_burn_y", "fcf_positive"]}[f]
         fact_based = grp not in ("k8", "nt", "fsn", "inter")
-        if f in IMPUTATION or grp == "k8":
-            status = "IMPLEMENTED_DECISION_REQUIRED"
-        else:
-            status = "IMPLEMENTED"
+        status = "IMPLEMENTED"                       # S2–S5 (2026-12-11): visi anksčiau DECISION_REQUIRED – nuspręsti
+        strict_f = f in ST.REQUIRED_INPUTS
         if fact_based and not dep and f not in ("accel",):
             status = "BLOCKED" if not fact_based else status
         reg[f] = {
@@ -190,10 +189,12 @@ def build():
             "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)" if fact_based else ("filing_date ≤ t" if grp in ("k8", "nt") else ("filed ≤ t" if grp == "fsn" else "paveldi")),
             "period_end_rule": "end ≤ t" if fact_based else "–",
             "restatement": "latest ≤ t (savininko sprendimas)" if fact_based else "–",
-            "missing": MASKED.get(f) or OVERRIDE.get(f) or ("C4: CIK nėra šaltinyje → NaN" if grp == "k8" else
+            "missing": (f"S2: trūksta bet kurios įvesties → NaN (būtinos: {', '.join(ST.REQUIRED_INPUTS[f])})" if strict_f else None) or
+                       MASKED.get(f) or OVERRIDE.get(f) or ("C4: CIK nėra šaltinyje → NaN" if grp == "k8" else
                        "nematyta įmonė → NaN" if grp == "nt" else "no_data → NaN" if grp == "fsn" else "bet kuri įvestis NaN → NaN" if grp == "inter"
                        else "trūksta įvesties → NaN (užšaldyta DM taisyklė)"),
-            "zero": ("tikras pateiktas 0 lieka 0" if f == "eq_issue_assets" else "0 = šaltinyje yra, įvykių nėra" if grp in ("k8", "nt") else
+            "zero": (f"užšaldyta imputacija ({IMPUTATION.get(f, 'no_data → 0')}) – tik jautrumo variante `{f}__v62sem`" if strict_f else
+                     "tikras pateiktas 0 lieka 0" if f == "eq_issue_assets" else "0 = šaltinyje yra, įvykių nėra" if grp in ("k8", "nt") else
                      IMPUTATION.get(f, "0 tik iš apskaičiuotų reikšmių")),
             "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
             "dependencies": dep,
@@ -201,13 +202,20 @@ def build():
                           "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
             "tests": ["tests/test_c4_pipeline.py"] + (["tests/test_v7_pit_clean.py"] if f in ("eq_issue_assets", "n_quarters_hist") else []),
             "status": status,
-            "decision_required": IMPUTATION.get(f) or ("8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)"
-                                                        if grp == "k8" else None),
+            "decision_required": None,
+            "owner_decision": ("S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)" if strict_f else
+                               "S3: bulk submissions priimtas; 0,54 % neatitikimų 2013–2021 dokumentuota; 2012 – UNVERIFIABLE; "
+                               "jautrumo analizė be 8-K požymių" if grp == "k8" else
+                               "S4: NaN pagrindinė; `__prior0` – tik jautrumo" if f == "eq_issue_assets" else None),
+            "sensitivity_variant": (f + ST.SUFFIX) if strict_f else ("eq_issue_assets__prior0" if f == "eq_issue_assets" else None),
             "synthetic_value_present": (not (base.get(f) is None or (isinstance(base.get(f), float) and math.isnan(base.get(f))))) if fact_based else None,
         }
     out = {"feature_version": B.FEATURE_VERSION, "n_features": len(reg), "features": reg,
-           "variants": {"eq_issue_assets__prior0": "jautrumas: 0, jei sąvoka pateikta ankstesniame laikotarpyje ir faktas ≤ t",
-                        "conc_disclosed__nan_nodata": "C4 variantas: FS&Notes no_data → NaN"},
+           "owner_decisions": "INVESTAI_C4_OWNER_DECISIONS.md (S1–S13, 2026-12-11)",
+           "variants": {"eq_issue_assets__prior0": "S4 jautrumas: 0, jei sąvoka pateikta ankstesniame laikotarpyje ir faktas ≤ t",
+                        "conc_disclosed__nan_nodata": "v1 pavadinimas; = pagrindinis `conc_disclosed` (S2)",
+                        **{k + ST.SUFFIX: "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)"
+                           for k in ST.FACT_STRICT + ST.AUX_STRICT + ST.INTER_STRICT + ST.FSN_STRICT}},
            "non_model_corrected": {"eq_issue_mcap": "NaN (reikia rinkos kapitalizacijos – C4 neskaičiuojama)",
                                    "acq_int": "laikotarpio faktas ≤ t → reikšmė; kitaip NaN"}}
     json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1, sort_keys=True)

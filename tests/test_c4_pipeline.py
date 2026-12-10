@@ -230,7 +230,9 @@ def test_fsn_missing_documents_nan_variant():
     keys = pd.DataFrame({"cik": [1, 2], "t": [T, T]})
     C = B.fsn_clean(filings, keys)
     assert C.loc[0, "conc_disclosed"] == 1.0 and C.loc[1, "conc_status"] == "no_data"
-    assert C.loc[1, "conc_disclosed"] == 0.0 and math.isnan(C.loc[1, "conc_disclosed__nan_nodata"])
+    # S2 (savininkas, 2026-12-11): pagrindinė no_data → NaN; užšaldyta semantika (no_data → 0) – `__v62sem`
+    assert math.isnan(C.loc[1, "conc_disclosed"]) and math.isnan(C.loc[1, "conc_disclosed__nan_nodata"])
+    assert C.loc[1, "conc_disclosed__v62sem"] == 0.0 and C.loc[0, "conc_disclosed__v62sem"] == 1.0
     assert math.isnan(C.loc[1, "conc_rev_top1"])
 
 

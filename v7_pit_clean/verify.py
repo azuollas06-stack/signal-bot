@@ -25,6 +25,7 @@ import pandas as pd
 
 from . import asof as A
 from . import build as B
+from . import strict as ST
 
 PANEL = os.getenv("V6_PANEL", "work_v6/v62_panel.csv.gz")
 TARGETS = "out_v6/stage3/targets_v6.csv.gz"
@@ -115,6 +116,8 @@ class _LazyCF:
 
 # ---------------------------------------------------------------- faktų požymiai
 def facts(year, out):
+    from v3 import features as FT3
+    from v3 import settings as S3
     from v6 import targets_v6 as TV
     M = set(model_features())
     panel = pd.read_csv(PANEL, low_memory=False)
@@ -127,7 +130,8 @@ def facts(year, out):
            "provenance_fail": 0, "reasons": {r: 0 for r in A.REASONS}, "row_status": {}, "mcap_dependence": {},
            "chain": {k: {} for k in ("F0_F1_source_or_harness", "F1_F2_pit", "F2_F3_latest_units", "F3_F4_semantics", "F0_F4_total")},
            "chain_examples": {}, "labels": {"compared": 0, "status_diff": 0, "label_diff": 0, "available_diff": 0, "examples": []},
-           "interactions_ab_diff": 0, "eq_status": {}, "nqh_status": {}, "digest_repeat_ok": True, "seconds": 0}
+           "interactions_ab_diff": 0, "eq_status": {}, "nqh_status": {}, "digest_repeat_ok": True, "seconds": 0,
+           "strict_invariant_fail": 0, "strict_coverage": {}, "strict_examples": [], "yahoo": {}, "interactions_strict_invariant_fail": 0}
     t0 = time.time()
     rowsA, rowsB, keys = [], [], []
     for i, r in P.iterrows():
@@ -167,6 +171,24 @@ def facts(year, out):
             res["eq_status"][se] = res["eq_status"].get(se, 0) + 1
             sn = fA.get("__status_n_quarters_hist")
             res["nqh_status"][sn] = res["nqh_status"].get(sn, 0) + 1
+            # S2: griežta = užšaldyta ARBA NaN; aprėpties praradimas
+            for k in ST.FACT_STRICT + ST.AUX_STRICT:
+                a, b = fA.get(k), fA.get(k + ST.SUFFIX)
+                cv = res["strict_coverage"].setdefault(k, [0, 0])
+                cv[0] += int(not same(a, None))
+                cv[1] += int(not same(b, None))
+                if not same(a, None) and not same(a, b, 1e-12):
+                    res["strict_invariant_fail"] += 1
+                    if len(res["strict_examples"]) < EX:
+                        res["strict_examples"].append([int(r.cik), t, k, a, b])
+        # S6: eilutės įtraukimo priklausomybė nuo Yahoo (tik aprašomoji; jokių etikečių)
+        yv = res["yahoo"]
+        pf = FT3.known((sA or {}).get("inst", {}).get("public_float"), dt.date.fromisoformat(str(t)[:10]), 600) if sA else None
+        sec_ok = bool(pf and pf[1] >= S3.MIN_MCAP)
+        pr = int(r.priced) == 1 if "priced" in r and r.priced == r.priced else None
+        key = "priced" if pr else "unpriced"
+        yv[key] = yv.get(key, 0) + 1
+        yv[key + "_sec_eligible"] = yv.get(key + "_sec_eligible", 0) + int(sec_ok)
         # V6.2 grandinė (tik modelio požymiai)
         sfull = frozen_series(cf)
         F1 = B.fact_features(sfull, t, clean=False) if sfull else {}
@@ -214,6 +236,10 @@ def facts(year, out):
         d = ~((IA[c].isna() & IB[c].isna()) | (IA[c] == IB[c]))
         res["interactions_ab_diff"] += int(d.sum())
     res["interactions_nan_propagation"] = {c: {"nan": int(IA[c].isna().sum()), "zero": int((IA[c] == 0).sum())} for c in IA.columns}
+    for k in ST.INTER_STRICT:
+        a, b = IA[k], IA[k + ST.SUFFIX]
+        res["interactions_strict_invariant_fail"] += int((a.notna() & ~((a - b).abs() <= 1e-12 * b.abs().clip(lower=1))).sum())
+        res["strict_coverage"][k] = [int(a.notna().sum()), int(b.notna().sum())]
     res["seconds"] = round(time.time() - t0)
     os.makedirs(out, exist_ok=True)
     json.dump(res, open(os.path.join(out, f"facts_{year}.json"), "w"), indent=1, default=str)
@@ -309,6 +335,28 @@ def aggregate(out):
         S["ab_examples"] += f["ab_examples"][:5]
         for k, v in f["chain_examples"].items():
             S["chain_examples"].setdefault(k, []).extend(v[:1])
+    # S2 invariantas ir aprėptis; S6 Yahoo priklausomybė (aprašomoji)
+    S["strict_invariant_fail"] = sum(f.get("strict_invariant_fail", 0) for f in F)
+    S["interactions_strict_invariant_fail"] = sum(f.get("interactions_strict_invariant_fail", 0) for f in F)
+    S["strict_examples"] = [e for f in F for e in f.get("strict_examples", [])[:3]]
+    cov = {}
+    for f in F:
+        for k, (a, b) in f.get("strict_coverage", {}).items():
+            c = cov.setdefault(k, [0, 0])
+            c[0] += a
+            c[1] += b
+    S["strict_coverage"] = {k: {"strict_values": a, "v62sem_values": b, "lost": b - a, "lost_share": round((b - a) / b, 4) if b else None}
+                            for k, (a, b) in sorted(cov.items())}
+    S["yahoo_dependence"] = {"by_year": {f["year"]: f.get("yahoo", {}) for f in F}}
+    tot = {}
+    for f in F:
+        for k, v in f.get("yahoo", {}).items():
+            tot[k] = tot.get(k, 0) + v
+    tot["priced_yahoo_only"] = tot.get("priced", 0) - tot.get("priced_sec_eligible", 0)
+    S["yahoo_dependence"]["total"] = tot
+    S["yahoo_dependence"]["note"] = ("priced_yahoo_only – eilutės, kurios V6.2 įtrauktos per Yahoo kainas, bet SEC viešosios akcijų dalies "
+                                     "taisyklė (≤ 600 d., ≥ MIN_MCAP, faktai ≤ t) jų neįtrauktų. Eilučių, kurias Yahoo filtrai IŠMETĖ, "
+                                     "be pradinės kandidatų visatos įvertinti negalima.")
     S["events"] = ev
     S["model_mcap_dependence"] = {k: v for k, v in S["mcap_dependence"].items() if k in M}
     S["panel_sha_ok"] = V.sha256(PANEL) == PANEL_SHA if os.path.exists(PANEL) else None
@@ -323,6 +371,7 @@ def aggregate(out):
         "interactions_identical_A_B": S["interactions_ab_diff"] == 0,
         "events_identical_A_B": bool(ev) and all(not g["ab_diff"] for g in ev["groups"].values()),
         "model_features_independent_of_mcap": not S["model_mcap_dependence"],
+        "strict_invariant_ok": S["strict_invariant_fail"] == 0 and S["interactions_strict_invariant_fail"] == 0,
         "fact_model_features_count": len(fact_model),
     }
     S["gate"]["pit_double_verification_pass"] = all(v for k, v in S["gate"].items() if isinstance(v, bool))
