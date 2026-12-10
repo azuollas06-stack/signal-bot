@@ -1,7 +1,7 @@
 # INVESTAI V7 – tyrimo specifikacijos JUODRAŠTIS (tik planas, neįgyvendinama)
 
 - **Data:** 2026-12-10. Savininko užklausa – 2026-12-10.
-- **Statusas: JUODRAŠTIS.** Joks įgyvendinimas, mokymas, duomenų pirkimas, mokami API ar tiekėjų kontaktai be atskiro savininko leidimo.
+- **Statusas: JUODRAŠTIS; kryptis patvirtinta (G0, 2026-12-10 17:59)** su sąlyga patikslinti, kad EV/Sales ir atvirkštinis DCF yra rinkos lūkesčių **aproksimacijos** (žr. 2.3). Joks įgyvendinimas, mokymas, duomenų pirkimas, mokami API ar tiekėjų kontaktai be atskiro savininko leidimo.
 - **V7 atskirtas nuo V6/H1.** V7 neliečia V6 modelių, požymių, tikslų, H1 registracijos (E1 `4920ebd`) ir H1 užantspauduotų failų.
 
 ## 1. Kodėl V7
@@ -28,15 +28,21 @@ V6 parodė (tiriamuoju lygiu, turimų etikečių imtyje), kad galima **numatyti 
 | Sluoksnis | Paskirtis | Pagrindiniai elementai |
 |---|---|---|
 | L0 | Duomenys be išlikimo šališkumo | Kainos (įskaitant išbrauktas), korporaciniai veiksmai, delistingo grąža / išmoka, bankrotų ir įsigijimų baigtys, likvidumas (apyvarta) |
-| L1 | Rinkos lūkesčiai | Kainos implikuoti lūkesčiai: EV/Sales, EV/EBIT, kainos implikuotas augimas (paprasta atvirkštinė DCF), 12–1 mėn. momentum; (pasirinktinai) analitikų konsensusas |
+| L1 | Rinkos lūkesčių aproksimacijos | Iš kainos išvestos **aproksimacijos** (ne tiesioginės rinkos prognozės): EV/Sales, EV/EBIT, atvirkštinės DCF implikuotas augimas, 12–1 mėn. momentum; (pasirinktinai) analitikų konsensusas |
 | L2 | Signalai (užšaldyti) | V6 `g12` balas iš E2 modelio (≤ 2021; nekeičiamas); paprastas augimo tęstinumo signalas; etalonai |
-| L3 | Grąžos tikslai | 12 mėn. bendra grąža (su delistingo grąža); perteklinė grąža prieš rinką ir prieš charakteristikomis suderintą etaloną (dydis × vertė × momentum); „augimo staigmena“ = faktinis augimas − kainos implikuotas augimas |
+| L3 | Grąžos tikslai | 12 mėn. bendra grąža (su delistingo grąža); perteklinė grąža prieš rinką ir prieš charakteristikomis suderintą etaloną (dydis × vertė × momentum); „augimo staigmena“ = faktinis augimas − atvirkštinės DCF implikuotas augimas (aproksimacija) |
 | L4 | Vertinimas | Kohortų skerspjūvio testai (5 sk.) |
 | L5 | Perspektyvinis registras | Užšaldyto balo snapshot'as datai t, SHA ir git įrašas prieš bet kokią ateities informaciją; rezultatai įvertinami vėliau |
 
 ### 2.3 Pagrindinė idėja P2 be mokamų konsensuso duomenų
-Rinkos lūkesčiai įvertinami iš **kainos**. Aukštas EV/Sales reiškia, kad rinka tikisi augimo. Tikrinama:
-1. Ar modelio balas prognozuoja **augimo staigmeną** (faktinis augimas − kainos implikuotas augimas), o ne tik patį augimą.
+Rinkos lūkesčiai nestebimi tiesiogiai. V7 juos **aproksimuoja** iš kainos:
+
+- **EV/Sales (ir EV/EBIT)** – santykinio įvertinimo rodikliai. Aukštas EV/Sales *suderinamas* su aukštais augimo lūkesčiais, bet taip pat atspindi maržas, riziką (diskonto normą), kapitalo grąžą, sektorių ir rinkos nuotaiką. Tai **ne** rinkos augimo prognozė.
+- **Atvirkštinė DCF** – augimas, kuris *pagal pasirinktą modelį* (diskonto norma, marža, horizontas, galutinis augimas) pateisintų dabartinę kainą. Rezultatas priklauso nuo šių prielaidų. Tai **modelio išvestinė aproksimacija, ne tiesioginė rinkos prognozė**.
+- **Pasekmės:** prielaidos registruojamos iš anksto; rezultatai pateikiami su jautrumu prielaidoms (pvz., kelios diskonto normos ir maržos); išvados formuluojamos kaip „palyginti su kainos implikuotomis lūkesčių aproksimacijomis“, ne „palyginti su rinkos lūkesčiais“. Jei analitikų konsensusas kada nors bus licencijuotas, jis – tiesioginis (nors irgi netobulas) lūkesčių matas ir palyginimas su juo atskiras.
+
+Tikrinama:
+1. Ar modelio balas prognozuoja **augimo staigmeną** (faktinis augimas − atvirkštinės DCF implikuotas augimas; aproksimacija), o ne tik patį augimą.
 2. Ar balas paaiškina grąžą, kontroliuojant augimo tęstinumą, vertę, momentum ir kitus veiksnius.
 
 ## 3. Duomenų šaltiniai ir licencijos
@@ -59,7 +65,7 @@ Licencijų vertinimas – pagal vidinį registrą (`v5/data_sources.json`) ir V6
 
 **Rekomendacija:**
 - Bazinis V7 kelias – tik SEC + vienas D1 kainų tiekėjas + Kenneth French.
-- Analitikų konsensusas ne būtinas: lūkesčiai pirmiausia matuojami kainomis (2.3).
+- Analitikų konsensusas ne būtinas: lūkesčiai pirmiausia aproksimuojami iš kainos (2.3) – tai aproksimacija, ne tiesioginis lūkesčių matas.
 - D1 tiekėjo pasirinkimas, kontaktai ir pirkimas – tik savininko sprendimas. Imtis ir juodraščiai paruošti V6.5 (`INVESTAI_V65_D1_*`).
 
 ## 4. Tikslai ir imtys
@@ -74,7 +80,7 @@ Licencijų vertinimas – pagal vidinį registrą (`v5/data_sources.json`) ir V6
   - delistingo grąža – iš D1. Be DLRET taikomi scenarijai:
     - bankrotas: −100 % / −30 % / paskutinė kaina (literatūrinė orientacinė reikšmė – patikrinti);
     - įsigijimas: atlygis iš dokumentų / paskutinė kaina.
-- **Augimo staigmena:** faktinis `g12` augimas − kainos implikuotas augimas datai t.
+- **Augimo staigmena:** faktinis `g12` augimas − atvirkštinės DCF implikuotas augimas datai t (aproksimacija; prielaidos registruojamos iš anksto, jautrumas joms – privalomas).
 - **Likvidumas:** kaina ≥ USD 1–5 ir apyvartos slenkstis (registruojama prieš paleidimą). Rezultatai pateikiami ir likvidžiai imčiai.
 
 ## 5. Testavimo metodika
@@ -98,7 +104,7 @@ Licencijų vertinimas – pagal vidinį registrą (`v5/data_sources.json`) ir V6
 |---|---|
 | B0 | Rinka (MKT) ir atsitiktinis |
 | B1 | Augimo tęstinumas (`last_growth` rangas) – **pirminis** |
-| B2 | Kainos lūkesčiai: EV/Sales ir implikuotas augimas (atvirkščias rangas – vertė) |
+| B2 | Kainos lūkesčių aproksimacijos: EV/Sales ir atvirkštinės DCF implikuotas augimas (atvirkščias rangas – vertė) |
 | B3 | Standartiniai veiksniai: dydis, vertė, momentum, pelningumas, investicijos |
 | B4 | Paprastas derinys „augimas už protingą kainą“: B1 rangas − B2 rangas |
 | B5 | (Pasirinktinai) analitikų konsensusas ir jo revizijos – tik jei licencijuota |
@@ -125,7 +131,7 @@ Licencijų vertinimas – pagal vidinį registrą (`v5/data_sources.json`) ir V6
 
 | Vartai | GO, jei | NO-GO, jei |
 |---|---|---|
-| **G0 – V7 planas** | Savininkas patvirtina šią specifikaciją | – |
+| **G0 – V7 planas** | **Patvirtinta (kryptis), 2026-12-10 17:59** | – |
 | **G1 – perspektyvinis snapshot'as** | E2 užšaldyti modeliai (SHA); snapshot'o kodas testuotas; PIT patikros praėjo; snapshot'as sukurtas iki 2027-03-31 ir įrašytas į git | E2 nepadarytas laiku → 2026 kohorta prarandama; pradėti nuo 2027-12-31 |
 | **G2 – D1 duomenys** | Pasirinktas tiekėjas atitinka `v6/d1_gate.py` (aprėptis ≥ 0,90 / 0,80, 45 d. galas) su V6.5 300 įmonių imtimi; licencija leidžia vidinį tyrimą | Neatitinka → grąžos analizė tik „išlikusiųjų“ imtyje kaip **viršutinė riba**, be investavimo išvadų |
 | **G3 – grąžos ryšys (kūrimas)** | Visi: (a) balo Fama–MacBeth koeficientas su B1–B3 kontrolėmis > 0, PI apatinė riba > 0, Holm; (b) papildomas IC prieš B1 ir B4 > 0 su PI; (c) kvintilių skirtumas > 0 ≥ 70 % kohortų ir ne tik 2020–2021; (d) išvada nekinta visuose D1 scenarijuose; (e) išlieka likvidžioje imtyje po kaštų | Bet kuris neįvykdytas → **„investicinės vertės neįrodyta“**: modelis lieka tik verslo atrankos įrankiu; grąžos šaka uždaroma (ne derinama) |
@@ -139,7 +145,7 @@ Licencijų vertinimas – pagal vidinį registrą (`v5/data_sources.json`) ir V6
 |---|---|---|---|---|---|
 | **1** | **V7.1 Perspektyvinio snapshot'o protokolas** | Registracija, snapshot'o kodas, PIT patikros, 2026-12-31 balų užfiksavimas | H1 E2 (užšaldyti modeliai) – savininko leidimas; `v62-panel` galioja iki ~2027-01-05 | Kodas – 2026-12; snapshot'as – iki 2027-03-31 | Nemokama (SEC) |
 | **2** | **V7.2 D1 sprendimas** | Savininkas renkasi tiekėją ir leidžia kontaktą; aprėpties patikra su 300 imtimi | Savininko leidimas; licencija | Kuo greičiau – blokuoja P1–P3 | ~USD 630 / m. (Norgate) ar kiti – patikrinti |
-| **3** | **V7.3 Lūkesčių sluoksnis (L1)** | EV/Sales, implikuotas augimas, momentum; Kenneth French veiksniai | Kainos (G2) | Po G2 | Nemokama, išskyrus kainas |
+| **3** | **V7.3 Lūkesčių aproksimacijų sluoksnis (L1)** | EV/Sales, atvirkštinės DCF implikuotas augimas (prielaidų jautrumas), momentum; Kenneth French veiksniai | Kainos (G2) | Po G2 | Nemokama, išskyrus kainas |
 | **4** | **V7.4 Grąžos ryšio tyrimas (kūrimas, 2012–2021)** | 5.1 metodika, etalonai, D1 scenarijai → G3 | G2, V7.3; registracija prieš paleidimą | Po V7.3 | – |
 | **5** | **V7.5 Perspektyvinis vertinimas** | Kasmetiniai snapshot'ai; pirmas įvertinimas 2028 m. | V7.1 | 2028+ | – |
 | Atidėta | Analitikų konsensusas, ketvirtinės kohortos, naujas V7 modelis | Tik jei G3 teigiamas | Licencijos, H1 E4 | – | Mokama |
@@ -160,8 +166,8 @@ Licencijų vertinimas – pagal vidinį registrą (`v5/data_sources.json`) ir V6
 
 ## 9. Ką reikia patvirtinti
 
-1. **G0** – ši V7 specifikacija (ar pakeitimai).
-2. **H1 E2** – užšaldyti modeliai. Būtina V7.1, todėl tai praktiškai skubu: iki ~2027-01-05 dėl `v62-panel` galiojimo.
+1. ~~G0~~ – kryptis patvirtinta 2026-12-10 17:59 (aproksimacijų patikslinimas atliktas).
+2. ~~H1 E2~~ – patvirtinta 2026-12-10 17:59 (vykdoma atskirai nuo V7).
 3. **V7.1** – perspektyvinio snapshot'o registracijos ir kodo parengimas.
 4. **V7.2** – D1 tiekėjo pasirinkimas ir leidimas kontaktuoti / pirkti.
 5. **Kainų licencijos sprendimas** perspektyvinei grąžai.

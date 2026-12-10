@@ -143,3 +143,26 @@ def test_workflow_commits_only_frozen_models():
     add = [l for l in wf.splitlines() if "git add" in l]
     assert add and all("out_v6/h1_models" in l and "work_" not in l for l in add)
     assert "retention-days: 3" in wf and "48500743738" in wf and "47643988739" in wf
+
+
+# ---------------------------------------------------------------- užšaldyti E2 artefaktai (run 48589238601) – nekeičiami
+E2_MANIFEST_SHA = "dc6eee5fa90ff1b67629305f30500f21e285bd0d38baf6df72ba753a744a7c08"
+
+
+def test_frozen_e2_artifacts_unchanged():
+    import gzip
+    p = "out_v6/h1_models/e2_manifest.json"
+    assert E.V.sha256(p) == E2_MANIFEST_SHA
+    man = json.load(open(p))
+    assert man["code_commit"].startswith("c04fbb0") and man["training"]["train_cohorts"][-1] == 2021
+    assert man["checks"]["v65b_reproduction_all_ok"] and man["checks"]["reload_all_ok"] and man["checks"]["e2_scope"]["anchor_2023"]
+    assert man["checks"]["guard"]["sealed_opened"] == []
+    for n, m in man["models"].items():
+        f = os.path.join("out_v6", m["file"])
+        assert E.V.sha256(f) == m["file_sha256"], n
+        assert E.sha_bytes(gzip.decompress(open(f, "rb").read())) == m["model_sha256"], n
+    fl = json.load(open("out_v6/h1_models/feature_lists.json"))
+    assert E.V.sha256("out_v6/h1_models/feature_lists.json") == man["feature_lists_file_sha256"]
+    assert all(E.P.canonical_sha(v["features"]) == v["sha256"] == man["models"][n]["features_sha256"] for n, v in fl.items())
+    assert E.V.sha256("out_v6/h1_models/train_ciks.txt") == man["train_ciks"]["file_sha256"]
+    assert not os.path.exists("out_v6/h1") and not os.path.exists("work_h1")       # E3 nevykdytas
