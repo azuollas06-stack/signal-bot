@@ -181,4 +181,37 @@ Visa tai užfiksuota juodraštyje **prieš** bet kokius H1 duomenis.
 4. **E3** – leidimas materializuoti H1 požymius ir būsenas (etiketės užantspauduotos), su atkuriamumo, PIT ir poslinkio ataskaita.
 5. **E4** – atskiras leidimas vieną kartą atverti H1 rezultatus.
 
-**STOP.** H1 rezultatų neatvėriau. Laukiu jūsų sprendimų.
+## 11. Papildymas (2026-12-10): savininko sprendimai S1–S6 ir S3 statistinis auditas
+
+**Sprendimai:**
+- S1 – `qv_q12_v1` neįtraukiamas;
+- S2 – A (vienas ≤ 2021 modelis);
+- S4 – Yahoo kainų pogrupis praleidžiamas;
+- S5 – ≥ 30 / ≥ 30 / ≥ 70 %;
+- S6 – XGBoost pirminis, kiti aprašomieji.
+
+**S3 auditas (`v6/h1_stats.py`, `v6/h1_stats_audit.py`, `out_v6/h1_readiness/h1_stats_audit.json`):**
+1. **Ankstesnė p formulė** (1 + #{Δ* ≤ 0}) / (B + 1) yra necentruoto bootstrap pasiskirstymo uodega, t. y. procentilių PI inversija. Ji validi tik esant pivotiškumo arba simetrijos prielaidai, todėl **atsisakyta**.
+2. **Pakeista:**
+   - ΔAUC – porinis DeLong testas;
+   - ΔPR-AUC – centruotas Wald testas su porinio įmonių bootstrap SE.
+
+   Bootstrap vienetas – CIK. Visos įmonės eilutės imamos kartu, poros išsaugomos, B = 10 000, fiksuotos sėklos.
+3. **Simuliacijos (sintetiniai duomenys):**
+   - I rūšies klaida 0,050–0,060 trijuose H0 scenarijuose: normalus, t3, 8 % dažnis (MC SE 0,011);
+   - galia 0,90–0,93;
+   - DeLong = tiesioginis skaičiavimas (1e-16);
+   - DeLong SE ≈ bootstrap SE.
+4. **Pirmos simuliacijos versijos klaida (dokumentuota).** t3 scenarijus nebuvo tikra H0 (skirtingi triukšmo pasiskirstymai), todėl visi metodai atmetė ~13 %. Konstrukcija pataisyta į sukeičiamą; rezultatai – 3 punkte.
+5. **Holm šeima:** ankstesnis skaičius **38 buvo klaidingas** (8 C1 hipotezės, ne 16). Teisinga šeima – **30**: 2 × (4 C1 + 11 C6). Testas tikrina, kad ji be dublikatų ir kad 11 AB-1 rinkinių skirtingi bei ne no-op.
+6. **Sprendimo taisyklės** C1, C2, C4, C5, C6, F ir INSUFFICIENT EVIDENCE įgyvendintos `decide()` ir patikrintos testais. Kiekvienas kriterijus atskirai keičia išvadą.
+
+**Patikrinta, kad H1 nebuvo skaitytas:**
+- pakartotinis auditas `80baa76` (`exp_id 763c7cbbc348`) – užantspauduotų failų atverta 0;
+- statistikos auditas – 0 užantspauduotų, 0 repo duomenų failų;
+- užantspauduotų kelių pakeitimų git'e po `cf2933b` – 0;
+- `out_v6/h1/` ir `work_h1/` neegzistuoja.
+
+**Testai:** 303 passed (294 + 9 nauji `tests/test_v6_h1_stats.py`).
+
+**STOP.** E1 commit'as nedarytas. E2, E3 ir E4 nevykdyti. H1 rezultatų neatvėriau. Laukiu jūsų patvirtinimo E1.

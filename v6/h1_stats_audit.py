@@ -88,8 +88,10 @@ def main():
                              scenario("H0 sunkios uodegos (t3)", 400, 800, 0.2, 1.0, 1.0, 0.5, "t3", 400, 12),
                              scenario("H0 mažas dažnis (8 %)", 400, 800, 0.08, 1.0, 1.0, 0.5, "normal", 400, 13),
                              scenario("H1 Δ > 0 (galia)", 150, 800, 0.2, 1.3, 1.0, 0.5, "normal", 400, 14)]}
-        res["files_opened"] = sorted(set(G.opened))
-    res["sealed_files_opened"] = [p for p in res["files_opened"] if is_sealed(os.path.join(REPO, p))]
+        opened = sorted(set(G.opened))
+    res["sealed_files_opened"] = [p for p in opened if is_sealed(p if os.path.isabs(p) else os.path.join(REPO, p))]
+    res["repo_files_opened"] = [p for p in opened if not os.path.isabs(p)]
+    res["external_library_files_opened"] = sum(os.path.isabs(p) for p in opened)   # Python bibliotekų metaduomenys (importai)
     res["seconds"] = round(time.time() - t0, 1)
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, "h1_stats_audit.json")

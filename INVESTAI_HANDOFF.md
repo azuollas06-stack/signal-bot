@@ -76,7 +76,10 @@
   - Užantspauduoti failai (`v6/h1_guard.py`): `prediction_snapshots/`, `out_v6/h1/`, `work_h1/`, `research_registry/*/2026-*`.
   - Etapai E1–E4 – kiekvienas su atskiru patvirtinimu.
   - Atvėrimas dabar – **NO-GO**.
-- **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 313 įrašų, tik papildomas.
+  - Sprendimai S1–S6 priimti (2026-12-10).
+  - S3 pataisa: DeLong (ΔAUC) + centruotas bootstrap Wald (ΔPR-AUC), porinis CIK bootstrap B = 10 000, Holm m = 30 (ne 38 – klaida ištaisyta).
+  - E1 kandidatas – `INVESTAI_H1_PREREGISTRATION_DRAFT.md` v2, **laukia patvirtinimo**.
+- **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 314 įrašų, tik papildomas.
 - **D1 imtis:** tik 43/300 turi tickerį – sutapdinimas su tiekėjais pagal CIK ir pavadinimą.
 
 ## Neišspręsta
@@ -87,7 +90,7 @@
 
 ## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
 1. **D1:** savininkas patikrina gavėjus ir tekstą (`INVESTAI_V65_D1_PROVIDER_INQUIRIES.md`) ir leidžia siųsti (be pirkimo).
-2. **H1:** sprendimai S1–S6 → E1 (galutinė registracija, commit) → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
+2. **H1:** E1 patvirtinimas (kandidatas paruoštas) → E1 (galutinė registracija, commit) → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
 Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.
