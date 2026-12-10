@@ -1,4 +1,4 @@
-# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po H1 pasirengimo audito)
+# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po H1 E1 registracijos)
 
 ## Kur esame
 - **Šaka:** `investai-v5-hybrid-intelligence` (produkcija – `main`, neliesti).
@@ -77,7 +77,7 @@
   - Etapai E1–E4 – kiekvienas su atskiru patvirtinimu.
   - Atvėrimas dabar – **NO-GO**.
   - Sprendimai S1–S6 priimti (2026-12-10).
-  - **Galutinis E1 kandidatas v4** (`INVESTAI_H1_PREREGISTRATION_DRAFT.md`) – laukia **E1 patvirtinimo**.
+  - **E1 ATLIKTA (2026-12-10):** registruota v4 (`b7f6cbb6…`) ir `v6/h1_stats.py` (`236f53ef…`). Žr. `INVESTAI_H1_E1_REGISTRATION.md`, `out_v6/h1_registration/e1_manifest.json`, git žymą `investai-h1-e1`. Keisti negalima (testas `tests/test_v6_h1_e1.py`).
   - S7 = B: C6 = robustiškumo kriterijus; D6 = grupių indėlio diagnostika (ne kriterijus).
   - Holm m = 48 (DeLong).
   - ΔPR-AUC – M1, procentilių PI 0,3125 % (galutinis auditas: klaida ≤ 0,0053, sankirta 0 / 4 000).
@@ -94,7 +94,7 @@
 
 ## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
 1. **D1:** savininkas patikrina gavėjus ir tekstą (`INVESTAI_V65_D1_PROVIDER_INQUIRIES.md`) ir leidžia siųsti (be pirkimo).
-2. **H1:** E1 patvirtinimas (galutinis kandidatas v4 paruoštas) → E1 (galutinė registracija, commit) → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
+2. **H1:** E1 atlikta → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
 Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.

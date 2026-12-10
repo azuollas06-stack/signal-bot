@@ -1,0 +1,66 @@
+{
+ "stage": "H1 E1 – išankstinės registracijos užfiksavimas",
+ "registered_utc": "2026-12-10T15:23:23+00:00",
+ "owner_approval": {
+  "when": "2026-12-10 17:20 (Europe/Vilnius)",
+  "text": "Patvirtinu E1 pagal ankstesnį nurodymą. Užregistruok H1 preregistracijos v4 ir v6/h1_stats.py Git su laiko žyma. Atlik visas numatytas patikras ir po E1 sustok."
+ },
+ "content_commit": "a10d2ee2276a2dc04d021dac2aa0552ac78ad1db",
+ "registered_files": {
+  "INVESTAI_H1_PREREGISTRATION_DRAFT.md": {
+   "sha256": "b7f6cbb666f5e4c0e4736293d3401c7cb2916a328b86e334089c083d7bbb809e",
+   "role": "Registruota H1 preregistracija v4 (tekstas nekeistas; pavadinime likęs „DRAFT“ – istorinis)"
+  },
+  "v6/h1_stats.py": {
+   "sha256": "236f53efc0c9487b12c7cd7d869afce978e9ea3c3bd988504ae70826f1bdb82c",
+   "role": "Galutinė H1 statistika (Holm m = 48, C6 = B, ΔPR-AUC = M1)"
+  },
+  "v6/h1_guard.py": {
+   "sha256": "9dcd4508ec10a7ba79dd5934550edfaa5a0dfe65e86efa6ad4b89ec93c603c81",
+   "role": "H1 užantspaudavimo apsauga"
+  }
+ },
+ "evidence_files": {
+  "out_v6/h1_readiness/h1_stats_audit_v2.json": "2849cb37d84142f13539a04bd483722c1a18d1ad148b54f36f3aeba974ddcf8e",
+  "out_v6/h1_readiness/h1_stats_tail_audit.json": "af3f10b7e72dcf14d0f1858abc79283a83711c464aaf0c122c9ad90f2cc96e4d",
+  "out_v6/h1_readiness/h1_prauc_final_audit.json": "7f36924e123e0913db440eea348553b526fa37de5f8105e4194a179c3e51c0c1",
+  "out_v6/h1_readiness/h1_readiness_audit.json": "73bf338090ec6d53b7474bfcf92e738c5760bf11c21900e1d6889412c7868764",
+  "INVESTAI_H1_VALIDATION_READINESS.md": "fd75afd397bd5ddc7cbbb1f71f61b0ffc9d11cc3d60b9a690cd1bc5283072163"
+ },
+ "frozen_artifacts": {
+  "feature_set": "885181319961a98d820d743bebdbc6d06e5deb6fd737582edc9e250df7cc5fe3",
+  "feature_registry": "e4cdae4054e3898a3a6e447362cfe91b54373eabb0f88304a84f73a246320438",
+  "targets_v63": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+  "states_v64": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9",
+  "embargo_cfg": "a6f7b573852563e698d02da0edf1bf1c5877e07b6d1462afb2aae6c1c9c24a00",
+  "v65b_results": "7826c1298386ce52cd7933fb94735c1de4c94f1666c38f9042180d44a52771e7",
+  "v65b_pooled": "04c9ba61938c41a39f32a4b31e9544ec6fa476418a18ad24f5bda6e515658c93",
+  "v65b_prereg": "06b7698b022b71fcc276a339f64876466787d0f44765202c9048636e6c09ef61",
+  "v65b_code": "4aa1c7e6eb372b0e8af6c4ccde7c21861697b801ecb4bf2ac150e448aa4bc8d8",
+  "targets_code": "4bdfe764808ff47018a54416d23e8d950a2e3b351174c723de933fb6c100329e",
+  "features_code": "9701cf22dbe886e3caf4edb133620c561ac05e25f01f6e4e4d9418ae2caece9b",
+  "formulas_code": "330e96a6758e2de9def6318adc5b67571e468a333e97c26a051bcd5a9967e300",
+  "v62_h1_audit": "e6cc6421f47ff496a2a66df7e77ac64ef93c8313618030d3efcf6ee9765ad846",
+  "data_sources_v5": "19bfa62da1da1e77d7c86cd6273b4955c1cba463778abed86663907b5f6ecf97"
+ },
+ "frozen_ids": {
+  "feature_set_canonical": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+  "targets_v63": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+  "states_v64": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9",
+  "panel_v62": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9"
+ },
+ "pre_e1_checks": {
+  "registered_sha_equal_to_presented": true,
+  "frozen_sha_all_match": true,
+  "sealed_files_opened": 0,
+  "h1_dirs_exist": false,
+  "sealed_paths_changed_since_a10d2ee": 0,
+  "pytest": "311 passed"
+ },
+ "not_done": [
+  "E2 modelių mokymas",
+  "E3 H1 materializavimas",
+  "E4 H1 atvėrimas"
+ ],
+ "rule": "Po E1 registruotų failų keisti negalima; pakeitimas = nauja registracija (testas tests/test_v6_h1_e1.py)."
+}
