@@ -3,6 +3,9 @@ name: InvestAI v6.5b pooled AUC (aprašomasis)
 # Savininko leidimas 2026-12-10 (sprendimas 2). Tik skaito V6.5b paleidimo 48500743738 prognozes – jokio mokymo, jokio V6.5b
 # pakartojimo, jokių H1 duomenų. Įmonių lygio prognozės į repo nerašomos; į repo – tik suvestinė.
 on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/v6_stage5b_pooled.yml"]
   workflow_dispatch:
 
 permissions:
