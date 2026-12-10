@@ -16,4 +16,4 @@ tests/test_v6_stage5b.py::test_determinism_same_experiment_twice[lgbm]
     eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-336 passed, 8 warnings in 144.78s (0:02:24)
+336 passed, 8 warnings in 107.48s (0:01:47)
