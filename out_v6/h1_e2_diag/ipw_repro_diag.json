@@ -1,0 +1,116 @@
+{
+ "hypothesis": "H1 E2 diagnostika (po užšaldymo): kodėl IPW prieinamumo modelio dvi nepriklausomos kopijos skyrėsi 8,7e-5 (> 1e-9 riba).\n\nHipotezė (užrašyta PRIEŠ diagnostiką): skirtingų GitHub runnerių CPU (SIMD) → paskutinių bitų skirtumai pandas / numpy statistikose\n(kvantiliai, medianos, vidurkiai, std) → liblinear sustabdymo tolerancija (1e-4) juos padidina blogai sąlygotame 72 požymių modelyje.",
+ "runners": [
+  {
+   "cpu": {
+    "model_name": "",
+    "avx512f": false,
+    "avx2": false,
+    "n_cpu": 4
+   },
+   "models": {
+    "pars_logit": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "9df58cfec5a8caed0cbcf56ddcea41516ae77c5eb434da84005a9ac91dd21aa9",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    },
+    "ipw_availability": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "a10d554f0afea760033ba1388420d6fbc02ded02fbb55aacea54aedd122a4c49",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    }
+   },
+   "sealed_opened": []
+  },
+  {
+   "cpu": {
+    "model_name": "",
+    "avx512f": false,
+    "avx2": false,
+    "n_cpu": 4
+   },
+   "models": {
+    "pars_logit": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "9df58cfec5a8caed0cbcf56ddcea41516ae77c5eb434da84005a9ac91dd21aa9",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    },
+    "ipw_availability": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "a10d554f0afea760033ba1388420d6fbc02ded02fbb55aacea54aedd122a4c49",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    }
+   },
+   "sealed_opened": []
+  },
+  {
+   "cpu": {
+    "model_name": "",
+    "avx512f": false,
+    "avx2": false,
+    "n_cpu": 4
+   },
+   "models": {
+    "pars_logit": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "9df58cfec5a8caed0cbcf56ddcea41516ae77c5eb434da84005a9ac91dd21aa9",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    },
+    "ipw_availability": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "a10d554f0afea760033ba1388420d6fbc02ded02fbb55aacea54aedd122a4c49",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    }
+   },
+   "sealed_opened": []
+  },
+  {
+   "cpu": {
+    "model_name": "",
+    "avx512f": false,
+    "avx2": false,
+    "n_cpu": 4
+   },
+   "models": {
+    "pars_logit": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "9df58cfec5a8caed0cbcf56ddcea41516ae77c5eb434da84005a9ac91dd21aa9",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    },
+    "ipw_availability": {
+     "same_runner_two_fits_bytes_identical": true,
+     "same_runner_two_fits_max_abs_diff": 0.0,
+     "fresh_fit_pred_sha256": "a10d554f0afea760033ba1388420d6fbc02ded02fbb55aacea54aedd122a4c49",
+     "fresh_vs_frozen_max_abs_diff": 0.0,
+     "frozen_reload_pred_sha_matches_manifest": true
+    }
+   },
+   "sealed_opened": []
+  }
+ ],
+ "summary": {
+  "same_runner_identical_all": true,
+  "frozen_reload_ok_all": true,
+  "ipw_distinct_digests_per_cpu_model": {
+   "": 1
+  },
+  "ipw_distinct_digests_total": 1,
+  "ipw_max_fresh_vs_frozen": 0.0,
+  "pars_logit_max_fresh_vs_frozen": 0.0,
+  "sealed_opened": []
+ }
+}
