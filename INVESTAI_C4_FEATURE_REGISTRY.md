@@ -23,6 +23,8 @@ Neprivaloma C4 modelio požymis, bet pataisytas: `eq_issue_mcap` → NaN (reikia
 - `eq_issue_assets__prior0` – jautrumas;
 - `conc_disclosed__nan_nodata` – C4 variantas.
 
+**Dinaminė PIT patikra** (paleidimas 48640633158, `INVESTAI_C4_PIT_VERIFICATION_REPORT.md`): visi 115 požymių, visos 26 073 kūrimo eilutės – kelias A = kelias B, 0 skirtumų, 0 kilmės pažeidimų. Šaltinio tikslumas UNVERIFIED tik 8-K 2012 m. (26 požymiai × 2 377 eilutės).
+
 ## Pagal grupę
 
 | Modulis | Požymių | Pavyzdžiai |

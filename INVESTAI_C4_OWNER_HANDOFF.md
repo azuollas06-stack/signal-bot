@@ -1,36 +1,55 @@
-# INVESTAI C4 – trumpas perdavimas savininkui (2026-12-10)
+# INVESTAI C4 – perdavimas savininkui (2026-12-10, atnaujinta po įgyvendinimo)
 
-**Šaka:** `investai-c4-pit-audit` (nuo `investai-overnight-audit` @ `32e1eec`). Tik nauji failai. `main` neliestas.
+- **Šakos:**
+  - `investai-c4-impl` – įgyvendinimas ir patikra (iš `investai-c4-pit-audit`).
+  - `investai-c4-pit-audit` – ankstesnis auditas.
+- Tik nauji failai ir C4 dokumentai. `main` neliestas. Jokio mokymo, prognozių, H1, E3 / E4.
 
 ## Būklė
 
-- **PIT užterštumas patvirtintas 2 modelio požymiuose:**
-  - `eq_issue_assets` – 2 321 eilutė su ateities faktais + 992, kur trūkstama reikšmė virto 0 (iš viso 12,7 %);
-  - `n_quarters_hist` – 53 eilutės (0,2 %).
-- **Dinamiškai patikrinta** 79 iš 115 požymių. 36 (8-K, NT, FS&Notes, sąveikos) – tik statiškai ir H1 E3 dinamika.
-- **Paveikti** visi V4 / V5 / V6.5a / V6.5b / E2 modeliai, išskyrus parsimoninį logit ir E2 CatBoost.
-- **V6.5b testo AUC be užterštų eilučių nekrinta** (Δ −0,0003…−0,0012). Mokymo poveikis nežinomas.
-- **C4:**
-  - švaraus PIT prototipas `v7_pit_clean/` + 13 testų;
-  - specifikacija;
-  - preregistracijos juodraštis.
-- **D1:** 150 / 300 HIGH tickerių (iki tol – 43 SEC tickeriai). Rasta ~39 „išėjusių“, kurios tebeveikia – reikia peržiūros.
-- **Saugumas:**
-  - atvirų paslapčių istorijoje nerasta;
-  - rizikos – bendras svetainės slaptažodis, vieša šifruota istorija, statinis AI rakto modelis, worker'io ribojimai nežinomi.
+1. **C4 požymių kelias `pit_clean_v1` įgyvendintas:** 115 / 115 požymių. Registras su visais laukais. 23 nauji testai.
+2. **Dviguba PIT patikra – PASS:**
+   - kelias A = kelias B visiems 115 požymių × 26 073 kūrimo eilutėms;
+   - 0 kilmės pažeidimų.
+3. **V6.3 etiketės** sutampa 40 760 / 40 760 (perskaičiuota užšaldyta logika su dabartiniais SEC duomenimis).
+4. **Nauja svarbi išvada.** V6.2 nutekėjimas apima **visus 79** faktų modelio požymius, ne 2. Priežastis – užšaldytas TTM kūrėjas priskiria tik einamojo YTD pateikimo datą (`mb_data.py` 115–122). Ankstesnis V6.5b poveikio įvertinimas (AUC Δ ≈ −0,001) per siauras. E1 / E2 / V6.5b lieka užšaldyti, bet žymimi kaip turintys platesnį nutekėjimą.
+5. **Archyvas nesukurtas** – reikia privačios saugyklos.
+6. **42 požymiai** laukia semantikos ar šaltinio sprendimo (16 – „trūksta → 0“; 26 – 8-K).
 
-## Sprendimai jums
+## Dokumentai
 
-1. **C4 juodraštis** – patvirtinti / pataisyti; 9 sk. klausimai: pataisymų politika, `eq_issue_assets` imputacija, etikečių šaltinis, H1 vaidmuo, archyvas.
-2. **V7.1 2026-12-31:** A tipo (aiškiai pažymėtas, tik aprašomasis) arba praleisti.
-3. **H1 E3 likimas:** su E2 (užterštas) – tik kaip istorinis, pažymėtas rezultatas; arba atidėti, kol bus C4 ir atskira H1 registracija.
-4. **D1:** leisti rankinę 96 įmonių peržiūrą (57 MEDIUM + 39 tebeveikiančios).
-5. **Produkcija:** peržiūrėti worker'io kodą ir ribojimus.
+| Failas | Turinys |
+|---|---|
+| `INVESTAI_C4_IMPLEMENTATION_REPORT.md` | Architektūra, apribojimai, D1 lapas, Worker kontrolinis sąrašas |
+| `INVESTAI_C4_FEATURE_REGISTRY.md` | 115 požymių |
+| `INVESTAI_C4_PIT_VERIFICATION_REPORT.md` | Patikra ir V6.2 palyginimas |
+| `INVESTAI_C4_SOURCE_ARCHIVE_MANIFEST.md` | SHA ir archyvo procedūra |
+| `INVESTAI_C4_LABEL_RECONCILIATION.md` | Etikečių suderinimas |
+| `INVESTAI_C4_FINAL_PREREGISTRATION_DRAFT.md` | Galutinės registracijos juodraštis |
+
+**Duomenys:**
+- `out_c4/pit_verification_summary.json`;
+- `out_c4/parts/*.json`;
+- `out_c4/source_manifest.json` (kopija `v7_pit_clean/source_manifest.json`);
+- `out_c4/d1_manual_review_worksheet.csv` (74 įmonės).
+
+## Sprendimai jums (prieš duomenų rinkinio kūrimą)
+
+1. **Archyvas:** kur privati nekintama saugykla (jūsų paskyra; jokių pirkimų be leidimo).
+2. **16 požymių semantika:** C4 griežta (trūksta → NaN) kaip pagrindinė ir užšaldyta kaip jautrumo – rekomenduojama. Arba užšaldyta kaip pagrindinė.
+3. **8-K:** priimti bulk šaltinį su dokumentuotu 0,54 % neatitikimu ir 2012 m. „nepatikrinama“; arba atkurti iš kanoninio indekso (2012 m. vis tiek negalima).
+4. **`eq_issue_assets`:** palikti (NaN 76 % eilučių) arba išmesti prieš registraciją.
+5. **2018 aprėptis:** priimti NaN (306 eilutės) arba apibrėžti PIT žymų sujungimą.
+6. **Ar leisti** V6.5b kūrimo prognozių poveikio įvertinimą su platesniu užterštumu (be mokymo, be H1).
+7. **D1 lapas:** rankinė peržiūra (74 įmonės).
+8. **Worker kontrolinis sąrašas:** 12 punktų Cloudflare skydelyje.
 
 ## Rekomendacija
 
-**C4 mokymui – NO-GO dabar; GO tik po:**
-- (a) C4 registracijos;
-- (b) `pit_clean_v1` visų 115 požymių įgyvendinimo;
-- (c) dvigubos PIT patikros be skirtumų visoms eilutėms;
-- (d) archyvuotos SEC versijos.
+| Etapas | Sprendimas |
+|---|---|
+| Įgyvendinimas | **GO** (užbaigtas; laukia semantikos sprendimų) |
+| Duomenų rinkinio kūrimas | **NO-GO**, kol nėra archyvo ir 1–5 sprendimų |
+| Mokymas | **NO-GO** |
+
+Kitas patvirtinimas – registracija (po 1–5 sprendimų), tada duomenų rinkinys iš archyvo ir pakartota PIT patikra.

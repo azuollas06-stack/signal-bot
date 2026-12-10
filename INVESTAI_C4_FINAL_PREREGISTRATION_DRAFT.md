@@ -135,6 +135,12 @@ Jei pasirenkama (a), 15 faktų požymių griežtos versijos dar turi būti įgyv
 | 4 | H1 nenaudojamas | Jokio H1 kodo C4 kelyje; guard | Nėra |
 | 5 | Privatus nekintamas archyvas | Procedūra ir manifestas; **saugykla nepaskirta** | Juodraštyje vieta buvo atvira – dabar privatus. **Blokatorius** |
 
+**Nauji faktai iš dvigubos PIT patikros** (paleidimas 48640633158):
+- **Kelias A = kelias B** visiems 115 požymių × 26 073 eilutėms. PIT vartų taisyklė (7 sk.) šiame šaltinio parsiuntime **įvykdyta**. Duomenų rinkinio kūrimo metu ją reikia pakartoti su archyvuotu šaltiniu.
+- **V6.2 nutekėjimas platesnis:** 79 / 79 faktų modelio požymiai (F1 → F2, 62 426 langeliai). Ankstesnis 2 požymių įvertinimas per siauras. Todėl palyginimas su V6.5b (7 sk., „Ataskaita“) **nėra palyginimas su švariu etalonu** – V6.5b skaičiai žymimi kaip turintys žinomą nutekėjimą. C4 sėkmės kriterijai lyginami su etalonais, apskaičiuotais iš `pit_clean_v1`, ne su V6.5b.
+- **`eq_issue_assets`** pagrindinėje versijoje NaN 76 % eilučių. Reikia patvirtinti, kad toks retas požymis paliekamas modelyje (alternatyva – išmesti; tai būtų požymių aibės pakeitimas prieš registraciją).
+- **2018 m. aprėptis:** 306 eilutės be pajamų t metu (ASC 606 žymų perėjimas; V6.2 reikšmės rėmėsi vėliau pateiktais faktais). Sprendimas: priimti kaip NaN arba prieš registraciją apibrėžti žymų sujungimo taisyklę, naudojančią tik ≤ t faktus.
+
 **Nauji neaiškumai** (iki registracijos):
 - 4 sk. semantika (16 požymių);
 - 8-K šaltinis;

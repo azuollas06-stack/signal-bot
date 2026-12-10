@@ -76,7 +76,16 @@ Rinkos kapitalizacija (Yahoo) nenaudojama. Modelio požymių nepriklausomumas nu
 
 ## 4. Patikros rezultatai
 
-Žr. `INVESTAI_C4_PIT_VERIFICATION_REPORT.md` (paleidimas 48638797528) ir `out_c4/pit_verification_summary.json`.
+Paleidimas 48640633158 (pirmas, 48638797528, nutrūko dėl runner'io atminties; ištaisyta įkeliant po vieną įmonę). Smulkiau – `INVESTAI_C4_PIT_VERIFICATION_REPORT.md` ir `out_c4/pit_verification_summary.json`.
+
+| Patikra | Rezultatas |
+|---|---|
+| Kelias A = kelias B | ✅ 115 požymių × 26 073 eilutės |
+| Kilmė | ✅ 0 pažeidimų |
+| Etiketės | 40 760 / 40 760 V6.3 sutampa |
+| Visas testų rinkinys (Actions) | 381 passed |
+
+**Nauja svarbi išvada:** V6.2 PIT nutekėjimas apima visus 79 faktų modelio požymius (62 426 langeliai), ne tik 2. Priežastis – užšaldyto TTM kūrėjo pateikimo datos priskyrimas (`mb_data.py` 115–122). C4 to išvengia, nes apkarpo žalius faktus prieš kūrimą.
 
 ## 5. Apribojimai
 
