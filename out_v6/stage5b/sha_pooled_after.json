@@ -1,0 +1,21 @@
+{
+ "generated": "2026-12-10T10:56:38+00:00",
+ "feature_set": {
+  "expected": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+  "stored": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+  "recomputed": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c"
+ },
+ "targets_v63": {
+  "expected": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+  "actual": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd"
+ },
+ "states_v64": {
+  "expected": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9",
+  "actual": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9"
+ },
+ "panel_v62": {
+  "expected": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+  "actual": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9"
+ },
+ "all_match": true
+}

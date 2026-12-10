@@ -1,0 +1,483 @@
+{
+ "stage": "V6.5b papildomas",
+ "label": "APRAŠOMASIS – priėmimo sprendimų nekeičia",
+ "source_run": 48500743738,
+ "source_results_commit": "184a507504a370800a55ca32c086315824642bc7",
+ "generated": "2026-12-10T10:56:31+00:00",
+ "targets": {
+  "hg_biz_g12_v1": {
+   "test_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "prevalence_by_year": {
+    "2015": 0.1247,
+    "2016": 0.1732,
+    "2017": 0.1899,
+    "2018": 0.1471,
+    "2019": 0.1264,
+    "2020": 0.2999,
+    "2021": 0.3325
+   },
+   "models": {
+    "logit": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.7815,
+     "pooled_prauc": 0.5044,
+     "pooled_auc_year_ranked": 0.7679,
+     "annual_mean_auc": 0.7933,
+     "per_year_auc": {
+      "2015": 0.8387,
+      "2016": 0.8068,
+      "2017": 0.7899,
+      "2018": 0.8359,
+      "2019": 0.8382,
+      "2020": 0.6867,
+      "2021": 0.7572
+     },
+     "annual_mean_auc_reported": 0.7933,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0118
+    },
+    "rf": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.8334,
+     "pooled_prauc": 0.5734,
+     "pooled_auc_year_ranked": 0.8147,
+     "annual_mean_auc": 0.8376,
+     "per_year_auc": {
+      "2015": 0.8487,
+      "2016": 0.8504,
+      "2017": 0.8486,
+      "2018": 0.8704,
+      "2019": 0.876,
+      "2020": 0.7563,
+      "2021": 0.8127
+     },
+     "annual_mean_auc_reported": 0.8376,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0042
+    },
+    "hgb": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.833,
+     "pooled_prauc": 0.5727,
+     "pooled_auc_year_ranked": 0.8183,
+     "annual_mean_auc": 0.8417,
+     "per_year_auc": {
+      "2015": 0.8643,
+      "2016": 0.8608,
+      "2017": 0.843,
+      "2018": 0.8707,
+      "2019": 0.8773,
+      "2020": 0.7568,
+      "2021": 0.8188
+     },
+     "annual_mean_auc_reported": 0.8417,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0087
+    },
+    "xgb": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.8354,
+     "pooled_prauc": 0.5735,
+     "pooled_auc_year_ranked": 0.8199,
+     "annual_mean_auc": 0.8425,
+     "per_year_auc": {
+      "2015": 0.8625,
+      "2016": 0.8622,
+      "2017": 0.8401,
+      "2018": 0.8688,
+      "2019": 0.8781,
+      "2020": 0.7596,
+      "2021": 0.8259
+     },
+     "annual_mean_auc_reported": 0.8425,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0071
+    },
+    "lgbm": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.832,
+     "pooled_prauc": 0.5663,
+     "pooled_auc_year_ranked": 0.8154,
+     "annual_mean_auc": 0.8389,
+     "per_year_auc": {
+      "2015": 0.8611,
+      "2016": 0.8554,
+      "2017": 0.8449,
+      "2018": 0.8678,
+      "2019": 0.8767,
+      "2020": 0.7476,
+      "2021": 0.8189
+     },
+     "annual_mean_auc_reported": 0.8389,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0069
+    },
+    "cat": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.8294,
+     "pooled_prauc": 0.5696,
+     "pooled_auc_year_ranked": 0.816,
+     "annual_mean_auc": 0.838,
+     "per_year_auc": {
+      "2015": 0.8552,
+      "2016": 0.8499,
+      "2017": 0.8438,
+      "2018": 0.8713,
+      "2019": 0.8681,
+      "2020": 0.7524,
+      "2021": 0.8257
+     },
+     "annual_mean_auc_reported": 0.838,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0086
+    }
+   },
+   "baselines": {
+    "last_growth": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.6159,
+     "pooled_prauc": 0.3345,
+     "pooled_auc_year_ranked": 0.6126,
+     "annual_mean_auc": 0.6278,
+     "per_year_auc": {
+      "2015": 0.7174,
+      "2016": 0.5649,
+      "2017": 0.6807,
+      "2018": 0.6096,
+      "2019": 0.6578,
+      "2020": 0.5634,
+      "2021": 0.6007
+     },
+     "annual_mean_auc_reported": 0.6278,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0119
+    },
+    "accel": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.5801,
+     "pooled_prauc": 0.2533,
+     "pooled_auc_year_ranked": 0.5922,
+     "annual_mean_auc": 0.575,
+     "per_year_auc": {
+      "2015": 0.5763,
+      "2016": 0.607,
+      "2017": 0.5601,
+      "2018": 0.5818,
+      "2019": 0.5372,
+      "2020": 0.5953,
+      "2021": 0.5672
+     },
+     "annual_mean_auc_reported": 0.575,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": 0.0051
+    },
+    "size": {
+     "n": 15213,
+     "pos": 3078,
+     "pooled_auc": 0.5758,
+     "pooled_prauc": 0.2476,
+     "pooled_auc_year_ranked": 0.5745,
+     "annual_mean_auc": 0.5805,
+     "per_year_auc": {
+      "2015": 0.5904,
+      "2016": 0.5684,
+      "2017": 0.5781,
+      "2018": 0.5932,
+      "2019": 0.6006,
+      "2020": 0.5465,
+      "2021": 0.586
+     },
+     "annual_mean_auc_reported": 0.5805,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0047
+    },
+    "random": {
+     "pooled_auc": 0.5,
+     "note": "analitinis"
+    }
+   },
+   "files": {
+    "logit": {
+     "sha256": "464572ca572be3c5a6c1d35880d1fbcdd48391620d9d24b407d4fee61b4edde9",
+     "rows": 299579
+    },
+    "rf": {
+     "sha256": "8951f65486bdc50d7bb534005a8dbaf050587d43d16920acd8a40ba638a0e572",
+     "rows": 316079
+    },
+    "hgb": {
+     "sha256": "e4fa507126f7dba106ec1cb98b61ffdc077569c7349919025cd1ec7c7dfa97e4",
+     "rows": 332579
+    },
+    "xgb": {
+     "sha256": "f4385e54bf32d7d10e6eb3bb01fd1ba86e349d1df49e7524b483c972a381aee2",
+     "rows": 316079
+    },
+    "lgbm": {
+     "sha256": "8df721e39a89621e8658b91c8af2e0cd2363a3519fd64b61cf1282d88d3e8e80",
+     "rows": 332579
+    },
+    "cat": {
+     "sha256": "ec8ec7b75023f69b8da142af326dc140d4866b79c6080098a74c1f2f95b50ca8",
+     "rows": 316079
+    }
+   },
+   "notes": [
+    "Parsimoninis logit (stipriausias etalonas) nepateikiamas: jo balams reikėtų iš naujo mokyti modelį (draudžiama)."
+   ]
+  },
+  "qv_q12_v1": {
+   "test_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "prevalence_by_year": {
+    "2015": 0.568,
+    "2016": 0.572,
+    "2017": 0.5774,
+    "2018": 0.552,
+    "2019": 0.497,
+    "2020": 0.5303,
+    "2021": 0.4282
+   },
+   "models": {
+    "logit": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.9088,
+     "pooled_prauc": 0.9069,
+     "pooled_auc_year_ranked": 0.9065,
+     "annual_mean_auc": 0.911,
+     "per_year_auc": {
+      "2015": 0.9118,
+      "2016": 0.9151,
+      "2017": 0.9195,
+      "2018": 0.9106,
+      "2019": 0.8942,
+      "2020": 0.9187,
+      "2021": 0.907
+     },
+     "annual_mean_auc_reported": 0.911,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0022
+    },
+    "rf": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.9175,
+     "pooled_prauc": 0.9159,
+     "pooled_auc_year_ranked": 0.9159,
+     "annual_mean_auc": 0.9207,
+     "per_year_auc": {
+      "2015": 0.9267,
+      "2016": 0.9234,
+      "2017": 0.9351,
+      "2018": 0.9213,
+      "2019": 0.8978,
+      "2020": 0.9288,
+      "2021": 0.9116
+     },
+     "annual_mean_auc_reported": 0.9207,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0032
+    },
+    "hgb": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.9214,
+     "pooled_prauc": 0.9236,
+     "pooled_auc_year_ranked": 0.9183,
+     "annual_mean_auc": 0.923,
+     "per_year_auc": {
+      "2015": 0.9275,
+      "2016": 0.9254,
+      "2017": 0.9335,
+      "2018": 0.9218,
+      "2019": 0.9028,
+      "2020": 0.9311,
+      "2021": 0.9189
+     },
+     "annual_mean_auc_reported": 0.923,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0016
+    },
+    "xgb": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.9209,
+     "pooled_prauc": 0.9203,
+     "pooled_auc_year_ranked": 0.9187,
+     "annual_mean_auc": 0.9233,
+     "per_year_auc": {
+      "2015": 0.9316,
+      "2016": 0.9225,
+      "2017": 0.9346,
+      "2018": 0.9223,
+      "2019": 0.9027,
+      "2020": 0.9308,
+      "2021": 0.9191
+     },
+     "annual_mean_auc_reported": 0.9233,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0024
+    },
+    "lgbm": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.9213,
+     "pooled_prauc": 0.9229,
+     "pooled_auc_year_ranked": 0.9185,
+     "annual_mean_auc": 0.9232,
+     "per_year_auc": {
+      "2015": 0.9286,
+      "2016": 0.923,
+      "2017": 0.9345,
+      "2018": 0.9237,
+      "2019": 0.902,
+      "2020": 0.9309,
+      "2021": 0.9196
+     },
+     "annual_mean_auc_reported": 0.9232,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0019
+    },
+    "cat": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.9204,
+     "pooled_prauc": 0.9204,
+     "pooled_auc_year_ranked": 0.9181,
+     "annual_mean_auc": 0.9228,
+     "per_year_auc": {
+      "2015": 0.9303,
+      "2016": 0.9236,
+      "2017": 0.9349,
+      "2018": 0.9211,
+      "2019": 0.9023,
+      "2020": 0.9286,
+      "2021": 0.9186
+     },
+     "annual_mean_auc_reported": 0.9228,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0024
+    }
+   },
+   "baselines": {
+    "quality_rule": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.8391,
+     "pooled_prauc": 0.8291,
+     "pooled_auc_year_ranked": 0.8383,
+     "annual_mean_auc": 0.8418,
+     "per_year_auc": {
+      "2015": 0.849,
+      "2016": 0.8464,
+      "2017": 0.8466,
+      "2018": 0.8369,
+      "2019": 0.7975,
+      "2020": 0.8639,
+      "2021": 0.8523
+     },
+     "annual_mean_auc_reported": 0.8418,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0027
+    },
+    "fcf_margin_rule": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.811,
+     "pooled_prauc": 0.7444,
+     "pooled_auc_year_ranked": 0.8085,
+     "annual_mean_auc": 0.8113,
+     "per_year_auc": {
+      "2015": 0.7938,
+      "2016": 0.816,
+      "2017": 0.8208,
+      "2018": 0.805,
+      "2019": 0.7741,
+      "2020": 0.8238,
+      "2021": 0.8456
+     },
+     "annual_mean_auc_reported": 0.8113,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": -0.0003
+    },
+    "piotroski": {
+     "n": 13870,
+     "pos": 7345,
+     "pooled_auc": 0.7979,
+     "pooled_prauc": 0.7712,
+     "pooled_auc_year_ranked": 0.7946,
+     "annual_mean_auc": 0.7966,
+     "per_year_auc": {
+      "2015": 0.7926,
+      "2016": 0.8005,
+      "2017": 0.798,
+      "2018": 0.7865,
+      "2019": 0.778,
+      "2020": 0.8263,
+      "2021": 0.7947
+     },
+     "annual_mean_auc_reported": 0.7966,
+     "consistency_ok": true,
+     "pooled_minus_annual_mean": 0.0013
+    },
+    "random": {
+     "pooled_auc": 0.5,
+     "note": "analitinis"
+    }
+   },
+   "files": {
+    "logit": {
+     "sha256": "d4c8a12b23839165e8126615a86787ad9808fc6cb86c67abcc9697ce9cd3c39d",
+     "rows": 319419
+    },
+    "rf": {
+     "sha256": "f3e32b7594b9f3d7663ce9b591d680593a835d464ff2e33a67fdaf5ce488907b",
+     "rows": 337010
+    },
+    "hgb": {
+     "sha256": "d85cd7fe3521120048559a7eca4098f3fb02636723e99e3f6f38b2677567ec20",
+     "rows": 354601
+    },
+    "xgb": {
+     "sha256": "ada75269041dc33ad9781760bdac40772ec1491ecf5ff6395d8a85f808806dd0",
+     "rows": 337010
+    },
+    "lgbm": {
+     "sha256": "927cd51e46cef80051efef2d0d44a962bd21b050e0a50cf4f4b803a1307f154a",
+     "rows": 354601
+    },
+    "cat": {
+     "sha256": "c50d21cc3e1ec03c0e78be321d3878fdf2f7830b7ee619e1428b86e09fc0f508",
+     "rows": 337010
+    }
+   },
+   "notes": [
+    "Parsimoninis logit (stipriausias etalonas) nepateikiamas: jo balams reikėtų iš naujo mokyti modelį (draudžiama)."
+   ]
+  }
+ }
+}
