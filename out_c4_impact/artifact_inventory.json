@@ -1,0 +1,109 @@
+{
+ "generated": "2026-12-10",
+ "v65b_run": 48500743738,
+ "v65b_run_branch": "investai-v5-hybrid-intelligence",
+ "artifacts": [
+  {
+   "digest": "sha256:bedb206882b3dba62998b0e34149198ea1c7cab064ba72bb7791fbffd0974ffa",
+   "expires_at": "2026-12-13T08:03:06Z",
+   "id": 16380233914,
+   "name": "v65b-pre",
+   "size_in_bytes": 937
+  },
+  {
+   "digest": "sha256:a46a6dd561ab71de1f4d5ddf060c7c12dd5c1616a294b3265770bd4c1ef137fe",
+   "expires_at": "2026-12-13T08:08:35Z",
+   "id": 16379414232,
+   "name": "v65b-pred-hg_biz_g12_v1-cat",
+   "size_in_bytes": 4369186
+  },
+  {
+   "digest": "sha256:7cebccde6b04f6faefb0bdaaba3a6e9bdb1165fbab1cb6d8bb85ccf2b0304f54",
+   "expires_at": "2026-12-13T08:06:59Z",
+   "id": 16379764515,
+   "name": "v65b-pred-hg_biz_g12_v1-hgb",
+   "size_in_bytes": 4585775
+  },
+  {
+   "digest": "sha256:b262f7d33430953c6c72b467f985580584b49e7fc33630b4b9ab78a15131dbb1",
+   "expires_at": "2026-12-13T08:06:54Z",
+   "id": 16379803117,
+   "name": "v65b-pred-hg_biz_g12_v1-lgbm",
+   "size_in_bytes": 4587143
+  },
+  {
+   "digest": "sha256:63c9be3d6fda20b1e924b3201143318880f62fa0e04f139cab2837da0fd4532b",
+   "expires_at": "2026-12-13T08:04:38Z",
+   "id": 16380592570,
+   "name": "v65b-pred-hg_biz_g12_v1-logit",
+   "size_in_bytes": 4121608
+  },
+  {
+   "digest": "sha256:a16c9878cc422420771f7eee88f1f8334e3f7f7e4974c7be00c6e236c5a86b0d",
+   "expires_at": "2026-12-13T08:19:22Z",
+   "id": 16381880580,
+   "name": "v65b-pred-hg_biz_g12_v1-rf",
+   "size_in_bytes": 4372505
+  },
+  {
+   "digest": "sha256:48a2551650c230b13ca12990235ec6a5f3d759fd724b56383ee471b6982e547d",
+   "expires_at": "2026-12-13T08:06:39Z",
+   "id": 16380034962,
+   "name": "v65b-pred-hg_biz_g12_v1-xgb",
+   "size_in_bytes": 2897427
+  },
+  {
+   "digest": "sha256:342432854ea1f881d839f3fc10fdfbdabc0dcd3e36b70053c6a94a82b04f71e2",
+   "expires_at": "2026-12-13T08:10:08Z",
+   "id": 16381485034,
+   "name": "v65b-pred-qv_q12_v1-cat",
+   "size_in_bytes": 4619694
+  },
+  {
+   "digest": "sha256:644ee07ede59350735f5718cf65c7c44270547a532624a4f433cab436f36225b",
+   "expires_at": "2026-12-13T08:07:21Z",
+   "id": 16380910117,
+   "name": "v65b-pred-qv_q12_v1-hgb",
+   "size_in_bytes": 4845431
+  },
+  {
+   "digest": "sha256:ec2e787fb990210379e116e25835785a7cfec3abe82d89ec6e47eb1eb956b5f3",
+   "expires_at": "2026-12-13T08:06:21Z",
+   "id": 16379988275,
+   "name": "v65b-pred-qv_q12_v1-lgbm",
+   "size_in_bytes": 4839901
+  },
+  {
+   "digest": "sha256:ab8dbe385551e0eb9ec89b25283df619cd0509d56d1cd88790b18adac25e6700",
+   "expires_at": "2026-12-13T08:04:07Z",
+   "id": 16380723596,
+   "name": "v65b-pred-qv_q12_v1-logit",
+   "size_in_bytes": 4395663
+  },
+  {
+   "digest": "sha256:b947b26e789dfcc2ed82a2a7fd1bde82baf195a2e4c2ce67a5717ba83f25e705",
+   "expires_at": "2026-12-13T08:15:00Z",
+   "id": 16381540314,
+   "name": "v65b-pred-qv_q12_v1-rf",
+   "size_in_bytes": 4625838
+  },
+  {
+   "digest": "sha256:ecd769b4cd8a2ccc2bf4b8518905791f00e1022ee1b6ec0c4d3ab8e885264c70",
+   "expires_at": "2026-12-13T08:06:43Z",
+   "id": 16380693206,
+   "name": "v65b-pred-qv_q12_v1-xgb",
+   "size_in_bytes": 3054201
+  }
+ ],
+ "v62_panel": {
+  "run": 47643988739,
+  "name": "v62-panel",
+  "id": 15986368886,
+  "digest": "sha256:b7b3a88683fb56852cce95afb6ca9a84f8a550181f8c757019cfff1379451f2d",
+  "expires_at": "2027-01-05T12:05:14Z"
+ },
+ "v65b_model_files_found": 0,
+ "evidence_no_models": "v6/experiments_v65b.py 367-372: fit_final -> predict_proba -> scores appended; model object not persisted. Artifacts contain pred_<target>_<algo>.csv.gz and .json (cfg, n_iter per year) only.",
+ "c4_feature_table_saved": false,
+ "status": "STOP \u2013 b\u016btinas artefaktas (u\u017e\u0161aldyti V6.5b modeliai) neegzistuoja"
+}
