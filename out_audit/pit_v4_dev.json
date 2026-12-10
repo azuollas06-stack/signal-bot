@@ -1,0 +1,92 @@
+{
+ "generated": "2026-12-10T18:13:14+00:00",
+ "scope": "kūrimo 2012–2021 eilutės (V6.2 lentelė)",
+ "companyfacts_sha256": "9a094b21d2d57fe1e5bc1f442750f0b041fab0f77c8197c63f14e625c6c59247",
+ "rows_checked": 26073,
+ "diffs": {
+  "v4_extra|acq_int": {
+   "model_feature": false,
+   "by_type": {
+    "full_value_trunc_nan_zero": {
+     "total": 3120,
+     "by_year": {
+      "2012": 529,
+      "2013": 448,
+      "2014": 397,
+      "2015": 336,
+      "2016": 302,
+      "2017": 247,
+      "2018": 229,
+      "2019": 200,
+      "2020": 209,
+      "2021": 223
+     }
+    }
+   },
+   "examples": [
+    {
+     "cik": 5272,
+     "t": "2012-12-31",
+     "full": 0.0,
+     "trunc": null
+    },
+    {
+     "cik": 2098,
+     "t": "2012-12-31",
+     "full": 0.0,
+     "trunc": null
+    },
+    {
+     "cik": 7431,
+     "t": "2012-12-31",
+     "full": 0.0,
+     "trunc": null
+    }
+   ]
+  },
+  "v6_fund|n_quarters_hist": {
+   "model_feature": true,
+   "by_type": {
+    "full_value_trunc_nan_zero": {
+     "total": 53,
+     "by_year": {
+      "2012": 11,
+      "2013": 7,
+      "2014": 8,
+      "2015": 6,
+      "2016": 8,
+      "2017": 5,
+      "2018": 3,
+      "2019": 2,
+      "2020": 1,
+      "2021": 2
+     }
+    }
+   },
+   "examples": [
+    {
+     "cik": 712770,
+     "t": "2012-12-31",
+     "full": 0.0,
+     "trunc": null
+    },
+    {
+     "cik": 927628,
+     "t": "2012-12-31",
+     "full": 0.0,
+     "trunc": null
+    },
+    {
+     "cik": 1021561,
+     "t": "2012-12-31",
+     "full": 0.0,
+     "trunc": null
+    }
+   ]
+  }
+ },
+ "model_features_affected": [
+  "n_quarters_hist"
+ ],
+ "sealed_opened": []
+}
