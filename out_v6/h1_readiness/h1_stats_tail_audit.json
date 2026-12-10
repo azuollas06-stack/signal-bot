@@ -1,0 +1,271 @@
+{
+ "generated": "2026-12-10T13:48:10+00:00",
+ "purpose": "Maži α (Holm slenksčiai) – tik sintetiniai duomenys; H1 nenaudotas",
+ "alphas": [
+  0.05,
+  0.01,
+  0.003125,
+  0.0017
+ ],
+ "scenarios": [
+  {
+   "prev": 0.2,
+   "rho": 0.5,
+   "a1": 1.0,
+   "a2": 1.0,
+   "noise1": "normal",
+   "noise2": "normal",
+   "kind": "H0",
+   "name": "H0 n=300 normalus",
+   "n": 300,
+   "seed": 41,
+   "sims": 20000,
+   "B": 2000,
+   "results": {
+    "delong_auc": {
+     "0.05": {
+      "rate": 0.04965,
+      "wilson95": [
+       0.0467,
+       0.0527
+      ],
+      "ratio_to_alpha": 0.993
+     },
+     "0.01": {
+      "rate": 0.01055,
+      "wilson95": [
+       0.0092,
+       0.0121
+      ],
+      "ratio_to_alpha": 1.055
+     },
+     "0.003125": {
+      "rate": 0.003,
+      "wilson95": [
+       0.0023,
+       0.0039
+      ],
+      "ratio_to_alpha": 0.96
+     },
+     "0.0017": {
+      "rate": 0.002,
+      "wilson95": [
+       0.0015,
+       0.0027
+      ],
+      "ratio_to_alpha": 1.176
+     }
+    },
+    "boot_wald_auc": {
+     "0.05": {
+      "rate": 0.0497,
+      "wilson95": [
+       0.0468,
+       0.0528
+      ],
+      "ratio_to_alpha": 0.994
+     },
+     "0.01": {
+      "rate": 0.0102,
+      "wilson95": [
+       0.0089,
+       0.0117
+      ],
+      "ratio_to_alpha": 1.02
+     },
+     "0.003125": {
+      "rate": 0.0031,
+      "wilson95": [
+       0.0024,
+       0.004
+      ],
+      "ratio_to_alpha": 0.992
+     },
+     "0.0017": {
+      "rate": 0.002,
+      "wilson95": [
+       0.0015,
+       0.0027
+      ],
+      "ratio_to_alpha": 1.176
+     }
+    },
+    "boot_wald_prauc": {
+     "0.05": {
+      "rate": 0.05955,
+      "wilson95": [
+       0.0564,
+       0.0629
+      ],
+      "ratio_to_alpha": 1.191
+     },
+     "0.01": {
+      "rate": 0.0132,
+      "wilson95": [
+       0.0117,
+       0.0149
+      ],
+      "ratio_to_alpha": 1.32
+     },
+     "0.003125": {
+      "rate": 0.00445,
+      "wilson95": [
+       0.0036,
+       0.0055
+      ],
+      "ratio_to_alpha": 1.424
+     },
+     "0.0017": {
+      "rate": 0.0024,
+      "wilson95": [
+       0.0018,
+       0.0032
+      ],
+      "ratio_to_alpha": 1.412
+     }
+    },
+    "prauc_fallback_bonferroni_ci": {
+     "nominal_one_sided": 0.003124999999999989,
+     "rate": 0.00325,
+     "wilson95": [
+      0.0026,
+      0.0041
+     ],
+     "ratio_to_alpha": 1.04
+    }
+   },
+   "seconds": 950.4
+  },
+  {
+   "prev": 0.2,
+   "rho": 0.5,
+   "a1": 1.0,
+   "a2": 1.0,
+   "noise1": "normal",
+   "noise2": "normal",
+   "kind": "H0",
+   "name": "H0 n=800 normalus",
+   "n": 800,
+   "seed": 42,
+   "sims": 10000,
+   "B": 2000,
+   "results": {
+    "delong_auc": {
+     "0.05": {
+      "rate": 0.0499,
+      "wilson95": [
+       0.0458,
+       0.0543
+      ],
+      "ratio_to_alpha": 0.998
+     },
+     "0.01": {
+      "rate": 0.0109,
+      "wilson95": [
+       0.009,
+       0.0131
+      ],
+      "ratio_to_alpha": 1.09
+     },
+     "0.003125": {
+      "rate": 0.0034,
+      "wilson95": [
+       0.0024,
+       0.0047
+      ],
+      "ratio_to_alpha": 1.088
+     },
+     "0.0017": {
+      "rate": 0.0021,
+      "wilson95": [
+       0.0014,
+       0.0032
+      ],
+      "ratio_to_alpha": 1.235
+     }
+    },
+    "boot_wald_auc": {
+     "0.05": {
+      "rate": 0.0496,
+      "wilson95": [
+       0.0455,
+       0.054
+      ],
+      "ratio_to_alpha": 0.992
+     },
+     "0.01": {
+      "rate": 0.0104,
+      "wilson95": [
+       0.0086,
+       0.0126
+      ],
+      "ratio_to_alpha": 1.04
+     },
+     "0.003125": {
+      "rate": 0.0036,
+      "wilson95": [
+       0.0026,
+       0.005
+      ],
+      "ratio_to_alpha": 1.152
+     },
+     "0.0017": {
+      "rate": 0.0022,
+      "wilson95": [
+       0.0015,
+       0.0033
+      ],
+      "ratio_to_alpha": 1.294
+     }
+    },
+    "boot_wald_prauc": {
+     "0.05": {
+      "rate": 0.0534,
+      "wilson95": [
+       0.0492,
+       0.058
+      ],
+      "ratio_to_alpha": 1.068
+     },
+     "0.01": {
+      "rate": 0.0112,
+      "wilson95": [
+       0.0093,
+       0.0135
+      ],
+      "ratio_to_alpha": 1.12
+     },
+     "0.003125": {
+      "rate": 0.0044,
+      "wilson95": [
+       0.0033,
+       0.0059
+      ],
+      "ratio_to_alpha": 1.408
+     },
+     "0.0017": {
+      "rate": 0.0025,
+      "wilson95": [
+       0.0017,
+       0.0037
+      ],
+      "ratio_to_alpha": 1.471
+     }
+    },
+    "prauc_fallback_bonferroni_ci": {
+     "nominal_one_sided": 0.003124999999999989,
+     "rate": 0.0044,
+     "wilson95": [
+      0.0033,
+      0.0059
+     ],
+     "ratio_to_alpha": 1.408
+    }
+   },
+   "seconds": 1648.4
+  }
+ ],
+ "sealed_files_opened": [],
+ "repo_files_opened": [],
+ "seconds": 1648.4
+}

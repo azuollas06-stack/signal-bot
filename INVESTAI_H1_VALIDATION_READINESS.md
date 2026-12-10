@@ -214,4 +214,60 @@ Visa tai užfiksuota juodraštyje **prieš** bet kokius H1 duomenis.
 
 **Testai:** 303 passed (294 + 9 nauji `tests/test_v6_h1_stats.py`).
 
-**STOP.** E1 commit'as nedarytas. E2, E3 ir E4 nevykdyti. H1 rezultatų neatvėriau. Laukiu jūsų patvirtinimo E1.
+## 12. Papildymas (2026-12-10): E1 galutinės peržiūros pataisos
+
+**1. C6 auditas – PATVIRTINTA, kad v2 C6 neįrodė grupių indėlio.**
+- v2 lygino abliuotą XGBoost su parsimoniniu logit. Tai rodo tik, kad pranašumas išlieka be grupės (robustiškumas, V6.5b C6 prasmė).
+- v3: C6 = **pilnas XGBoost − abliuotas XGBoost** (ΔAUC = AUC_pilnas − AUC_abliuotas), porinis DeLong. C6 atskirtas nuo C1: C6 nenaudoja C1 etalonų (testas).
+- **Kūrimo duomenų (V6.5b, ne H1) įrodymas.** Pilnas − abliuotas XGBoost per 7 metus:
+
+  | Grupė | Vidutinis indėlis | Teigiami metai |
+  |---|---|---|
+  | augimas | +0,0225 | 7 / 7 |
+  | 8-K | +0,0097 | 7 / 7 |
+  | ketvirtiniai | +0,0027 | 6 / 7 |
+  | kokybė | +0,0022 | 5 / 7 |
+  | nauji V6 | +0,0020 | 5 / 7 |
+  | sveikata | +0,0012 | 5 / 7 |
+  | dydis | +0,0002 | 5 / 7 |
+  | koncentracija | +0,0001 | 4 / 7 |
+  | istorija | −0,0000 | 4 / 7 |
+  | sąveika | −0,0001 | 2 / 7 |
+  | praskiedimas | −0,0003 | 4 / 7 |
+
+- **Išvada:** taisyklė „visų 11 grupių indėlis reikšmingas“ beveik neabejotinai nepavyktų nepriklausomai nuo modelio kokybės.
+- **Sprendimas S7 (savininko):**
+  - **A** – visų grupių indėlis (Holm m = 26);
+  - **B** – robustiškumo vartai ir indėlio rezultatai be vartų (m = 48).
+
+**2. PR-AUC Wald – NEPATIKIMAS pagal iš anksto užfiksuotą taisyklę.**
+- Taisyklė užfiksuota `04266cc` prieš rezultatus: I rūšies klaida ≤ 0,06.
+- Audito v2 (`h1_stats_audit_v2.json`, 8 H0 scenarijai × 5 000 simuliacijų, B = 2 000) rezultatai:
+
+  | Testas | I rūšies klaida |
+  |---|---|
+  | DeLong | 0,046–0,050 |
+  | Wald ΔAUC | 0,045–0,051 |
+  | Wald ΔPR-AUC | n = 300 – **0,0632**; n = 2 000 – 0,0578 [0,0517; 0,0646] |
+
+- **Maži α** (`h1_stats_tail_audit.json`, 20 000 + 10 000 simuliacijų): PR-AUC Wald 1,3–1,5× nominalo; DeLong 0,96–1,24× (MC intervalai apima nominalą).
+- **Taikyta iš anksto užfiksuota atsarginė schema:** ΔPR-AUC – Bonferroni 99,375 % PI, ne Holm.
+  - Jos faktinė klaida – 1,04× (n = 300) ir 1,41× (n = 800).
+  - 4 sąlygų bendra klaida ≤ 0,018.
+- **Nesukeičiami H0** (skirtingi balų pasiskirstymai, kalibruota vienodam AP / AUC) – DeLong 0,047, PR-AUC Wald 0,048.
+
+**3. DeLong ir bootstrap.**
+- DeLong = tiesioginis skaičiavimas su pilna 2 × 2 kovariacija (≤ 3e-18); antisimetrinis; invariantiškas monotoninėms transformacijoms; DeLong / bootstrap (B = 20 000) dispersija = 0,995.
+- **Bendras CIK ėmimas** (`cohort_bootstrap`) – vienas kohortai visoms hipotezėms, pogrupiams ir L / U rinkiniams:
+  - ėmimų SHA-256 nepriklauso nuo hipotezių sąrašo;
+  - bloko ir nuoseklūs ėmimai identiški;
+  - kiekvienas pakartojimas = sklearn (≤ 2e-16);
+  - deterministinis (testai).
+
+**4. Holm šeima:** 26 (A) arba 48 (B) – ne 30. Priežastis – iš anksto užfiksuota PR-AUC atsarginė schema (4 hipotezės išimtos).
+
+**Patikrinta, kad H1 nebuvo skaitytas:**
+- visi auditai vykdyti `SealedReadGuard` viduje: užantspauduotų failų atverta 0, repo duomenų failų – 0;
+- užantspauduotų kelių pakeitimų git'e – 0.
+
+**STOP.** E1 commit'as nedarytas. E2, E3 ir E4 nevykdyti. H1 rezultatų neatvėriau. Laukiu sprendimo S7 ir jūsų patvirtinimo E1.

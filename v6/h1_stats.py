@@ -43,6 +43,9 @@ MAX_DEGENERATE_SHARE = 0.01
 # (lygis 1 − 0,05 / 8 = 99,375 %) apatinė riba > 0 (be p reikšmės).
 TYPE1_MAX = 0.06
 PRAUC_FALLBACK_CI_LEVEL = 1 - 0.05 / 8
+# Taisyklės taikymo rezultatas (`h1_stats_audit_v2.json`, 2026-12-10): ΔPR-AUC bootstrap Wald I rūšies klaida n = 300 – 0,0632 > 0,06
+# (n = 2 000 – 0,0578, Wilson [0,0517; 0,0646]) → taikoma atsarginė schema. DeLong (maks. 0,0504) ir Wald ΔAUC (0,0508) – patikimi.
+PRAUC_MODE = "fallback_bonferroni_ci"
 
 
 def ab(g):
@@ -51,17 +54,19 @@ def ab(g):
 
 # ---------------------------------------------------------------- hipotezių šeima
 def family(c6_rule):
-    """Holm šeima. C1 (8): XGBoost − {parsimoninis logit, last_growth} × {ΔAUC, ΔPR-AUC} × 2 kohortos.
+    """Holm šeima (tik p reikšmės turinčios hipotezės).
+    C1 (4): XGBoost − {parsimoninis logit, last_growth}, ΔAUC (DeLong) × 2 kohortos. ΔPR-AUC – ne Holm šeimoje (PRAUC_MODE):
+            C1 ΔPR-AUC sąlyga = porinio bootstrap Bonferroni 99,375 % PI apatinė riba > 0 (`prauc_conditions()`).
     C6 indėlis (22): pilnas XGBoost − abliuotas XGBoost (ΔAUC = AUC_pilnas − AUC_abliuotas) × 11 grupių × 2 kohortos.
-    C6R robustiškumas (22, tik „robustness_gate“): abliuotas XGBoost − parsimoninis logit × 11 × 2."""
+    C6R robustiškumas (22, tik „robustness_gate“): abliuotas XGBoost − parsimoninis logit × 11 × 2.
+    m = 26 („contribution_all“) arba 48 („robustness_gate“)."""
     if c6_rule not in C6_RULES:
         raise ValueError(f"C6 taisyklė turi būti viena iš {C6_RULES} (savininko sprendimas S7)")
     H = []
     for c in COHORTS:
         for b in (STRONGEST, PRIMARY_BASELINE):
-            for mt, test in (("auc", "delong"), ("prauc", "boot_wald")):
-                H.append({"id": f"C1|{c}|{PRIMARY}|{b}|{mt}", "criterion": "C1", "cohort": c, "model": PRIMARY, "baseline": b, "metric": mt,
-                          "test": test})
+            H.append({"id": f"C1|{c}|{PRIMARY}|{b}|auc", "criterion": "C1", "cohort": c, "model": PRIMARY, "baseline": b, "metric": "auc",
+                      "test": "delong"})
         for g in AB1_GROUPS:
             H.append({"id": f"C6|{c}|{PRIMARY}|{ab(g)}|auc", "criterion": "C6", "cohort": c, "model": PRIMARY, "baseline": ab(g),
                       "metric": "auc", "test": "delong", "group": g})
@@ -70,6 +75,17 @@ def family(c6_rule):
                 H.append({"id": f"C6R|{c}|{ab(g)}|{STRONGEST}|auc", "criterion": "C6R", "cohort": c, "model": ab(g), "baseline": STRONGEST,
                           "metric": "auc", "test": "delong", "group": g})
     return H
+
+
+def prauc_conditions():
+    """C1 ΔPR-AUC sąlygos (4, ne Holm): XGBoost − {parsimoninis logit, last_growth} × 2 kohortos; Bonferroni PI apatinė riba > 0."""
+    return [{"id": f"C1PR|{c}|{PRIMARY}|{b}|prauc", "criterion": "C1", "cohort": c, "model": PRIMARY, "baseline": b, "metric": "prauc",
+             "test": "bootstrap_bonferroni_ci", "ci_level": PRAUC_FALLBACK_CI_LEVEL} for c in COHORTS for b in (STRONGEST, PRIMARY_BASELINE)]
+
+
+def bonferroni_ci(d, level=PRAUC_FALLBACK_CI_LEVEL):
+    q = (1 - level) / 2
+    return [float(np.quantile(d, q)), float(np.quantile(d, 1 - q))]
 
 
 # ---------------------------------------------------------------- DeLong
@@ -228,8 +244,8 @@ def holm(ps):
 
 # ---------------------------------------------------------------- sprendimo taisyklės
 def decide(R, c6_rule):
-    """R['cohorts'][c]: gates, counts, metrics, tests (hipotezės ID → delta, ci95, p), subgroups, bounds.
-    Holm taikomas visai `family(c6_rule)` šeimai kartu. C1 ir C6 vertinami atskirai."""
+    """R['cohorts'][c]: gates, counts, metrics, tests (hipotezės ID → delta, ci95, p; ΔPR-AUC sąlygos ID → delta, ci_bonferroni),
+    subgroups, bounds. Holm taikomas visai `family(c6_rule)` šeimai kartu. C1 ir C6 vertinami atskirai."""
     fam = family(c6_rule)
     ids = [h["id"] for h in fam]
     tests = {}
@@ -250,7 +266,13 @@ def decide(R, c6_rule):
         if not (ok_gates and n_ok and c5):
             insufficient = True
             reasons.append(f"{c}: vartai={ok_gates}, imtis={n_ok}, ribos stabilios={c5}")
-        c1 = all(rej(f"C1|{c}|{PRIMARY}|{b}|{mt}") for b in (STRONGEST, PRIMARY_BASELINE) for mt in ("auc", "prauc"))
+        c1_auc = all(rej(f"C1|{c}|{PRIMARY}|{b}|auc") for b in (STRONGEST, PRIMARY_BASELINE))
+        prc = [tests.get(f"C1PR|{c}|{PRIMARY}|{b}|prauc") for b in (STRONGEST, PRIMARY_BASELINE)]
+        if any(x is None for x in prc):
+            insufficient = True
+            reasons.append(f"{c}: trūksta ΔPR-AUC sąlygų")
+        c1_pr = all(x is not None and x["ci_bonferroni"][0] > 0 for x in prc)
+        c1 = c1_auc and c1_pr
         mm, bm = r["metrics"][PRIMARY], r["metrics"][STRONGEST]
         c2 = mm["p10"] >= bm["p10"] + PREC_MARGIN and mm["p25"] >= bm["p25"] + PREC_MARGIN
         worse = [s["name"] for s in r["subgroups"] if s["pos"] >= SUB_MIN_POS and s["neg"] >= SUB_MIN_NEG and s["ci95"][1] < 0]

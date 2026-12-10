@@ -77,8 +77,11 @@
   - Etapai E1–E4 – kiekvienas su atskiru patvirtinimu.
   - Atvėrimas dabar – **NO-GO**.
   - Sprendimai S1–S6 priimti (2026-12-10).
-  - S3 pataisa: DeLong (ΔAUC) + centruotas bootstrap Wald (ΔPR-AUC), porinis CIK bootstrap B = 10 000, Holm m = 30 (ne 38 – klaida ištaisyta).
-  - E1 kandidatas – `INVESTAI_H1_PREREGISTRATION_DRAFT.md` v2, **laukia patvirtinimo**.
+  - **E1 kandidatas v3** (`INVESTAI_H1_PREREGISTRATION_DRAFT.md`) – laukia **S7** ir patvirtinimo.
+  - C6 = pilnas − abliuotas XGBoost (grupės indėlis).
+  - ΔAUC – DeLong; ΔPR-AUC – Bonferroni 99,375 % PI (iš anksto užfiksuota atsarginė schema, nes PR-AUC Wald I rūšies klaida 0,063 > 0,06).
+  - Vienas CIK ėmimas kohortai.
+  - Holm m = 26 (S7 A) arba 48 (S7 B).
 - **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 314 įrašų, tik papildomas.
 - **D1 imtis:** tik 43/300 turi tickerį – sutapdinimas su tiekėjais pagal CIK ir pavadinimą.
 
