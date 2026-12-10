@@ -165,4 +165,14 @@ def test_frozen_e2_artifacts_unchanged():
     assert E.V.sha256("out_v6/h1_models/feature_lists.json") == man["feature_lists_file_sha256"]
     assert all(E.P.canonical_sha(v["features"]) == v["sha256"] == man["models"][n]["features_sha256"] for n, v in fl.items())
     assert E.V.sha256("out_v6/h1_models/train_ciks.txt") == man["train_ciks"]["file_sha256"]
-    assert not os.path.exists("out_v6/h1") and not os.path.exists("work_h1")       # E3 nevykdytas
+    # Iki E3 – užantspauduotų katalogų nėra. Po E3 (savininko leidimas 2026-12-10 18:49) `out_v6/h1` gali turėti TIK E3 suvestinėje
+    # užregistruotus failus; vientisumas tikrinamas be atvėrimo (dydis ir git objekto ID).
+    assert not os.path.exists("work_h1")
+    if os.path.exists("out_v6/h1"):
+        s = json.load(open("out_v6/h1_e3/e3_summary.json"))
+        files = {k: v for k, v in s["sealed_files"].items() if k != "counts"}
+        assert s["critical_all_ok"] and sorted(os.listdir("out_v6/h1")) == sorted(os.path.basename(v["path"]) for v in files.values())
+        for v in files.values():
+            assert os.stat(v["path"]).st_size == v["bytes"]
+            idx = __import__("subprocess").run(["git", "ls-files", "-s", v["path"]], capture_output=True, text=True).stdout.split()
+            assert idx and idx[1] == v["git_blob_sha1"], v["path"]

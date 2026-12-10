@@ -1,0 +1,110 @@
+name: InvestAI H1 E3 (H1 požymiai ir būsenos – etiketės užantspauduotos)
+
+# Savininko patvirtinta 2026-12-10 18:49 („E3 – GO“). Tik V5 šakoje. Tik 2023 ir 2024 H1 kohortų požymiai ir būsenos
+# (+ 2021 kohorta tik atkuriamumo vartams). Modeliai nevykdomi, prognozės neskaičiuojamos, etiketės neatveriamos. E4 nevykdomas.
+# Užantspauduoti H1 failai (out_v6/h1) įrašomi tik jei visos kritinės patikros praėjo; suvestinė – out_v6/h1_e3.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/h1_e3.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  fsn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2022, 2023, 2024]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: SEC FS&Notes ${{ matrix.year }} → koncentracija
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v5.fsn_concentration --year ${{ matrix.year }} --out work_fsn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e3-fsn-${{ matrix.year }}
+          path: |
+            work_fsn/fsn_conc_*.csv.gz
+            work_fsn/fsn_conc_*.json
+          retention-days: 3
+
+  build:
+    needs: fsn
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: V6.2 FS&Notes 2011–2021 (tie patys failai kaip V6.2)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v62-fsn-*
+          path: work_fsn
+          merge-multiple: true
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e3-fsn-*
+          path: work_fsn
+          merge-multiple: true
+      - name: SHA ir testai prieš E3
+        run: |
+          set -o pipefail
+          mkdir -p out_v6/h1_e3
+          python -m v6.h1_e3 sha --out out_v6/h1_e3/sha_before.json
+          python -m pytest -q tests/ 2>&1 | tee out_v6/h1_e3/pytest_before.txt
+      - name: E3 – H1 požymiai ir būsenos
+        id: build
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v6.h1_e3 build --sealed-dir out_v6/h1 --out out_v6/h1_e3
+      - name: Įrašyti (tik V5 šakoje; užantspauduoti failai – tik po sėkmingų kritinių patikrų)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/h1_e3 || true
+          if [ "${{ steps.build.outcome == 'success' }}" = "true" ] && [ -d out_v6/h1 ]; then git add -f out_v6/h1; fi
+          git diff --cached --quiet && exit 0
+          git commit -q -m "H1 E3: požymiai ir būsenos ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
+      - name: Testai po E3 (su įrašytais failais)
+        if: always()
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ 2>&1 | tee out_v6/h1_e3/pytest_after.txt
+          python -m v6.h1_e3 sha --out out_v6/h1_e3/sha_after.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e3-logs
+          path: |
+            out_v6/h1_e3/pytest_after.txt
+            out_v6/h1_e3/sha_after.json
+          retention-days: 3
