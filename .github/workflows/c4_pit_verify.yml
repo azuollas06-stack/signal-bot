@@ -3,7 +3,7 @@ name: InvestAI C4 – dviguba PIT patikra (kūrimo eilutės; be mokymo)
 # Tik šakoje investai-c4-impl. Nemokami SEC bulk failai (laikinas 1 d. artefaktas, NE archyvas). Jokio mokymo, prognozių,
 # H1, E3 / E4. Į repo – tik suvestinės (out_c4/), be šaltinio duomenų.
 # 2 paleidimas: companyfacts įkeliami po vieną įmonę (1 paleidimas nutrūko – runner'io atmintis).
-# 4 paleidimas: senos dalys šalinamos prieš atsisiuntimą (3 paleidimo suvestinė nepavyko). 3 paleidimas (2026-12-11): pit_clean_v2 – S2 griežta semantika, S2 invariantas, S6 Yahoo priklausomybė. Be rinkinio ir mokymo.
+# 5 paleidimas: kiekvienas darbas įkelia tik savo dalį (3–4 paleidimuose sujungiant susidurdavo užkomituotos senos dalys). 4 paleidimas: senos dalys šalinamos prieš atsisiuntimą. 3 paleidimas (2026-12-11): pit_clean_v2 – S2 griežta semantika, S2 invariantas, S6 Yahoo priklausomybė. Be rinkinio ir mokymo.
 on:
   push:
     branches: [investai-c4-impl]
@@ -67,7 +67,9 @@ jobs:
           run-id: 47643988739
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Faktų požymiai – kelias A vs B ${{ matrix.year }}
-        run: python -m v7_pit_clean.verify facts --year ${{ matrix.year }} --out out_c4/parts
+        run: |
+          rm -rf out_c4/parts   # artefakte – tik šio darbo dalis (užkomituotos senos dalys susidurdavo sujungiant)
+          python -m v7_pit_clean.verify facts --year ${{ matrix.year }} --out out_c4/parts
       - uses: actions/upload-artifact@v4
         with:
           name: c4-part-${{ matrix.year }}
@@ -102,7 +104,9 @@ jobs:
           run-id: 47643988739
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: 8-K, NT, FS&Notes – kelias A vs B
-        run: python -m v7_pit_clean.verify events --out out_c4/parts
+        run: |
+          rm -rf out_c4/parts   # artefakte – tik šio darbo dalis (užkomituotos senos dalys susidurdavo sujungiant)
+          python -m v7_pit_clean.verify events --out out_c4/parts
       - uses: actions/upload-artifact@v4
         with:
           name: c4-part-events
@@ -156,4 +160,4 @@ jobs:
           git add -f out_c4/pytest.txt || true
           git diff --cached --quiet && exit 0
           git commit -q -m "C4: dviguba PIT patikra ${GITHUB_RUN_ID} [skip ci]"
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
