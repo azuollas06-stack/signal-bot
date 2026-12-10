@@ -1,0 +1,982 @@
+{
+ "generated": "2026-12-10T11:15:43+00:00",
+ "today": "2026-12-10",
+ "purpose": "H1 pasirengimo auditas – tik metaduomenys; H1 rezultatai neatverti",
+ "h1_cohorts": [
+  "2023-12-31",
+  "2024-12-31"
+ ],
+ "git_head": "cf2933b63c4309d572f1a75971106c69696fe77a",
+ "sha256": {
+  "feature_set": "885181319961a98d820d743bebdbc6d06e5deb6fd737582edc9e250df7cc5fe3",
+  "feature_registry": "e4cdae4054e3898a3a6e447362cfe91b54373eabb0f88304a84f73a246320438",
+  "targets_v63": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd",
+  "states_v64": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9",
+  "embargo_cfg": "a6f7b573852563e698d02da0edf1bf1c5877e07b6d1462afb2aae6c1c9c24a00",
+  "v65b_results": "7826c1298386ce52cd7933fb94735c1de4c94f1666c38f9042180d44a52771e7",
+  "v65b_pooled": "04c9ba61938c41a39f32a4b31e9544ec6fa476418a18ad24f5bda6e515658c93",
+  "v65b_prereg": "06b7698b022b71fcc276a339f64876466787d0f44765202c9048636e6c09ef61",
+  "v65b_code": "4aa1c7e6eb372b0e8af6c4ccde7c21861697b801ecb4bf2ac150e448aa4bc8d8",
+  "targets_code": "4bdfe764808ff47018a54416d23e8d950a2e3b351174c723de933fb6c100329e",
+  "features_code": "9701cf22dbe886e3caf4edb133620c561ac05e25f01f6e4e4d9418ae2caece9b",
+  "formulas_code": "330e96a6758e2de9def6318adc5b67571e468a333e97c26a051bcd5a9967e300",
+  "v62_h1_audit": "e6cc6421f47ff496a2a66df7e77ac64ef93c8313618030d3efcf6ee9765ad846",
+  "data_sources_v5": "19bfa62da1da1e77d7c86cd6273b4955c1cba463778abed86663907b5f6ecf97"
+ },
+ "frozen_checks": {
+  "feature_set": true,
+  "targets_v63": true,
+  "states_v64": true
+ },
+ "independence": {
+  "targets_v63_years": [
+   2012,
+   2021
+  ],
+  "targets_v63_has_h1_or_2022": false,
+  "v65b_years_info": {
+   "hg_biz_g12_v1": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "qv_q12_v1": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ]
+  },
+  "v65b_max_test_year": 2021,
+  "experiment_log_records": 312,
+  "experiment_log_cohort_years_max": 2021,
+  "experiment_log_h1_date_strings": 0,
+  "v62_v63_code_dev_only_guards": {
+   "v6/run_v62.py": true,
+   "v6/run_v63.py": true
+  },
+  "dev_labels_overlapping_h1_outcome_period": {
+   "hg_biz_g36_v1": {
+    "2021": {
+     "window_end": "2024-12-31",
+     "complete_rows": 2118
+    }
+   },
+   "hg_biz_g60_v1": {
+    "2019": {
+     "window_end": "2024-12-31",
+     "complete_rows": 1748
+    },
+    "2020": {
+     "window_end": "2025-12-31",
+     "complete_rows": 1795
+    },
+    "2021": {
+     "window_end": "2026-12-31",
+     "complete_rows": 0
+    }
+   },
+   "qv_q36_v1": {
+    "2021": {
+     "window_end": "2024-12-31",
+     "complete_rows": 1108
+    }
+   },
+   "qv_q60_v1": {
+    "2019": {
+     "window_end": "2024-12-31",
+     "complete_rows": 906
+    },
+    "2020": {
+     "window_end": "2025-12-31",
+     "complete_rows": 1019
+    },
+    "2021": {
+     "window_end": "2026-12-31",
+     "complete_rows": 0
+    }
+   },
+   "qv_deterioration36_v1": {
+    "2021": {
+     "window_end": "2024-12-31",
+     "complete_rows": 1449
+    }
+   }
+  },
+  "sealed_files_metadata": [
+   {
+    "path": "prediction_snapshots/2023-12-31_future_cohort.csv",
+    "git_blob": "f44997cc18251e2f590f1b801b0858d66545a001",
+    "bytes": 2180165,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2023-12-31_future_cohort.meta.json",
+    "git_blob": "f59c4a39c594b4df7d1482d24a345739f2301908",
+    "bytes": 774,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2024-12-31_future_cohort.csv",
+    "git_blob": "712e152acc9a847b4a8bd2e7cdc98c111013e928",
+    "bytes": 2267929,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2024-12-31_future_cohort.meta.json",
+    "git_blob": "c971fa84d68237d2566beaed9283218d14f8ae84",
+    "bytes": 775,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2025-12-31_future_cohort.csv",
+    "git_blob": "87e253cd85f155e99663378c378b1abe9523bd46",
+    "bytes": 2436418,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2025-12-31_future_cohort.meta.json",
+    "git_blob": "552e2fcffce878fd70262e161302790858382ee6",
+    "bytes": 775,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2026-11-30_live.csv",
+    "git_blob": "d093b3c1282becb8673eb5868880222350698476",
+    "bytes": 2405946,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/2026-11-30_live.meta.json",
+    "git_blob": "9eb7a39846cfa0617c57783ce85658fb629aca52",
+    "bytes": 766,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/manifest.json",
+    "git_blob": "6cf9457bb75f1911ea3779670a9459d3390cf21a",
+    "bytes": 1478,
+    "last_commit": "c5194c2 2026-12-04T15:49:47+00:00"
+   },
+   {
+    "path": "prediction_snapshots/v4/2023-12-31_confirmatory.csv",
+    "git_blob": "d2db3e162db890ec421c1446df34eaf8360b6aee",
+    "bytes": 3145571,
+    "last_commit": "d3c9665 2026-12-04T20:21:01+00:00"
+   },
+   {
+    "path": "prediction_snapshots/v4/2023-12-31_confirmatory.meta.json",
+    "git_blob": "c3a66c4e8eff97f86731b83e89de8b89f2be2fde",
+    "bytes": 4421,
+    "last_commit": "d3c9665 2026-12-04T20:21:01+00:00"
+   },
+   {
+    "path": "prediction_snapshots/v4/2026-11-30_live.csv",
+    "git_blob": "0ebb81b94c93b2b89fd9571ea6c14e928ccfa52f",
+    "bytes": 3464394,
+    "last_commit": "d3c9665 2026-12-04T20:21:01+00:00"
+   },
+   {
+    "path": "prediction_snapshots/v4/2026-11-30_live.meta.json",
+    "git_blob": "a285225f41e27bac202e51d7da3ad65a18ee7581",
+    "bytes": 4412,
+    "last_commit": "d3c9665 2026-12-04T20:21:01+00:00"
+   },
+   {
+    "path": "prediction_snapshots/v4/manifest.json",
+    "git_blob": "91607c5aec769f45efa3d87d2a5050aa0a1795d9",
+    "bytes": 718,
+    "last_commit": "d3c9665 2026-12-04T20:21:01+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v1/manifest.json",
+    "git_blob": "6c31eaab97f7b86bec14b0a9aed6df18e50701c1",
+    "bytes": 406,
+    "last_commit": "2786d6e 2026-12-05T12:55:53+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v1/report.json",
+    "git_blob": "4126c3fb21011019339ea78b0ee77e9a39c6ede7",
+    "bytes": 90163,
+    "last_commit": "2786d6e 2026-12-05T12:55:53+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v1/report.md",
+    "git_blob": "d54df186157c6d8f033f944c30ad928b5cf06570",
+    "bytes": 33782,
+    "last_commit": "2786d6e 2026-12-05T12:55:53+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v1/sources.json",
+    "git_blob": "67a83452d23dfaa8b15a6d8181911fe82dd4adec",
+    "bytes": 44716,
+    "last_commit": "2786d6e 2026-12-05T12:55:53+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v2/manifest.json",
+    "git_blob": "a894edbbb95a9429a0435964b5cab7734ff2e598",
+    "bytes": 415,
+    "last_commit": "fa12c58 2026-12-05T13:00:05+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v2/report.json",
+    "git_blob": "8097b6a97626e47fcccc73e9d470c2a3671898d1",
+    "bytes": 94574,
+    "last_commit": "fa12c58 2026-12-05T13:00:05+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v2/report.md",
+    "git_blob": "5e1ce9faeb22963b8807acfee7de848137883d34",
+    "bytes": 37744,
+    "last_commit": "fa12c58 2026-12-05T13:00:05+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v2/sources.json",
+    "git_blob": "7a2ddbcd28c8764411c5eebdbd1f2d52d0981113",
+    "bytes": 46039,
+    "last_commit": "fa12c58 2026-12-05T13:00:05+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v3/manifest.json",
+    "git_blob": "08045bff8adbf5080dad29d3900f34e35866986d",
+    "bytes": 423,
+    "last_commit": "aefee92 2026-12-05T13:02:26+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v3/report.json",
+    "git_blob": "c309d84ca407c27b26dc6f082a521dc024caf423",
+    "bytes": 90727,
+    "last_commit": "aefee92 2026-12-05T13:02:26+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v3/report.md",
+    "git_blob": "15b155e728e57afc17e5daf0d490308d171b178f",
+    "bytes": 36406,
+    "last_commit": "aefee92 2026-12-05T13:02:26+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v3/sources.json",
+    "git_blob": "9a0a3e1a78486a97d86590b3196fa2b132ff10a3",
+    "bytes": 43616,
+    "last_commit": "aefee92 2026-12-05T13:02:26+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v4/manifest.json",
+    "git_blob": "c565d841e727f4408f474329a540af76711f18e1",
+    "bytes": 431,
+    "last_commit": "484b1eb 2026-12-05T13:04:35+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v4/report.json",
+    "git_blob": "11c1dec3e7ca54d1a897a77610372665302e01fc",
+    "bytes": 88444,
+    "last_commit": "484b1eb 2026-12-05T13:04:35+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v4/report.md",
+    "git_blob": "7926625d2a774841c4e615ad3731af2265663e66",
+    "bytes": 35127,
+    "last_commit": "484b1eb 2026-12-05T13:04:35+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v4/sources.json",
+    "git_blob": "478e8ba99eb14f34c40ab364e26a6ef98f429400",
+    "bytes": 42682,
+    "last_commit": "484b1eb 2026-12-05T13:04:35+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v5/manifest.json",
+    "git_blob": "a0a26f5f17f86b0ac4be10cc2133099226903cde",
+    "bytes": 439,
+    "last_commit": "817ac26 2026-12-05T13:32:41+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v5/report.json",
+    "git_blob": "c57d9883f0ca2e77fa2266eb717503b7bf3467ce",
+    "bytes": 102531,
+    "last_commit": "817ac26 2026-12-05T13:32:41+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v5/report.md",
+    "git_blob": "d7191ca2d63bc76eaa902e2cb46b8a66a7a05294",
+    "bytes": 46114,
+    "last_commit": "817ac26 2026-12-05T13:32:41+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v5/sources.json",
+    "git_blob": "8f2ec981d628d795c0a82c24fcff8dedb4f22af3",
+    "bytes": 42682,
+    "last_commit": "817ac26 2026-12-05T13:32:41+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v6/manifest.json",
+    "git_blob": "b9eba9cc82f1d1ea4b7d8b8869051d0d6f6407f6",
+    "bytes": 447,
+    "last_commit": "6fbafc3 2026-12-05T13:36:12+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v6/report.json",
+    "git_blob": "2b5c8adb6f9eb1639d22529e8f3fbcf08367ed20",
+    "bytes": 107374,
+    "last_commit": "6fbafc3 2026-12-05T13:36:12+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v6/report.md",
+    "git_blob": "f4480244367119e62f59535cd848a59e65bdb7e3",
+    "bytes": 50358,
+    "last_commit": "6fbafc3 2026-12-05T13:36:12+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v6/sources.json",
+    "git_blob": "ca1205c72b002ccc74b48d8c04f7d3e9d79b17f7",
+    "bytes": 42682,
+    "last_commit": "6fbafc3 2026-12-05T13:36:12+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v7/manifest.json",
+    "git_blob": "0ca82d8233ac9957c3bc90ef6ecef68ffb37e39b",
+    "bytes": 455,
+    "last_commit": "7f27a05 2026-12-05T15:10:27+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v7/report.json",
+    "git_blob": "80ee5489d5df2ac2ad0aa0f0bde3f76891e0ad32",
+    "bytes": 99804,
+    "last_commit": "7f27a05 2026-12-05T15:10:27+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v7/report.md",
+    "git_blob": "1a8703853c94c74d14b77cda1d93cc0e554bdd73",
+    "bytes": 43854,
+    "last_commit": "7f27a05 2026-12-05T15:10:27+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v7/sources.json",
+    "git_blob": "f24d995a750e2b60d9c4c59bd6b158c1256115ff",
+    "bytes": 42682,
+    "last_commit": "7f27a05 2026-12-05T15:10:27+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v8/manifest.json",
+    "git_blob": "5765a1c9a6f647085301644d629e2ddc45bcaa8d",
+    "bytes": 463,
+    "last_commit": "8c4beaf 2026-12-05T15:19:45+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v8/report.json",
+    "git_blob": "2828e37e9c9d828118a01721239ae07a0249a447",
+    "bytes": 118016,
+    "last_commit": "8c4beaf 2026-12-05T15:19:45+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v8/report.md",
+    "git_blob": "f23b2413abf6c439fd2ac40b2288f63172d617df",
+    "bytes": 50035,
+    "last_commit": "8c4beaf 2026-12-05T15:19:45+00:00"
+   },
+   {
+    "path": "research_registry/AXON_1069183/2026-12-05/v8/sources.json",
+    "git_blob": "4af4fa7495b02fe5dccd34d32349af4de6c877a6",
+    "bytes": 42682,
+    "last_commit": "8c4beaf 2026-12-05T15:19:45+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v1/manifest.json",
+    "git_blob": "47a8df950a36feef1c478beb75e5be7953d66d09",
+    "bytes": 403,
+    "last_commit": "eb28943 2026-12-05T15:46:02+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v1/report.json",
+    "git_blob": "89495fcbc06bcee0695a6dcc341c6ebcfa0e6268",
+    "bytes": 102082,
+    "last_commit": "eb28943 2026-12-05T15:46:02+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v1/report.md",
+    "git_blob": "8ad8400a6ad5bfb11abbe0a018393ed5428d4ae9",
+    "bytes": 41124,
+    "last_commit": "eb28943 2026-12-05T15:46:02+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v1/sources.json",
+    "git_blob": "8ec52666b54d57be05f840e4e823255fd9277934",
+    "bytes": 39040,
+    "last_commit": "eb28943 2026-12-05T15:46:02+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v2/manifest.json",
+    "git_blob": "cca78a71793bc87000e149fe27567a0f1963677c",
+    "bytes": 412,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v2/report.json",
+    "git_blob": "35be12834461319ea117b61d2847f353cbd1161f",
+    "bytes": 91062,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v2/report.md",
+    "git_blob": "5d3d07edfc2ca8555b82f00aab7eb518921b1714",
+    "bytes": 34870,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v2/sources.json",
+    "git_blob": "e414a3034bf5e169182c9594bc906b2fc2c4abea",
+    "bytes": 34873,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v3/manifest.json",
+    "git_blob": "ba2b19c9f4c2c8bfa3597f8abe2ce7889f10513f",
+    "bytes": 420,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v3/report.json",
+    "git_blob": "284619f247ced6e0cbbf8b1ae4f55afa0f30c45c",
+    "bytes": 144364,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v3/report.md",
+    "git_blob": "88367b1fa0f6e47612f3713f755f4e0ca1e4c8b7",
+    "bytes": 46348,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v3/sources.json",
+    "git_blob": "5cc8b2094eaa663b5603984384cbe5d4ac7f7499",
+    "bytes": 39775,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v4/manifest.json",
+    "git_blob": "c050ed7af3197546d283363637c8829275c2d6fe",
+    "bytes": 428,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v4/report.json",
+    "git_blob": "18ae807446c545b85c1284c090da85d2acd56842",
+    "bytes": 151603,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v4/report.md",
+    "git_blob": "5a8d9916b9c16952e9b52d897af1b3ecc2d02e09",
+    "bytes": 49017,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/JPM_19617/2026-12-05/v4/sources.json",
+    "git_blob": "2624dad711786730e97ed92a4f4d4275370d4f62",
+    "bytes": 39775,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v1/manifest.json",
+    "git_blob": "8cae92de37f22c60532f7e2389bd110fb704ea38",
+    "bytes": 403,
+    "last_commit": "cd16eb6 2026-12-05T15:36:57+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v1/report.json",
+    "git_blob": "285fc310faca738531e99c8edf86ef3194aa037b",
+    "bytes": 92571,
+    "last_commit": "cd16eb6 2026-12-05T15:36:57+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v1/report.md",
+    "git_blob": "b4994cafccb252c6bd9148499c31a3fb02580194",
+    "bytes": 36598,
+    "last_commit": "cd16eb6 2026-12-05T15:36:57+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v1/sources.json",
+    "git_blob": "e20d6f5f138413e07d024be8c894311566c700f6",
+    "bytes": 29741,
+    "last_commit": "cd16eb6 2026-12-05T15:36:57+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v2/manifest.json",
+    "git_blob": "bf50481d3cad455f00739f9874586f2e265639ad",
+    "bytes": 412,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v2/report.json",
+    "git_blob": "1c5a9d8524979d20717fc3ba9c33ffa35ff0d5c5",
+    "bytes": 114607,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v2/report.md",
+    "git_blob": "e0a29eefb39118dab964532d7171919550aad09d",
+    "bytes": 49229,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v2/sources.json",
+    "git_blob": "22a7f01db974bd56b76891f1da0c12db2cec1e28",
+    "bytes": 39145,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v3/manifest.json",
+    "git_blob": "28d924494ecea58c7c93ffc2c3cdbd16dda11653",
+    "bytes": 420,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v3/report.json",
+    "git_blob": "80a0b661fb5c2309655181a6b9d8eb2811241cf4",
+    "bytes": 179591,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v3/report.md",
+    "git_blob": "ad5a53d3c49cabc1c2ddb2b42fb05a86eaacd306",
+    "bytes": 61380,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v3/sources.json",
+    "git_blob": "c129c142aeac69789daca5f141e8eb89c8eddefc",
+    "bytes": 39145,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v4/manifest.json",
+    "git_blob": "028790cf873d8fa202c78591c3d4d41ae8770b5c",
+    "bytes": 428,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v4/report.json",
+    "git_blob": "785ebefc4bcc3c3bc50d269dcc3cf2fac2be1628",
+    "bytes": 174584,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v4/report.md",
+    "git_blob": "f9aeee8140c300b983b6530dd146f58d0263c7d4",
+    "bytes": 58310,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/MO_764180/2026-12-05/v4/sources.json",
+    "git_blob": "57dde5973dbf67ad4f879bf73acee4c2d33a0288",
+    "bytes": 39145,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v1/manifest.json",
+    "git_blob": "5544a10231122f46695c6c7c230a279dba0c0e21",
+    "bytes": 406,
+    "last_commit": "27159e3 2026-12-05T15:48:25+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v1/report.json",
+    "git_blob": "04619bd271abbed392c323a259494fefcf4c7ab4",
+    "bytes": 100525,
+    "last_commit": "27159e3 2026-12-05T15:48:25+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v1/report.md",
+    "git_blob": "0ce798e114cf4e3aa7c6b86744f795e0d3b18126",
+    "bytes": 42396,
+    "last_commit": "27159e3 2026-12-05T15:48:25+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v1/sources.json",
+    "git_blob": "b67edb555b3d0354f29dc8c9230b64efa9f920a3",
+    "bytes": 35600,
+    "last_commit": "27159e3 2026-12-05T15:48:25+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v2/manifest.json",
+    "git_blob": "f3d46d1d286c1a47fc1cc43da97e6cd0e605df41",
+    "bytes": 415,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v2/report.json",
+    "git_blob": "19783e5a94cd870d210affc53baec3e923beae1b",
+    "bytes": 118246,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v2/report.md",
+    "git_blob": "650114ca73e9ef3da25b946c5833bdd4c38fc743",
+    "bytes": 50244,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v2/sources.json",
+    "git_blob": "98f81120210d50cb4927e7c7a0035cc3d7b374c1",
+    "bytes": 39099,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v3/manifest.json",
+    "git_blob": "447b4e0de2dde3125bbd6aa3e574526c4add65ae",
+    "bytes": 423,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v3/report.json",
+    "git_blob": "a39035b3a54cca05c7c10e27c4a5b31976008079",
+    "bytes": 164887,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v3/report.md",
+    "git_blob": "90c24d596afd8187fe80995c312b388b58f02a0e",
+    "bytes": 58788,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/PLUG_1093691/2026-12-05/v3/sources.json",
+    "git_blob": "75e731ce0af2f319cb54220a7336d8b8bc1e82a4",
+    "bytes": 39099,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v1/manifest.json",
+    "git_blob": "4f0cc55e141ff8288dab200bc91006014cd3fede",
+    "bytes": 406,
+    "last_commit": "4d4562e 2026-12-05T15:42:55+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v1/report.json",
+    "git_blob": "f2853cacf0b8841736109577c69d7fdcc325a22b",
+    "bytes": 117126,
+    "last_commit": "4d4562e 2026-12-05T15:42:55+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v1/report.md",
+    "git_blob": "3127107d0a6362abe8a057370704489e35c3c568",
+    "bytes": 48749,
+    "last_commit": "4d4562e 2026-12-05T15:42:55+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v1/sources.json",
+    "git_blob": "81f651c0288dad4b52875a8229a32d450327ac3e",
+    "bytes": 38434,
+    "last_commit": "4d4562e 2026-12-05T15:42:55+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v2/manifest.json",
+    "git_blob": "c64d5ef2e73cc5b89be5383b57d96cebb2a761d5",
+    "bytes": 415,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v2/report.json",
+    "git_blob": "7dc5bc2006f2676769f532db2192bf87f448ad56",
+    "bytes": 113146,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v2/report.md",
+    "git_blob": "bf21bf555e9eb7d3e7af0928cb895e9b37eafc2e",
+    "bytes": 47578,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v2/sources.json",
+    "git_blob": "fd3c9bf3e32b09b54dafcbc5e0b1b8e6a9859f95",
+    "bytes": 38434,
+    "last_commit": "963647b 2026-12-05T16:50:15+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v3/manifest.json",
+    "git_blob": "5882cf280be2ecc2404ab22e689d3248bea8f6a4",
+    "bytes": 423,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v3/report.json",
+    "git_blob": "b54ff61c182e0e43d8a97bde8ab5843b91d3829f",
+    "bytes": 171513,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v3/report.md",
+    "git_blob": "b7c7f54982642d13e5628b8b013b42b89099fa7b",
+    "bytes": 57914,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v3/sources.json",
+    "git_blob": "fa40ed1ec997f92252f958288f7baad189ed308a",
+    "bytes": 38434,
+    "last_commit": "5cc09fe 2026-12-05T17:37:52+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v4/manifest.json",
+    "git_blob": "9f810a18789b5372e413e7ff17f8ea461dd0b2ff",
+    "bytes": 431,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v4/report.json",
+    "git_blob": "5a94e5c553045e22cd7295f31d1b5c553434531a",
+    "bytes": 173166,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v4/report.md",
+    "git_blob": "dd20877d9cc1214f36d5fa2bfdd8febcbb5bcd91",
+    "bytes": 57916,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   },
+   {
+    "path": "research_registry/SNOW_1640147/2026-12-05/v4/sources.json",
+    "git_blob": "cd6738e44d7a445c86cbaf8b566c1266fc942c44",
+    "bytes": 38434,
+    "last_commit": "921ca63 2026-12-05T18:06:45+00:00"
+   }
+  ],
+  "v62_h1_audit_other_exposures": [
+   "author_knowledge",
+   "dev_label_windows_overlap_h1_calendar",
+   "production_bot",
+   "research_registry_note",
+   "research_registry_reports"
+  ]
+ },
+ "maturity": {
+  "hg_biz_g12_v1": {
+   "2023-12-31": {
+    "window_end": "2024-12-31",
+    "label_known_by": "2025-04-30",
+    "mature_today": true,
+    "status": "MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2025-12-31",
+    "label_known_by": "2026-04-30",
+    "mature_today": true,
+    "status": "MATURE"
+   }
+  },
+  "hg_biz_g36_v1": {
+   "2023-12-31": {
+    "window_end": "2026-12-31",
+    "label_known_by": "2027-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2027-12-31",
+    "label_known_by": "2028-04-29",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   }
+  },
+  "hg_biz_g60_v1": {
+   "2023-12-31": {
+    "window_end": "2028-12-31",
+    "label_known_by": "2029-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2029-12-31",
+    "label_known_by": "2030-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   }
+  },
+  "qv_q12_v1": {
+   "2023-12-31": {
+    "window_end": "2024-12-31",
+    "label_known_by": "2025-04-30",
+    "mature_today": true,
+    "status": "MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2025-12-31",
+    "label_known_by": "2026-04-30",
+    "mature_today": true,
+    "status": "MATURE"
+   }
+  },
+  "qv_q36_v1": {
+   "2023-12-31": {
+    "window_end": "2026-12-31",
+    "label_known_by": "2027-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2027-12-31",
+    "label_known_by": "2028-04-29",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   }
+  },
+  "qv_q60_v1": {
+   "2023-12-31": {
+    "window_end": "2028-12-31",
+    "label_known_by": "2029-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2029-12-31",
+    "label_known_by": "2030-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   }
+  },
+  "qv_deterioration36_v1": {
+   "2023-12-31": {
+    "window_end": "2026-12-31",
+    "label_known_by": "2027-04-30",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   },
+   "2024-12-31": {
+    "window_end": "2027-12-31",
+    "label_known_by": "2028-04-29",
+    "mature_today": false,
+    "status": "NOT_MATURE"
+   }
+  }
+ },
+ "h1_sample": {
+  "status": "UNKNOWN – H1 požymiai ir tikslai nematerializuoti (V6.2/V6.3 kodas blokuoja 2022+ kohortas)",
+  "dev_projection_not_h1_data": {
+   "hg_biz_g12_v1": {
+    "dev_test_rows_complete_range": [
+     2038,
+     2415
+    ],
+    "dev_test_pos_range": [
+     257,
+     803
+    ],
+    "dev_prevalence_range": [
+     0.1247,
+     0.3325
+    ],
+    "dev_label_available_share": 0.922
+   },
+   "qv_q12_v1": {
+    "dev_test_rows_complete_range": [
+     1860,
+     2214
+    ],
+    "dev_test_pos_range": [
+     948,
+     1094
+    ],
+    "dev_prevalence_range": [
+     0.4282,
+     0.5774
+    ],
+    "dev_label_available_share": 0.7885
+   }
+  }
+ },
+ "sources": {
+  "fund_v6_tree_sources": [
+   "EDGAR",
+   "EDGAR submissions (items)",
+   "Iš esamų",
+   "SEC FS&Notes (dimensijos)",
+   "SEC submissions",
+   "companyfacts",
+   "companyfacts (Revenues ir kt.)",
+   "companyfacts (ketvirčiai)",
+   "companyfacts + dei EntityCommonStockSharesOutstanding",
+   "companyfacts AccountsReceivableNetCurrent",
+   "companyfacts ContractWithCustomerLiability / DeferredRevenue(Current)",
+   "companyfacts GrossProfit (arba pajamos − savikaina), Assets",
+   "companyfacts InventoryNet, CostOfRevenue",
+   "companyfacts NetIncomeLoss, NetCashProvidedByUsedInOperatingActivities, Assets",
+   "companyfacts OperatingIncomeLoss, StockholdersEquity, LongTermDebt(Noncurrent), LongTermDebtCurrent/DebtCurrent, Cash",
+   "companyfacts PaymentsToAcquireBusinesses…",
+   "dei EntityPublicFloat"
+  ],
+  "uses_yahoo_in_features": false,
+  "licences": {
+   "sec_companyfacts": {
+    "category": "PUBLIC",
+    "internal_research": "APPROVED"
+   },
+   "sec_submissions": {
+    "category": "PUBLIC",
+    "internal_research": "APPROVED"
+   },
+   "sec_10k_html": {
+    "category": "PUBLIC",
+    "internal_research": "APPROVED"
+   },
+   "sec_fsn": {
+    "category": "PUBLIC",
+    "internal_research": "APPROVED"
+   },
+   "yahoo_yfinance": {
+    "category": "PERSONAL_USE",
+    "internal_research": "REQUIRES_REVIEW"
+   }
+  }
+ },
+ "frozen_specs": {
+  "v65b_code_commit": "184a507504a370800a55ca32c086315824642bc7",
+  "accepted_algorithms_g12": [
+   "hgb",
+   "xgb",
+   "lgbm",
+   "cat"
+  ],
+  "strongest_baseline_dev": {
+   "auc": "pars_logit",
+   "prauc": "pars_logit",
+   "p10": "pars_logit",
+   "p25": "pars_logit"
+  },
+  "primary_baseline": "last_growth",
+  "delta_auc_vs_strongest_dev": {
+   "hgb": 0.1037,
+   "xgb": 0.1045,
+   "lgbm": 0.101,
+   "cat": 0.1001
+  }
+ },
+ "files_opened_during_audit": [
+  "INVESTAI_V65B_PREREGISTRATION.md",
+  "out_v6/experiment_log_v6.jsonl",
+  "out_v6/stage2/feature_registry_v6.json",
+  "out_v6/stage2/feature_set_v6.json",
+  "out_v6/stage2/h1_audit.json",
+  "out_v6/stage3/targets_v6.csv.gz",
+  "out_v6/stage4/targets_v6_states_v64.csv.gz",
+  "out_v6/stage5b/pooled_auc_v65b.json",
+  "out_v6/stage5b/results_v65b.json",
+  "v5/data_sources.json",
+  "v6/embargo_v64.json",
+  "v6/experiments_v65b.py",
+  "v6/features_v6.py",
+  "v6/formulas.py",
+  "v6/run_v62.py",
+  "v6/run_v63.py",
+  "v6/targets_v6.py"
+ ],
+ "sealed_files_opened": []
+}

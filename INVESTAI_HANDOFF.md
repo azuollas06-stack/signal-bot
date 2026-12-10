@@ -1,8 +1,8 @@
-# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po V6.5b savininko sprendimų)
+# INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po H1 pasirengimo audito)
 
 ## Kur esame
 - **Šaka:** `investai-v5-hybrid-intelligence` (produkcija – `main`, neliesti).
-- **Baigta:** V6.5b ir savininko sprendimai (2026-12-10); papildomas aprašomasis bendras AUC. **Laukiama savininko peržiūros** prieš H1 pasirengimą. V6.5c ir kiti etapai nepradėti.
+- **Baigta:** V6.5b (+ sprendimai, bendras AUC) ir **H1 pasirengimo auditas** su preregistracijos juodraščiu (`INVESTAI_H1_VALIDATION_READINESS.md`, `INVESTAI_H1_PREREGISTRATION_DRAFT.md`). **H1 rezultatai neatverti.** Laukiama sprendimų S1–S6. V6.5c nepradėtas.
 - **Taisyklės:** `CLAUDE.md`.
 - **Savininko sprendimai:** `INVESTAI_V64_OWNER_DECISIONS.md`.
 
@@ -70,8 +70,13 @@
   - `q12` – 0,920–0,921;
   - parsimoninio logit bendras AUC neskaičiuotas (reikėtų mokyti);
   - prognozių artefaktai baigia galioti 2026-12-13.
-- **H1:** tik 2 kohortos (2023, 2024) – ribota išorinė laiko validacija; rezultatų neatverti iki registracijos ir atskiro patvirtinimo.
-- **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 312 įrašų, tik papildomas.
+- **H1:** tik 2 kohortos (2023, 2024) – ribota išorinė laiko validacija.
+  - Duomenys nematerializuoti; V6 kūrime nenaudoti (PATVIRTINTA).
+  - Žinių lygmeniu ne aklas; dalinis persidengimas per kūrimo 36 / 60 mėn. etiketes (RIZIKA).
+  - Užantspauduoti failai (`v6/h1_guard.py`): `prediction_snapshots/`, `out_v6/h1/`, `work_h1/`, `research_registry/*/2026-*`.
+  - Etapai E1–E4 – kiekvienas su atskiru patvirtinimu.
+  - Atvėrimas dabar – **NO-GO**.
+- **Eksperimentų žurnalas:** `out_v6/experiment_log_v6.jsonl` – 313 įrašų, tik papildomas.
 - **D1 imtis:** tik 43/300 turi tickerį – sutapdinimas su tiekėjais pagal CIK ir pavadinimą.
 
 ## Neišspręsta
@@ -82,7 +87,7 @@
 
 ## Kitas žingsnis (tik su aiškiu patvirtinimu – kiekvienas atskirai)
 1. **D1:** savininkas patikrina gavėjus ir tekstą (`INVESTAI_V65_D1_PROVIDER_INQUIRIES.md`) ir leidžia siųsti (be pirkimo).
-2. **H1 pasirengimas** (`INVESTAI_H1_VALIDATION_READINESS.md` + nauja H1 registracija) – be H1 rezultatų atvėrimo; tik po savininko patvirtinimo.
+2. **H1:** sprendimai S1–S6 → E1 (galutinė registracija, commit) → E2 (modelių užšaldymas, tik 2012–2021; iki ~2027-01-05) → E3 (H1 požymiai ir būsenos, etiketės užantspauduotos) → E4 (vienkartinis atvėrimas).
 3. **V6.5c** (eksperimentiniai tikslai, tik aprašomieji) arba H1 – tik po atskiro patvirtinimo.
 
 Bet koks duomenų pirkimas, nauja duomenų integracija ar modelių mokymas – tik su atskiru patvirtinimu.

@@ -1,0 +1,184 @@
+# INVESTAI H1 – validacijos pasirengimo auditas (be H1 rezultatų)
+
+- **Data:** 2026-12-10. Savininko leidimas – 2026-12-10, tik auditas ir preregistracijos parengimas.
+- **Audito kodas:** `v6/h1_readiness.py` + `v6/h1_guard.py`, commit `cf2933b`.
+- **Audito išvestis:** `out_v6/h1_readiness/h1_readiness_audit.json`, SHA-256 `33aff864678c68b1cd94faad11050b62c4fb38969b04d6fb09b7aed3c50b0c48`. Eksperimentų žurnalo įrašas – `exp_id 2f3d4d6c1004`.
+- **Preregistracijos juodraštis:** `INVESTAI_H1_PREREGISTRATION_DRAFT.md` (nevykdomas).
+
+> **H1 rezultatai NEATVERTI.**
+> - Visas auditas vyko `SealedReadGuard` apsaugoje. Bandymas atverti užantspauduotą failą kelia klaidą. Užregistruota 17 atvertų failų, **0 užantspauduotų**.
+> - H1 prognozių ir etikečių nežiūrėta. H1 AUC, PR-AUC, Precision@K ar kitų rezultatų neskaičiuota.
+> - Modelių nemokyta ir netestuota. Tinklo neprireikė.
+> - Aukštesnio lygio ekspozicijos (V2–V5) vertintos pagal V6.2 H1 auditą (`out_v6/stage2/h1_audit.json`, 2026-12-06). Jis buvo atliktas be rezultatų skaitymo, o skaičiai išvestyje užmaskuoti.
+
+**Būsenų žymos:**
+- **PATVIRTINTA** – yra įrodymas;
+- **RIZIKA** – žinomas trūkumas;
+- **UNKNOWN** – įrodymų nėra;
+- **BLOCKED** – negalima patikrinti nepažeidžiant draudimo arba be kito etapo.
+
+## 1. H1 nepriklausomumo auditas
+
+| Klausimas | Būsena | Įrodymas |
+|---|---|---|
+| Ar H1 kohortos (2023, 2024) naudotos V6 modelių kūrimui, atrankai ar derinimui? | **PATVIRTINTA: ne** | `targets_v6.csv.gz` metai 2012–2021, nėra 2022+. V6.5b testo metai ≤ 2021, vidinė validacija ≤ Y − 2. Eksperimentų žurnale (312 įrašų) didžiausi minimi kohortos metai – 2021, H1 datų eilučių 0. `run_v62.py` ir `run_v63.py` kode blokuoja 2022+ kohortas |
+| Ar H1 požymiai ar etiketės iš viso egzistuoja? | **PATVIRTINTA: ne** (nematerializuota) | V6.2 lentelė – tik 2012–2021. V6 tikslai H1 neskaičiuoti |
+| Ar H1 rezultatai vertinti V2–V5? | **Įrodymų apie naudojimą nėra; nesertifikuota** | V6.2 auditas: vertinimo įrašų nerasta. V4 patvirtinamojo 2023 m. rezultato failo nėra (36 mėn. langas – iki 2027-01-05). V2–V5 žurnaluose H1 datos minimos (snapshot'ų kontekste). Neigiamo fakto visiškai įrodyti negalima |
+| Ar yra H1 kohortų prognozių snapshot'ų? | **RIZIKA** | `prediction_snapshots/` turi V3 (2023, 2024, 2025) ir V4 (2023 patvirtinamąjį) senesnių modelių prognozes. Sukurta 2026-12-04, **jau pasibaigus** 12 mėn. langams (retrospektyvios); be rezultatų stulpelių; nuo tada nekeista. Užantspauduota, nenaudojama. Šie snapshot'ai nėra V6 modelių H1 prognozės |
+| Ar užšaldyti kūrimo artefaktai turi informacijos apie H1 laikotarpio rezultatus? | **RIZIKA** (dalinis persidengimas) | 2019–2021 kohortų 36 / 60 mėn. etiketės ir išėjimo būsenos baigiasi 2024–2026 m. Pvz.: `hg_biz_g36_v1` 2021 kohorta – 2 118 `complete` eilučių (langas iki 2024-12-31); `hg_biz_g60_v1` 2019 – 1 748, 2020 – 1 795 (iki 2024–2025). Tai dvejetainės etiketės (ne reikšmės), bet jos iš dalies atspindi tų pačių įmonių 2024–2025 m. pajamas ir išėjimus. **Nenaudota** `g12` modelių atrankai (V6.5b naudojo tik g12 / q12). V6.3 aprėpties suvestinėse ir V6.5a prieinamumo zonde naudotos tik būsenos |
+| Ar H1 aklas žinių lygmeniu? | **RIZIKA: ne** | Autoriaus (Claude) žinios apie 2023 – 2026 m. vidurio rinką. 5 įmonių AI ataskaitos su po 2023 m. faktais (užantspauduota). Produkcinis botas. Tai nekeičia modelių, bet retrospektyvus holdout nėra „aklas“ projektavimo prasme |
+
+**Išvada.** Duomenų ir atrankos lygmeniu H1 kohortos V6 kūrime nenaudotos (PATVIRTINTA). Tačiau H1 nėra visiškai nepriklausomas:
+- kūrimo artefaktuose yra dalinis persidengimas su 2024–2025 m. informacija;
+- žinių lygmeniu H1 nėra aklas.
+
+Todėl H1 gali būti tik **ribota išorinė laiko validacija**.
+
+## 2. PIT ir brandumo patikros
+
+| Patikra | Būsena | Pastaba |
+|---|---|---|
+| `hg_biz_g12_v1` brandumas | **PATVIRTINTA: subrendę** | 2023 – langas iki 2024-12-31, etiketė žinoma iki 2025-04-30; 2024 – iki 2025-12-31 / 2026-04-30 |
+| `qv_q12_v1` brandumas | **PATVIRTINTA: subrendę** | Tos pačios datos |
+| 36 / 60 mėn. tikslai | **PATVIRTINTA: nesubrendę** | Žinomi 2027–2030 m. – į H1 neįtraukiami |
+| Embargo | **PATVIRTINTA** | Mokymas ≤ 2021 → 2023 m. tarpas 2 m. (= E), 2024 m. – 3 m. |
+| H1 požymių PIT (`filed ≤ t`, anksčiausia versija) | **BLOCKED** (iki E3) | Kodas tas pats (V6.2 PIT validacija praėjo kūrimo duomenyse). H1 eilutėms patikrinti galima tik materializavus (E3). Juodraštyje numatyti atkuriamumo vartai: 2021 kohorta tuo pačiu kodu = užšaldyta lentelė |
+| Požymių šaltiniai | **PATVIRTINTA** | Visi `fund_v6_tree` požymiai – iš SEC (companyfacts, EDGAR submissions, FS&Notes, dei). **Yahoo požymiuose nenaudojamas** |
+| Pasikartojančios eilutės, datos | **UNKNOWN** (H1) / **PATVIRTINTA** (kūrimas) | Kūrime (cik, t) jungimai tikrinti 1:1. H1 – tik po E3 (testas numatytas) |
+| Išlikusiųjų šališkumas (survivorship) visatoje | **PATVIRTINTA pagal dizainą** / H1 **UNKNOWN** | Visata – iš SEC submissions (išbrauktos įmonės lieka). Išėjimai lange → būsenos, ne etiketės. H1 skaičiai – tik po E3 |
+| XBRL taksonomijos ar aprėpties pokyčiai 2023–2024 m. | **UNKNOWN** | Požymių poslinkio (PSI, aprėptis) ataskaita numatyta E3, prieš atvėrimą |
+
+## 3. Testo metai ir imčių dydžiai
+
+**Tinkamos H1 kohortos:** **2** (2023-12-31, 2024-12-31).
+- **Tai mažiau nei V6.4 reikalaujami ≥ 4 metai.** Todėl H1 klasifikuojama kaip **ribota išorinė laiko validacija, ne pilnas patvirtinimas pagal V6.4 kriterijus.**
+- Kohorta 2022 (buvęs V2 holdout) nenaudojama.
+
+**H1 įmonių, eilučių, teigiamų ir neigiamų skaičiai – UNKNOWN.** Duomenys nematerializuoti. Teigiamų ir neigiamų skaičiaus neįmanoma sužinoti neapskaičiavus etikečių, o tai uždrausta. Spragos neužpildau prielaidomis.
+
+**Kūrimo duomenų projekcija** (tik orientyras, **ne H1 duomenys**; V6.5b `complete` testo eilutės per metus):
+
+| Tikslas | Eilutės per metus | Teigiami per metus | Dažnis | Etiketė prieinama |
+|---|---|---|---|---|
+| `hg_biz_g12_v1` | 2 038–2 415 | 257–803 | 12,5–33,2 % | 92,2 % tinkamų eilučių |
+| `qv_q12_v1` | 1 860–2 214 | 948–1 094 | 42,8–57,7 % | 78,8 % |
+
+**Galia (aproksimacija):** ~2 000 eilučių ir ~300 teigiamų kohortoje → AUC standartinė paklaida ≈ 0,015.
+- V6.5b dydžio pranašumas (+0,10) būtų aptinkamas kiekvienoje kohortoje.
+- Mažas (+0,02) – ne.
+
+## 4. Atrankos šališkumo apribojimai
+
+1. **Etiketės trūksta ne atsitiktinai (kūrime – PATVIRTINTA).** V6.5b: `g12` modelio balas susijęs su prieinamumu (avail AUC 0,43–0,45 – aukštesnis balas, rečiau etiketė). H1 rezultatai galios tik turimų etikečių imčiai.
+2. **H1 prieinamumas pagal dydį, sektorių ir išėjimo tipą – BLOCKED.** Tam reikia apskaičiuoti H1 būsenas (E3). Juodraštyje numatyta būsenas ir prieinamumą paskelbti E3 etape, o etikečių reikšmes laikyti užantspauduotas iki E4.
+3. **D1 neišspręstas.** Išbrauktų įmonių kainų ir įsigijimų rezultatų nėra. `acquired_unknown` vertinamas tik ribomis (0 / 1). **H1 negali įrodyti veikimo visoje rinkoje.**
+4. **Įmonių pasikartojimas.** Dalis H1 įmonių buvo kūrimo mokyme. V6.5b atskyrus įmones AUC sumažėjo 0,015–0,024 punkto. Jautrumas – tik įmonėms, kurių nebuvo kūrime.
+5. **Kainų pogrupis.** Remiasi Yahoo (licencija PERSONAL_USE; vidiniams tyrimams REQUIRES_REVIEW) – **UNKNOWN / reikia sprendimo S4**.
+6. **Licencijos (pagal vidinį registrą `v5/data_sources.json`, ne teisinė išvada).** SEC companyfacts, submissions, FS&Notes ir 10-K: PUBLIC, vidiniams tyrimams APPROVED – **PATVIRTINTA**. Yahoo – žr. 5 punktą.
+
+## 5. Užšaldytos modelių specifikacijos
+
+| Elementas | Būsena |
+|---|---|
+| Požymių rinkinys | Užšaldytas: `b7ece3bd…c73c` (kanoninis), failo baitai `88518131…c5fe3` |
+| Tikslų apibrėžimas | `targets_v6.py` `4bdfe764…329e` |
+| V6.5b kodas | Commit `184a507`, `experiments_v65b.py` `4aa1c7e6…c8d8` |
+| V6.5b registracija | `06b7698b…ef61` |
+| ACCEPTED algoritmai (`g12`) | HGB, XGBoost, LightGBM, CatBoost. Pirminis H1 – XGBoost (didžiausias kūrimo ΔAUC prieš stipriausią etaloną 0,1045) – S6 |
+| Stipriausias etalonas | Parsimoninis logit (fiksuotas iš kūrimo duomenų) |
+| Pirminis etalonas | `last_growth` |
+| **Apmokyti modeliai** | **Neegzistuoja.** V6.5b mokė modelius kiekvieniems metams ir jų neišsaugojo. Juos reikia apmokyti **tik kūrimo duomenimis** (E2) ir užšaldyti prieš H1 materializavimą. Tam reikia atskiro patvirtinimo |
+
+**Ar specifikacijas galima užšaldyti be pakeitimų?**
+- **Taip:** algoritmams, tinkleliams, derinimo procedūrai, požymiams, tikslui ir etalonams.
+- **Vienas būtinas pasirinkimas – S2.** V6.5b taisyklė „mokyti ≤ Y − 2“ 2024 kohortai reikalautų 2022 kohortos. Siūloma (A) – vienas ≤ 2021 modelis abiem kohortoms; tai konservatyvus nuokrypis.
+- **V6.2 lentelės artefaktas** `v62-panel` galioja iki ~2027-01-05. E2 reikia atlikti iki tol, arba lentelę atkurti kodu (SHA turi sutapti).
+
+**Ar priėmimo kriterijus galima taikyti nekeičiant jų po rezultatų?**
+
+| Kriterijus | H1 |
+|---|---|
+| C1, C2, C4, C5, C6, F | **Taip** – kiekvienai kohortai |
+| C7 | Netaikoma |
+| C3 („≥ 70 % metų“, be 2020–21, režimai) | **Netaikoma** su 2 metais. Pakeičiama reikalavimu, kad praeitų abi kohortos |
+| Holm įvestis | Metinis t testas su 2 metais (df = 1) neprasmingas. Pakeičiama bootstrap p iš įmonių bootstrap kiekvienoje kohortoje (B = 10 000) – S3 |
+
+Visa tai užfiksuota juodraštyje **prieš** bet kokius H1 duomenis.
+
+## 6. Siūloma preregistracija (santrauka; visa – `INVESTAI_H1_PREREGISTRATION_DRAFT.md`)
+
+- **Apimtis ir klasifikacija:**
+  - tik `hg_biz_g12_v1` (S1 – `qv_q12_v1` neįtraukti);
+  - ribota išorinė laiko validacija, 2 kohortos;
+  - turimų etikečių imtis;
+  - verslo augimas, ne akcijų grąža.
+- **Etapai:**
+  - E1 – registracija patvirtinama ir įrašoma į git;
+  - E2 – modeliai užšaldomi (mokymas tik 2012–2021);
+  - E3 – H1 požymiai ir būsenos (etiketės užantspauduotos; atkuriamumo ir PIT vartai);
+  - E4 – vienkartinis atvėrimas.
+- **Sprendimai apibrėžti iš anksto:**
+  - **INSUFFICIENT EVIDENCE:** < 30 teigiamų ar neigiamų arba < 70 % prieinamumo kurioje nors kohortoje; nepraėję vartai; modeliai neužšaldyti iki materializavimo; ribos keičia išvadą.
+  - **ACCEPTED (ribota):** pirminis modelis abiejose kohortose atitinka C1, C2, C4, C5, C6 ir F; Holm m = 38.
+  - **NOT PROVEN:** kitais atvejais.
+- **Kiekvienai kohortai atskirai:** n, teigiamų skaičius, PI ir aiškus ribotumo įspėjimas. Bendras AUC – tik aprašomasis.
+
+## 7. GO / NO-GO
+
+| Veiksmas | Rekomendacija |
+|---|---|
+| Preregistracijos peržiūra ir sprendimai S1–S6 | **GO** |
+| E2 – modelių užšaldymas (mokymas tik kūrimo duomenimis) | **GO po patvirtinimo** (iki ~2027-01-05) |
+| E3 – H1 požymiai ir būsenos (etiketės užantspauduotos) | **GO po E2 ir patvirtinimo** |
+| **H1 rezultatų atvėrimas (E4) dabar** | **NO-GO** |
+
+## 8. Rizikos ir blokatoriai
+
+**Blokatoriai (prieš H1 atvėrimą):**
+- **B1.** Preregistracija nepatvirtinta ir neįrašyta į git (laukia sprendimų S1–S6).
+- **B2.** Apmokytų užšaldytų modelių nėra (reikia E2).
+- **B3.** H1 požymiai ir būsenos nematerializuoti (reikia E3); H1 imtys ir prieinamumas – UNKNOWN.
+- **B4.** H1 PIT ir atkuriamumo patikros neatliktos (E3).
+- **B5.** Kainų pogrupio licencija (Yahoo) – sprendimas S4.
+
+**Rizikos:**
+- **R1.** Žinių lygmeniu H1 nėra aklas (autoriaus žinios, AI ataskaitos, produkcinis botas).
+- **R2.** Dalinis duomenų persidengimas: kūrimo 36 / 60 mėn. etiketės ir išėjimai apima 2024–2025 m.
+- **R3.** Retrospektyvūs V3 / V4 H1 snapshot'ai (užantspauduoti) – negalima naudoti.
+- **R4.** Tik 2 kohortos – neįmanoma įvertinti metų ar režimų neapibrėžties; rezultatas statistiškai trapus.
+- **R5.** Atrankos šališkumas ir D1 – rezultatai tik turimų etikečių imčiai.
+- **R6.** Įmonių pasikartojimas – reikia jautrumo be kūrimo įmonių.
+- **R7.** 2023–2025 m. režimas skiriasi nuo kūrimo; galimi XBRL aprėpties pokyčiai.
+- **R8.** `v62-panel` artefakto galiojimas baigiasi ~2027-01-05.
+- **R9.** S2 nuokrypis (vienas ≤ 2021 modelis) arba poreikis materializuoti 2022 kohortą.
+- **R10.** S3 nuokrypis (Holm su įmonių bootstrap p vietoj metinio t testo).
+
+## 9. Testai, SHA ir git
+
+**Testai:**
+- `python -m pytest -q tests/` – **294 passed** (281 ankstesni + 13 naujų `tests/test_v6_h1_readiness.py`).
+- Ankstesni testai nekeisti.
+- **Nauji testai tikrina:**
+  - užantspauduotų kelių klasifikavimą;
+  - kad apsauga blokuoja `open`, `pandas.read_csv` ir `gzip.open`, o po darbo atstatoma;
+  - kad auditas neatveria nė vieno užantspauduoto failo ir nepateikia H1 metrikų;
+  - kad auditas sustoja, jei bandytų atverti užantspauduotą failą;
+  - kad juodraštyje yra privalomi teiginiai ir SHA.
+
+**Užšaldyti artefaktai:**
+- `b7ece3bd…c73c` (požymiai), `c78e7e56…dedd` (tikslai), `cd363aa6…b8d9` (būsenos) – sutampa (`frozen_checks`).
+- V6.2 / V6.3 failų pakeitimų git'e nėra.
+
+**Git:**
+- `cf2933b` – audito kodas, apsauga, testai, juodraštis;
+- paskutinis commit – ši ataskaita, audito JSON ir handoff.
+
+## 10. Ką reikia patvirtinti prieš H1 rezultatų atvėrimą
+
+1. **Sprendimai S1–S6** (`INVESTAI_H1_PREREGISTRATION_DRAFT.md` 15 skyrius).
+2. **Galutinė preregistracija (E1)** – įrašoma į git su laiko žyma.
+3. **E2** – leidimas apmokyti ir užšaldyti modelius tik kūrimo duomenimis (iki ~2027-01-05).
+4. **E3** – leidimas materializuoti H1 požymius ir būsenas (etiketės užantspauduotos), su atkuriamumo, PIT ir poslinkio ataskaita.
+5. **E4** – atskiras leidimas vieną kartą atverti H1 rezultatus.
+
+**STOP.** H1 rezultatų neatvėriau. Laukiu jūsų sprendimų.
