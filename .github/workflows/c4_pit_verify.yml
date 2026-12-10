@@ -1,0 +1,153 @@
+name: InvestAI C4 – dviguba PIT patikra (kūrimo eilutės; be mokymo)
+
+# Tik šakoje investai-c4-impl. Nemokami SEC bulk failai (laikinas 1 d. artefaktas, NE archyvas). Jokio mokymo, prognozių,
+# H1, E3 / E4. Į repo – tik suvestinės (out_c4/), be šaltinio duomenų.
+on:
+  push:
+    branches: [investai-c4-impl]
+    paths: [".github/workflows/c4_pit_verify.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - name: SEC bulk failai + manifestas
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m v7_pit_clean.verify fetch --out out_c4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c4-src
+          path: work_c4/
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c4-manifest
+          path: out_c4/source_manifest.json
+          retention-days: 3
+
+  facts:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: c4-src
+          path: work_c4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Faktų požymiai – kelias A vs B ${{ matrix.year }}
+        run: python -m v7_pit_clean.verify facts --year ${{ matrix.year }} --out out_c4/parts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c4-part-${{ matrix.year }}
+          path: out_c4/parts/
+          retention-days: 3
+
+  events:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: c4-src
+          path: work_c4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v62-fsn-*
+          path: work_fsn
+          merge-multiple: true
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: 8-K, NT, FS&Notes – kelias A vs B
+        run: python -m v7_pit_clean.verify events --out out_c4/parts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c4-part-events
+          path: out_c4/parts/
+          retention-days: 3
+
+  aggregate:
+    needs: [facts, events]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c4-part-*
+          path: out_c4/parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: c4-manifest
+          path: out_c4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Suvestinė
+        run: python -m v7_pit_clean.verify aggregate --out out_c4
+      - name: Testai
+        if: always()
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ 2>&1 | tee out_c4/pytest.txt
+      - name: Įrašyti (tik C4 šakoje; be šaltinio duomenų)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-c4-impl" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_c4/*.json out_c4/pytest.txt out_c4/parts/*.json || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "C4: dviguba PIT patikra ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1

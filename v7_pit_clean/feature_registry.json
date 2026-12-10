@@ -1,0 +1,3895 @@
+{
+ "feature_version": "pit_clean_v1",
+ "features": {
+  "accel": {
+   "decision_required": null,
+   "definition": "Augimo akceleracija",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "kiek ketvirčių iš eilės metinis augimas didėjo > 1 p. p.",
+   "group": "augimas",
+   "missing": "NaN, jei trūksta g0 arba g1 (V6.2 maskavimas; V3 0 neperduodamas)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "accruals": {
+   "decision_required": null,
+   "definition": "Kaupimai",
+   "dependencies": [
+    "assets",
+    "cfo",
+    "ni",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(TTM NI − TTM CFO) / vid. turtas",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "NetIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "accruals_x_growth": {
+   "decision_required": null,
+   "definition": "Kaupimai × augimas",
+   "dependencies": [
+    "accruals",
+    "rev_g"
+   ],
+   "filing_rule": "paveldi",
+   "formula": "accruals × rev_g",
+   "group": "sąveika",
+   "missing": "bet kuri įvestis NaN → NaN",
+   "module": "v6.features_v6.interactions",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "kaip įvesčių",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "išvestinis",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "asset_g": {
+   "decision_required": null,
+   "definition": "Turto augimas",
+   "dependencies": [
+    "assets",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "turtas / pernai − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "asset_turn": {
+   "decision_required": null,
+   "definition": "Turto apyvarta",
+   "dependencies": [
+    "assets",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM pajamos / turtas",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "burn_to_cash": {
+   "decision_required": "capex trūksta → 0 (94); FCF ≥ 0 → 0,0 (deginimo nėra – ekonomiškai apibrėžta); grynieji ≤ 0 → 10 (riba) (124)",
+   "definition": "Deginimas / grynieji",
+   "dependencies": [
+    "capex",
+    "cash",
+    "cfo",
+    "rev",
+    "sti"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "−FCF / grynieji (0, jei FCF ≥ 0)",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "MarketableSecuritiesCurrent",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShortTermInvestments"
+   ],
+   "zero": "capex trūksta → 0 (94); FCF ≥ 0 → 0,0 (deginimo nėra – ekonomiškai apibrėžta); grynieji ≤ 0 → 10 (riba) (124)"
+  },
+  "burn_x_low_runway": {
+   "decision_required": "paveldi `burn_to_cash` (capex → 0); `runway_burn_y`: trump. investicijos kitos datos → 0 (`v6/features_v6.py` 175); FCF ≥ 0 → 0",
+   "definition": "Deginimas × trumpas rezervas",
+   "dependencies": [
+    "burn_to_cash",
+    "runway_burn_y",
+    "fcf_positive"
+   ],
+   "filing_rule": "paveldi",
+   "formula": "burn_to_cash × 1(runway_burn_y < 1,5); 0, kai fcf_positive = 1",
+   "group": "sąveika",
+   "missing": "bet kuri įvestis NaN → NaN",
+   "module": "v6.features_v6.interactions",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "kaip įvesčių",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "išvestinis",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [],
+   "zero": "paveldi `burn_to_cash` (capex → 0); `runway_burn_y`: trump. investicijos kitos datos → 0 (`v6/features_v6.py` 175); FCF ≥ 0 → 0"
+  },
+  "capex_to_dep": {
+   "decision_required": null,
+   "definition": "Investicijos / nusidėvėjimas",
+   "dependencies": [
+    "capex",
+    "da",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM capex / TTM D&A (D&A > 0)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Depreciation",
+    "DepreciationAmortizationAndAccretionNet",
+    "DepreciationAndAmortization",
+    "DepreciationDepletionAndAmortization",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "cash_conv": {
+   "decision_required": null,
+   "definition": "Pinigų konversija",
+   "dependencies": [
+    "cfo",
+    "ni",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM CFO / TTM NI (tik NI > 0)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.features_v5.extra5",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "NetIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "cash_runway_y": {
+   "decision_required": "FCF: capex → 0; grynieji: trump. investicijos → 0; FCF ≥ 0 → 10 (riba) (`v3/features.py` 138, 166, 176)",
+   "definition": "Pinigų atsarga (m.)",
+   "dependencies": [
+    "capex",
+    "cash",
+    "cfo",
+    "rev",
+    "sti"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(grynieji + trump. investicijos) / metinis deginimas; 10, jei FCF ≥ 0",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "MarketableSecuritiesCurrent",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShortTermInvestments"
+   ],
+   "zero": "FCF: capex → 0; grynieji: trump. investicijos → 0; FCF ≥ 0 → 10 (riba) (`v3/features.py` 138, 166, 176)"
+  },
+  "cfo_pos_share": {
+   "decision_required": null,
+   "definition": "Teigiamo CFO dalis",
+   "dependencies": [
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "dalis iš ≤ 8 ketv. su CFO > 0",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "conc_ar_top1": {
+   "decision_required": null,
+   "definition": "Didžiausia gautinų sumų koncentracija",
+   "dependencies": [],
+   "filing_rule": "filed ≤ t",
+   "formula": "max(%), gautinų sumų etalonas – atskirai nuo pajamų",
+   "group": "koncentracija",
+   "missing": "no_data → NaN",
+   "module": "v5.fsn_concentration.features (fsn_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "≤ 550 d. senumo ataskaitos",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC FS&Notes",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [
+    "FS&Notes num/txt (koncentracija)"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "conc_disclosed": {
+   "decision_required": "FS&Notes `no_data` → 0 (V6.2). C4 variantas `conc_disclosed__nan_nodata` – NaN",
+   "definition": "Koncentracija atskleista",
+   "dependencies": [],
+   "filing_rule": "filed ≤ t",
+   "formula": "1, jei būsena disclosed",
+   "group": "koncentracija",
+   "missing": "no_data → NaN",
+   "module": "v5.fsn_concentration.features (fsn_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "≤ 550 d. senumo ataskaitos",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC FS&Notes",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [
+    "FS&Notes num/txt (koncentracija)"
+   ],
+   "zero": "FS&Notes `no_data` → 0 (V6.2). C4 variantas `conc_disclosed__nan_nodata` – NaN"
+  },
+  "conc_rev_n10": {
+   "decision_required": null,
+   "definition": "Klientų ≥ 10 % pajamų skaičius",
+   "dependencies": [],
+   "filing_rule": "filed ≤ t",
+   "formula": "kiek įvardintų klientų ≥ 10 %",
+   "group": "koncentracija",
+   "missing": "no_data → NaN",
+   "module": "v5.fsn_concentration.features (fsn_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "≤ 550 d. senumo ataskaitos",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC FS&Notes",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [
+    "FS&Notes num/txt (koncentracija)"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "conc_rev_named_sum": {
+   "decision_required": null,
+   "definition": "Įvardintų klientų suma",
+   "dependencies": [],
+   "filing_rule": "filed ≤ t",
+   "formula": "Σ įvardintų klientų %, ≤ 100 %",
+   "group": "koncentracija",
+   "missing": "no_data → NaN",
+   "module": "v5.fsn_concentration.features (fsn_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "≤ 550 d. senumo ataskaitos",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC FS&Notes",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [
+    "FS&Notes num/txt (koncentracija)"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "conc_rev_top1": {
+   "decision_required": null,
+   "definition": "Didžiausio kliento dalis pajamose",
+   "dependencies": [],
+   "filing_rule": "filed ≤ t",
+   "formula": "max(kliento %), pajamų etalonas, klientų tipas",
+   "group": "koncentracija",
+   "missing": "no_data → NaN",
+   "module": "v5.fsn_concentration.features (fsn_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "≤ 550 d. senumo ataskaitos",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC FS&Notes",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [
+    "FS&Notes num/txt (koncentracija)"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "current_ratio": {
+   "decision_required": null,
+   "definition": "Einamasis koeficientas",
+   "dependencies": [
+    "assets_cur",
+    "liab_cur",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "trump. turtas / trump. įsipareigojimai",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AssetsCurrent",
+    "LiabilitiesCurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "current_ratio_chg": {
+   "decision_required": null,
+   "definition": "Einamojo koef. pokytis",
+   "dependencies": [
+    "assets_cur",
+    "liab_cur",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "dabar − pernai",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AssetsCurrent",
+    "LiabilitiesCurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "debt_due12_to_cash": {
+   "decision_required": "grynieji: trump. investicijos trūksta → 0 (`v3/features.py` 166); grynieji ≤ 0 → 50 (riba)",
+   "definition": "Skolų grąžinimai per 12 mėn. / grynieji",
+   "dependencies": [
+    "cash",
+    "debt_due_12m",
+    "rev",
+    "sti"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "LongTermDebtMaturities…NextTwelveMonths / grynieji",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.features_v5.extra5",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+    "MarketableSecuritiesCurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShortTermInvestments"
+   ],
+   "zero": "grynieji: trump. investicijos trūksta → 0 (`v3/features.py` 166); grynieji ≤ 0 → 50 (riba)"
+  },
+  "debt_equity": {
+   "decision_required": "skola = pateiktų dalių suma, trūkstamos dalys → 0 (`v3/features.py` 168–169; `v4/features_v4.py` 113–117)",
+   "definition": "Skola / nuosavas kapitalas (kai > 0)",
+   "dependencies": [
+    "debt",
+    "debt_cur",
+    "equity",
+    "rev",
+    "st_borrow"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "skola / nuosavas kapitalas",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "DebtCurrent",
+    "LongTermDebt",
+    "LongTermDebtCurrent",
+    "LongTermDebtNoncurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShortTermBorrowings",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ],
+   "zero": "skola = pateiktų dalių suma, trūkstamos dalys → 0 (`v3/features.py` 168–169; `v4/features_v4.py` 113–117)"
+  },
+  "debt_g": {
+   "decision_required": null,
+   "definition": "Skolos augimas",
+   "dependencies": [
+    "debt",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "skola / pernai − 1",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "LongTermDebt",
+    "LongTermDebtNoncurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "deferred_rev_g": {
+   "decision_required": null,
+   "definition": "Atidėtųjų pajamų augimas",
+   "dependencies": [
+    "deferred_rev",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "atidėtosios pajamos_t / _t−1 − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "ContractWithCustomerLiability",
+    "DeferredRevenue",
+    "DeferredRevenueCurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "dilution": {
+   "decision_required": null,
+   "definition": "Akcijų skaičiaus augimas",
+   "dependencies": [
+    "rev",
+    "shares"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "akcijos / pernai − 1",
+   "group": "praskiedimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "EntityCommonStockSharesOutstanding",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "dio_chg": {
+   "decision_required": null,
+   "definition": "Atsargų dienų pokytis",
+   "dependencies": [
+    "cogs",
+    "inventory",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(atsargos/savikaina − atsargos_1/savikaina_1) × 365",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "CostOfGoodsAndServicesSold",
+    "CostOfGoodsSold",
+    "CostOfRevenue",
+    "InventoryNet",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "dso_chg": {
+   "decision_required": null,
+   "definition": "Gautinų sumų dienų pokytis",
+   "dependencies": [
+    "receivables",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(AR/pajamos − AR_1/pajamos_1) × 365",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AccountsReceivableNetCurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "ebitda_g": {
+   "decision_required": "D&A trūksta → 0 (`v3/features.py` 145, 148)",
+   "definition": "EBITDA augimas",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM EBITDA pokytis / |pernai|",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "D&A trūksta → 0 (`v3/features.py` 145, 148)"
+  },
+  "ebitda_margin_chg": {
+   "decision_required": "D&A trūksta → 0 (`v3/features.py` 145, 148)",
+   "definition": "EBITDA maržos pokytis",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "EBITDA marža − pernai",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "D&A trūksta → 0 (`v3/features.py` 145, 148)"
+  },
+  "eq_issue_assets": {
+   "decision_required": null,
+   "definition": "Akcijų išleidimas / turtas",
+   "dependencies": [
+    "assets",
+    "eq_issue",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM įplaukos iš akcijų / turtas",
+   "group": "praskiedimas",
+   "missing": "C4 pakeitimas: laikotarpio faktas ≤ t → reikšmė (tikras 0 lieka 0); kitaip NaN. Jautrumas – `eq_issue_assets__prior0`",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py",
+    "tests/test_v7_pit_clean.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "ProceedsFromIssuanceOfCommonStock",
+    "ProceedsFromIssuanceOrSaleOfEquity",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "tikras pateiktas 0 lieka 0"
+  },
+  "fcf_conv": {
+   "decision_required": "FCF: capex → 0; EBITDA: D&A → 0 (`v3/features.py` 138, 145)",
+   "definition": "FCF konversija",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "da",
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "FCF / EBITDA",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Depreciation",
+    "DepreciationAmortizationAndAccretionNet",
+    "DepreciationAndAmortization",
+    "DepreciationDepletionAndAmortization",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "OperatingIncomeLoss",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "FCF: capex → 0; EBITDA: D&A → 0 (`v3/features.py` 138, 145)"
+  },
+  "fcf_margin": {
+   "decision_required": "capex trūksta → 0 (`v4/features_v4.py` 94)",
+   "definition": "FCF marža",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(TTM CFO − capex) / TTM pajamos",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "capex trūksta → 0 (`v4/features_v4.py` 94)"
+  },
+  "fcf_margin_chg": {
+   "decision_required": "capex trūksta → 0 (`v4/features_v4.py` 94–95)",
+   "definition": "FCF maržos pokytis",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "FCF/pajamos − pernai",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "capex trūksta → 0 (`v4/features_v4.py` 94–95)"
+  },
+  "fcf_minus_sbc_margin": {
+   "decision_required": null,
+   "definition": "(FCF − SBC) / pajamos",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "rev",
+    "sbc"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "((CFO − capex) − SBC) / pajamos (DM formulės)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AllocatedShareBasedCompensationExpense",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShareBasedCompensation"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "fcf_positive": {
+   "decision_required": null,
+   "definition": "FCF ≥ 0",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "1, jei TTM CFO − capex ≥ 0; 0, jei < 0",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "g0": {
+   "decision_required": null,
+   "definition": "Paskutinio ketvirčio metinis augimas",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "Q pajamos / tas pats ketv. pernai − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "g1": {
+   "decision_required": null,
+   "definition": "Ankstesnio ketvirčio metinis augimas",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "Q−1 pajamos / pernai − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "gm": {
+   "decision_required": null,
+   "definition": "Bendroji marža",
+   "dependencies": [
+    "gp",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM GP / TTM pajamos",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "GrossProfit",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "gm_stab": {
+   "decision_required": null,
+   "definition": "Maržos svyravimas",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "ketvirtinių maržų std.",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "gm_up": {
+   "decision_required": null,
+   "definition": "Marža didėja 3 ketv. iš eilės",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "1/0",
+   "group": "kokybė",
+   "missing": "NaN, jei trūksta gm_stab (V6.2 maskavimas)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "gp_assets": {
+   "decision_required": null,
+   "definition": "Bendrasis pelningumas",
+   "dependencies": [
+    "assets",
+    "gp",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM GP / vid.(turtas_t, turtas_t−1)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "GrossProfit",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "gp_g": {
+   "decision_required": null,
+   "definition": "Bendrojo pelno augimas",
+   "dependencies": [
+    "gp",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM GP / pernai − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "GrossProfit",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "gp_per_share_g": {
+   "decision_required": null,
+   "definition": "GP vienai akcijai augimas",
+   "dependencies": [
+    "gp",
+    "rev",
+    "shares"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(GP/akcijos) / (GP_1/akcijos_1) − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "EntityCommonStockSharesOutstanding",
+    "GrossProfit",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "growth_x_profitable": {
+   "decision_required": "paveldi `fcf_margin` (capex → 0)",
+   "definition": "Augimas × pelningumas",
+   "dependencies": [
+    "rev_g",
+    "fcf_margin"
+   ],
+   "filing_rule": "paveldi",
+   "formula": "rev_g × 1(fcf_margin > 0)",
+   "group": "sąveika",
+   "missing": "bet kuri įvestis NaN → NaN",
+   "module": "v6.features_v6.interactions",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "kaip įvesčių",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "išvestinis",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "dalis",
+   "xbrl_concepts": [],
+   "zero": "paveldi `fcf_margin` (capex → 0)"
+  },
+  "incremental_margin": {
+   "decision_required": null,
+   "definition": "Prieauginė marža",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "Δ veiklos pelnas / Δ pajamos (tik kai pajamų augimas > 5 %)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "int_cov": {
+   "decision_required": null,
+   "definition": "Palūkanų padengimas",
+   "dependencies": [
+    "interest",
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM veiklos pelnas / palūkanos",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "InterestExpense",
+    "InterestExpenseDebt",
+    "InterestExpenseNonoperating",
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "k8_agreement_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 1.01 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_agreement_abnormal": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Sutarčių (1.01) dažnis prieš savo istoriją",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "n(12 mėn.) / (n(ankstesni 36 mėn.)/3 + 1)",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_any_3y": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Ar buvo bent vienas 8-K per 3 m.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "1/0",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_auditor_change_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 4.01 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_bankruptcy_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 1.03 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_days_since_agreement": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Dienos nuo paskutinio 1.01",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "t − paskutinė pateikimo data",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_days_since_auditor_change": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Dienos nuo paskutinio 4.01",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "t − paskutinė pateikimo data",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_days_since_listing_deficiency": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Dienos nuo paskutinio 3.01",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "t − paskutinė pateikimo data",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_days_since_non_reliance": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Dienos nuo paskutinio 4.02",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "t − paskutinė pateikimo data",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_days_since_obligation_accelerated": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Dienos nuo paskutinio 2.04",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "t − paskutinė pateikimo data",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_days_since_unregistered_equity": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Dienos nuo paskutinio 3.02",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "t − paskutinė pateikimo data",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_dilutive_90d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „dilutive“ per 90 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 3.02",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_listing_deficiency_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 3.01 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_negative_moderate_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „negative_moderate“ per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 1.02, 1.05, 2.05, 2.06, 4.01",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_negative_moderate_90d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „negative_moderate“ per 90 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 1.02, 1.05, 2.05, 2.06, 4.01",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_negative_severe_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „negative_severe“ per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 1.03, 2.04, 3.01, 4.02",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_negative_severe_90d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „negative_severe“ per 90 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 1.03, 2.04, 3.01, 4.02",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_neutral_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „neutral“ per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 2.03, 5.01, 5.02, 5.03, 5.07, 7.01, 8.01",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_neutral_90d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „neutral“ per 90 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 2.03, 5.01, 5.02, 5.03, 5.07, 7.01, 8.01",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_non_reliance_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 4.02 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_obligation_accelerated_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 2.04 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_officer_change_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 5.02 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_positive_leaning_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „positive_leaning“ per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 1.01, 2.01",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_positive_leaning_90d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Tipo euristika „positive_leaning“ per 90 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "Σ punktų 1.01, 2.01",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_total_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "Visi 8-K per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "skaičius",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "k8_unregistered_equity_365d": {
+   "decision_required": "8-K šaltinis: bulk submissions vs EDGAR full-index (0,54 % neatitikimų 2013–2021; 2012 Q2–Q4 netikrinama)",
+   "definition": "8-K 3.02 pranešimų per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "C4: CIK nėra šaltinyje → NaN",
+   "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (8-K)",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "8-K items (submissions)"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "liab_assets": {
+   "decision_required": null,
+   "definition": "Įsipareigojimai / turtas",
+   "dependencies": [
+    "assets",
+    "liab",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "Liabilities / Assets",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "Liabilities",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "log_public_float": {
+   "decision_required": null,
+   "definition": "Viešoji akcijų dalis (log)",
+   "dependencies": [
+    "public_float",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "ln(EntityPublicFloat, žinoma ≤ t, ≤ 600 d.)",
+   "group": "dydis",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "EntityPublicFloat",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "margin_stab_5y": {
+   "decision_required": null,
+   "definition": "Veiklos maržos pastovumas 5 m.",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "SD(5 metinių veiklos maržų)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "n_quarters_hist": {
+   "decision_required": null,
+   "definition": "Matomų ketvirčių skaičius",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "ketvirtinių pajamų laikotarpių, pateiktų ≤ t, skaičius",
+   "group": "istorija",
+   "missing": "Užšaldyta formulė su PIT faktais ir be tuščių serijų → NaN, jei iki t nėra ketvirtinių pajamų (0 neįmanomas)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py",
+    "tests/test_v7_pit_clean.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "neg_equity": {
+   "decision_required": null,
+   "definition": "Neigiamas kapitalas",
+   "dependencies": [
+    "equity",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "1, jei ≤ 0",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "netdebt_ebitda": {
+   "decision_required": "skola / grynieji trūksta → 0; EBITDA: D&A → 0 (`v3/features.py` 145, 177)",
+   "definition": "Grynoji skola / EBITDA",
+   "dependencies": [
+    "cash",
+    "da",
+    "debt",
+    "debt_cur",
+    "opinc",
+    "rev",
+    "st_borrow",
+    "sti"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(skola − grynieji) / TTM EBITDA",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "DebtCurrent",
+    "Depreciation",
+    "DepreciationAmortizationAndAccretionNet",
+    "DepreciationAndAmortization",
+    "DepreciationDepletionAndAmortization",
+    "LongTermDebt",
+    "LongTermDebtCurrent",
+    "LongTermDebtNoncurrent",
+    "MarketableSecuritiesCurrent",
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShortTermBorrowings",
+    "ShortTermInvestments"
+   ],
+   "zero": "skola / grynieji trūksta → 0; EBITDA: D&A → 0 (`v3/features.py` 145, 177)"
+  },
+  "ni_g": {
+   "decision_required": null,
+   "definition": "Grynojo pelno augimas (tik kai abu teigiami)",
+   "dependencies": [
+    "ni",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM NI / pernai − 1, jei abu > 0",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.features_v5.extra5",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "no_debt": {
+   "decision_required": "skola = pateiktų dalių suma, trūkstamos dalys → 0 (`v3/features.py` 168–169)",
+   "definition": "Nėra skolos",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "1, jei žinoma skola ≤ 0 (paaiškina, kodėl nėra grąžinimo grafiko)",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.features_v5.extra5",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "skola = pateiktų dalių suma, trūkstamos dalys → 0 (`v3/features.py` 168–169)"
+  },
+  "nt_10k_365d": {
+   "decision_required": null,
+   "definition": "NT 10-K per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "NT 10-K pranešimų skaičius (t−365, t]",
+   "group": "8-K",
+   "missing": "nematyta įmonė → NaN",
+   "module": "v6.nt_filings.features (nt_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (NT 10-K / NT 10-Q)",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "NT 10-K",
+    "NT 10-Q"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "nt_any_365d": {
+   "decision_required": null,
+   "definition": "NT 10-K/10-Q per 365 d.",
+   "dependencies": [],
+   "filing_rule": "filing_date ≤ t",
+   "formula": "NT 10-* pranešimų skaičius",
+   "group": "8-K",
+   "missing": "nematyta įmonė → NaN",
+   "module": "v6.nt_filings.features (nt_clean)",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "90 / 365 d. langai, 3 m., dienos nuo įvykio",
+   "period_end_rule": "–",
+   "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
+   "restatement": "–",
+   "source": "SEC submissions (NT 10-K / NT 10-Q)",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": null,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "skaičius / dienos",
+   "xbrl_concepts": [
+    "NT 10-K",
+    "NT 10-Q"
+   ],
+   "zero": "0 = šaltinyje yra, įvykių nėra"
+  },
+  "op_consistency": {
+   "decision_required": null,
+   "definition": "Veiklos pelningumo pastovumas",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "dalis iš ≤ 8 ketv. su veiklos pelnu > 0",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.features_v5.extra5",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "op_margin": {
+   "decision_required": null,
+   "definition": "Veiklos marža (DM formulė)",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM veiklos pelnas / TTM pajamos",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "opmargin_chg": {
+   "decision_required": null,
+   "definition": "Veiklos maržos pokytis",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "op. marža − pernai",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "organic_g_proxy": {
+   "decision_required": null,
+   "definition": "Organinio augimo proxy",
+   "dependencies": [
+    "acq",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "rev_g − TTM įsigijimai / pajamos_1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "PaymentsToAcquireBusinessesGross",
+    "PaymentsToAcquireBusinessesNetOfCashAcquired",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_cash": {
+   "decision_required": null,
+   "definition": "Pinigai (ketvirčio pabaiga)",
+   "dependencies": [
+    "cash",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "cash[q]",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_cash_runway_y": {
+   "decision_required": null,
+   "definition": "Pinigų rezervas metais (tik kai FCF < 0)",
+   "dependencies": [
+    "capex",
+    "cash",
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "cash / −ttm_fcf",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_debt_lt": {
+   "decision_required": null,
+   "definition": "Ilgalaikė skola (ketvirčio pabaiga)",
+   "dependencies": [
+    "debt",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "debt[q] (LongTermDebt / LongTermDebtNoncurrent)",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "LongTermDebt",
+    "LongTermDebtNoncurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_debt_lt_chg_yoy": {
+   "decision_required": null,
+   "definition": "Ilgalaikės skolos pokytis per metus (USD)",
+   "dependencies": [
+    "debt",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "debt[q] − debt[q − 1 m.]",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "LongTermDebt",
+    "LongTermDebtNoncurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_gm": {
+   "decision_required": null,
+   "definition": "Ketvirčio bendroji marža",
+   "dependencies": [
+    "gp",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "gp[q] / rev[q] (rev > 0)",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "GrossProfit",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_gm_chg_pp_yoy": {
+   "decision_required": null,
+   "definition": "Bendrosios maržos pokytis per metus (p. p.)",
+   "dependencies": [
+    "gp",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(gm[q] − gm[q − 1 m.]) × 100",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "GrossProfit",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_nm": {
+   "decision_required": null,
+   "definition": "Ketvirčio grynoji marža",
+   "dependencies": [
+    "ni",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "ni[q] / rev[q]",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_om": {
+   "decision_required": null,
+   "definition": "Ketvirčio veiklos marža",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "opinc[q] / rev[q]",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_om_chg_pp_yoy": {
+   "decision_required": null,
+   "definition": "Veiklos maržos pokytis per metus (p. p.)",
+   "dependencies": [
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(om[q] − om[q − 1 m.]) × 100",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_rev": {
+   "decision_required": null,
+   "definition": "Naujausio ketvirčio pajamos",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "rev[q]",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "q_rev_accel_pp": {
+   "decision_required": null,
+   "definition": "Pajamų augimo akceleracija (p. p.)",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(q_rev_yoy − q_rev_yoy_prev) × 100",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "quick_ratio": {
+   "decision_required": "atsargos trūksta → 0 (`v4/features_v4.py` 107)",
+   "definition": "Greitasis koeficientas",
+   "dependencies": [
+    "assets_cur",
+    "inventory",
+    "liab_cur",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(trump. turtas − atsargos) / trump. įsipareigojimai",
+   "group": "sveikata",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AssetsCurrent",
+    "InventoryNet",
+    "LiabilitiesCurrent",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "atsargos trūksta → 0 (`v4/features_v4.py` 107)"
+  },
+  "rev_cagr2": {
+   "decision_required": null,
+   "definition": "Pajamų CAGR 2 m.",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(TTM / TTM prieš 2 m.)^(1/2) − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rev_cagr3": {
+   "decision_required": null,
+   "definition": "Pajamų CAGR 3 m.",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(TTM / TTM prieš 3 m.)^(1/3) − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rev_cagr5": {
+   "decision_required": null,
+   "definition": "Pajamų CAGR 5 m.",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(TTM / TTM prieš 5 m.)^(1/5) − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rev_consistency": {
+   "decision_required": null,
+   "definition": "Augimo pastovumas",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "dalis iš ≤ 8 ketv. su teigiamu metiniu augimu",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rev_g": {
+   "decision_required": null,
+   "definition": "Pajamų augimas per metus",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM pajamos / TTM pajamos prieš 4 ketv. − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rev_per_share_g": {
+   "decision_required": null,
+   "definition": "Pajamų vienai akcijai augimas",
+   "dependencies": [
+    "rev",
+    "shares"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "(pajamos/akcijos) / (pajamos_1/akcijos_1) − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "EntityCommonStockSharesOutstanding",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rnd_g": {
+   "decision_required": null,
+   "definition": "R&D išlaidų augimas",
+   "dependencies": [
+    "rev",
+    "rnd"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM R&D / pernai − 1",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v4.features_v4.extra",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "ResearchAndDevelopmentExpense",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rnd_int": {
+   "decision_required": null,
+   "definition": "R&D intensyvumas",
+   "dependencies": [
+    "rev",
+    "rnd"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM R&D / pajamos",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "ResearchAndDevelopmentExpense",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "roa": {
+   "decision_required": null,
+   "definition": "ROA",
+   "dependencies": [
+    "assets",
+    "ni",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM NI / turtas",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "Assets",
+    "NetIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "roe": {
+   "decision_required": null,
+   "definition": "Nuosavo kapitalo grąža",
+   "dependencies": [
+    "equity",
+    "ni",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM NI / vid. kapitalas (abu > 0)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetIncomeLoss",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+    "ProfitLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "roic": {
+   "decision_required": "investuotas kapitalas: nuosavybė / skola / grynieji trūksta → 0 (`v3/features.py` 195)",
+   "definition": "ROIC (kai apskaičiuojamas)",
+   "dependencies": [
+    "cash",
+    "debt",
+    "debt_cur",
+    "equity",
+    "opinc",
+    "rev",
+    "st_borrow",
+    "sti"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM veiklos pelnas po mok. / investuotas kapitalas",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED_DECISION_REQUIRED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "DebtCurrent",
+    "LongTermDebt",
+    "LongTermDebtCurrent",
+    "LongTermDebtNoncurrent",
+    "MarketableSecuritiesCurrent",
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShortTermBorrowings",
+    "ShortTermInvestments",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ],
+   "zero": "investuotas kapitalas: nuosavybė / skola / grynieji trūksta → 0 (`v3/features.py` 195)"
+  },
+  "roic_proxy": {
+   "decision_required": null,
+   "definition": "ROIC proxy (prieš mokesčius)",
+   "dependencies": [
+    "cash",
+    "debt",
+    "debt_cur",
+    "equity",
+    "opinc",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "veiklos pelnas / vid.(IC_t, IC_t−1); IC = kapitalas + ilgalaikė skola + trumpalaikė skola − pinigai (DM formulė, v6.formulas)",
+   "group": "kokybė",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+    "DebtCurrent",
+    "LongTermDebt",
+    "LongTermDebtCurrent",
+    "LongTermDebtNoncurrent",
+    "OperatingIncomeLoss",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "StockholdersEquity",
+    "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "rule_of_40": {
+   "decision_required": null,
+   "definition": "Augimas + FCF marža",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "rev_g + fcf_margin (DM formulė)",
+   "group": "augimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v6.features_v6.fund_features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "sbc_rev": {
+   "decision_required": null,
+   "definition": "Akcijų kompensacijos / pajamos",
+   "dependencies": [
+    "rev",
+    "sbc"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM SBC / pajamos",
+   "group": "praskiedimas",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v3.features.features_fin",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AllocatedShareBasedCompensationExpense",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShareBasedCompensation"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "ttm_capex": {
+   "decision_required": null,
+   "definition": "TTM kapitalo investicijos",
+   "dependencies": [
+    "capex",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM capex",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "ttm_cfo": {
+   "decision_required": null,
+   "definition": "TTM pinigų srautai iš veiklos",
+   "dependencies": [
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM cfo",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "ttm_fcf": {
+   "decision_required": null,
+   "definition": "TTM laisvasis pinigų srautas",
+   "dependencies": [
+    "capex",
+    "cfo",
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM cfo − TTM capex (ta pati pabaiga)",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "NetCashProvidedByUsedInOperatingActivities",
+    "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations",
+    "PaymentsToAcquireProductiveAssets",
+    "PaymentsToAcquirePropertyPlantAndEquipment",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "ttm_rev": {
+   "decision_required": null,
+   "definition": "TTM pajamos",
+   "dependencies": [
+    "rev"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM rev",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  },
+  "ttm_sbc": {
+   "decision_required": null,
+   "definition": "TTM akcijomis atlyginta",
+   "dependencies": [
+    "rev",
+    "sbc"
+   ],
+   "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
+   "formula": "TTM sbc",
+   "group": "ketvirtiniai",
+   "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
+   "module": "v5.quarterly.features",
+   "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
+   "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
+   "period_end_rule": "end ≤ t",
+   "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
+   "restatement": "latest ≤ t (savininko sprendimas)",
+   "source": "SEC companyfacts",
+   "status": "IMPLEMENTED",
+   "synthetic_value_present": true,
+   "tests": [
+    "tests/test_c4_pipeline.py"
+   ],
+   "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
+   "xbrl_concepts": [
+    "AllocatedShareBasedCompensationExpense",
+    "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "Revenues",
+    "RevenuesNetOfInterestExpense",
+    "SalesRevenueGoodsNet",
+    "SalesRevenueNet",
+    "ShareBasedCompensation"
+   ],
+   "zero": "0 tik iš apskaičiuotų reikšmių"
+  }
+ },
+ "n_features": 115,
+ "non_model_corrected": {
+  "acq_int": "laikotarpio faktas ≤ t → reikšmė; kitaip NaN",
+  "eq_issue_mcap": "NaN (reikia rinkos kapitalizacijos – C4 neskaičiuojama)"
+ },
+ "variants": {
+  "conc_disclosed__nan_nodata": "C4 variantas: FS&Notes no_data → NaN",
+  "eq_issue_assets__prior0": "jautrumas: 0, jei sąvoka pateikta ankstesniame laikotarpyje ir faktas ≤ t"
+ }
+}
