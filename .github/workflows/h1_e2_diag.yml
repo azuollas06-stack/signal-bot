@@ -1,0 +1,70 @@
+name: InvestAI H1 E2 diagnostika (IPW atkuriamumas)
+
+# Tik diagnostika po E2 užšaldymo (savininko E2 patvirtinimas 2026-12-10 17:59). Užšaldyti modeliai nekeičiami.
+# H1 duomenys neatveriami; E3 ir E4 nevykdoma. Į repo – tik suvestinė out_v6/h1_e2_diag/.
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/h1_e2_diag.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [r1, r2, r3, r4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: python -m v6.h1_e2_diag run --out work_diag/diag_${{ matrix.r }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2diag-${{ matrix.r }}
+          path: work_diag/
+          retention-days: 3
+
+  collect:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e2diag-*
+          path: work_diag
+          merge-multiple: true
+      - run: python -m v6.h1_e2_diag collect --work work_diag --out out_v6/h1_e2_diag/ipw_repro_diag.json
+      - name: Įrašyti
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/h1_e2_diag
+          git diff --cached --quiet && exit 0
+          git commit -q -m "H1 E2 diagnostika ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
