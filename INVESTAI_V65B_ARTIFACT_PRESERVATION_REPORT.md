@@ -1,65 +1,94 @@
 # INVESTAI – V6.5b originalių prognozių išsaugojimas
 
-- **Data:** 2026-12-10, 21:45 UTC.
-- **Šaka:** `investai-v65b-pit-impact`.
-- **Statusas: STOP prieš įkėlimą.** Nė vienas iš 12 artefaktų **neįkeltas**. Originalai nepakeisti.
-- **Priežastis:** privačios saugyklos nėra.
-  - Repo `azuollas06-stack/signal-bot` yra **vieša** (`visibility: public`).
-  - GitHub Actions artefaktus viešoje repo gali atsisiųsti bet kuris prisijungęs GitHub naudotojas.
-  - Nauja kopija čia nebūtų privati, o tai pažeistų sąlygą „Prieiga: privati, tik autorizuotiems naudotojams“.
-  - Kitos privačios saugyklos (privačios repo, debesijos talpyklos) šiame darbe nėra. Ją sukurti – naujas išteklius jūsų paskyroje, reikia atskiro leidimo.
+- **Data:** 2026-12-10.
+- **Statusas: ✅ visi 12 / 12 artefaktų išsaugoti privačioje saugykloje. Visos 12 SHA-256 sutampa tiksliai.**
+- **Saugykla:** privati GitHub repo `azuollas06-stack/investai-private-archive` (`private: true`), GitHub Actions artefaktai.
+- **Paleidimas:** 48655330143 (`.github/workflows/preserve_v65b.yml`), darbai `transfer` ir `verify` – success.
+- **Įkėlimas:** 2026-12-10 21:47:57–21:48:07 UTC (23:47–23:48 Vilniaus laiku).
+- **Galiojimo pabaiga:** **2027-03-10 21:47 UTC** (90 d.).
 
-## 1. Originalų patikra (1 žingsnis – įvykdyta, tik skaitymas)
+## 1. Rezultatai
 
-**Kilmė patvirtinta:**
-- visi 12 iš paleidimo **48500743738** (`v6_stage5b.yml`, `workflow_dispatch`, 1 bandymas, 2026-12-10 08:01–08:27 UTC);
-- paleidimo commit'as `184a507` – V6.5b registracija ir eksperimentų kodas;
-- rezultatų commit'as `de69690` („v6: 6.5b rezultatai 48500743738“);
-- artefaktai sukurti paleidimo metu; vėlesnių kopijų nėra.
+**Dydžiai** (baitais) sutampa su GitHub API `size_in_bytes` ir atsisiųstų failų dydžiais tiek prieš įkėlimą, tiek po atsisiuntimo atgal.
 
-**Kiekis:** 2 tikslai × 6 algoritmai = **12 / 12**. Nė vienas nebaigęs galioti. Iš viso 51 314 372 B.
+| Artefaktas | Originalus SHA-256 | Naujas SHA-256 | Dydis | Galiojimas | Prieiga | Statusas |
+|---|---|---|---|---|---|---|
+| `v65b-pred-hg_biz_g12_v1-cat` | `a46a6dd561ab71de1f4d5ddf060c7c12dd5c1616a294b3265770bd4c1ef137fe` | `a46a6dd561ab71de1f4d5ddf060c7c12dd5c1616a294b3265770bd4c1ef137fe` | 4 369 186 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-hg_biz_g12_v1-hgb` | `7cebccde6b04f6faefb0bdaaba3a6e9bdb1165fbab1cb6d8bb85ccf2b0304f54` | `7cebccde6b04f6faefb0bdaaba3a6e9bdb1165fbab1cb6d8bb85ccf2b0304f54` | 4 585 775 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-hg_biz_g12_v1-lgbm` | `b262f7d33430953c6c72b467f985580584b49e7fc33630b4b9ab78a15131dbb1` | `b262f7d33430953c6c72b467f985580584b49e7fc33630b4b9ab78a15131dbb1` | 4 587 143 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-hg_biz_g12_v1-logit` | `63c9be3d6fda20b1e924b3201143318880f62fa0e04f139cab2837da0fd4532b` | `63c9be3d6fda20b1e924b3201143318880f62fa0e04f139cab2837da0fd4532b` | 4 121 608 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-hg_biz_g12_v1-rf` | `a16c9878cc422420771f7eee88f1f8334e3f7f7e4974c7be00c6e236c5a86b0d` | `a16c9878cc422420771f7eee88f1f8334e3f7f7e4974c7be00c6e236c5a86b0d` | 4 372 505 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-hg_biz_g12_v1-xgb` | `48a2551650c230b13ca12990235ec6a5f3d759fd724b56383ee471b6982e547d` | `48a2551650c230b13ca12990235ec6a5f3d759fd724b56383ee471b6982e547d` | 2 897 427 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-qv_q12_v1-cat` | `342432854ea1f881d839f3fc10fdfbdabc0dcd3e36b70053c6a94a82b04f71e2` | `342432854ea1f881d839f3fc10fdfbdabc0dcd3e36b70053c6a94a82b04f71e2` | 4 619 694 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-qv_q12_v1-hgb` | `644ee07ede59350735f5718cf65c7c44270547a532624a4f433cab436f36225b` | `644ee07ede59350735f5718cf65c7c44270547a532624a4f433cab436f36225b` | 4 845 431 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-qv_q12_v1-lgbm` | `ec2e787fb990210379e116e25835785a7cfec3abe82d89ec6e47eb1eb956b5f3` | `ec2e787fb990210379e116e25835785a7cfec3abe82d89ec6e47eb1eb956b5f3` | 4 839 901 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-qv_q12_v1-logit` | `ab8dbe385551e0eb9ec89b25283df619cd0509d56d1cd88790b18adac25e6700` | `ab8dbe385551e0eb9ec89b25283df619cd0509d56d1cd88790b18adac25e6700` | 4 395 663 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-qv_q12_v1-rf` | `b947b26e789dfcc2ed82a2a7fd1bde82baf195a2e4c2ce67a5717ba83f25e705` | `b947b26e789dfcc2ed82a2a7fd1bde82baf195a2e4c2ce67a5717ba83f25e705` | 4 625 838 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
+| `v65b-pred-qv_q12_v1-xgb` | `ecd769b4cd8a2ccc2bf4b8518905791f00e1022ee1b6ec0c4d3ab8e885264c70` | `ecd769b4cd8a2ccc2bf4b8518905791f00e1022ee1b6ec0c4d3ab8e885264c70` | 3 054 201 | iki 2027-03-10 21:47 UTC (90 d.) | Privati | ✅ OK |
 
-SHA-256 – GitHub įkėlimo metu apskaičiuota artefakto (zip) maiša (`digest`). Lokaliai atsisiųsti ir perskaičiuoti negalima (CLAUDE.md: artefaktai lokaliai nesiunčiami).
+## 2. Artefaktų ID
 
-| Artefaktas | ID | Originalus SHA-256 | Naujas SHA-256 | Dydis (B) | Sukurta (UTC) | Galioja iki (UTC) | Prieiga | Statusas |
-|---|---|---|---|---|---|---|---|---|
-| `v65b-pred-hg_biz_g12_v1-cat` | 16379414232 | `a46a6dd561ab71de1f4d5ddf060c7c12dd5c1616a294b3265770bd4c1ef137fe` | — | 4 369 186 | 2026-12-10 08:08:36 | 2026-12-13 08:08:35 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-hg_biz_g12_v1-hgb` | 16379764515 | `7cebccde6b04f6faefb0bdaaba3a6e9bdb1165fbab1cb6d8bb85ccf2b0304f54` | — | 4 585 775 | 2026-12-10 08:07:00 | 2026-12-13 08:06:59 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-hg_biz_g12_v1-lgbm` | 16379803117 | `b262f7d33430953c6c72b467f985580584b49e7fc33630b4b9ab78a15131dbb1` | — | 4 587 143 | 2026-12-10 08:06:56 | 2026-12-13 08:06:54 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-hg_biz_g12_v1-logit` | 16380592570 | `63c9be3d6fda20b1e924b3201143318880f62fa0e04f139cab2837da0fd4532b` | — | 4 121 608 | 2026-12-10 08:04:40 | 2026-12-13 08:04:38 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-hg_biz_g12_v1-rf` | 16381880580 | `a16c9878cc422420771f7eee88f1f8334e3f7f7e4974c7be00c6e236c5a86b0d` | — | 4 372 505 | 2026-12-10 08:19:24 | 2026-12-13 08:19:22 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-hg_biz_g12_v1-xgb` | 16380034962 | `48a2551650c230b13ca12990235ec6a5f3d759fd724b56383ee471b6982e547d` | — | 2 897 427 | 2026-12-10 08:06:40 | 2026-12-13 08:06:39 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-qv_q12_v1-cat` | 16381485034 | `342432854ea1f881d839f3fc10fdfbdabc0dcd3e36b70053c6a94a82b04f71e2` | — | 4 619 694 | 2026-12-10 08:10:09 | 2026-12-13 08:10:08 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-qv_q12_v1-hgb` | 16380910117 | `644ee07ede59350735f5718cf65c7c44270547a532624a4f433cab436f36225b` | — | 4 845 431 | 2026-12-10 08:07:22 | 2026-12-13 08:07:21 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-qv_q12_v1-lgbm` | 16379988275 | `ec2e787fb990210379e116e25835785a7cfec3abe82d89ec6e47eb1eb956b5f3` | — | 4 839 901 | 2026-12-10 08:06:22 | 2026-12-13 08:06:21 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-qv_q12_v1-logit` | 16380723596 | `ab8dbe385551e0eb9ec89b25283df619cd0509d56d1cd88790b18adac25e6700` | — | 4 395 663 | 2026-12-10 08:04:07 | 2026-12-13 08:04:07 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-qv_q12_v1-rf` | 16381540314 | `b947b26e789dfcc2ed82a2a7fd1bde82baf195a2e4c2ce67a5717ba83f25e705` | — | 4 625 838 | 2026-12-10 08:15:02 | 2026-12-13 08:15:00 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
-| `v65b-pred-qv_q12_v1-xgb` | 16380693206 | `ecd769b4cd8a2ccc2bf4b8518905791f00e1022ee1b6ec0c4d3ab8e885264c70` | — | 3 054 201 | 2026-12-10 08:06:44 | 2026-12-13 08:06:43 | Vieša repo (prisijungę GitHub naudotojai) | NEĮKELTA |
+**Sukurta** – naujo artefakto sukūrimo laikas (UTC).
 
-## 2–3. Įkėlimas ir patikra po įkėlimo
+| Artefaktas | Originalo ID (vieša repo, paleidimas 48500743738) | Naujo ID (privati repo, paleidimas 48655330143) | Sukurta |
+|---|---|---|---|
+| `v65b-pred-hg_biz_g12_v1-cat` | 16379414232 | 16460155459 | 2026-12-10 21:47:57 |
+| `v65b-pred-hg_biz_g12_v1-hgb` | 16379764515 | 16460480050 | 2026-12-10 21:47:58 |
+| `v65b-pred-hg_biz_g12_v1-lgbm` | 16379803117 | 16459163568 | 2026-12-10 21:47:59 |
+| `v65b-pred-hg_biz_g12_v1-logit` | 16380592570 | 16458284104 | 2026-12-10 21:48:00 |
+| `v65b-pred-hg_biz_g12_v1-rf` | 16381880580 | 16460175534 | 2026-12-10 21:48:01 |
+| `v65b-pred-hg_biz_g12_v1-xgb` | 16380034962 | 16459961045 | 2026-12-10 21:48:02 |
+| `v65b-pred-qv_q12_v1-cat` | 16381485034 | 16457539891 | 2026-12-10 21:48:03 |
+| `v65b-pred-qv_q12_v1-hgb` | 16380910117 | 16459198710 | 2026-12-10 21:48:03 |
+| `v65b-pred-qv_q12_v1-lgbm` | 16379988275 | 16458364046 | 2026-12-10 21:48:04 |
+| `v65b-pred-qv_q12_v1-logit` | 16380723596 | 16460310174 | 2026-12-10 21:48:05 |
+| `v65b-pred-qv_q12_v1-rf` | 16381540314 | 16458224758 | 2026-12-10 21:48:06 |
+| `v65b-pred-qv_q12_v1-xgb` | 16380693206 | 16460020821 | 2026-12-10 21:48:07 |
 
-**Nevykdyta** – žr. statusą. Atsisiuntimo ir SHA patikros rezultatų nėra.
+## 3. Kaip atlikta ir patikrinta
 
-## 4. Pastebėjimas – esama ekspozicija
+### 1 žingsnis – originalai
 
-Kadangi repo vieša, **originalūs 12 artefaktų iki 2026-12-13 jau gali būti atsisiųsti** bet kurio prisijungusio GitHub naudotojo.
-- Juose – įmonių lygio V6.5b kūrimo prognozės (be paslapčių).
-- Tas pats galioja kitiems šios repo artefaktams (pvz., `v62-panel` iki 2027-01-05; C4 šaltinio failai – 1 d.).
-- Nieko nekeista. Pateikiama jūsų žiniai.
+- **Kilmė:** visi 12 iš paleidimo 48500743738, commit'as `184a507` (V6.5b registracija). Rezultatų commit'as `de69690`.
+- **Laukiami SHA-256 ir dydžiai:** užfiksuoti prieš perkėlimą (`v65b/expected.json` privačioje repo).
 
-## 5. Galimybės (reikia jūsų sprendimo; nė viena nevykdyta)
+### `transfer` darbas
 
-| # | Galimybė | Privatumas | Kaina | Kas daro |
-|---|---|---|---|---|
-| 1 | **Jūs atsisiunčiate 12 zip** (Actions → paleidimas 48500743738 → Artifacts) ir laikote privačiame diske ar debesyje. Aš paruošiu SHA patikros komandą | Privatu | Nemokama | Jūs, iki 2026-12-13 ~10:00 Vilniaus laiku |
-| 2 | **Nauja privati GitHub repo** jūsų paskyroje. Joje workflow atsisiunčia 12 artefaktų iš viešos repo (reikia tokeno su prieiga) ir įkelia iš naujo su 90 d. galiojimu, tada patikrina SHA | Privatu (tik repo nariai) | Nemokama: ~51 MB telpa į nemokamą Actions saugyklos kvotą (500 MB privačioms repo) | Repo sukūrimas ir tokenas – jūs; workflow – aš |
-| 3 | Nauja kopija šioje viešoje repo (90 d.) | **Ne privatu** | Nemokama | Nerekomenduojama – pažeidžia jūsų sąlygą |
+- Patikrina, kad repo privati.
+- Atsisiunčia 12 ZIP per GitHub API ir apskaičiuoja kiekvieno SHA-256.
+- **Įkėlimas – tik jei sutampa visi 12.** Bent vienam nesutapus, nieko neįkeliama.
+- Kiekvienas originalus ZIP įkeliamas kaip naujas artefaktas `<pavadinimas>-orig`, galiojimas 90 d., be papildomo glaudinimo.
+- **Rezultatas:** 12 / 12 SHA-256 ir dydžių sutapo.
 
-## 6. Klaidos ir nukrypimai
+### `verify` darbas (atskiras)
 
-- GitHub artefaktų galiojimo nustatymų endpoint'as per proxy grąžino 403. Nekartota, neapeita. Galiojimo ribos nepatikrintos tiesiogiai.
-- Daugiau nukrypimų nėra. Nieko neįkelta, nepakeista, neištrinta.
+- Atsisiunčia 12 naujų artefaktų atgal ir perskaičiuoja SHA-256 bei dydį.
+- Per API patikrina galiojimą (sukūrimas → pabaiga = 90,0 d.) ir repo privatumą.
+- **Rezultatas:** 12 / 12 OK; repo privati (patikrinta 2026-12-10 21:48:18 UTC).
 
-## 7. Apsauga
+### Turinio nepakitimas
 
-Mokymo, prognozių, PIT audito, duomenų rinkinio, H1, E3 / E4 – nėra. `main`, užšaldyti artefaktai ir registracija nekeisti.
+- GitHub kiekvieną artefaktą visada supakuoja į ZIP. Todėl naujame artefakte yra **originalus ZIP failas, baitas į baitą nepakeistas** – jo SHA-256 = originalo.
+- Paties naujo artefakto (išorinio ZIP) maiša pagal paskirtį kitokia.
+
+### Prieiga
+
+- Repo privati. Artefaktus gali atsisiųsti tik repo savininkas ir pridėti bendradarbiai.
+- Viešų kopijų nesukurta.
+
+## 4. Klaidos ir nukrypimai
+
+1. **Autentifikacija:**
+   - Atsisiuntimui panaudotas **privačios repo `GITHUB_TOKEN`** (tik skaitymas; vieša šaltinio repo leidžia jį skaityti).
+   - Paslaptis `SRC_ACTIONS_READ` nepanaudota – nesukurta arba neveikė (proxy neleidžia patikrinti paslapčių sąrašo).
+   - Asmeninis tokenas **nereikalingas**. Jei jį sukūrėte, jį galima ištrinti.
+   - Tokenų reikšmės niekur nespausdintos; autorizacija neperduodama peradresuojant į saugyklą.
+2. **Ankstesnis STOP pakeistas:** savininkas sukūrė privačią repo ir leido perkėlimą (2026-12-10 23:43 ir 23:46).
+3. **Originalai** viešoje repo nepakeisti: galiojimas iki 2026-12-13, prieiga – tokia pati.
+4. Kitų klaidų nėra.
+
+## 5. Apsauga
+
+- Mokymo, modelių atkūrimo, `pit_clean_v1` rinkinio, naujų prognozių, PIT poveikio audito, H1, E3 / E4 – nėra.
+- Registracija, `main`, užšaldyti artefaktai ir vieša repo (išskyrus šią ataskaitą tyrimų šakoje) nekeisti.
+- **Privačioje repo** – tik workflow, perkėlimo scenarijus ir laukiamų SHA sąrašas (be prognozių).
