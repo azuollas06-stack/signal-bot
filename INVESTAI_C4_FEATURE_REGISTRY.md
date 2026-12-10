@@ -5,6 +5,15 @@
 - **Laukai kiekvienam požymiui:** formulė, šaltinis, modulis, XBRL sąvokos, vienetas, laikotarpis, pateikimo ir laikotarpio pabaigos taisyklės, pataisymų politika, trūkstamų reikšmių, nulio ir netaikymo semantika, priklausomybės, kilmė, testai, statusas.
 - **Priklausomybės nustatytos dinamiškai:** sintetinėms įmonėms (pelningai ir deginančiai pinigus) po vieną pašalinama SEC serija ir žiūrima, kurie požymiai pasikeičia. Vadinasi, jos atspindi tikrą kodą, o ne rankinį aprašą.
 
+## Atnaujinimas 2026-12-11 – `pit_clean_v2` (savininko sprendimai S2–S5)
+
+- **Visi 115 požymių – IMPLEMENTED.** Anksčiau DECISION_REQUIRED (42) – nuspręsti:
+  - 16 – S2: griežta semantika pagrindinė, užšaldyta – `__v62sem`;
+  - 26 8-K – S3.
+- **Būtinos įvestys** kiekvienam griežtam požymiui – `v7_pit_clean/strict.py` `REQUIRED_INPUTS` ir registro laukas `missing`.
+- **Invariantas:** griežta reikšmė = užšaldyta reikšmė arba NaN (testai `tests/test_c4_strict.py`; tikrinama PIT patikroje).
+- **Sprendimų registras:** `INVESTAI_C4_OWNER_DECISIONS.md`. Žemiau – v1 būklė (istorijai).
+
 ## Suvestinė
 
 | Statusas | Požymių |

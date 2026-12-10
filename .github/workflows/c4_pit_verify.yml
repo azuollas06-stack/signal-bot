@@ -3,7 +3,7 @@ name: InvestAI C4 – dviguba PIT patikra (kūrimo eilutės; be mokymo)
 # Tik šakoje investai-c4-impl. Nemokami SEC bulk failai (laikinas 1 d. artefaktas, NE archyvas). Jokio mokymo, prognozių,
 # H1, E3 / E4. Į repo – tik suvestinės (out_c4/), be šaltinio duomenų.
 # 2 paleidimas: companyfacts įkeliami po vieną įmonę (1 paleidimas nutrūko – runner'io atmintis).
-# 3 paleidimas (2026-12-11): pit_clean_v2 – S2 griežta semantika, S2 invariantas, S6 Yahoo priklausomybė. Be rinkinio ir mokymo.
+# 4 paleidimas: senos dalys šalinamos prieš atsisiuntimą (3 paleidimo suvestinė nepavyko). 3 paleidimas (2026-12-11): pit_clean_v2 – S2 griežta semantika, S2 invariantas, S6 Yahoo priklausomybė. Be rinkinio ir mokymo.
 on:
   push:
     branches: [investai-c4-impl]
@@ -122,6 +122,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements-v3.txt
+      - name: Pašalinti ankstesnių paleidimų dalis (atsisiuntimas neperrašo trumpesnių failų – 3 paleidimo klaida)
+        run: rm -rf out_c4/parts out_c4/pit_verification_summary.json
       - uses: actions/download-artifact@v4
         with:
           pattern: c4-part-*
@@ -138,6 +140,7 @@ jobs:
           run-id: 47643988739
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Suvestinė
+        id: agg
         run: python -m v7_pit_clean.verify aggregate --out out_c4
       - name: Testai
         if: always()
@@ -149,7 +152,8 @@ jobs:
         run: |
           test "$GITHUB_REF_NAME" = "investai-c4-impl" || exit 0
           git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
-          git add -f out_c4/*.json out_c4/pytest.txt out_c4/parts/*.json || true
+          if [ "${{ steps.agg.outcome }}" = "success" ]; then git add -f out_c4/*.json out_c4/parts/*.json; fi   # dalys – tik po sėkmingos suvestinės
+          git add -f out_c4/pytest.txt || true
           git diff --cached --quiet && exit 0
           git commit -q -m "C4: dviguba PIT patikra ${GITHUB_RUN_ID} [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
