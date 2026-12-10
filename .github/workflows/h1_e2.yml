@@ -1,0 +1,163 @@
+name: InvestAI H1 E2 (modelių mokymas ir užšaldymas)
+
+# Savininko patvirtinta 2026-12-10 17:59 („PATVIRTINU E2 – GO“). Tik V5 šakoje.
+# Mokymas tik 2012–2021 kūrimo duomenimis (S2 A). H1 duomenys neatveriami: E3 ir E4 nevykdoma.
+# Dvi nepriklausomos mokymo kopijos (a, b) atkuriamumui; V6.5b 2021 m. prognozių atkūrimas tuo pačiu kodo keliu.
+# Į repo – tik užšaldyti modeliai, požymių sąrašai, manifestas, SHA ir testų žurnalas (be įmonių lygio prognozių).
+on:
+  push:
+    branches: [investai-v5-hybrid-intelligence]
+    paths: [".github/workflows/h1_e2.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: v5-run
+  cancel-in-progress: false
+
+jobs:
+  pre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: SHA prieš E2 (užšaldyti artefaktai, E1 registruoti failai)
+        run: |
+          mkdir -p out_v6/h1_models
+          python -m v6.h1_e2 sha --out out_v6/h1_models/sha_before.json
+      - name: Testai
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ 2>&1 | tee out_v6/h1_models/pytest_before.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2-pre
+          path: out_v6/h1_models/
+          retention-days: 3
+
+  train:
+    needs: pre
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [a, b]
+        part: [xgb, hgb, lgbm, cat, base]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Mokymas ${{ matrix.part }} (kopija ${{ matrix.rep }})
+        run: python -m v6.h1_e2 train --part ${{ matrix.part }} --work work_e2_${{ matrix.rep }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2-${{ matrix.rep }}-${{ matrix.part }}
+          path: work_e2_${{ matrix.rep }}/
+          retention-days: 3
+
+  v65b_check:
+    needs: pre
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v65b-pred-hg_biz_g12_v1-xgb
+          path: work_v65b_ref
+          run-id: 48500743738
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: V6.5b XGBoost 2021 m. atkūrimas E2 kodu
+        run: python -m v6.h1_e2 v65b_check --ref work_v65b_ref --work work_e2_check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2-check
+          path: work_e2_check/
+          retention-days: 3
+
+  freeze:
+    needs: [pre, train, v65b_check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-v3.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: v62-panel
+          path: work_v6
+          run-id: 47643988739
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2-pre
+          path: out_v6/h1_models
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e2-a-*
+          path: work_e2_a
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e2-b-*
+          path: work_e2_b
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: e2-check
+          path: work_e2_check
+      - name: Užšaldymas, kopijų palyginimas, perkrovimas, manifestas
+        run: python -m v6.h1_e2 freeze --rep-a work_e2_a --rep-b work_e2_b --check work_e2_check --commit "$GITHUB_SHA"
+      - name: SHA po E2
+        if: always()
+        run: python -m v6.h1_e2 sha --out out_v6/h1_models/sha_after.json
+      - name: Testai po E2
+        if: always()
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ 2>&1 | tee out_v6/h1_models/pytest_after.txt
+      - name: Įrašyti (tik V5 šakoje; be įmonių prognozių)
+        if: always()
+        run: |
+          test "$GITHUB_REF_NAME" = "investai-v5-hybrid-intelligence" || exit 0
+          git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
+          git add -f out_v6/h1_models
+          git diff --cached --quiet && exit 0
+          git commit -q -m "H1 E2: užšaldyti modeliai ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done; exit 1
