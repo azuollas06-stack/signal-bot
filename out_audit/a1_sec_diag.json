@@ -1,0 +1,721 @@
+{
+ "generated": "2026-12-10T18:08:35+00:00",
+ "scope": "tik kūrimo 2021 / 2012–2021; H1 neliečiama",
+ "e3_examples": {
+  "1711269": {
+   "k8_agreement_365d": {
+    "e3": "3.0",
+    "v62": "0.0"
+   },
+   "k8_agreement_abnormal": {
+    "e3": "1.1249999999999998",
+    "v62": "0.0"
+   },
+   "k8_days_since_agreement": {
+    "e3": "122.0",
+    "v62": "645.0"
+   },
+   "k8_days_since_unregistered_equity": {
+    "e3": "261.0",
+    "v62": "nan"
+   },
+   "k8_neutral_365d": {
+    "e3": "14.0",
+    "v62": "3.0"
+   },
+   "k8_neutral_90d": {
+    "e3": "3.0",
+    "v62": "2.0"
+   },
+   "k8_officer_change_365d": {
+    "e3": "6.0",
+    "v62": "2.0"
+   },
+   "k8_positive_leaning_365d": {
+    "e3": "3.0",
+    "v62": "0.0"
+   },
+   "k8_total_365d": {
+    "e3": "13.0",
+    "v62": "3.0"
+   },
+   "k8_unregistered_equity_365d": {
+    "e3": "1.0",
+    "v62": "0.0"
+   }
+  },
+  "1692115": {
+   "k8_agreement_365d": {
+    "e3": "7.0",
+    "v62": "5.0"
+   },
+   "k8_agreement_abnormal": {
+    "e3": "2.3333333333333335",
+    "v62": "3.0000000000000004"
+   },
+   "k8_neutral_365d": {
+    "e3": "16.0",
+    "v62": "12.0"
+   },
+   "k8_positive_leaning_365d": {
+    "e3": "8.0",
+    "v62": "6.0"
+   },
+   "k8_total_365d": {
+    "e3": "19.0",
+    "v62": "11.0"
+   }
+  },
+  "1751788": {
+   "k8_agreement_365d": {
+    "e3": "1.0",
+    "v62": "0.0"
+   },
+   "k8_agreement_abnormal": {
+    "e3": "0.75",
+    "v62": "0.0"
+   },
+   "k8_days_since_agreement": {
+    "e3": "281.0",
+    "v62": "1004.0"
+   },
+   "k8_neutral_365d": {
+    "e3": "10.0",
+    "v62": "6.0"
+   },
+   "k8_neutral_90d": {
+    "e3": "1.0",
+    "v62": "0.0"
+   },
+   "k8_officer_change_365d": {
+    "e3": "3.0",
+    "v62": "2.0"
+   },
+   "k8_positive_leaning_365d": {
+    "e3": "1.0",
+    "v62": "0.0"
+   },
+   "k8_total_365d": {
+    "e3": "11.0",
+    "v62": "6.0"
+   }
+  },
+  "1289244": {
+   "k8_any_3y": {
+    "e3": "0.0",
+    "v62": "1.0"
+   }
+  },
+  "1260221": {
+   "k8_days_since_listing_deficiency": {
+    "e3": "2188.0",
+    "v62": "4330.0"
+   }
+  },
+  "1273813": {
+   "k8_neutral_365d": {
+    "e3": "11.0",
+    "v62": "8.0"
+   },
+   "k8_total_365d": {
+    "e3": "14.0",
+    "v62": "12.0"
+   }
+  },
+  "1733998": {
+   "k8_neutral_365d": {
+    "e3": "13.0",
+    "v62": "9.0"
+   },
+   "k8_neutral_90d": {
+    "e3": "6.0",
+    "v62": "4.0"
+   },
+   "k8_total_365d": {
+    "e3": "13.0",
+    "v62": "5.0"
+   }
+  },
+  "1498710": {
+   "pfq": {
+    "e3": "2.0",
+    "v62": "3.0"
+   }
+  },
+  "1498828": {
+   "pfq": {
+    "e3": "3.0",
+    "v62": "2.0"
+   }
+  }
+ },
+ "missing_cik": {
+  "v62_row": [
+   {
+    "cik": 1847590,
+    "t": "2021-12-31",
+    "priced": 1,
+    "tic": "BWMN",
+    "mcap": 240312572.05297852,
+    "public_float": NaN,
+    "pfq": NaN,
+    "szq": 1,
+    "sic": 8742.0,
+    "sector_hist": "Paslaugos",
+    "fin_class": "non_financial",
+    "ttm_rev": 137935000.0,
+    "n_quarters_hist": 6.0,
+    "listed_now": 1.0
+   }
+  ],
+  "sec_now": {
+   "name": "Bowman Consulting Group Ltd.",
+   "tickers": [
+    "BWMN"
+   ],
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "sic": "8742",
+   "formerNames": [],
+   "listed_at_2021_12_31": true,
+   "interval": {
+    "start": "2021-04-28",
+    "end": null,
+    "start_conf": "8-A12B",
+    "end_conf": "open",
+    "exit": null
+   },
+   "intervals": [
+    {
+     "start": "2021-04-28",
+     "end": null,
+     "start_conf": "8-A12B",
+     "end_conf": "open",
+     "exit": null
+    }
+   ],
+   "ever_listed": true
+  },
+  "public_float_facts": [
+   {
+    "val": 99500000,
+    "end": "2021-06-30",
+    "filed": "2022-03-23",
+    "form": "10-K"
+   },
+   {
+    "val": 116600000,
+    "end": "2022-06-30",
+    "filed": "2023-03-15",
+    "form": "10-K"
+   },
+   {
+    "val": 351300000,
+    "end": "2023-06-30",
+    "filed": "2024-03-12",
+    "form": "10-K"
+   },
+   {
+    "val": 351300000,
+    "end": "2023-06-30",
+    "filed": "2024-03-21",
+    "form": "10-K/A"
+   },
+   {
+    "val": 456000000,
+    "end": "2024-06-30",
+    "filed": "2025-03-12",
+    "form": "10-K"
+   },
+   {
+    "val": 408700000,
+    "end": "2025-06-30",
+    "filed": "2026-03-05",
+    "form": "10-K"
+   }
+  ],
+  "yahoo_now": {
+   "ticker": "BWMN",
+   "rows": null,
+   "first": null,
+   "has_2021_12": false
+  }
+ },
+ "full_index_rows_8k": 218693,
+ "k8_comparison": {
+  "1711269": {
+   "name": "Evergy, Inc.",
+   "pages": 0,
+   "events_now": 108,
+   "full_index": {
+    "k8_total_365d": 13,
+    "k8_total_90d": 3,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 1
+   },
+   "v62": {
+    "k8_total_365d": 3.0,
+    "k8_total_90d": 2.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 13.0,
+    "k8_total_90d": 3.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_agreement_365d": {
+     "e3": "3.0",
+     "v62": "0.0"
+    },
+    "k8_agreement_abnormal": {
+     "e3": "1.1249999999999998",
+     "v62": "0.0"
+    },
+    "k8_days_since_agreement": {
+     "e3": "122.0",
+     "v62": "645.0"
+    },
+    "k8_days_since_unregistered_equity": {
+     "e3": "261.0",
+     "v62": "nan"
+    },
+    "k8_neutral_365d": {
+     "e3": "14.0",
+     "v62": "3.0"
+    },
+    "k8_neutral_90d": {
+     "e3": "3.0",
+     "v62": "2.0"
+    },
+    "k8_officer_change_365d": {
+     "e3": "6.0",
+     "v62": "2.0"
+    },
+    "k8_positive_leaning_365d": {
+     "e3": "3.0",
+     "v62": "0.0"
+    },
+    "k8_total_365d": {
+     "e3": "13.0",
+     "v62": "3.0"
+    },
+    "k8_unregistered_equity_365d": {
+     "e3": "1.0",
+     "v62": "0.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [
+    "k8_agreement_365d",
+    "k8_agreement_abnormal",
+    "k8_days_since_agreement",
+    "k8_days_since_unregistered_equity",
+    "k8_debt_obligation_365d",
+    "k8_dilutive_365d",
+    "k8_neutral_365d",
+    "k8_neutral_90d",
+    "k8_officer_change_365d",
+    "k8_other_event_365d",
+    "k8_positive_leaning_365d",
+    "k8_reg_fd_365d",
+    "k8_reg_fd_90d",
+    "k8_total_365d",
+    "k8_total_90d",
+    "k8_unregistered_equity_365d"
+   ],
+   "matches_full_index_365d": {
+    "v62": false,
+    "api_now": true
+   }
+  },
+  "1692115": {
+   "name": "Southwest Gas Holdings, Inc.",
+   "pages": 1,
+   "events_now": 170,
+   "full_index": {
+    "k8_total_365d": 19,
+    "k8_total_90d": 6,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 1
+   },
+   "v62": {
+    "k8_total_365d": 11.0,
+    "k8_total_90d": 5.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 19.0,
+    "k8_total_90d": 6.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_agreement_365d": {
+     "e3": "7.0",
+     "v62": "5.0"
+    },
+    "k8_agreement_abnormal": {
+     "e3": "2.3333333333333335",
+     "v62": "3.0000000000000004"
+    },
+    "k8_neutral_365d": {
+     "e3": "16.0",
+     "v62": "12.0"
+    },
+    "k8_positive_leaning_365d": {
+     "e3": "8.0",
+     "v62": "6.0"
+    },
+    "k8_total_365d": {
+     "e3": "19.0",
+     "v62": "11.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [
+    "k8_agreement_365d",
+    "k8_agreement_abnormal",
+    "k8_debt_obligation_365d",
+    "k8_neutral_365d",
+    "k8_other_event_365d",
+    "k8_positive_leaning_365d",
+    "k8_reg_fd_365d",
+    "k8_total_365d",
+    "k8_total_90d"
+   ],
+   "matches_full_index_365d": {
+    "v62": false,
+    "api_now": true
+   }
+  },
+  "1751788": {
+   "name": "DOW INC.",
+   "pages": 0,
+   "events_now": 94,
+   "full_index": {
+    "k8_total_365d": 11,
+    "k8_total_90d": 2,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 0
+   },
+   "v62": {
+    "k8_total_365d": 6.0,
+    "k8_total_90d": 1.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 11.0,
+    "k8_total_90d": 2.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_agreement_365d": {
+     "e3": "1.0",
+     "v62": "0.0"
+    },
+    "k8_agreement_abnormal": {
+     "e3": "0.75",
+     "v62": "0.0"
+    },
+    "k8_days_since_agreement": {
+     "e3": "281.0",
+     "v62": "1004.0"
+    },
+    "k8_neutral_365d": {
+     "e3": "10.0",
+     "v62": "6.0"
+    },
+    "k8_neutral_90d": {
+     "e3": "1.0",
+     "v62": "0.0"
+    },
+    "k8_officer_change_365d": {
+     "e3": "3.0",
+     "v62": "2.0"
+    },
+    "k8_positive_leaning_365d": {
+     "e3": "1.0",
+     "v62": "0.0"
+    },
+    "k8_total_365d": {
+     "e3": "11.0",
+     "v62": "6.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [
+    "k8_agreement_365d",
+    "k8_agreement_abnormal",
+    "k8_days_since_agreement",
+    "k8_neutral_365d",
+    "k8_neutral_90d",
+    "k8_officer_change_365d",
+    "k8_positive_leaning_365d",
+    "k8_reg_fd_365d",
+    "k8_reg_fd_90d",
+    "k8_total_365d",
+    "k8_total_90d"
+   ],
+   "matches_full_index_365d": {
+    "v62": false,
+    "api_now": true
+   }
+  },
+  "1289244": {
+   "name": "Assured Guaranty US Holdings Inc.",
+   "pages": 0,
+   "events_now": 3,
+   "full_index": {
+    "k8_total_365d": 2,
+    "k8_total_90d": 0,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 0
+   },
+   "v62": {
+    "k8_total_365d": 2.0,
+    "k8_total_90d": 0.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 2.0,
+    "k8_total_90d": 0.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_any_3y": {
+     "e3": "0.0",
+     "v62": "1.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [],
+   "matches_full_index_365d": {
+    "v62": true,
+    "api_now": true
+   }
+  },
+  "1260221": {
+   "name": "TransDigm Group INC",
+   "pages": 1,
+   "events_now": 444,
+   "full_index": {
+    "k8_total_365d": 21,
+    "k8_total_90d": 3,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 1
+   },
+   "v62": {
+    "k8_total_365d": 21.0,
+    "k8_total_90d": 3.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 21.0,
+    "k8_total_90d": 3.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_days_since_listing_deficiency": {
+     "e3": "2188.0",
+     "v62": "4330.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [
+    "k8_days_since_listing_deficiency"
+   ],
+   "matches_full_index_365d": {
+    "v62": true,
+    "api_now": true
+   }
+  },
+  "1273813": {
+   "name": "ASSURED GUARANTY LTD",
+   "pages": 1,
+   "events_now": 390,
+   "full_index": {
+    "k8_total_365d": 14,
+    "k8_total_90d": 3,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 0
+   },
+   "v62": {
+    "k8_total_365d": 12.0,
+    "k8_total_90d": 3.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 14.0,
+    "k8_total_90d": 3.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_neutral_365d": {
+     "e3": "11.0",
+     "v62": "8.0"
+    },
+    "k8_total_365d": {
+     "e3": "14.0",
+     "v62": "12.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [
+    "k8_neutral_365d",
+    "k8_other_event_365d",
+    "k8_reg_fd_365d",
+    "k8_total_365d"
+   ],
+   "matches_full_index_365d": {
+    "v62": false,
+    "api_now": true
+   }
+  },
+  "1733998": {
+   "name": "Northwest Natural Holding Co",
+   "pages": 0,
+   "events_now": 122,
+   "full_index": {
+    "k8_total_365d": 13,
+    "k8_total_90d": 5,
+    "k8_any_3y": 1.0,
+    "amendments_365d": 0
+   },
+   "v62": {
+    "k8_total_365d": 5.0,
+    "k8_total_90d": 2.0,
+    "k8_any_3y": 1.0
+   },
+   "api_now": {
+    "k8_total_365d": 13.0,
+    "k8_total_90d": 5.0,
+    "k8_any_3y": 1.0
+   },
+   "e3_examples": {
+    "k8_neutral_365d": {
+     "e3": "13.0",
+     "v62": "9.0"
+    },
+    "k8_neutral_90d": {
+     "e3": "6.0",
+     "v62": "4.0"
+    },
+    "k8_total_365d": {
+     "e3": "13.0",
+     "v62": "5.0"
+    }
+   },
+   "api_now_vs_v62_all_k8_diff": [
+    "k8_debt_obligation_365d",
+    "k8_neutral_365d",
+    "k8_neutral_90d",
+    "k8_other_event_365d",
+    "k8_other_event_90d",
+    "k8_reg_fd_365d",
+    "k8_total_365d",
+    "k8_total_90d"
+   ],
+   "matches_full_index_365d": {
+    "v62": false,
+    "api_now": true
+   }
+  }
+ },
+ "n_quarters_hist_dev": {
+  "by_year": {
+   "2012": {
+    "rows": 2377,
+    "zero": 11,
+    "nan": 2,
+    "eligible": 2198,
+    "eligible_zero": 6,
+    "eligible_nan": 0
+   },
+   "2013": {
+    "rows": 2412,
+    "zero": 7,
+    "nan": 1,
+    "eligible": 2207,
+    "eligible_zero": 5,
+    "eligible_nan": 0
+   },
+   "2014": {
+    "rows": 2517,
+    "zero": 8,
+    "nan": 2,
+    "eligible": 2273,
+    "eligible_zero": 5,
+    "eligible_nan": 0
+   },
+   "2015": {
+    "rows": 2564,
+    "zero": 6,
+    "nan": 2,
+    "eligible": 2284,
+    "eligible_zero": 4,
+    "eligible_nan": 0
+   },
+   "2016": {
+    "rows": 2543,
+    "zero": 8,
+    "nan": 0,
+    "eligible": 2272,
+    "eligible_zero": 6,
+    "eligible_nan": 0
+   },
+   "2017": {
+    "rows": 2457,
+    "zero": 5,
+    "nan": 0,
+    "eligible": 2219,
+    "eligible_zero": 2,
+    "eligible_nan": 0
+   },
+   "2018": {
+    "rows": 2655,
+    "zero": 3,
+    "nan": 2,
+    "eligible": 2358,
+    "eligible_zero": 0,
+    "eligible_nan": 1
+   },
+   "2019": {
+    "rows": 2745,
+    "zero": 2,
+    "nan": 6,
+    "eligible": 2378,
+    "eligible_zero": 0,
+    "eligible_nan": 1
+   },
+   "2020": {
+    "rows": 2816,
+    "zero": 1,
+    "nan": 6,
+    "eligible": 2410,
+    "eligible_zero": 0,
+    "eligible_nan": 1
+   },
+   "2021": {
+    "rows": 2987,
+    "zero": 2,
+    "nan": 7,
+    "eligible": 2579,
+    "eligible_zero": 1,
+    "eligible_nan": 1
+   }
+  },
+  "total": {
+   "rows": 26073,
+   "zero": 53,
+   "nan": 28,
+   "eligible": 23178,
+   "eligible_zero": 29,
+   "eligible_nan": 4
+  },
+  "min_positive": 1.0,
+  "quantiles": {
+   "0.01": 2.0,
+   "0.05": 7.0,
+   "0.5": 23.0
+  }
+ },
+ "guard": {
+  "opened": 613,
+  "sealed_opened": []
+ }
+}
