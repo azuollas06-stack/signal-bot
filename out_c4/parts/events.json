@@ -145,6 +145,7 @@
     "conc_ar_top1",
     "conc_age_days",
     "conc_status",
+    "conc_disclosed__v62sem",
     "conc_disclosed",
     "conc_disclosed__nan_nodata"
    ],
@@ -155,7 +156,7 @@
     "conc_rev_unnamed": 0,
     "conc_ar_top1": 0,
     "conc_age_days": 0,
-    "conc_disclosed": 0,
+    "conc_disclosed": 19,
     "conc_disclosed__nan_nodata": 19
    },
    "conc_status": {
