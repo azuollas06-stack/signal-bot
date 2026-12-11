@@ -1,22 +1,22 @@
 {
- "created": "2026-12-10T23:32:21+00:00",
+ "created": "2026-12-11T10:42:06+00:00",
  "provider": "U.S. SEC (EDGAR bulk)",
  "archive_id": "NOT_ARCHIVED – privati nekintama saugykla nepaskirta (savininko sprendimas); failai – tik laikinas workflow artefaktas",
  "files": {
   "companyfacts.zip": {
    "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
-   "retrieved_utc": "2026-12-10T23:32:21+00:00",
-   "sha256": "9a094b21d2d57fe1e5bc1f442750f0b041fab0f77c8197c63f14e625c6c59247",
-   "bytes": 1431696327,
-   "last_modified": "Thu, 10 Dec 2026 06:00:43 GMT"
+   "retrieved_utc": "2026-12-11T10:42:06+00:00",
+   "sha256": "8117020d609bbca23418648d31bffb78b3f7a7d5c355db487e9bc3663ecc39a1",
+   "bytes": 1431836054,
+   "last_modified": "Fri, 11 Dec 2026 05:52:47 GMT"
   },
   "submissions.zip": {
    "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
-   "retrieved_utc": "2026-12-10T23:33:00+00:00",
-   "sha256": "91489a97e3088f641158bb8697ea8ecdf4a17270354a53714eb1eeb88f591294",
-   "bytes": 1584653685,
-   "last_modified": "Thu, 10 Dec 2026 06:07:34 GMT"
+   "retrieved_utc": "2026-12-11T10:42:14+00:00",
+   "sha256": "3b32ffff696cb03eea6e5f7c08d18d15a571fec07604ed89c4d7e22afef92904",
+   "bytes": 1584900981,
+   "last_modified": "Fri, 11 Dec 2026 05:59:31 GMT"
   }
  },
- "data_version": "c4src-9a094b21d2d5-91489a97e308"
+ "data_version": "c4src-8117020d609b-3b32ffff696c"
 }
