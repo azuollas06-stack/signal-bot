@@ -27,6 +27,7 @@ import pandas as pd
 
 from . import asof as A
 from . import build as B
+from . import semantics_b as SB
 from . import strict as ST
 from . import verify as VF
 
@@ -120,7 +121,8 @@ def facts(year, manifest, work, out):
     P = _panel(year).sort_values(["cik", "t"], kind="stable").reset_index(drop=True)
     cfs = VF.load_cf(P.cik.unique())
     rows, gate = [], {"rows": int(len(P)), "ab_fact_set_diff": 0, "ab_feature_diff": 0, "provenance_fail": 0, "mcap_dependence": 0,
-                      "no_companyfacts": 0, "examples": []}
+                      "no_companyfacts": 0, "b_evidence_ab_diff": 0, "examples": []}
+    cacheA, cacheB = {}, {}
     for _, r in P.iterrows():
         cik, t = int(r.cik), r.t
         rec = {"cik": cik, "t": t, "year": int(r.year)}
@@ -137,23 +139,27 @@ def facts(year, manifest, work, out):
         sA, sB = B.strict_cleanup(VF.frozen_series(cfA)), B.series_t(cfB)
         if not (B.series_provenance_ok(sA, t) and B.series_provenance_ok(sB, t)):
             gate["provenance_fail"] += 1
-        fA, fB = B.fact_features(sA, t), B.fact_features(sB, t)
+        evA, evB = SB.evidence_a(cf, t, cacheA), SB.evidence_b(cf, t, cacheB)      # S2-B įrodymai, du keliai
+        if evA != evB:
+            gate["b_evidence_ab_diff"] += 1
+        fA, fB = B.fact_features(sA, t, evidence=evA), B.fact_features(sB, t, evidence=evB)
         for k in set(fA) | set(fB):
             if not VF.same(fA.get(k), fB.get(k)):
                 gate["ab_feature_diff"] += 1
                 if len(gate["examples"]) < 20:
                     gate["examples"].append([cik, t, k, str(fA.get(k)), str(fB.get(k))])
         if fA.get("__status") == "ok":
-            f2 = B.fact_features(sA, t, mcap=B.MCAP_SENTINEL_2)
+            f2 = B.fact_features(sA, t, mcap=B.MCAP_SENTINEL_2, evidence=evA)
             gate["mcap_dependence"] += sum(1 for k in keep if not VF.same(fA.get(k), f2.get(k)))
         rec.update({k: fA.get(k, np.nan) for k in keep})
         rec.update({"__status": fA.get("__status"), "__status_eq_issue_assets": fA.get("__status_eq_issue_assets"),
                     "__status_n_quarters_hist": fA.get("__status_n_quarters_hist"),
+                    **{k: v for k, v in fA.items() if k.startswith("__b_")},
                     "__fact_digest": A.digest(cfA), "__max_filed": A.max_filed(cfA)})
         rows.append(rec)
     df = pd.DataFrame(rows)
     gate["passed"] = gate["ab_fact_set_diff"] == 0 and gate["ab_feature_diff"] == 0 and gate["provenance_fail"] == 0 \
-        and gate["mcap_dependence"] == 0 and len(df) == gate["rows"]
+        and gate["mcap_dependence"] == 0 and gate["b_evidence_ab_diff"] == 0 and len(df) == gate["rows"]
     os.makedirs(out, exist_ok=True)
     json.dump({"year": year, "source": src, "gate": gate, "feature_version": B.FEATURE_VERSION}, open(os.path.join(out, f"facts_{year}.json"), "w"),
               indent=1, default=str)

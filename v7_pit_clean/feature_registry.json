@@ -1,5 +1,5 @@
 {
- "feature_version": "pit_clean_v2",
+ "feature_version": "pit_clean_v3",
  "features": {
   "accel": {
    "decision_required": null,
@@ -9,6 +9,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "kiek ketvirčių iš eilės metinis augimas didėjo > 1 p. p.",
+   "formula_b": null,
    "group": "augimas",
    "missing": "NaN, jei trūksta g0 arba g1 (V6.2 maskavimas; V3 0 neperduodamas)",
    "module": "v3.features.features_fin",
@@ -18,6 +19,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -47,6 +52,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(TTM NI − TTM CFO) / vid. turtas",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -56,6 +62,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -89,6 +99,7 @@
    ],
    "filing_rule": "paveldi",
    "formula": "accruals × rev_g",
+   "formula_b": null,
    "group": "sąveika",
    "missing": "bet kuri įvestis NaN → NaN",
    "module": "v6.features_v6.interactions",
@@ -98,6 +109,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "išvestinis",
    "status": "IMPLEMENTED",
@@ -118,6 +133,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "turtas / pernai − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -127,6 +143,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -155,6 +175,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM pajamos / turtas",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -164,6 +185,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -195,6 +220,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "−FCF / grynieji (0, jei FCF ≥ 0)",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: cfo, capex, cash, sti (kai FCF < 0))",
    "module": "v4.features_v4.extra",
@@ -204,12 +230,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "burn_to_cash__v62sem"
+    ]
+   },
    "sensitivity_variant": "burn_to_cash__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -241,6 +274,7 @@
    ],
    "filing_rule": "paveldi",
    "formula": "burn_to_cash × 1(runway_burn_y < 1,5); 0, kai fcf_positive = 1",
+   "formula_b": null,
    "group": "sąveika",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: burn_to_cash (griežtas), runway_burn_y (griežtas), fcf_positive)",
    "module": "v6.features_v6.interactions",
@@ -250,12 +284,19 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "burn_x_low_runway__v62sem"
+    ]
+   },
    "sensitivity_variant": "burn_x_low_runway__v62sem",
    "source": "išvestinis",
    "status": "IMPLEMENTED",
    "synthetic_value_present": null,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "dalis",
    "xbrl_concepts": [],
@@ -271,6 +312,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM capex / TTM D&A (D&A > 0)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -280,6 +322,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -314,6 +360,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM CFO / TTM NI (tik NI > 0)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.features_v5.extra5",
@@ -323,6 +370,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -358,21 +409,34 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(grynieji + trump. investicijos) / metinis deginimas; 10, jei FCF ≥ 0",
+   "formula_b": "FCF < 0: min(10, (cash + sti) / −FCF); FCF ≥ 0: 10 (užšaldyta)",
    "group": "sveikata",
-   "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: cfo, capex, cash, sti)",
+   "missing": "S2-B (pagrindinė): privalomi ['cfo', 'capex (griežtas, nekeistas)', 'cash'] – trūksta → NaN; neprivalomi ['sti'] – reported_value / explicit_zero; never_reported_zero tik be jokio registruoto ar alternatyvaus fakto ≤ t ir su balanso inkaru; anksčiau pateiktas / dviprasmis → NaN",
    "module": "v3.features.features_fin",
    "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
-   "owner_decision": "S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)",
+   "owner_decision": "S2 variantas B (pagrindinė, 2026-12-11); A – `__strictA`, V6.2 – `__v62sem` (jautrumo)",
    "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
-   "sensitivity_variant": "cash_runway_y__v62sem",
+   "semantics": {
+    "primary": "S2-B",
+    "sensitivity": [
+     "cash_runway_y__strictA",
+     "cash_runway_y__v62sem"
+    ]
+   },
+   "sensitivity_variant": [
+    "cash_runway_y__strictA",
+    "cash_runway_y__v62sem"
+   ],
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py",
+    "tests/test_c4_semantics_b.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -392,7 +456,7 @@
     "SalesRevenueNet",
     "ShortTermInvestments"
    ],
-   "zero": "užšaldyta imputacija (FCF: capex → 0; grynieji: trump. investicijos → 0; FCF ≥ 0 → 10 (riba) (`v3/features.py` 138, 166, 176)) – tik jautrumo variante `cash_runway_y__v62sem`"
+   "zero": "explicit_zero lieka 0; never_reported_zero – išvestas 0 su įrodymų įrašu (`__b_evidence`); A – `__strictA`, V6.2 – `__v62sem`"
   },
   "cfo_pos_share": {
    "decision_required": null,
@@ -403,6 +467,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "dalis iš ≤ 8 ketv. su CFO > 0",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -412,6 +477,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -438,6 +507,7 @@
    "dependencies": [],
    "filing_rule": "filed ≤ t",
    "formula": "max(%), gautinų sumų etalonas – atskirai nuo pajamų",
+   "formula_b": null,
    "group": "koncentracija",
    "missing": "no_data → NaN",
    "module": "v5.fsn_concentration.features (fsn_clean)",
@@ -447,6 +517,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC FS&Notes",
    "status": "IMPLEMENTED",
@@ -466,6 +540,7 @@
    "dependencies": [],
    "filing_rule": "filed ≤ t",
    "formula": "1, jei būsena disclosed",
+   "formula_b": null,
    "group": "koncentracija",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: FS&Notes ataskaita ≤ 550 d. (no_data → NaN))",
    "module": "v5.fsn_concentration.features (fsn_clean)",
@@ -475,12 +550,19 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "conc_disclosed__v62sem"
+    ]
+   },
    "sensitivity_variant": "conc_disclosed__v62sem",
    "source": "SEC FS&Notes",
    "status": "IMPLEMENTED",
    "synthetic_value_present": null,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "dalis",
    "xbrl_concepts": [
@@ -494,6 +576,7 @@
    "dependencies": [],
    "filing_rule": "filed ≤ t",
    "formula": "kiek įvardintų klientų ≥ 10 %",
+   "formula_b": null,
    "group": "koncentracija",
    "missing": "no_data → NaN",
    "module": "v5.fsn_concentration.features (fsn_clean)",
@@ -503,6 +586,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC FS&Notes",
    "status": "IMPLEMENTED",
@@ -522,6 +609,7 @@
    "dependencies": [],
    "filing_rule": "filed ≤ t",
    "formula": "Σ įvardintų klientų %, ≤ 100 %",
+   "formula_b": null,
    "group": "koncentracija",
    "missing": "no_data → NaN",
    "module": "v5.fsn_concentration.features (fsn_clean)",
@@ -531,6 +619,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC FS&Notes",
    "status": "IMPLEMENTED",
@@ -550,6 +642,7 @@
    "dependencies": [],
    "filing_rule": "filed ≤ t",
    "formula": "max(kliento %), pajamų etalonas, klientų tipas",
+   "formula_b": null,
    "group": "koncentracija",
    "missing": "no_data → NaN",
    "module": "v5.fsn_concentration.features (fsn_clean)",
@@ -559,6 +652,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC FS&Notes",
    "status": "IMPLEMENTED",
@@ -582,6 +679,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "trump. turtas / trump. įsipareigojimai",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -591,6 +689,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -621,6 +723,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "dabar − pernai",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v4.features_v4.extra",
@@ -630,6 +733,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -661,21 +768,34 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "LongTermDebtMaturities…NextTwelveMonths / grynieji",
+   "formula_b": "cash + sti > 0: min(50, due / (cash + sti)); ≤ 0: 50 (užšaldyta riba)",
    "group": "sveikata",
-   "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: debt_due_12m, cash, sti)",
+   "missing": "S2-B (pagrindinė): privalomi ['debt_due_12m', 'cash'] – trūksta → NaN; neprivalomi ['sti'] – reported_value / explicit_zero; never_reported_zero tik be jokio registruoto ar alternatyvaus fakto ≤ t ir su balanso inkaru; anksčiau pateiktas / dviprasmis → NaN",
    "module": "v5.features_v5.extra5",
    "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
-   "owner_decision": "S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)",
+   "owner_decision": "S2 variantas B (pagrindinė, 2026-12-11); A – `__strictA`, V6.2 – `__v62sem` (jautrumo)",
    "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
-   "sensitivity_variant": "debt_due12_to_cash__v62sem",
+   "semantics": {
+    "primary": "S2-B",
+    "sensitivity": [
+     "debt_due12_to_cash__strictA",
+     "debt_due12_to_cash__v62sem"
+    ]
+   },
+   "sensitivity_variant": [
+    "debt_due12_to_cash__strictA",
+    "debt_due12_to_cash__v62sem"
+   ],
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py",
+    "tests/test_c4_semantics_b.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -692,7 +812,7 @@
     "SalesRevenueNet",
     "ShortTermInvestments"
    ],
-   "zero": "užšaldyta imputacija (grynieji: trump. investicijos trūksta → 0 (`v3/features.py` 166); grynieji ≤ 0 → 50 (riba)) – tik jautrumo variante `debt_due12_to_cash__v62sem`"
+   "zero": "explicit_zero lieka 0; never_reported_zero – išvestas 0 su įrodymų įrašu (`__b_evidence`); A – `__strictA`, V6.2 – `__v62sem`"
   },
   "debt_equity": {
    "decision_required": null,
@@ -706,21 +826,34 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "skola / nuosavas kapitalas",
+   "formula_b": "(debt + debt_cur + st_borrow) / equity",
    "group": "sveikata",
-   "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: debt, debt_cur, st_borrow, equity)",
+   "missing": "S2-B (pagrindinė): privalomi ['equity > 0'] – trūksta → NaN; neprivalomi ['debt', 'debt_cur', 'st_borrow'] – reported_value / explicit_zero; never_reported_zero tik be jokio registruoto ar alternatyvaus fakto ≤ t ir su balanso inkaru; anksčiau pateiktas / dviprasmis → NaN",
    "module": "v4.features_v4.extra",
    "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
-   "owner_decision": "S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)",
+   "owner_decision": "S2 variantas B (pagrindinė, 2026-12-11); A – `__strictA`, V6.2 – `__v62sem` (jautrumo)",
    "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
-   "sensitivity_variant": "debt_equity__v62sem",
+   "semantics": {
+    "primary": "S2-B",
+    "sensitivity": [
+     "debt_equity__strictA",
+     "debt_equity__v62sem"
+    ]
+   },
+   "sensitivity_variant": [
+    "debt_equity__strictA",
+    "debt_equity__v62sem"
+   ],
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py",
+    "tests/test_c4_semantics_b.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -738,7 +871,7 @@
     "StockholdersEquity",
     "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    ],
-   "zero": "užšaldyta imputacija (skola = pateiktų dalių suma, trūkstamos dalys → 0 (`v3/features.py` 168–169; `v4/features_v4.py` 113–117)) – tik jautrumo variante `debt_equity__v62sem`"
+   "zero": "explicit_zero lieka 0; never_reported_zero – išvestas 0 su įrodymų įrašu (`__b_evidence`); A – `__strictA`, V6.2 – `__v62sem`"
   },
   "debt_g": {
    "decision_required": null,
@@ -749,6 +882,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "skola / pernai − 1",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -758,6 +892,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -787,6 +925,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "atidėtosios pajamos_t / _t−1 − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -796,6 +935,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -826,6 +969,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "akcijos / pernai − 1",
+   "formula_b": null,
    "group": "praskiedimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -835,6 +979,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -864,6 +1012,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(atsargos/savikaina − atsargos_1/savikaina_1) × 365",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -873,6 +1022,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -904,6 +1057,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(AR/pajamos − AR_1/pajamos_1) × 365",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -913,6 +1067,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -942,6 +1100,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM EBITDA pokytis / |pernai|",
+   "formula_b": null,
    "group": "augimas",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: opinc, da, opinc (t−1 m.), da (t−1 m.))",
    "module": "v3.features.features_fin",
@@ -951,12 +1110,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "ebitda_g__v62sem"
+    ]
+   },
    "sensitivity_variant": "ebitda_g__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -984,6 +1150,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "EBITDA marža − pernai",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: opinc, da, opinc (t−1 m.), da (t−1 m.), rev, rev (t−1 m.))",
    "module": "v3.features.features_fin",
@@ -993,12 +1160,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "ebitda_margin_chg__v62sem"
+    ]
+   },
    "sensitivity_variant": "ebitda_margin_chg__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -1026,6 +1200,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM įplaukos iš akcijų / turtas",
+   "formula_b": null,
    "group": "praskiedimas",
    "missing": "C4 pakeitimas: laikotarpio faktas ≤ t → reikšmė (tikras 0 lieka 0); kitaip NaN. Jautrumas – `eq_issue_assets__prior0`",
    "module": "v4.features_v4.extra",
@@ -1035,6 +1210,12 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S4",
+    "sensitivity": [
+     "eq_issue_assets__prior0"
+    ]
+   },
    "sensitivity_variant": "eq_issue_assets__prior0",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1069,6 +1250,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "FCF / EBITDA",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: cfo, capex, opinc, da)",
    "module": "v3.features.features_fin",
@@ -1078,12 +1260,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "fcf_conv__v62sem"
+    ]
+   },
    "sensitivity_variant": "fcf_conv__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -1115,6 +1304,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(TTM CFO − capex) / TTM pajamos",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: cfo, capex, rev)",
    "module": "v4.features_v4.extra",
@@ -1124,12 +1314,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "fcf_margin__v62sem"
+    ]
+   },
    "sensitivity_variant": "fcf_margin__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -1156,6 +1353,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "FCF/pajamos − pernai",
+   "formula_b": null,
    "group": "augimas",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: cfo, capex, cfo (t−1 m.), capex (t−1 m.), rev, rev (t−1 m.))",
    "module": "v4.features_v4.extra",
@@ -1165,12 +1363,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "fcf_margin_chg__v62sem"
+    ]
+   },
    "sensitivity_variant": "fcf_margin_chg__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -1198,6 +1403,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "((CFO − capex) − SBC) / pajamos (DM formulės)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -1207,6 +1413,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1241,6 +1451,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "1, jei TTM CFO − capex ≥ 0; 0, jei < 0",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -1250,6 +1461,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1280,6 +1495,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "Q pajamos / tas pats ketv. pernai − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -1289,6 +1505,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1315,6 +1535,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "Q−1 pajamos / pernai − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -1324,6 +1545,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1351,6 +1576,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM GP / TTM pajamos",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -1360,6 +1586,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1387,6 +1617,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "ketvirtinių maržų std.",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -1396,6 +1627,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1422,6 +1657,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "1/0",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "NaN, jei trūksta gm_stab (V6.2 maskavimas)",
    "module": "v3.features.features_fin",
@@ -1431,6 +1667,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1459,6 +1699,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM GP / vid.(turtas_t, turtas_t−1)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -1468,6 +1709,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1497,6 +1742,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM GP / pernai − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -1506,6 +1752,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1535,6 +1785,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(GP/akcijos) / (GP_1/akcijos_1) − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -1544,6 +1795,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1573,6 +1828,7 @@
    ],
    "filing_rule": "paveldi",
    "formula": "rev_g × 1(fcf_margin > 0)",
+   "formula_b": null,
    "group": "sąveika",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: rev_g, fcf_margin (griežtas))",
    "module": "v6.features_v6.interactions",
@@ -1582,12 +1838,19 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "growth_x_profitable__v62sem"
+    ]
+   },
    "sensitivity_variant": "growth_x_profitable__v62sem",
    "source": "išvestinis",
    "status": "IMPLEMENTED",
    "synthetic_value_present": null,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "dalis",
    "xbrl_concepts": [],
@@ -1602,6 +1865,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "Δ veiklos pelnas / Δ pajamos (tik kai pajamų augimas > 5 %)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -1611,6 +1875,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1640,6 +1908,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM veiklos pelnas / palūkanos",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -1649,6 +1918,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -1677,6 +1950,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1686,6 +1960,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1705,6 +1983,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "n(12 mėn.) / (n(ankstesni 36 mėn.)/3 + 1)",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1714,6 +1993,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1733,6 +2016,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "1/0",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1742,6 +2026,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1761,6 +2049,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1770,6 +2059,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1789,6 +2082,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1798,6 +2092,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1817,6 +2115,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "t − paskutinė pateikimo data",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1826,6 +2125,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1845,6 +2148,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "t − paskutinė pateikimo data",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1854,6 +2158,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1873,6 +2181,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "t − paskutinė pateikimo data",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1882,6 +2191,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1901,6 +2214,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "t − paskutinė pateikimo data",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1910,6 +2224,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1929,6 +2247,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "t − paskutinė pateikimo data",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1938,6 +2257,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1957,6 +2280,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "t − paskutinė pateikimo data",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1966,6 +2290,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -1985,6 +2313,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 3.02",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -1994,6 +2323,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2013,6 +2346,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2022,6 +2356,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2041,6 +2379,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 1.02, 1.05, 2.05, 2.06, 4.01",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2050,6 +2389,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2069,6 +2412,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 1.02, 1.05, 2.05, 2.06, 4.01",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2078,6 +2422,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2097,6 +2445,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 1.03, 2.04, 3.01, 4.02",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2106,6 +2455,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2125,6 +2478,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 1.03, 2.04, 3.01, 4.02",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2134,6 +2488,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2153,6 +2511,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 2.03, 5.01, 5.02, 5.03, 5.07, 7.01, 8.01",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2162,6 +2521,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2181,6 +2544,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 2.03, 5.01, 5.02, 5.03, 5.07, 7.01, 8.01",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2190,6 +2554,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2209,6 +2577,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2218,6 +2587,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2237,6 +2610,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2246,6 +2620,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2265,6 +2643,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2274,6 +2653,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2293,6 +2676,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 1.01, 2.01",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2302,6 +2686,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2321,6 +2709,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "Σ punktų 1.01, 2.01",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2330,6 +2719,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2349,6 +2742,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "skaičius",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2358,6 +2752,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2377,6 +2775,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "C4: CIK nėra šaltinyje → NaN",
    "module": "v5.event_features.compute + v7_pit_clean.build.k8_clean",
@@ -2386,6 +2785,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (8-K)",
    "status": "IMPLEMENTED",
@@ -2409,6 +2812,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "Liabilities / Assets",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v4.features_v4.extra",
@@ -2418,6 +2822,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2447,6 +2855,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "ln(EntityPublicFloat, žinoma ≤ t, ≤ 600 d.)",
+   "formula_b": null,
    "group": "dydis",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -2456,6 +2865,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2484,6 +2897,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "SD(5 metinių veiklos maržų)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -2493,6 +2907,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2520,6 +2938,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "ketvirtinių pajamų laikotarpių, pateiktų ≤ t, skaičius",
+   "formula_b": null,
    "group": "istorija",
    "missing": "Užšaldyta formulė su PIT faktais ir be tuščių serijų → NaN, jei iki t nėra ketvirtinių pajamų (0 neįmanomas)",
    "module": "v6.features_v6.fund_features",
@@ -2529,6 +2948,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2557,6 +2980,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "1, jei ≤ 0",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v4.features_v4.extra",
@@ -2566,6 +2990,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2601,21 +3029,34 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(skola − grynieji) / TTM EBITDA",
+   "formula_b": "(debt + debt_cur + st_borrow − cash − sti) / EBITDA (užšaldyta `_div`)",
    "group": "sveikata",
-   "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: debt, debt_cur, st_borrow, cash, sti, opinc, da)",
+   "missing": "S2-B (pagrindinė): privalomi ['opinc', 'da (griežtas, nekeistas)', 'cash', 'EBITDA > 0'] – trūksta → NaN; neprivalomi ['debt', 'debt_cur', 'st_borrow', 'sti'] – reported_value / explicit_zero; never_reported_zero tik be jokio registruoto ar alternatyvaus fakto ≤ t ir su balanso inkaru; anksčiau pateiktas / dviprasmis → NaN",
    "module": "v3.features.features_fin",
    "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
-   "owner_decision": "S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)",
+   "owner_decision": "S2 variantas B (pagrindinė, 2026-12-11); A – `__strictA`, V6.2 – `__v62sem` (jautrumo)",
    "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
-   "sensitivity_variant": "netdebt_ebitda__v62sem",
+   "semantics": {
+    "primary": "S2-B",
+    "sensitivity": [
+     "netdebt_ebitda__strictA",
+     "netdebt_ebitda__v62sem"
+    ]
+   },
+   "sensitivity_variant": [
+    "netdebt_ebitda__strictA",
+    "netdebt_ebitda__v62sem"
+   ],
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py",
+    "tests/test_c4_semantics_b.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -2641,7 +3082,7 @@
     "ShortTermBorrowings",
     "ShortTermInvestments"
    ],
-   "zero": "užšaldyta imputacija (skola / grynieji trūksta → 0; EBITDA: D&A → 0 (`v3/features.py` 145, 177)) – tik jautrumo variante `netdebt_ebitda__v62sem`"
+   "zero": "explicit_zero lieka 0; never_reported_zero – išvestas 0 su įrodymų įrašu (`__b_evidence`); A – `__strictA`, V6.2 – `__v62sem`"
   },
   "ni_g": {
    "decision_required": null,
@@ -2652,6 +3093,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM NI / pernai − 1, jei abu > 0",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.features_v5.extra5",
@@ -2661,6 +3103,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2686,44 +3132,49 @@
    "decision_required": null,
    "definition": "Nėra skolos",
    "dependencies": [
-    "debt",
-    "debt_cur",
-    "rev",
-    "st_borrow"
+    "rev"
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "1, jei žinoma skola ≤ 0 (paaiškina, kodėl nėra grąžinimo grafiko)",
+   "formula_b": "1, jei debt + debt_cur + st_borrow ≤ 0, kitaip 0",
    "group": "sveikata",
-   "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: debt, debt_cur, st_borrow)",
+   "missing": "S2-B (pagrindinė): privalomi ['balanso inkaras (cash, equity arba assets žinomi t metu)'] – trūksta → NaN; neprivalomi ['debt', 'debt_cur', 'st_borrow'] – reported_value / explicit_zero; never_reported_zero tik be jokio registruoto ar alternatyvaus fakto ≤ t ir su balanso inkaru; anksčiau pateiktas / dviprasmis → NaN",
    "module": "v5.features_v5.extra5",
    "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
-   "owner_decision": "S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)",
+   "owner_decision": "S2 variantas B (pagrindinė, 2026-12-11); A – `__strictA`, V6.2 – `__v62sem` (jautrumo)",
    "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
-   "sensitivity_variant": "no_debt__v62sem",
+   "semantics": {
+    "primary": "S2-B",
+    "sensitivity": [
+     "no_debt__strictA",
+     "no_debt__v62sem"
+    ]
+   },
+   "sensitivity_variant": [
+    "no_debt__strictA",
+    "no_debt__v62sem"
+   ],
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py",
+    "tests/test_c4_semantics_b.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
-    "DebtCurrent",
-    "LongTermDebt",
-    "LongTermDebtCurrent",
-    "LongTermDebtNoncurrent",
     "RevenueFromContractWithCustomerExcludingAssessedTax",
     "RevenueFromContractWithCustomerIncludingAssessedTax",
     "Revenues",
     "RevenuesNetOfInterestExpense",
     "SalesRevenueGoodsNet",
-    "SalesRevenueNet",
-    "ShortTermBorrowings"
+    "SalesRevenueNet"
    ],
-   "zero": "užšaldyta imputacija (skola = pateiktų dalių suma, trūkstamos dalys → 0 (`v3/features.py` 168–169)) – tik jautrumo variante `no_debt__v62sem`"
+   "zero": "explicit_zero lieka 0; never_reported_zero – išvestas 0 su įrodymų įrašu (`__b_evidence`); A – `__strictA`, V6.2 – `__v62sem`"
   },
   "nt_10k_365d": {
    "decision_required": null,
@@ -2731,6 +3182,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "NT 10-K pranešimų skaičius (t−365, t]",
+   "formula_b": null,
    "group": "8-K",
    "missing": "nematyta įmonė → NaN",
    "module": "v6.nt_filings.features (nt_clean)",
@@ -2740,6 +3192,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (NT 10-K / NT 10-Q)",
    "status": "IMPLEMENTED",
@@ -2760,6 +3216,7 @@
    "dependencies": [],
    "filing_rule": "filing_date ≤ t",
    "formula": "NT 10-* pranešimų skaičius",
+   "formula_b": null,
    "group": "8-K",
    "missing": "nematyta įmonė → NaN",
    "module": "v6.nt_filings.features (nt_clean)",
@@ -2769,6 +3226,10 @@
    "period_end_rule": "–",
    "provenance": "šaltinio failo SHA; FS&Notes – adsh; 8-K / NT – accession",
    "restatement": "–",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC submissions (NT 10-K / NT 10-Q)",
    "status": "IMPLEMENTED",
@@ -2792,6 +3253,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "dalis iš ≤ 8 ketv. su veiklos pelnu > 0",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.features_v5.extra5",
@@ -2801,6 +3263,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2829,6 +3295,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM veiklos pelnas / TTM pajamos",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -2838,6 +3305,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2866,6 +3337,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "op. marža − pernai",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -2875,6 +3347,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2903,6 +3379,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "rev_g − TTM įsigijimai / pajamos_1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -2912,6 +3389,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2941,6 +3422,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "cash[q]",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -2950,6 +3432,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -2981,6 +3467,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "cash / −ttm_fcf",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -2990,6 +3477,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3023,6 +3514,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "debt[q] (LongTermDebt / LongTermDebtNoncurrent)",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3032,6 +3524,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3061,6 +3557,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "debt[q] − debt[q − 1 m.]",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3070,6 +3567,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3099,6 +3600,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "gp[q] / rev[q] (rev > 0)",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3108,6 +3610,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3136,6 +3642,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(gm[q] − gm[q − 1 m.]) × 100",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3145,6 +3652,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3173,6 +3684,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "ni[q] / rev[q]",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3182,6 +3694,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3212,6 +3728,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "opinc[q] / rev[q]",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3221,6 +3738,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3249,6 +3770,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(om[q] − om[q − 1 m.]) × 100",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3258,6 +3780,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3285,6 +3811,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "rev[q]",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3294,6 +3821,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3320,6 +3851,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(q_rev_yoy − q_rev_yoy_prev) × 100",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3329,6 +3861,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3358,6 +3894,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(trump. turtas − atsargos) / trump. įsipareigojimai",
+   "formula_b": null,
    "group": "sveikata",
    "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: assets_cur, liab_cur, inventory)",
    "module": "v4.features_v4.extra",
@@ -3367,12 +3904,19 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "S2-A",
+    "sensitivity": [
+     "quick_ratio__v62sem"
+    ]
+   },
    "sensitivity_variant": "quick_ratio__v62sem",
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -3396,6 +3940,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(TTM / TTM prieš 2 m.)^(1/2) − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v4.features_v4.extra",
@@ -3405,6 +3950,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3431,6 +3980,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(TTM / TTM prieš 3 m.)^(1/3) − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -3440,6 +3990,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3466,6 +4020,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(TTM / TTM prieš 5 m.)^(1/5) − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -3475,6 +4030,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3501,6 +4060,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "dalis iš ≤ 8 ketv. su teigiamu metiniu augimu",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v4.features_v4.extra",
@@ -3510,6 +4070,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3536,6 +4100,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM pajamos / TTM pajamos prieš 4 ketv. − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -3545,6 +4110,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3572,6 +4141,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "(pajamos/akcijos) / (pajamos_1/akcijos_1) − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -3581,6 +4151,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3609,6 +4183,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM R&D / pernai − 1",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v4.features_v4.extra",
@@ -3618,6 +4193,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3646,6 +4225,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM R&D / pajamos",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -3655,6 +4235,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3684,6 +4268,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM NI / turtas",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -3693,6 +4278,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3725,6 +4314,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM NI / vid. kapitalas (abu > 0)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -3734,6 +4324,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3772,21 +4366,34 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM veiklos pelnas po mok. / investuotas kapitalas",
+   "formula_b": "opinc × 0,79 / (equity + debt + debt_cur + st_borrow − cash − sti)",
    "group": "kokybė",
-   "missing": "S2: trūksta bet kurios įvesties → NaN (būtinos: opinc, equity, debt, debt_cur, st_borrow, cash, sti)",
+   "missing": "S2-B (pagrindinė): privalomi ['opinc', 'equity', 'cash', 'investuotas kapitalas > 0'] – trūksta → NaN; neprivalomi ['debt', 'debt_cur', 'st_borrow', 'sti'] – reported_value / explicit_zero; never_reported_zero tik be jokio registruoto ar alternatyvaus fakto ≤ t ir su balanso inkaru; anksčiau pateiktas / dviprasmis → NaN",
    "module": "v3.features.features_fin",
    "not_applicable": "vardiklis ≤ 0 arba neprasmingas (pvz., neigiama bazė) → NaN",
-   "owner_decision": "S2: griežta semantika pagrindinė; užšaldyta – `__v62sem` (jautrumo)",
+   "owner_decision": "S2 variantas B (pagrindinė, 2026-12-11); A – `__strictA`, V6.2 – `__v62sem` (jautrumo)",
    "period": "TTM (metinis / YTD / 4 ketv.), ketvirtiniai arba momentiniai – pagal užšaldytą serijų kūrėją",
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
-   "sensitivity_variant": "roic__v62sem",
+   "semantics": {
+    "primary": "S2-B",
+    "sensitivity": [
+     "roic__strictA",
+     "roic__v62sem"
+    ]
+   },
+   "sensitivity_variant": [
+    "roic__strictA",
+    "roic__v62sem"
+   ],
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
    "synthetic_value_present": true,
    "tests": [
-    "tests/test_c4_pipeline.py"
+    "tests/test_c4_pipeline.py",
+    "tests/test_c4_strict.py",
+    "tests/test_c4_semantics_b.py"
    ],
    "unit": "USD / shares (us-gaap), USD / shares / pure (dei) – kiti atmetami",
    "xbrl_concepts": [
@@ -3810,7 +4417,7 @@
     "StockholdersEquity",
     "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    ],
-   "zero": "užšaldyta imputacija (investuotas kapitalas: nuosavybė / skola / grynieji trūksta → 0 (`v3/features.py` 195)) – tik jautrumo variante `roic__v62sem`"
+   "zero": "explicit_zero lieka 0; never_reported_zero – išvestas 0 su įrodymų įrašu (`__b_evidence`); A – `__strictA`, V6.2 – `__v62sem`"
   },
   "roic_proxy": {
    "decision_required": null,
@@ -3825,6 +4432,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "veiklos pelnas / vid.(IC_t, IC_t−1); IC = kapitalas + ilgalaikė skola + trumpalaikė skola − pinigai (DM formulė, v6.formulas)",
+   "formula_b": null,
    "group": "kokybė",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -3834,6 +4442,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3871,6 +4483,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "rev_g + fcf_margin (DM formulė)",
+   "formula_b": null,
    "group": "augimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v6.features_v6.fund_features",
@@ -3880,6 +4493,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3911,6 +4528,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM SBC / pajamos",
+   "formula_b": null,
    "group": "praskiedimas",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v3.features.features_fin",
@@ -3920,6 +4538,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3949,6 +4571,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM capex",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3958,6 +4581,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -3987,6 +4614,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM cfo",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -3996,6 +4624,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -4026,6 +4658,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM cfo − TTM capex (ta pati pabaiga)",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -4035,6 +4668,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -4065,6 +4702,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM rev",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -4074,6 +4712,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -4101,6 +4743,7 @@
    ],
    "filing_rule": "filed ≤ t (`v7_pit_clean.asof`)",
    "formula": "TTM sbc",
+   "formula_b": null,
    "group": "ketvirtiniai",
    "missing": "trūksta įvesties → NaN (užšaldyta DM taisyklė)",
    "module": "v5.quarterly.features",
@@ -4110,6 +4753,10 @@
    "period_end_rule": "end ≤ t",
    "provenance": "cf_t SHA (`asof.digest`), atmetimo priežastys; pilna kilmė – `asof.asof_cf(..., lineage=[])`",
    "restatement": "latest ≤ t (savininko sprendimas)",
+   "semantics": {
+    "primary": "frozen-pit",
+    "sensitivity": []
+   },
    "sensitivity_variant": null,
    "source": "SEC companyfacts",
    "status": "IMPLEMENTED",
@@ -4137,13 +4784,213 @@
   "eq_issue_mcap": "NaN (reikia rinkos kapitalizacijos – C4 neskaičiuojama)"
  },
  "owner_decisions": "INVESTAI_C4_OWNER_DECISIONS.md (S1–S13, 2026-12-11)",
+ "s2_variant_b": {
+  "debt_evidence_nonzero": [
+   "InterestExpense",
+   "InterestExpenseDebt",
+   "InterestExpenseNonoperating",
+   "InterestPaid",
+   "InterestPaidNet",
+   "ProceedsFromIssuanceOfLongTermDebt",
+   "RepaymentsOfLongTermDebt",
+   "ProceedsFromIssuanceOfDebt",
+   "RepaymentsOfDebt",
+   "ProceedsFromShortTermDebt",
+   "RepaymentsOfShortTermDebt",
+   "ProceedsFromLinesOfCredit",
+   "RepaymentsOfLinesOfCredit",
+   "ProceedsFromConvertibleDebt",
+   "DebtInstrumentFaceAmount",
+   "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
+   "ProceedsFromRepaymentsOfShortTermDebt",
+   "ProceedsFromRepaymentsOfDebt"
+  ],
+  "doc": "INVESTAI_C4_S2B_SEMANTICS.md",
+  "features": [
+   "roic",
+   "netdebt_ebitda",
+   "debt_equity",
+   "no_debt",
+   "debt_due12_to_cash",
+   "cash_runway_y"
+  ],
+  "optional_components": {
+   "debt": {
+    "alternatives": [
+     "LongTermNotesPayable",
+     "NotesPayable",
+     "SeniorNotes",
+     "ConvertibleNotesPayable",
+     "ConvertibleDebtNoncurrent",
+     "ConvertibleLongTermNotesPayable",
+     "SecuredDebt",
+     "UnsecuredDebt",
+     "LongTermLoansPayable",
+     "LoansPayable",
+     "OtherLongTermDebtNoncurrent",
+     "OtherLongTermDebt",
+     "LongTermDebtAndCapitalLeaseObligations",
+     "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+     "DebtLongtermAndShorttermCombinedAmount",
+     "LongTermLineOfCredit",
+     "SubordinatedDebt",
+     "NotesPayableRelatedPartiesClassifiedNoncurrent",
+     "LongTermDebtFairValue"
+    ],
+    "registered": [
+     "LongTermDebt",
+     "LongTermDebtNoncurrent"
+    ]
+   },
+   "debt_cur": {
+    "alternatives": [
+     "LongTermDebtAndCapitalLeaseObligationsCurrent",
+     "ConvertibleNotesPayableCurrent",
+     "NotesPayableCurrent",
+     "LoansPayableCurrent",
+     "OtherLongTermDebtCurrent",
+     "SecuredDebtCurrent",
+     "UnsecuredDebtCurrent",
+     "ConvertibleDebtCurrent",
+     "NotesPayableRelatedPartiesClassifiedCurrent"
+    ],
+    "registered": [
+     "LongTermDebtCurrent",
+     "DebtCurrent"
+    ]
+   },
+   "st_borrow": {
+    "alternatives": [
+     "CommercialPaper",
+     "LinesOfCreditCurrent",
+     "LineOfCredit",
+     "ShortTermBankLoansAndNotesPayable",
+     "BankOverdrafts",
+     "ShortTermNonBankLoansAndNotesPayable",
+     "OtherShortTermBorrowings",
+     "ShortTermDebtWeightedAverageInterestRate"
+    ],
+    "registered": [
+     "ShortTermBorrowings"
+    ]
+   },
+   "sti": {
+    "alternatives": [
+     "AvailableForSaleSecuritiesCurrent",
+     "HeldToMaturitySecuritiesCurrent",
+     "TradingSecuritiesCurrent",
+     "MarketableSecurities",
+     "OtherShortTermInvestments",
+     "CertificatesOfDepositAtCarryingValue",
+     "AvailableForSaleSecuritiesDebtSecurities",
+     "ShortTermInvestmentsFairValueDisclosure"
+    ],
+    "registered": [
+     "ShortTermInvestments",
+     "MarketableSecuritiesCurrent",
+     "AvailableForSaleSecuritiesDebtSecuritiesCurrent"
+    ]
+   }
+  },
+  "rules": {
+   "cash_runway_y": {
+    "formula": "FCF < 0: min(10, (cash + sti) / −FCF); FCF ≥ 0: 10 (užšaldyta)",
+    "mandatory": [
+     "cfo",
+     "capex (griežtas, nekeistas)",
+     "cash"
+    ],
+    "optional": [
+     "sti"
+    ]
+   },
+   "debt_due12_to_cash": {
+    "formula": "cash + sti > 0: min(50, due / (cash + sti)); ≤ 0: 50 (užšaldyta riba)",
+    "mandatory": [
+     "debt_due_12m",
+     "cash"
+    ],
+    "optional": [
+     "sti"
+    ]
+   },
+   "debt_equity": {
+    "formula": "(debt + debt_cur + st_borrow) / equity",
+    "mandatory": [
+     "equity > 0"
+    ],
+    "optional": [
+     "debt",
+     "debt_cur",
+     "st_borrow"
+    ]
+   },
+   "netdebt_ebitda": {
+    "formula": "(debt + debt_cur + st_borrow − cash − sti) / EBITDA (užšaldyta `_div`)",
+    "mandatory": [
+     "opinc",
+     "da (griežtas, nekeistas)",
+     "cash",
+     "EBITDA > 0"
+    ],
+    "optional": [
+     "debt",
+     "debt_cur",
+     "st_borrow",
+     "sti"
+    ]
+   },
+   "no_debt": {
+    "formula": "1, jei debt + debt_cur + st_borrow ≤ 0, kitaip 0",
+    "mandatory": [
+     "balanso inkaras (cash, equity arba assets žinomi t metu)"
+    ],
+    "optional": [
+     "debt",
+     "debt_cur",
+     "st_borrow"
+    ]
+   },
+   "roic": {
+    "formula": "opinc × 0,79 / (equity + debt + debt_cur + st_borrow − cash − sti)",
+    "mandatory": [
+     "opinc",
+     "equity",
+     "cash",
+     "investuotas kapitalas > 0"
+    ],
+    "optional": [
+     "debt",
+     "debt_cur",
+     "st_borrow",
+     "sti"
+    ]
+   }
+  },
+  "status_columns": [
+   "__b_comp_<sti|debt|debt_cur|st_borrow>",
+   "__b_reason_<...>",
+   "__b_status_<požymis>",
+   "__b_evidence"
+  ],
+  "statuses": [
+   "reported_value",
+   "explicit_zero",
+   "never_reported_zero",
+   "missing_unknown",
+   "not_applicable"
+  ]
+ },
  "variants": {
   "burn_to_cash__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "burn_x_low_runway__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
+  "cash_runway_y__strictA": "S2 jautrumas: griežta semantika A (bet kuri trūkstama įvestis → NaN; v2 pagrindinė)",
   "cash_runway_y__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "conc_disclosed__nan_nodata": "v1 pavadinimas; = pagrindinis `conc_disclosed` (S2)",
   "conc_disclosed__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
+  "debt_due12_to_cash__strictA": "S2 jautrumas: griežta semantika A (bet kuri trūkstama įvestis → NaN; v2 pagrindinė)",
   "debt_due12_to_cash__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
+  "debt_equity__strictA": "S2 jautrumas: griežta semantika A (bet kuri trūkstama įvestis → NaN; v2 pagrindinė)",
   "debt_equity__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "ebitda_g__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "ebitda_margin_chg__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
@@ -4152,9 +4999,12 @@
   "fcf_margin__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "fcf_margin_chg__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "growth_x_profitable__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
+  "netdebt_ebitda__strictA": "S2 jautrumas: griežta semantika A (bet kuri trūkstama įvestis → NaN; v2 pagrindinė)",
   "netdebt_ebitda__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
+  "no_debt__strictA": "S2 jautrumas: griežta semantika A (bet kuri trūkstama įvestis → NaN; v2 pagrindinė)",
   "no_debt__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "quick_ratio__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
+  "roic__strictA": "S2 jautrumas: griežta semantika A (bet kuri trūkstama įvestis → NaN; v2 pagrindinė)",
   "roic__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)",
   "runway_burn_y__v62sem": "S2 jautrumas: užšaldyta V6.2 semantika (trūkstama įvestis → 0 / riba)"
  }

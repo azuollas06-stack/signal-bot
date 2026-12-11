@@ -20,9 +20,10 @@ import math
 
 import numpy as np
 
+from . import semantics_b as SB
 from . import strict as ST
 
-FEATURE_VERSION = "pit_clean_v2"   # v2 = v1 + savininko sprendimai S2–S5 (2026-12-11): griežta semantika pagrindinė
+FEATURE_VERSION = "pit_clean_v3"   # v3 = v2 + S2 variantas B šešiems sudėtiniams požymiams (2026-12-11); v2 = v1 + S2–S5 (griežta A)
 MCAP_SENTINEL, MCAP_SENTINEL_2 = 1.0e9, 3.7e7
 _EXT = {"done": False}
 
@@ -78,9 +79,11 @@ def _num(x):
     return np.nan if _none(x) else float(x)
 
 
-def fact_features(s, t, mcap=MCAP_SENTINEL, clean=True):
+def fact_features(s, t, mcap=MCAP_SENTINEL, clean=True, evidence=None, semantics="B"):
     """→ {požymis: reikšmė} visiems companyfacts požymiams + variantai + statuso laukai. `s` – jau PIT serijos.
-    `clean=False` – tik užšaldytos formulės be C4 pakeitimų (V6.2 palyginimo grandinei)."""
+    `clean=False` – tik užšaldytos formulės be C4 pakeitimų (V6.2 palyginimo grandinei).
+    `evidence` – `semantics_b.evidence_a/_b(cf, t)` (žalieji faktai iki t); be jo šeši B požymiai – NaN.
+    `semantics="A"` – v2 elgsena (griežta A pagrindinė, be B) – tik regresijos patikrai."""
     from v3 import features as FT3
     from v4 import features_v4 as F4M
     from v5 import features_v5 as F5
@@ -130,7 +133,9 @@ def fact_features(s, t, mcap=MCAP_SENTINEL, clean=True):
         "not_applicable" if assets is not None and not ok_a else ("missing_no_period" if T.get("eq_issue") else "missing_no_facts"))
     status["n_quarters_hist"] = "value" if not _none(out.get("n_quarters_hist")) else "missing_no_facts"
     res = {k: _num(v) if not isinstance(v, (list, str, dict)) else v for k, v in out.items()}
-    ST.apply_fact(res, s, t)                         # S2: griežta semantika pagrindinė; užšaldyta → `__v62sem`
+    ST.apply_fact(res, s, t)                         # S2: griežta semantika (A); užšaldyta → `__v62sem`
+    if semantics == "B":                             # S2 variantas B (pagrindinis) šešiems požymiams; A → `__strictA`
+        SB.apply(res, s, t, evidence) if evidence is not None else SB.nan_apply(res)
     res["__status"] = "ok"
     res["__status_eq_issue_assets"] = status["eq_issue_assets"]
     res["__status_n_quarters_hist"] = status["n_quarters_hist"]

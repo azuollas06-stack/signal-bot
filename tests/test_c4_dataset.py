@@ -10,6 +10,7 @@ import pytest
 
 from v7_pit_clean import dataset as D
 from v7_pit_clean import registry as R
+from v7_pit_clean import semantics_b as SB
 from v7_pit_clean import strict as ST
 from v7_pit_clean import verify as VF
 
@@ -89,10 +90,18 @@ def test_end_to_end_dataset(env, monkeypatch):
     # jokių nuo kapitalizacijos priklausomų stulpelių
     for c in ("mcap", "log_mcap", "ps", "earn_yield", "fcf_yield", "bm", "ev_sales", "ebitda_ev", "eq_issue_mcap"):
         assert c not in df.columns
-    # S2 invariantas rinkinyje
+    # S2 invariantas rinkinyje (griežta A: šešiems S2-B požymiams – `__strictA`)
     for k in ST.FACT_STRICT + ST.AUX_STRICT + ST.INTER_STRICT:
-        a, b = df[k], df[k + ST.SUFFIX]
+        a, b = df[k + SB.STRICT_A if k in SB.FEATURES else k], df[k + ST.SUFFIX]
         assert ((a.isna()) | ((a - b).abs() <= 1e-12 * b.abs().clip(lower=1))).all(), k
+    # S2 variantas B: A ≠ NaN ⇒ B = A; B ir V6.2 ≠ NaN ⇒ B = V6.2; būsenų stulpeliai yra
+    for k in SB.FEATURES:
+        a, b, z = df[k + SB.STRICT_A], df[k], df[k + SB.V62]
+        assert (a.isna() | ((b - a).abs() <= 1e-12 * a.abs().clip(lower=1))).all(), k
+        assert (b.isna() | z.isna() | ((b - z).abs() <= 1e-12 * z.abs().clip(lower=1))).all(), k
+        assert f"__b_status_{k}" in df.columns
+    for c in ("sti", "debt", "debt_cur", "st_borrow"):
+        assert set(df[f"__b_comp_{c}"].dropna()) <= set(SB.STATUSES)
     # įmonė be companyfacts – faktų požymiai NaN, ne 0
     m3 = df[df.cik == 3]
     assert m3["fcf_margin"].isna().all() and (m3["__status"] == "no_companyfacts").all()

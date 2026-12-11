@@ -3,6 +3,7 @@ name: InvestAI C4 – dviguba PIT patikra (kūrimo eilutės; be mokymo)
 # Tik šakoje investai-c4-impl. Nemokami SEC bulk failai (laikinas 1 d. artefaktas, NE archyvas). Jokio mokymo, prognozių,
 # H1, E3 / E4. Į repo – tik suvestinės (out_c4/), be šaltinio duomenų.
 # 2 paleidimas: companyfacts įkeliami po vieną įmonę (1 paleidimas nutrūko – runner'io atmintis).
+# 6 paleidimas (2026-12-11): pit_clean_v3 – S2 variantas B (6 požymiai), įrodymų A/B, regresija, aprėptis. Be rinkinio ir mokymo.
 # 5 paleidimas: kiekvienas darbas įkelia tik savo dalį (3–4 paleidimuose sujungiant susidurdavo užkomituotos senos dalys). 4 paleidimas: senos dalys šalinamos prieš atsisiuntimą. 3 paleidimas (2026-12-11): pit_clean_v2 – S2 griežta semantika, S2 invariantas, S6 Yahoo priklausomybė. Be rinkinio ir mokymo.
 on:
   push:
@@ -156,7 +157,7 @@ jobs:
         run: |
           test "$GITHUB_REF_NAME" = "investai-c4-impl" || exit 0
           git config user.name "investai-v5"; git config user.email "investai-v5@users.noreply.github.com"
-          if [ "${{ steps.agg.outcome }}" = "success" ]; then git add -f out_c4/*.json out_c4/parts/*.json; fi   # dalys – tik po sėkmingos suvestinės
+          if [ "${{ steps.agg.outcome }}" = "success" ]; then git add -f out_c4/*.json out_c4/*.csv out_c4/parts/*.json; fi   # dalys – tik po sėkmingos suvestinės
           git add -f out_c4/pytest.txt || true
           git diff --cached --quiet && exit 0
           git commit -q -m "C4: dviguba PIT patikra ${GITHUB_RUN_ID} [skip ci]"
