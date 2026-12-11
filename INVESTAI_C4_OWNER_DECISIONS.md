@@ -54,6 +54,8 @@
 - **Laikas:** 2026-12-11T14:06:00Z.
 - **Pakeitimai:** bet koks metodikos pakeitimas – tik nauja registracijos versija (v2) su aiškiu savininko leidimu. Registracijos failai neperrašomi (tai tikrina `tests/test_c4_registration.py`).
 - **Kiti vartai:** G2–G9 – **NO-GO**, kiekvienam reikia atskiro leidimo.
+- **Registracijos commit'as:** `b80ecbd` (2026-12-11T14:10:53Z), šaka `investai-c4-impl`; užšaldytas kodas – `54d9b83`.
+- **Git žyma:** `c4-registration-v1` sukurta lokaliai ant `b80ecbd`, bet jos įkėlimą sesijos git proxy atmetė (HTTP 403). Nekartota, neapeita. Žymą galima sukurti GitHub sąsajoje (Releases → „Choose a tag“ → `c4-registration-v1` → target `b80ecbd`). Registracijos nekintamumą užtikrina commit'as, manifestas (SHA `d0369ab5…d7ea`) ir `tests/test_c4_registration.py`.
 
 ## S7 – E2 / H1 kelio statusas
 
