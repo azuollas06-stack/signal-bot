@@ -1,18 +1,18 @@
 {
- "created": "2026-12-10T22:16:02+00:00",
+ "created": "2026-12-10T23:32:21+00:00",
  "provider": "U.S. SEC (EDGAR bulk)",
  "archive_id": "NOT_ARCHIVED – privati nekintama saugykla nepaskirta (savininko sprendimas); failai – tik laikinas workflow artefaktas",
  "files": {
   "companyfacts.zip": {
    "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
-   "retrieved_utc": "2026-12-10T22:16:02+00:00",
+   "retrieved_utc": "2026-12-10T23:32:21+00:00",
    "sha256": "9a094b21d2d57fe1e5bc1f442750f0b041fab0f77c8197c63f14e625c6c59247",
    "bytes": 1431696327,
    "last_modified": "Thu, 10 Dec 2026 06:00:43 GMT"
   },
   "submissions.zip": {
    "url": "https://www.sec.gov/Archives/edgar/daily-index/bulkdata/submissions.zip",
-   "retrieved_utc": "2026-12-10T22:16:23+00:00",
+   "retrieved_utc": "2026-12-10T23:33:00+00:00",
    "sha256": "91489a97e3088f641158bb8697ea8ecdf4a17270354a53714eb1eeb88f591294",
    "bytes": 1584653685,
    "last_modified": "Thu, 10 Dec 2026 06:07:34 GMT"
