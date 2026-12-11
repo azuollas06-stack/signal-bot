@@ -2,7 +2,8 @@
 
 | | |
 |---|---|
-| **Statusas** | **JUODRAŠTIS. NEUŽŠALDYTA, NEPASIRAŠYTA.** Registracija įsigalioja tik savininkui patvirtinus ir užfiksavus atskiru commit'u su laiko žyma |
+| **Statusas** | **JUODRAŠTIS, NEUŽŠALDYTA (DRAFT, NOT FROZEN), NEPASIRAŠYTA.** Registracija įsigalioja tik savininkui patvirtinus G1 ir užfiksavus atskiru commit'u su laiko žyma |
+| **Atnaujinta** | 2026-12-11 14:54 – savininkas patvirtino U1–U13; G1a (vertinimo adapteris) įgyvendintas – `INVESTAI_C4_EVALUATION_ADAPTER.md` |
 | **Data** | 2026-12-11 |
 | **Šaka / bazinis commit'as** | `investai-c4-impl` @ `1c3b3ad` (prieš šį dokumentą) |
 | **Leidimas** | „C4 Preregistration Draft Authorization“ (2026-12-11 14:44) – tik dokumentacija ir planavimas |
@@ -32,12 +33,7 @@
    - Pakeitimą paskatino V6.5b stebėjimas: P@25 etalonas 0,977, todėl reikalavimas negalėjo būti įvykdytas. Tai atvirai deklaruojama.
    - Tikslui A V6.5b C2 (abu K) siūloma palikti nepakeistą (neišspręsta U1).
 4. **Kūrimo rezultatas net ir sėkmės atveju yra tiriamasis, ne patvirtinimas.** Tos pačios kohortos jau matytos V6.5b (su užterštais požymiais). Patvirtinimas – tik atskirai registruotas H1 arba perspektyvinis testas.
-5. **Atviri sprendimai:** 13 (Priedas B). Svarbiausi:
-   - U1 – S8 taikymas A;
-   - U2 – Holm m;
-   - U4 – jautrumo analizių statusas;
-   - U6 – S9 terminas iki 2027-03-10;
-   - U13 – vertinimo adapterio kodas prieš užšaldymą.
+5. **U1–U13 – išspręsti** (savininkas, 2026-12-11 14:54; Priedas B). Vertinimo adapteris įgyvendintas ir ištestuotas (G1a). Liko tik G1 – užšaldymo sprendimas.
 
 ---
 
@@ -131,7 +127,7 @@ Savininko tekste minima `pit_clean_v2`; faktinė versija, apimanti S2-B, yra **v
 **Apribojimai:**
 1. **Baigtinis alternatyvių konceptų registras** (`semantics_b.OPTIONAL`: 4 komponentai, 9–19 alternatyvų kiekvienam; skolos įrodymų sąrašas – 18 konceptų). Nesąraše esantys ir įmonių nuosavi (extension) konceptai neįtraukti.
 2. **Liekamoji klaidingo 0 rizika:** jei skola ar investicijos pažymėtos neįtrauktu konceptu, išvestas 0 gali būti klaidingas. Palūkanų / skolos įrodymų apsauga taikoma tik kai **visa** skola būtų 0; daliniam atvejui (pvz., tik `st_borrow`) – ne. Didžioji dalis B reikšmių remiasi bent vienu išvestu 0 (dažniausiai `sti`).
-3. **Maža aprėptis:** `roic` (22 %) ir `netdebt_ebitda` (19 %). AB-5 variante (aprėptis < 40 %) jie pašalinami.
+3. **Maža aprėptis:** `roic` (22 %) ir `netdebt_ebitda` (19 %) tarp `ok` eilučių; tarp visų 26 073 eilučių – 21,0 % ir 17,5 %. AB-5 variante (aprėptis < 40 %) pašalinami (preliminariai: medžiai – 20 požymių, logit – 5, įskaitant `roic`, `netdebt_ebitda`, `debt_equity`, `no_debt`, `eq_issue_assets`; `INVESTAI_C4_AB5_COVERAGE_REPORT.md`).
 4. B reikšmė, kai V6.2 = NaN: `debt_equity` – 910, `no_debt` – 979 eilutės (visa skola – išvestas 0).
 
 ## 4. Duomenų rinkinio įtraukimo ir atmetimo taisyklės
@@ -194,7 +190,7 @@ Savininko tekste minima `pit_clean_v2`; faktinė versija, apimanti S2-B, yra **v
 | ID | Kriterijus | A (`hg_biz_g12_v1`) | B (`qv_q12_v1`) |
 |---|---|---|---|
 | **C1** | ΔAUC ir ΔPR-AUC prieš stipriausią (pagal tą metriką) ir pirminį: 95 % PI apatinė riba > 0 **ir** Holm atmeta H0 | Kaip V6.5b | Kaip V6.5b |
-| **C2** | Ekonominė reikšmė | Precision@top 10 % **ir** P@25 ≥ stipriausias (pagal tą K) + 3 p. p. (V6.5b; U1) | **S8:** Precision@top 10 % ≥ stipriausias + 3 p. p. **P@25 – tik informacija** |
+| **C2** | Ekonominė reikšmė | Precision@top 10 % **ir** P@25 ≥ stipriausias (pagal tą K) + 3 p. p. (V6.5b, nepakeista; U1) | **S8:** Precision@top 10 % ≥ stipriausias + 3 p. p. **P@25 – tik informacija** (U1) |
 | **C3** | Stabilumas | ΔAUC > 0 ≥ 70 % testo metų; be 2020–2021 ΔAUC PI apatinė > 0; jokiame režime (2012–16, 2017–19, 2020–21) PI viršutinė < 0 | Tas pats |
 | **C4** | Pogrupiai | Kainų buvimas (`priced` – tik pogrupiui), PF kvintiliai, sektorius, istorija (< 3, 3–7, > 7 m.). Pogrupis pakankamas, jei ≥ 30 teigiamų. Nepavyksta, jei kuriame nors pakankamame pogrupyje PI viršutinė < 0 arba pranašumas tik su kainomis | Tas pats |
 | **C5** | Išlikimas | `acquired_unknown` = 0 ir = 1 ribos nekeičia C1 AUC išvados ir Δ ženklo; kitaip INSUFFICIENT EVIDENCE | Tas pats |
@@ -202,7 +198,9 @@ Savininko tekste minima `pit_clean_v2`; faktinė versija, apimanti S2-B, yra **v
 | **C7** | Kalibracija | Netaikoma – rodomi tik rangai (8.1 sk.) | Tas pats |
 | **F** | Minimalus pranašumas | ΔAUC prieš stipriausią ≥ 0,02 | Tas pats |
 
-**S8 deklaracija:**
+**Riba „≥ 3 p. p.“** tikrinama su 1e-9 tolerancija (`evaluate.c2_eval`). V6.5b `a >= b + 0.03` slankiojo kablelio aritmetikoje tikslios ribos atveju gali klysti; registruota riba – „≥“.
+
+**S8 deklaracija (U7):**
 - B kriterijaus pakeitimą paskatino V6.5b rezultatas: P@25 etalonas 0,977, todėl +3 p. p. viršytų 1,0. Tai **matytų duomenų paskatintas** pakeitimas.
 - Jis daromas prieš bet kokį C4 rezultatą. Jis nesilpnina top 10 % reikalavimo ir neliečia kitų kriterijų.
 - **Atrankos zondo žyma:** V6.5a `priced` AUC 0,769 > 0,65 – rezultatai žymimi „galimai atrankos paveikti“.
@@ -225,8 +223,9 @@ Slenksčiai – toje registracijoje (U9).
 |---|---|
 | PI | 95 %, blokinis bootstrap pagal kohortos metus, **2 000** kartų (`N_BOOT`); ΔAUC, ΔPR-AUC, ΔP@10 % |
 | p reikšmė (Holm) | Vienpusis porinis t testas per metus (df = metai − 1), kaip V6.5b. Empirinė bootstrap p – informacija |
-| **Holm** | α = 0,05. Šeima kiekvienam tikslui (kaip V6.5b): 6 algoritmai × 5 etalonai × 2 metrikos (AUC, PR-AUC) su `fund_v6` + `fund_v5` (HGB, LightGBM, logit) × 5 × 2 + visos ablacijos (AUC prieš stipriausią). V6.5b m = 196. **C4 m – ne mažiau nei 196**, nors AB-2 netaikomas (U2) |
-| BH | q = 0,10 – **tik informacija** |
+| **Holm** | α = 0,05. Šeima kiekvienam tikslui (kaip V6.5b): 6 algoritmai × 5 etalonai × 2 metrikos (AUC, PR-AUC) su `fund_v6` + `fund_v5` (HGB, LightGBM, logit) × 5 × 2 + visos **aktyvios** registruotos ablacijos (AUC prieš stipriausią). No-op (AB-8 su E = 2; ablacijos be pakeitimo) ir AB-2 (netaikoma, U12) neįtraukiamos – su priežastimis inventoriuje. **m = max(m_C4, 196)** (U2). Registruotas inventorius – `INVESTAI_C4_HOLM_INVENTORY.md` / `out_c4/holm_inventory.json`; jis sutampa su V6.5b apskaičiuota šeima V6.5b sąlygomis. Neregistruota ar dubliuota hipotezė → vertinimas sustoja; registruota, bet neapskaičiuota → `not_evaluable` (įskaičiuojama į m) |
+| C4 inventorius (preliminarus, 48788793974) | **191** hipotezė kiekvienam tikslui (60 `main` + 30 `fund_v5` + 101 ablacija) → **m = 196**. Neįtraukta: AB-2 × 6 (netaikoma), AB-8 × 6 (no-op), AB-1 „dydis“ logit (no-op). Galutinis – iš archyvuoto rinkinio (G3) prieš mokymą |
+| BH | q = 0,10 – **tik informacija** (su tuo pačiu m) |
 | Įmonių klasteriai | Jautrumas: įmonių klasterių bootstrap 1 000 (`N_BOOT_COMPANY`), ΔAUC prieš stipriausią |
 | Įmonių atskyrimas | Iš mokymo pašalinamos testo kohortos įmonės (tiriamoji) |
 | Atsitiktinis etalonas | Analitinė H0 (AUC 0,5; PR-AUC = dažnis) + 1 000 sėklų pasiskirstymas (informacija) |
@@ -242,7 +241,7 @@ Slenksčiai – toje registracijoje (U9).
 | IPW (apkarpymai: nėra, p99, p95, ≤ 20, ≤ 10; ESS) | Tiriamoji | Neidentifikuojamų mechanizmų nepataiso |
 | **1 621 Yahoo priklausomos eilutės (6,2 %)** | Tiriamoji (U4) | Pagrindinės metrikos be jų; pranešama, ar ΔAUC prieš stipriausią ženklas išlieka. Eilučių, kurias Yahoo filtrai **išmetė**, įvertinti negalima |
 | Semantikos jautrumas | Tiriamoji (U4) | Šeši požymiai su `__strictA`, su `__v62sem`; `eq_issue_assets__prior0` |
-| Požymių trūkumas | Tiriamoji | AB-3 (be trūkumo informacijos), AB-5 (aprėptis < 40 %; aprėptis – iš C4 rinkinio, U5) |
+| Požymių trūkumas | Tiriamoji | AB-3 (be trūkumo informacijos), AB-5 (aprėptis < 40 %; aprėptis – iš C4 rinkinio prieš mokymą, U5; preliminari – `INVESTAI_C4_AB5_COVERAGE_REPORT.md`) |
 | Išėjimų klasifikacija | Aprašomoji | D1 imtyje ~39 galimai klaidingi išėjimai (aktyvios įmonės); rankinė peržiūra (S11) nebaigta – paveikia `exit_in_window` būsenas |
 | Delistingas / grąžos | – | D1 neišspręstas, grąžos tikslai blokuoti |
 
@@ -262,7 +261,7 @@ Slenksčiai – toje registracijoje (U9).
    - Pateikiama: metų AUC, PR-AUC, P@10 % (originalas ir švarūs) ir jų skirtumai, prognozių koreliacija, top 10 % persidengimas.
    - Jei (a) nepavyko – porai (b) nevykdoma, tai užrašoma.
 5. **Kodas:** `v7_pit_clean/train.py` `s9` (`c4` režimas atsisako vykdyti be sėkmingo `original`).
-6. **Išsaugotos prognozės:** privati repo `investai-private-archive`, 12 / 12, SHA patikrinti, **galioja iki 2027-03-10** (U6).
+6. **Išsaugotos prognozės:** privati repo `investai-private-archive`, 12 / 12, SHA patikrinti, **galioja iki 2027-03-10**. **U6:** S9 baigiamas iki 2027-03-10 arba prognozės pakartotinai išsaugomos privačiai iki 2027-03-01.
 
 ## 12. Atkuriamumas ir modelių išsaugojimas
 
@@ -307,8 +306,8 @@ Kiekvienas etapas – atskiras savininko leidimas. Joks leidimas automatiškai n
 
 | Vartai | Įėjimo sąlygos | Ką leidžia | Sustojimo sąlyga | Dabar |
 |---|---|---|---|---|
-| **G1 – registracijos užšaldymas** | Savininkas peržiūrėjo šį juodraštį; išspręsti U1–U9, U13 | Užšaldyti (commit su laiko žyma, SHA lentelė) | Bet kuris U neišspręstas | **NO-GO** (laukia peržiūros) |
-| G1a – vertinimo adapteris (U13) | Savininko leidimas (kodas, be duomenų) | S8 C2 (B – tik p10), AB-5 aprėptis iš C4, Holm m ≥ 196, testai; prieš G1 | Testai nepraeina | NO-GO |
+| **G1 – registracijos užšaldymas** | U1–U13 išspręsti ✅; G1a ✅ | Užšaldyti (commit su laiko žyma, SHA lentelė: registras, kodas, inventorius) | – | **Laukia savininko sprendimo** |
+| G1a – vertinimo adapteris (U13) | Savininko leidimas ✅ | S8 C2, AB-5 aprėptis iš C4, Holm inventorius ir m = max(m_C4, 196), testai | – | ✅ **Įgyvendinta** (`INVESTAI_C4_EVALUATION_ADAPTER.md`) |
 | **G2 – SEC archyvas** | G1; Drive vieta ≥ 10 GB; `RCLONE_CONF` (savininkas) | Archyvas + manifestas + patikra atgal + privatumo patikra | SHA nesutampa / failas viešas | NO-GO |
 | **G3 – rinkinys** | G2 | `dataset.py` iš archyvo; antras atkūrimas | Bet koks A ≠ B, kilmės pažeidimas, SHA nesutapimas | NO-GO |
 | **G4 – PIT vartų priėmimas** | G3 rezultatai | Savininkas priima vartus | Vienas nepaaiškintas skirtumas | NO-GO |
@@ -339,7 +338,7 @@ Kiekvienas etapas – atskiras savininko leidimas. Joks leidimas automatiškai n
 | S12 | g12 pagrindinis; g36 aprašomasis; g60 – ne inferencinis | 2 |
 | S13 | Visi modeliai privačiai su SHA manifestais | 12 |
 
-## Priedas B. Neišspręsti sprendimai (iki G1)
+## Priedas B. Sprendimai U1–U13 (savininkas patvirtino 2026-12-11 14:54 – visos rekomendacijos priimtos)
 
 | ID | Klausimas | Rekomendacija |
 |---|---|---|

@@ -208,6 +208,8 @@ def test_c4_meta_changes_only_coverage_and_drives_ab5_variant():
     assert set(meta62["tree"]) - set(feats) == set(low)
     rep = EV.ab5_report(cov, m)
     assert set(rep["by_target"][A_T]["tree"]["excluded"]) == set(low) and rep["by_target"][B_T]["tree"]["n_excluded"] == 3
+    row = next(r for r in rep["features"] if r["feature"] == low[0])
+    assert row["coverage"] == 0.1 and row["coverage_v62"] == meta62["reg"][low[0]]["coverage_dev"]     # V6.2 reikšmė – ne C4
 
 
 def test_ab5_coverage_independent_of_labels():

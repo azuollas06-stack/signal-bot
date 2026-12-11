@@ -64,7 +64,8 @@ def ab5_report(cov, meta=None):
     rows = []
     for f in sorted(set(meta["tree"]) | set(meta["logit"])):
         c = cov.get(f)
-        rows.append({"feature": f, "coverage": c, "coverage_v62": meta["reg"][f].get("coverage_dev"),
+        r62 = meta["reg"][f]
+        rows.append({"feature": f, "coverage": c, "coverage_v62": r62["coverage_dev_v62"] if "coverage_dev_v62" in r62 else r62.get("coverage_dev"),
                      "in_tree": f in meta["tree"], "in_logit": f in meta["logit"],
                      "ab5": "included" if c is not None and c >= AB5_MIN else "excluded"})
     by_target = {}

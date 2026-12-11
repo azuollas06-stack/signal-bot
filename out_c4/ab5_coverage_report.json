@@ -1,0 +1,1016 @@
+{
+ "by_target": {
+  "hg_biz_g12_v1": {
+   "logit": {
+    "base": 72,
+    "excluded": [
+     "debt_equity",
+     "eq_issue_assets",
+     "netdebt_ebitda",
+     "no_debt",
+     "roic"
+    ],
+    "n_excluded": 5,
+    "n_included": 67,
+    "noop": false
+   },
+   "tree": {
+    "base": 115,
+    "excluded": [
+     "conc_ar_top1",
+     "conc_rev_n10",
+     "conc_rev_named_sum",
+     "conc_rev_top1",
+     "debt_due12_to_cash",
+     "debt_equity",
+     "deferred_rev_g",
+     "eq_issue_assets",
+     "k8_days_since_auditor_change",
+     "k8_days_since_listing_deficiency",
+     "k8_days_since_non_reliance",
+     "k8_days_since_obligation_accelerated",
+     "netdebt_ebitda",
+     "no_debt",
+     "organic_g_proxy",
+     "q_cash_runway_y",
+     "rnd_g",
+     "rnd_int",
+     "roic",
+     "roic_proxy"
+    ],
+    "n_excluded": 20,
+    "n_included": 95,
+    "noop": false
+   }
+  },
+  "qv_q12_v1": {
+   "logit": {
+    "base": 72,
+    "excluded": [
+     "debt_equity",
+     "eq_issue_assets",
+     "netdebt_ebitda",
+     "no_debt",
+     "roic"
+    ],
+    "n_excluded": 5,
+    "n_included": 67,
+    "noop": false
+   },
+   "tree": {
+    "base": 115,
+    "excluded": [
+     "conc_ar_top1",
+     "conc_rev_n10",
+     "conc_rev_named_sum",
+     "conc_rev_top1",
+     "debt_due12_to_cash",
+     "debt_equity",
+     "deferred_rev_g",
+     "eq_issue_assets",
+     "k8_days_since_auditor_change",
+     "k8_days_since_listing_deficiency",
+     "k8_days_since_non_reliance",
+     "k8_days_since_obligation_accelerated",
+     "netdebt_ebitda",
+     "no_debt",
+     "organic_g_proxy",
+     "q_cash_runway_y",
+     "rnd_g",
+     "rnd_int",
+     "roic",
+     "roic_proxy"
+    ],
+    "n_excluded": 20,
+    "n_included": 95,
+    "noop": false
+   }
+  }
+ },
+ "coverage_source": "C4 pit_clean_v3 (pagrindinė semantika), visos kūrimo eilutės",
+ "features": [
+  {
+   "ab5": "included",
+   "coverage": 0.9148,
+   "coverage_v62": 0.9554,
+   "feature": "accel",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9287,
+   "coverage_v62": 0.9678,
+   "feature": "accruals",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9015,
+   "coverage_v62": 0.9226,
+   "feature": "accruals_x_growth",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9368,
+   "coverage_v62": 0.973,
+   "feature": "asset_g",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9448,
+   "coverage_v62": 0.9987,
+   "feature": "asset_turn",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.644,
+   "coverage_v62": 0.9968,
+   "feature": "burn_to_cash",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.6327,
+   "coverage_v62": 0.8538,
+   "feature": "burn_x_low_runway",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7787,
+   "coverage_v62": 0.8276,
+   "feature": "capex_to_dep",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.6167,
+   "coverage_v62": 0.6484,
+   "feature": "cash_conv",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.6138,
+   "coverage_v62": 0.9703,
+   "feature": "cash_runway_y",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9449,
+   "coverage_v62": 0.9871,
+   "feature": "cfo_pos_share",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.1572,
+   "coverage_v62": 0.1572,
+   "feature": "conc_ar_top1",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9993,
+   "coverage_v62": 1.0,
+   "feature": "conc_disclosed",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2609,
+   "coverage_v62": 0.2609,
+   "feature": "conc_rev_n10",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2609,
+   "coverage_v62": 0.2609,
+   "feature": "conc_rev_named_sum",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2607,
+   "coverage_v62": 0.2607,
+   "feature": "conc_rev_top1",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8098,
+   "coverage_v62": 0.8536,
+   "feature": "current_ratio",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8022,
+   "coverage_v62": 0.829,
+   "feature": "current_ratio_chg",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2915,
+   "coverage_v62": 0.3907,
+   "feature": "debt_due12_to_cash",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.3048,
+   "coverage_v62": 0.6173,
+   "feature": "debt_equity",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5155,
+   "coverage_v62": 0.5361,
+   "feature": "debt_g",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2994,
+   "coverage_v62": 0.3062,
+   "feature": "deferred_rev_g",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.897,
+   "coverage_v62": 0.9285,
+   "feature": "dilution",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.441,
+   "coverage_v62": 0.4504,
+   "feature": "dio_chg",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5913,
+   "coverage_v62": 0.6018,
+   "feature": "dso_chg",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.575,
+   "coverage_v62": 0.6178,
+   "feature": "ebitda_g",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7393,
+   "coverage_v62": 0.7887,
+   "feature": "ebitda_margin_chg",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2274,
+   "coverage_v62": 0.6783,
+   "feature": "eq_issue_assets",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5218,
+   "coverage_v62": 0.6284,
+   "feature": "fcf_conv",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8031,
+   "coverage_v62": 0.9816,
+   "feature": "fcf_margin",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.779,
+   "coverage_v62": 0.9207,
+   "feature": "fcf_margin_chg",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7264,
+   "coverage_v62": 0.7732,
+   "feature": "fcf_minus_sbc_margin",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8117,
+   "coverage_v62": 0.8633,
+   "feature": "fcf_positive",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9216,
+   "coverage_v62": 0.9724,
+   "feature": "g0",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9206,
+   "coverage_v62": 0.962,
+   "feature": "g1",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.544,
+   "coverage_v62": 0.563,
+   "feature": "gm",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.6565,
+   "coverage_v62": 0.6614,
+   "feature": "gm_stab",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.6565,
+   "coverage_v62": 0.6614,
+   "feature": "gm_up",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5414,
+   "coverage_v62": 0.5506,
+   "feature": "gp_assets",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5258,
+   "coverage_v62": 0.5235,
+   "feature": "gp_g",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5071,
+   "coverage_v62": 0.5063,
+   "feature": "gp_per_share_g",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7876,
+   "coverage_v62": 0.9252,
+   "feature": "growth_x_profitable",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.423,
+   "coverage_v62": 0.4117,
+   "feature": "incremental_margin",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.4981,
+   "coverage_v62": 0.5369,
+   "feature": "int_cov",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_agreement_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_agreement_abnormal",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_any_3y",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_auditor_change_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_bankruptcy_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9785,
+   "coverage_v62": 0.9784,
+   "feature": "k8_days_since_agreement",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.381,
+   "coverage_v62": 0.381,
+   "feature": "k8_days_since_auditor_change",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.3367,
+   "coverage_v62": 0.3367,
+   "feature": "k8_days_since_listing_deficiency",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2416,
+   "coverage_v62": 0.2416,
+   "feature": "k8_days_since_non_reliance",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.1245,
+   "coverage_v62": 0.1246,
+   "feature": "k8_days_since_obligation_accelerated",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5279,
+   "coverage_v62": 0.5279,
+   "feature": "k8_days_since_unregistered_equity",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_dilutive_90d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_listing_deficiency_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_negative_moderate_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_negative_moderate_90d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_negative_severe_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_negative_severe_90d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_neutral_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_neutral_90d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_non_reliance_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_obligation_accelerated_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_officer_change_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_positive_leaning_365d",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_positive_leaning_90d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_total_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "k8_unregistered_equity_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7245,
+   "coverage_v62": 0.7693,
+   "feature": "liab_assets",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9307,
+   "coverage_v62": 0.9665,
+   "feature": "log_public_float",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.4458,
+   "coverage_v62": 0.4775,
+   "feature": "margin_stab_5y",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.943,
+   "coverage_v62": 0.9989,
+   "feature": "n_quarters_hist",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9246,
+   "coverage_v62": 0.9763,
+   "feature": "neg_equity",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.1754,
+   "coverage_v62": 0.6273,
+   "feature": "netdebt_ebitda",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5426,
+   "coverage_v62": 0.561,
+   "feature": "ni_g",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.3351,
+   "coverage_v62": 0.6782,
+   "feature": "no_debt",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "nt_10k_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 1.0,
+   "coverage_v62": 1.0,
+   "feature": "nt_any_365d",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8312,
+   "coverage_v62": 0.8709,
+   "feature": "op_consistency",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7924,
+   "coverage_v62": 0.8396,
+   "feature": "op_margin",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7725,
+   "coverage_v62": 0.7887,
+   "feature": "opmargin_chg",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2648,
+   "coverage_v62": 0.2956,
+   "feature": "organic_g_proxy",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9142,
+   "coverage_v62": 0.9655,
+   "feature": "q_cash",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2359,
+   "coverage_v62": 0.2575,
+   "feature": "q_cash_runway_y",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.509,
+   "coverage_v62": 0.5397,
+   "feature": "q_debt_lt",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.459,
+   "coverage_v62": 0.4765,
+   "feature": "q_debt_lt_chg_yoy",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5527,
+   "coverage_v62": 0.568,
+   "feature": "q_gm",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5476,
+   "coverage_v62": 0.5553,
+   "feature": "q_gm_chg_pp_yoy",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9083,
+   "coverage_v62": 0.957,
+   "feature": "q_nm",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7832,
+   "coverage_v62": 0.8233,
+   "feature": "q_om",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7764,
+   "coverage_v62": 0.8144,
+   "feature": "q_om_chg_pp_yoy",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9246,
+   "coverage_v62": 0.9763,
+   "feature": "q_rev",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8985,
+   "coverage_v62": 0.9315,
+   "feature": "q_rev_accel_pp",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.5661,
+   "coverage_v62": 0.8536,
+   "feature": "quick_ratio",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8066,
+   "coverage_v62": 0.8255,
+   "feature": "rev_cagr2",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.6768,
+   "coverage_v62": 0.7031,
+   "feature": "rev_cagr3",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.4603,
+   "coverage_v62": 0.479,
+   "feature": "rev_cagr5",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9142,
+   "coverage_v62": 0.9321,
+   "feature": "rev_consistency",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9146,
+   "coverage_v62": 0.9327,
+   "feature": "rev_g",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.872,
+   "coverage_v62": 0.8907,
+   "feature": "rev_per_share_g",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.3273,
+   "coverage_v62": 0.3346,
+   "feature": "rnd_g",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.3274,
+   "coverage_v62": 0.3473,
+   "feature": "rnd_int",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9402,
+   "coverage_v62": 0.9953,
+   "feature": "roa",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8478,
+   "coverage_v62": 0.8849,
+   "feature": "roe",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2097,
+   "coverage_v62": 0.7629,
+   "feature": "roic",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "excluded",
+   "coverage": 0.2224,
+   "coverage_v62": 0.2304,
+   "feature": "roic_proxy",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.7875,
+   "coverage_v62": 0.8073,
+   "feature": "rule_of_40",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8245,
+   "coverage_v62": 0.8762,
+   "feature": "sbc_rev",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8118,
+   "coverage_v62": 0.8641,
+   "feature": "ttm_capex",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9364,
+   "coverage_v62": 0.9939,
+   "feature": "ttm_cfo",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8086,
+   "coverage_v62": 0.8604,
+   "feature": "ttm_fcf",
+   "in_logit": true,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.9195,
+   "coverage_v62": 0.9756,
+   "feature": "ttm_rev",
+   "in_logit": false,
+   "in_tree": true
+  },
+  {
+   "ab5": "included",
+   "coverage": 0.8348,
+   "coverage_v62": 0.8893,
+   "feature": "ttm_sbc",
+   "in_logit": true,
+   "in_tree": true
+  }
+ ],
+ "rule": "coverage ≥ 0,40 – įtraukiama; < 0,40 arba nėra – pašalinama (AB-5)",
+ "sha256": "9a8d888326c177bc24aaec8536f64c94103e4311f8928e1c65180c5d60791e4f",
+ "threshold": 0.4
+}
