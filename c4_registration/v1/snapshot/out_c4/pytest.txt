@@ -1,0 +1,30 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 47%]
+........................................................................ [ 59%]
+........................................................................ [ 70%]
+........................................................................ [ 82%]
+........................................................................ [ 94%]
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tests/test_c4_dataset.py::test_end_to_end_dataset
+tests/test_c4_dataset.py::test_end_to_end_dataset
+tests/test_c4_dataset.py::test_assemble_refuses_missing_years
+tests/test_c4_dataset.py::test_assemble_refuses_missing_years
+  /home/runner/work/signal-bot/signal-bot/v7_pit_clean/dataset.py:236: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+    D = F.merge(E, on=KEYS, how="outer", validate="1:1", indicator=True)
+
+tests/test_v6_h1_e2.py::test_other_parts_and_serialization_roundtrip[lgbm]
+tests/test_v6_h1_e2.py::test_other_parts_and_serialization_roundtrip[lgbm]
+tests/test_v6_h1_e2.py::test_freeze_end_to_end_manifest
+tests/test_v6_h1_e2.py::test_freeze_end_to_end_manifest
+tests/test_v6_h1_e2.py::test_freeze_end_to_end_manifest
+tests/test_v6_h1_e2.py::test_freeze_end_to_end_manifest
+tests/test_v6_stage5b.py::test_determinism_same_experiment_twice[lgbm]
+tests/test_v6_stage5b.py::test_determinism_same_experiment_twice[lgbm]
+  /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+    eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+609 passed, 12 warnings in 206.85s (0:03:26)

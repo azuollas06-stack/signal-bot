@@ -1,0 +1,363 @@
+{
+ "ab5": {
+  "coverage_function": "v6.profile.coverage (ne NaN dalis, 4 ženklai), visos kūrimo eilutės, pagrindinė semantika, be etikečių",
+  "rule": "coverage ≥ 0,40 – įtraukiama",
+  "status": "preliminari (gyva PIT patikra 48788793974); galutinė – iš archyvuoto rinkinio (G3) ta pačia funkcija",
+  "threshold": 0.4
+ },
+ "branch": "investai-c4-impl",
+ "change_policy": "Šie failai neperrašomi. Bet koks metodikos pakeitimas – nauja versija c4_registration/v2/ su aiškiu savininko leidimu. tests/test_c4_registration.py tikrina visus SHA. Gyvi dokumentai ir out_c4/ gali būti papildomi – užšaldytos jų kopijos yra snapshot/.",
+ "evaluation_adapter": "c4_eval_v1",
+ "feature_version": "pit_clean_v3",
+ "files": {
+  "c4_registration/v1/INVESTAI_C4_REGISTRATION_v1.md": {
+   "bytes": 33004,
+   "group": "registration",
+   "kind": "frozen",
+   "sha256": "ea2b404f2396614d3c4623479ad51b1ee424e57abce6ce0cf749a39070d0720b"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_AB5_COVERAGE_REPORT.md": {
+   "bytes": 9642,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "ad0cdd00dcf2f8c14e52b42fa08d056035a31f4629a6099b3ac64d8c484b8756",
+   "source": "INVESTAI_C4_AB5_COVERAGE_REPORT.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_EVALUATION_ADAPTER.md": {
+   "bytes": 9314,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "552d24908504696ad4095e7069ba76c3b6822bd067ff6001b0a3d2ab1a9aa86e",
+   "source": "INVESTAI_C4_EVALUATION_ADAPTER.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_HOLM_INVENTORY.md": {
+   "bytes": 23698,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "dfb266da3840b916e9f4a3242dc9d1e907126a8af3f1d7b9654a19d76530a792",
+   "source": "INVESTAI_C4_HOLM_INVENTORY.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_OWNER_DECISIONS.md": {
+   "bytes": 6881,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "a860b52aabe8a398b3dac911eb6ae9ed7026c5637a714f5d9c8a0b413dc4fbb5",
+   "source": "INVESTAI_C4_OWNER_DECISIONS.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_PREREGISTRATION_DRAFT.md": {
+   "bytes": 28650,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "ced77e8e3f7cc1bf61a5117783dca10fa06c88b62e02cca45af1fb1bc389081c",
+   "source": "INVESTAI_C4_PREREGISTRATION_DRAFT.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_S2B_COVERAGE_REPORT.md": {
+   "bytes": 5934,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "af72e0b5de5236b81ea39689c2cf7c55c36d0c60331523df911a3e2853278a79",
+   "source": "INVESTAI_C4_S2B_COVERAGE_REPORT.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_S2B_REPORT.md": {
+   "bytes": 10681,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "b32ccdfe0235d535eb22195b83c6400a5fc38da209c75075ebdc22abece1bba1",
+   "source": "INVESTAI_C4_S2B_REPORT.md"
+  },
+  "c4_registration/v1/snapshot/INVESTAI_C4_S2B_SEMANTICS.md": {
+   "bytes": 8624,
+   "group": "decisions_and_methodology_docs",
+   "kind": "snapshot",
+   "sha256": "f8fdae7980297e506b6da483ef33bbed42e346cedf1e91e3157d0c41bec6208a",
+   "source": "INVESTAI_C4_S2B_SEMANTICS.md"
+  },
+  "c4_registration/v1/snapshot/out_c4/ab5_coverage_report.json": {
+   "bytes": 19396,
+   "group": "ab5_preliminary_coverage",
+   "kind": "snapshot",
+   "sha256": "8d2ebfee42bc60ddfa5240ad97d7cf20b50939f4746f989427dc834b0d5e4261",
+   "source": "out_c4/ab5_coverage_report.json"
+  },
+  "c4_registration/v1/snapshot/out_c4/c4_feature_coverage.json": {
+   "bytes": 2923,
+   "group": "ab5_preliminary_coverage",
+   "kind": "snapshot",
+   "sha256": "c3bdaaa1e47e68d1766578b3ee9ad069d9a39192587682ce1384e1c930dc5351",
+   "source": "out_c4/c4_feature_coverage.json"
+  },
+  "c4_registration/v1/snapshot/out_c4/holm_inventory.json": {
+   "bytes": 150162,
+   "group": "holm_inventory",
+   "kind": "snapshot",
+   "sha256": "50a26003d3728e3b90231a1912575bf781cb78fe13554ea1436e28f9daf68cb2",
+   "source": "out_c4/holm_inventory.json"
+  },
+  "c4_registration/v1/snapshot/out_c4/pit_verification_summary.json": {
+   "bytes": 264335,
+   "group": "pit_verification_evidence",
+   "kind": "snapshot",
+   "sha256": "8f2d6e182e93122c680306558eb554e7bb5a46c7b0976ceeeb7a17b4625fdc81",
+   "source": "out_c4/pit_verification_summary.json"
+  },
+  "c4_registration/v1/snapshot/out_c4/pytest.txt": {
+   "bytes": 2362,
+   "group": "pit_verification_evidence",
+   "kind": "snapshot",
+   "sha256": "d7d10afea60d4926cd0ffca4ae4760ef6d3840dee2aa05b82a69ddf4d3da11e9",
+   "source": "out_c4/pytest.txt"
+  },
+  "c4_registration/v1/snapshot/out_c4/source_manifest.json": {
+   "bytes": 925,
+   "group": "pit_verification_evidence",
+   "kind": "snapshot",
+   "sha256": "4d7fab89c4c302169820eae4ecf2ab21b6dd70d0c9922e1d17f9c1cb5dabafa4",
+   "source": "out_c4/source_manifest.json"
+  },
+  "c4_registration/v1/snapshot/tests/test_c4_dataset.py": {
+   "bytes": 6213,
+   "group": "tests",
+   "kind": "snapshot",
+   "sha256": "f700fd2bc4384ea06d958ed6258185e67ad4f3371f8a7bbfe5224761d797f25d",
+   "source": "tests/test_c4_dataset.py"
+  },
+  "c4_registration/v1/snapshot/tests/test_c4_evaluate.py": {
+   "bytes": 15205,
+   "group": "tests",
+   "kind": "snapshot",
+   "sha256": "9df5220d27234909559f533f3d023d4abeac1702220af102c1bff682149ce840",
+   "source": "tests/test_c4_evaluate.py"
+  },
+  "c4_registration/v1/snapshot/tests/test_c4_pipeline.py": {
+   "bytes": 15339,
+   "group": "tests",
+   "kind": "snapshot",
+   "sha256": "4906324247f2000228b34dc2e23f9b7640f0b5dd3a5da2f03e9aa770a93146a2",
+   "source": "tests/test_c4_pipeline.py"
+  },
+  "c4_registration/v1/snapshot/tests/test_c4_semantics_b.py": {
+   "bytes": 16742,
+   "group": "tests",
+   "kind": "snapshot",
+   "sha256": "de7c73553171e2cec4abe93da96bd5743f9f991a9ae1c7373c073df1713a32f1",
+   "source": "tests/test_c4_semantics_b.py"
+  },
+  "c4_registration/v1/snapshot/tests/test_c4_strict.py": {
+   "bytes": 4307,
+   "group": "tests",
+   "kind": "snapshot",
+   "sha256": "0cb2c1d3dc9db3dbee0d63ce94d157347199b35d55b698bb0c057be0ba048f1b",
+   "source": "tests/test_c4_strict.py"
+  },
+  "c4_registration/v1/snapshot/tests/test_c4_train.py": {
+   "bytes": 4419,
+   "group": "tests",
+   "kind": "snapshot",
+   "sha256": "aaf386030acd05e7583667dacf6b2ba61f18dfaaaec9233f741cf88f8c99f0df",
+   "source": "tests/test_c4_train.py"
+  },
+  "mb_data.py": {
+   "bytes": 9630,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "c87aa54d2e0f873d9274e8630586543d331a484073ff5902cce5aaf228d62d08"
+  },
+  "out_v6/stage2/feature_registry_v6.json": {
+   "bytes": 313812,
+   "group": "frozen_feature_set",
+   "kind": "live_frozen",
+   "sha256": "e4cdae4054e3898a3a6e447362cfe91b54373eabb0f88304a84f73a246320438"
+  },
+  "out_v6/stage2/feature_set_v6.json": {
+   "bytes": 12456,
+   "group": "frozen_feature_set",
+   "kind": "live_frozen",
+   "sha256": "885181319961a98d820d743bebdbc6d06e5deb6fd737582edc9e250df7cc5fe3"
+  },
+  "out_v6/stage3/targets_v6.csv.gz": {
+   "bytes": 360770,
+   "group": "frozen_labels_and_states",
+   "kind": "live_frozen",
+   "sha256": "c78e7e56d0c4d25e977b794cc6bf7d267916a79dc8e802d6c77d7684954ddedd"
+  },
+  "out_v6/stage4/targets_v6_states_v64.csv.gz": {
+   "bytes": 145267,
+   "group": "frozen_labels_and_states",
+   "kind": "live_frozen",
+   "sha256": "cd363aa6bf365abf15ce5925bb73f63e7d0cfc9b76862694751fc25ab227b8d9"
+  },
+  "requirements-v3.txt": {
+   "bytes": 348,
+   "group": "environment",
+   "kind": "live_frozen",
+   "sha256": "0b02bf88f93715745b8d166410ec153968221ac8ea0c4d2c877c4488b34c3556"
+  },
+  "v3/features.py": {
+   "bytes": 12380,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "d5a694e20c9a28a099f8db536d57b0a69cb7a89ce80c0e1bb7ea3d5d47c131ba"
+  },
+  "v3/xbrl.py": {
+   "bytes": 7358,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "217766c072723d68ff754f3494f2547052b8f197a089c5d7b14c57ad8f1b4e56"
+  },
+  "v6/embargo_v64.json": {
+   "bytes": 1070,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "a6f7b573852563e698d02da0edf1bf1c5877e07b6d1462afb2aae6c1c9c24a00"
+  },
+  "v6/experiments_v65b.py": {
+   "bytes": 56187,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "4aa1c7e6eb372b0e8af6c4ccde7c21861697b801ecb4bf2ac150e448aa4bc8d8"
+  },
+  "v6/features_v6.py": {
+   "bytes": 14351,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "9701cf22dbe886e3caf4edb133620c561ac05e25f01f6e4e4d9418ae2caece9b"
+  },
+  "v6/formulas.py": {
+   "bytes": 3588,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "330e96a6758e2de9def6318adc5b67571e468a333e97c26a051bcd5a9967e300"
+  },
+  "v6/h1_guard.py": {
+   "bytes": 2881,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "9dcd4508ec10a7ba79dd5934550edfaa5a0dfe65e86efa6ad4b89ec93c603c81"
+  },
+  "v6/profile.py": {
+   "bytes": 14203,
+   "group": "ab5_coverage_function",
+   "kind": "live_frozen",
+   "sha256": "884d906047a298eb1555abb267bcd3b3d82f063bc0cfbeb8058a03b4baccc541"
+  },
+  "v6/targets_v6.py": {
+   "bytes": 12182,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "4bdfe764808ff47018a54416d23e8d950a2e3b351174c723de933fb6c100329e"
+  },
+  "v6/validation_v64.py": {
+   "bytes": 5278,
+   "group": "validation_embargo_and_experiment_code",
+   "kind": "live_frozen",
+   "sha256": "e73f45ac4f65862a18439eb2d4e789c99691e404da4ffa59e015295898923557"
+  },
+  "v7_pit_clean/asof.py": {
+   "bytes": 7131,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "2c113cd8b6c2e56555e15ce6979a41a51792ab503ca72e91e439d7e574eea07d"
+  },
+  "v7_pit_clean/build.py": {
+   "bytes": 8185,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "dd8406f8df5117539ddc9803eee61afda331bf48c341f552856d818c7de3b347"
+  },
+  "v7_pit_clean/dataset.py": {
+   "bytes": 15124,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "b5a8efd8aaa52043f35d0350174b5453c2e2aa6522fa4c1c8f8977f92d83ec3b"
+  },
+  "v7_pit_clean/evaluate.py": {
+   "bytes": 15438,
+   "group": "evaluation_adapter",
+   "kind": "live_frozen",
+   "sha256": "9ee6f53648a72ed85b0c46c8e2903fcbc0f759ce8b4971420446777355272546"
+  },
+  "v7_pit_clean/feature_registry.json": {
+   "bytes": 184695,
+   "group": "feature_registry",
+   "kind": "live_frozen",
+   "sha256": "252d10533e3bb76705a6f6d0142a4612278f9c833041a6fe4c822c9dcdb3652c"
+  },
+  "v7_pit_clean/registry.py": {
+   "bytes": 17163,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "1b9b5c9a2048750fe32ab9f35af34b75a797bf0611f318e9cbd4045d20665d5e"
+  },
+  "v7_pit_clean/semantics_b.py": {
+   "bytes": 18505,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "33dba8d449ca5589ce4f28ecba53315b00a98641df8eb0b2f7673d0c60583893"
+  },
+  "v7_pit_clean/strict.py": {
+   "bytes": 7828,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "d10529825bf9a735e0469bd5591a618b31cda980a49285eed57d16a031f74107"
+  },
+  "v7_pit_clean/train.py": {
+   "bytes": 13555,
+   "group": "training_adapter",
+   "kind": "live_frozen",
+   "sha256": "bf752cba707a4ebc92f9a58f818130ce2042e44ef0540431bde6c0b0dc5528a6"
+  },
+  "v7_pit_clean/verify.py": {
+   "bytes": 32503,
+   "group": "verification_and_dataset_code",
+   "kind": "live_frozen",
+   "sha256": "575220a82e4cafbaf92c1cc6a210ad6b4ec1b88c01dc7db9db344848ec3f5306"
+  }
+ },
+ "frozen_code_commit": "54d9b836e5eb3f8fd440a695a0dcce005ac030c2",
+ "frozen_reference_values": {
+  "feature_set_canonical_sha256": "b7ece3bd206ec3fbadf46411f97cd7a399b7108da371327f28af9e6c6a9bc73c",
+  "v62_panel_artifact": "v62-panel (paleidimas 47643988739)",
+  "v62_panel_sha256": "133511da044e7b8262fbb846337d692eedabc54b75d6860972078f18eb6eefe9",
+  "v65b_preserved_predictions": "privati repo investai-private-archive, paleidimas 48655330143, 12/12, galioja iki 2027-03-10"
+ },
+ "gates_after_freeze": {
+  "G2": "NO-GO",
+  "G3": "NO-GO",
+  "G4": "NO-GO",
+  "G5": "NO-GO",
+  "G6": "NO-GO",
+  "G7": "NO-GO",
+  "G8": "NO-GO",
+  "G9": "NO-GO"
+ },
+ "git_tag": "c4-registration-v1",
+ "holm": {
+  "hg_biz_g12_v1": {
+   "m_floor": 196,
+   "m_used": 196,
+   "ordered_ids_sha256": "eaec58dc7ddbe497eb4f6369f91cb87c9caa618979fba90c868d387ebff8f978",
+   "registered_hypotheses": 191
+  },
+  "qv_q12_v1": {
+   "m_floor": 196,
+   "m_used": 196,
+   "ordered_ids_sha256": "1a2ebb5150734973ec0528b18953cbc7cfd6305791fe5ab6821131b5f9e08b2d",
+   "registered_hypotheses": 191
+  }
+ },
+ "owner_approvals": {
+  "G1": "2026-12-11 15:58 Europe/Vilnius",
+  "U1-U13": "2026-12-11 14:54 Europe/Vilnius"
+ },
+ "pit_double_verification_pass": true,
+ "pit_verification_run": 48788793974,
+ "registration": "INVESTAI C4 preregistration v1",
+ "registration_timestamp_utc": "2026-12-11T14:06:00Z",
+ "status": "REGISTERED, FROZEN",
+ "tests_at_freeze": {
+  "command": "python -m pytest -q tests/",
+  "failed": 0,
+  "frozen_sha_report": "v6.h1_e3 sha: all_match = true",
+  "passed": 609
+ }
+}

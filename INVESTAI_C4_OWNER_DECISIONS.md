@@ -45,6 +45,16 @@
 - **Požymių versija:** `pit_clean_v3`.
 - **Leidimo apimtis:** tik įgyvendinimas, testai, dokumentacija ir PIT patikra. Rinkinys, mokymas, S9, registracija – **ne**.
 
+## G1 – registracijos užšaldymas (2026-12-11 15:58)
+
+- **Savininkas patvirtino:** U1–U13 (14:54) ir G1 (15:58).
+- **Užšaldyta registracija:** `c4_registration/v1/INVESTAI_C4_REGISTRATION_v1.md`.
+- **SHA manifestas:** `c4_registration/v1/C4_REGISTRATION_v1_MANIFEST.json`.
+- **Git žyma:** `c4-registration-v1`.
+- **Laikas:** 2026-12-11T14:06:00Z.
+- **Pakeitimai:** bet koks metodikos pakeitimas – tik nauja registracijos versija (v2) su aiškiu savininko leidimu. Registracijos failai neperrašomi (tai tikrina `tests/test_c4_registration.py`).
+- **Kiti vartai:** G2–G9 – **NO-GO**, kiekvienam reikia atskiro leidimo.
+
 ## S7 – E2 / H1 kelio statusas
 
 | Elementas | Statusas nuo 2026-12-11 |
