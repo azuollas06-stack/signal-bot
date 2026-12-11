@@ -55,8 +55,10 @@ def load_c4(dataset_dir, meta=None):
         raise RuntimeError(f"požymių versija {man['feature_version']} ≠ {B.FEATURE_VERSION}")
     if man.get("test_override_unarchived") and os.getenv("C4_ALLOW_UNARCHIVED") != "1":
         raise RuntimeError("rinkinys sukurtas iš nearchyvuoto šaltinio – mokymui netinka")
-    meta = meta or X.feature_meta()
     D = pd.read_csv(p, low_memory=False)
+    from . import evaluate as EV
+    base = meta or X.feature_meta()
+    meta = EV.c4_meta(EV.coverage(D, sorted(base["reg"])), base)     # U5: AB-5 aprėptis – iš C4 rinkinio (pagrindinė semantika), be etikečių
     panel = pd.read_csv(VF.PANEL, low_memory=False, usecols=["cik", "t", "year", "pfq", "sector_hist"])
     if os.getenv("V6_PANEL") is None and _sha(VF.PANEL) != X.PANEL_SHA:
         raise RuntimeError("V6.2 lentelės SHA nesutampa")

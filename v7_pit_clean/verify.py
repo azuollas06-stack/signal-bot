@@ -214,7 +214,7 @@ def facts(year, out):
            "interactions_ab_diff": 0, "eq_status": {}, "nqh_status": {}, "digest_repeat_ok": True, "seconds": 0,
            "strict_invariant_fail": 0, "strict_coverage": {}, "strict_examples": [], "yahoo": {}, "interactions_strict_invariant_fail": 0,
            "b_evidence_ab_diff": 0, "b_vs_a_fail": 0, "b_vs_v62_fail": 0, "b_inferred_zero_evidence_fail": 0, "b_strictA_regression_fail": 0,
-           "unaffected_changed": {}, "b_examples": [], "b_coverage": {}, "b_by_company": {}}
+           "unaffected_changed": {}, "b_examples": [], "b_coverage": {}, "b_by_company": {}, "cov_n": {}}
     cacheA, cacheB = {}, {}
     t0 = time.time()
     rowsA, rowsB, keys = [], [], []
@@ -313,7 +313,13 @@ def facts(year, out):
                 if (d_st or d_lab or d_av) and len(lab["examples"]) < EX:
                     lab["examples"].append([int(r.cik), t, tid, x["status"], str(x["label"]), str(tr[tid]), av, tr[f"{tid}__available"]])
         rowsA.append(fA), rowsB.append(fB), keys.append((int(r.cik), t))
+        for f in M:                                                      # U5: aprėptis (pagrindinė semantika, be etikečių)
+            if f in fA and not same(fA.get(f), None):
+                res["cov_n"][f] = res["cov_n"].get(f, 0) + 1
     IA, IB = B.interactions(pd.DataFrame(rowsA)), B.interactions(pd.DataFrame(rowsB))
+    for c in IA.columns:
+        if c in M:
+            res["cov_n"][c] = res["cov_n"].get(c, 0) + int(IA[c].notna().sum())
     for c in IA.columns:
         d = ~((IA[c].isna() & IB[c].isna()) | (IA[c] == IB[c]))
         res["interactions_ab_diff"] += int(d.sum())
@@ -366,7 +372,7 @@ def events(out):
                 n = int((a.astype(str) != b.astype(str)).sum())
             if n:
                 diff[c] = n
-        g = {"ab_diff": diff, "columns": list(full.columns)}
+        g = {"ab_diff": diff, "columns": list(full.columns), "cov_n": {c: int(full[c].notna().sum()) for c in full.columns}}
         # palyginimas su V6.2 (kas pasikeitė C4 taisyklėmis / šaltinio versija)
         cmp = {}
         for c in full.columns:
@@ -478,6 +484,20 @@ def aggregate(out):
                 "max_inferred_zero_rows_one_company": int(G.b_inferred_zero.max()),
                 "top10_inferred_zero": G.nlargest(10, "b_inferred_zero")[["cik", "b_inferred_zero", "eligible"]].values.tolist()}
             for k, G in comp.groupby("feature")}
+    # U5: C4 aprėptis visiems modelio požymiams (visos kūrimo eilutės; pagrindinė semantika; be etikečių)
+    cn = {}
+    for f in F:
+        for k, v in f.get("cov_n", {}).items():
+            cn[k] = cn.get(k, 0) + v
+    for g in (ev or {}).get("groups", {}).values():
+        for k, v in g.get("cov_n", {}).items():
+            cn[k] = cn.get(k, 0) + v
+    nrows = sum(f["rows"] for f in F)
+    Mset = model_features()
+    covj = {k: (round(cn.get(k, 0) / nrows, 4) if nrows else None) for k in sorted(Mset)}
+    S["model_feature_coverage"] = {"rows": nrows, "features": len(covj), "coverage": covj,
+                                   "note": "visos kūrimo eilutės (įskaitant be pajamų – NaN); `v6.profile.coverage` apibrėžimas"}
+    json.dump(covj, open(os.path.join(out, "c4_feature_coverage.json"), "w"), indent=1, sort_keys=True)
     S["yahoo_dependence"] = {"by_year": {f["year"]: f.get("yahoo", {}) for f in F}}
     tot = {}
     for f in F:
