@@ -116,6 +116,25 @@ class _LazyCF:
 
 
 # ---------------------------------------------------------------- faktų požymiai
+def strict_checks(res, f, cik, t):
+    """S2-A invariantas: griežta (A) = V6.2 ARBA NaN. Šešiems S2-B požymiams A saugoma `__strictA` (pagrindinė – B), todėl
+    tikrinamas `__strictA` stulpelis. Aprėptis skaičiuojama pagrindiniam stulpeliui (šešiems – B)."""
+    for k in ST.FACT_STRICT + ST.AUX_STRICT:
+        a = f.get(k + SB.STRICT_A) if k in SB.FEATURES else f.get(k)
+        m, b = f.get(k), f.get(k + ST.SUFFIX)
+        cv = res["strict_coverage"].setdefault(k, [0, 0])
+        cv[0] += int(not same(m, None))
+        cv[1] += int(not same(b, None))
+        if not same(a, None) and not same(a, b, 1e-12):
+            res["strict_invariant_fail"] += 1
+            res.setdefault("strict_invariant_fail_by_feature", {})[k] = res.get("strict_invariant_fail_by_feature", {}).get(k, 0) + 1
+            if len(res["strict_examples"]) < EX:
+                res["strict_examples"].append([cik, t, k, a, b])
+        if k in SB.FEATURES and not same(m, None) and same(b, None):   # B reikšmė, kai V6.2 – NaN (aprašomoji)
+            d = res.setdefault("b_value_where_v62_nan", {})
+            d[k] = d.get(k, 0) + 1
+
+
 def b_checks(res, f, fv2, ev, cik, t):
     """S2-B: invariantai, regresija prieš v2 (A), išvestų nulių įrodymų patikra, aprėptis (bendra, pagal įmonę)."""
     for k, v in fv2.items():                                           # nesusiję požymiai nepasikeitė; A = __strictA
@@ -242,15 +261,7 @@ def facts(year, out):
             sn = fA.get("__status_n_quarters_hist")
             res["nqh_status"][sn] = res["nqh_status"].get(sn, 0) + 1
             # S2: griežta = užšaldyta ARBA NaN; aprėpties praradimas
-            for k in ST.FACT_STRICT + ST.AUX_STRICT:
-                a, b = fA.get(k), fA.get(k + ST.SUFFIX)
-                cv = res["strict_coverage"].setdefault(k, [0, 0])
-                cv[0] += int(not same(a, None))
-                cv[1] += int(not same(b, None))
-                if not same(a, None) and not same(a, b, 1e-12):
-                    res["strict_invariant_fail"] += 1
-                    if len(res["strict_examples"]) < EX:
-                        res["strict_examples"].append([int(r.cik), t, k, a, b])
+            strict_checks(res, fA, int(r.cik), t)
             b_checks(res, fA, B.fact_features(sA, t, semantics="A"), evA, int(r.cik), t)
         # S6: eilutės įtraukimo priklausomybė nuo Yahoo (tik aprašomoji; jokių etikečių)
         yv = res["yahoo"]
@@ -410,6 +421,12 @@ def aggregate(out):
     S["strict_invariant_fail"] = sum(f.get("strict_invariant_fail", 0) for f in F)
     S["interactions_strict_invariant_fail"] = sum(f.get("interactions_strict_invariant_fail", 0) for f in F)
     S["strict_examples"] = [e for f in F for e in f.get("strict_examples", [])[:3]]
+    for key in ("strict_invariant_fail_by_feature", "b_value_where_v62_nan"):
+        d = {}
+        for f in F:
+            for k, v in f.get(key, {}).items():
+                d[k] = d.get(k, 0) + v
+        S[key] = d
     cov = {}
     for f in F:
         for k, (a, b) in f.get("strict_coverage", {}).items():

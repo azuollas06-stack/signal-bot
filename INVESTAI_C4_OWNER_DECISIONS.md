@@ -35,6 +35,16 @@
 | **S12** | g12 – pagrindinis; g36 – tik aprašomasis; g60 – ne patvirtinto prognozavimo tikslas | Įrašoma registracijoje |
 | **S13** | Visi apmokyti modeliai – privačioje saugykloje su SHA-256, konfigūracijomis, požymių sąrašais, versijomis ir mokymo duomenų identifikatoriais | **Įgyvendinta:** `train.run` išsaugo kiekvieną modelį (`.pkl.gz`) + manifestą (SHA-256, cfg, iteracijos, požymiai, praleidimo indikatoriai, bibliotekų versijos, sėkla, gijos, rinkinio SHA, mokymo eilučių raktų SHA-256). Saugykla – S1 Drive (įvertinimas – 4 sk. instrukcijoje) |
 
+## S2 papildymas – variantas B (2026-12-11 12:26)
+
+- **Savininko sprendimas:** S2 **variantas B** – **pagrindinė** semantika šešiems sudėtiniams požymiams: `roic`, `netdebt_ebitda`, `debt_equity`, `no_debt`, `debt_due12_to_cash`, `cash_runway_y`.
+- **Pagrindas:** 1 etapo aprėpties diagnostika (ne rezultatai). Griežta A šiems požymiams pašalindavo 76–98 % reikšmių.
+- **Taisyklės 1–5** (privalomi komponentai; 0 tik niekada nepateiktiems su įrodymais; anksčiau pateikti → NaN; neaišku → NaN; aiškus 0 lieka 0) – įgyvendinta `v7_pit_clean/semantics_b.py`, aprašyta `INVESTAI_C4_S2B_SEMANTICS.md`.
+- **Jautrumo variantai:** griežta A – `<požymis>__strictA`; V6.2 – `<požymis>__v62sem`.
+- **Kiti S2 požymiai** (capex, D&A, atsargos ir kt.) – **nekeisti**, lieka griežta A.
+- **Požymių versija:** `pit_clean_v3`.
+- **Leidimo apimtis:** tik įgyvendinimas, testai, dokumentacija ir PIT patikra. Rinkinys, mokymas, S9, registracija – **ne**.
+
 ## S7 – E2 / H1 kelio statusas
 
 | Elementas | Statusas nuo 2026-12-11 |
@@ -48,5 +58,6 @@
 ## Pastaba dėl požymių versijos
 
 - `pit_clean_v1` – v1 (2026-12-10). Jis buvo patikrintas dviem keliais, bet **rinkinys iš jo nesukurtas**.
-- `pit_clean_v2` = v1 + S2–S5. Visi tolesni etapai naudoja v2.
+- `pit_clean_v2` = v1 + S2–S5.
+- `pit_clean_v3` = v2 + S2 variantas B šešiems požymiams (2026-12-11). Visi tolesni etapai naudoja v3.
 - S9 sprendime minimas „palyginimas su `pit_clean_v1`“ reiškia švarius C4 požymius, t. y. `pit_clean_v2`.

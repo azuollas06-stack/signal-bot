@@ -352,3 +352,24 @@ def test_dataset_and_interactions_unaffected_by_b():
     from v7_pit_clean import strict as ST
     assert not set(SB.FEATURES) & set(ST.INTER_STRICT)
     assert set(SB.FEATURES) <= set(ST.FACT_STRICT)
+
+
+# ---------------------------------------------------------------- patikros (verify) invariantų logika
+def test_verify_strict_invariant_reads_strictA_for_b_features():
+    """B = 0 skola (visos dalys niekada nepateiktos, be skolos įrodymų), V6.2 = NaN – tai ne S2-A pažeidimas (A = `__strictA`)."""
+    from v7_pit_clean import verify as VF
+    cf = base()
+    for p in SB.DEBT_PARTS:
+        strip(cf, p)
+    for c in SB.DEBT_EVIDENCE:
+        g(cf).pop(c, None)
+    f = run(cf)
+    assert f["no_debt"] == 1.0 and nan(f["no_debt" + SB.V62]) and nan(f["no_debt" + SB.STRICT_A])
+    res = {"strict_coverage": {}, "strict_invariant_fail": 0, "strict_examples": []}
+    VF.strict_checks(res, f, 1, T)
+    assert res["strict_invariant_fail"] == 0 and res["b_value_where_v62_nan"]["no_debt"] == 1
+    # tikras A pažeidimas vis dar aptinkamas
+    bad = dict(f, **{"no_debt" + SB.STRICT_A: 0.0})
+    res2 = {"strict_coverage": {}, "strict_invariant_fail": 0, "strict_examples": []}
+    VF.strict_checks(res2, bad, 1, T)
+    assert res2["strict_invariant_fail"] == 1 and res2["strict_invariant_fail_by_feature"] == {"no_debt": 1}
