@@ -1,3 +1,5 @@
+> **PAKEISTA (2026-12-11):** šį juodraštį pakeitė `INVESTAI_C4_PREREGISTRATION_DRAFT.md` (v2, su S2-B, S8, S9, S13). Šis failas lieka tik istorijai.
+
 # INVESTAI C4 – galutinės išankstinės registracijos JUODRAŠTIS
 
 - **Data:** 2026-12-10.
