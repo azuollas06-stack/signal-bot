@@ -5,6 +5,20 @@
 - **Laukai kiekvienam požymiui:** formulė, šaltinis, modulis, XBRL sąvokos, vienetas, laikotarpis, pateikimo ir laikotarpio pabaigos taisyklės, pataisymų politika, trūkstamų reikšmių, nulio ir netaikymo semantika, priklausomybės, kilmė, testai, statusas.
 - **Priklausomybės nustatytos dinamiškai:** sintetinėms įmonėms (pelningai ir deginančiai pinigus) po vieną pašalinama SEC serija ir žiūrima, kurie požymiai pasikeičia. Vadinasi, jos atspindi tikrą kodą, o ne rankinį aprašą.
 
+## Atnaujinimas 2026-12-11 – `pit_clean_v3` (S2 variantas B)
+
+| Semantika | Požymiai | Pagrindinis stulpelis | Jautrumo stulpeliai |
+|---|---|---|---|
+| **S2-B (savininko pasirinkta pagrindinė)** | `roic`, `netdebt_ebitda`, `debt_equity`, `no_debt`, `debt_due12_to_cash`, `cash_runway_y` | `<požymis>` | `__strictA` (griežta A), `__v62sem` (V6.2) |
+| S2-A (griežta) | kiti 7 S2 faktų požymiai, `runway_burn_y`, 2 sąveikos, `conc_disclosed` | `<požymis>` | `__v62sem` |
+| S4 | `eq_issue_assets` | `<požymis>` | `__prior0` |
+| Užšaldyta PIT | kiti | `<požymis>` | – |
+
+- Registro laukas `semantics` (`primary`, `sensitivity`) – kiekvienam požymiui.
+- `s2_variant_b` – konceptai, alternatyvos, skolos įrodymai, būsenos, taisyklės.
+- **Smulkiau:** `INVESTAI_C4_S2B_SEMANTICS.md`.
+- Požymiai **nelaikomi prognozuojančiais ar patvirtintais**.
+
 ## Atnaujinimas 2026-12-11 – `pit_clean_v2` (savininko sprendimai S2–S5)
 
 - **Visi 115 požymių – IMPLEMENTED.** Anksčiau DECISION_REQUIRED (42) – nuspręsti:

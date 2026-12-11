@@ -132,3 +132,18 @@ Worker'io kodo repo nėra, todėl tikrinama Cloudflare skydelyje (savininkas). N
 | 12 | Kas turi Cloudflare paskyros prieigą; ar įjungtas 2FA | Tik savininkas; 2FA | Paskyros perėmimas |
 
 Ankstesnis saugumo auditas: paslapčių git istorijoje nerasta (`INVESTAI_SECURITY_REMEDIATION_PLAN.md`).
+
+
+## 7. Atnaujinimai po savininko sprendimų
+
+| Data | Versija | Pakeitimas | Dokumentai |
+|---|---|---|---|
+| 2026-12-11 | `pit_clean_v2` | S2–S5: griežta semantika (A) pagrindinė 16 požymių; užšaldyta – `__v62sem`; rinkinio komanda, mokymo adapteris (S13, S9) | `INVESTAI_C4_STAGE1_REPORT.md`, `INVESTAI_C4_OWNER_DECISIONS.md` |
+| 2026-12-11 | `pit_clean_v3` | **S2 variantas B (savininko pasirinkta pagrindinė)** šešiems sudėtiniams požymiams (`roic`, `netdebt_ebitda`, `debt_equity`, `no_debt`, `debt_due12_to_cash`, `cash_runway_y`). Griežta A – `__strictA`, V6.2 – `__v62sem` (jautrumo). Kiti požymiai nekeisti | `INVESTAI_C4_S2B_SEMANTICS.md`, `INVESTAI_C4_S2B_COVERAGE_REPORT.md`, `INVESTAI_C4_S2B_REPORT.md` |
+
+**Architektūros papildymas (v3):** `v7_pit_clean/semantics_b.py`:
+- komponentų būsenos ir priežastys;
+- įrodymų įrašas kiekvienam išvestam 0;
+- du nepriklausomi įrodymų keliai.
+
+`fact_features(..., evidence=...)`: be įrodymų šeši B požymiai – NaN (ne 0). Režimas `semantics="A"` atkuria v2 regresijos patikrai.

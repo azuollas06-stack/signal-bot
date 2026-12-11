@@ -1,5 +1,18 @@
 # INVESTAI_HANDOFF.md – dabartinė būklė (atnaujinta 2026-12-10, po H1 E3 – NO-GO)
 
+## C4 (nuo 2026-12-10) – dabartinė kryptis
+
+- **Šaka:** `investai-c4-impl`. Rekomenduojama skaityti pirmiausia:
+  1. `INVESTAI_NEXT_PHASE_ROADMAP.md`;
+  2. `INVESTAI_C4_OWNER_DECISIONS.md`;
+  3. `INVESTAI_C4_S2B_REPORT.md`.
+- **Būklė:**
+  - **1 etapas** (kodas) baigtas; požymių versija `pit_clean_v3` (S2 variantas B šešiems požymiams);
+  - PIT patikra – `out_c4/pit_verification_summary.json`;
+  - rinkinys, mokymas, registracija – **nevykdyti** (kiekvienam reikia atskiro leidimo).
+- **E1 / E2 / E3 / E4 – nebetęsiami (S7).** H1 rezervuotas C4, neatidarytas.
+- Žemiau – istorinė V6 būklė (iki C4).
+
 ## Kur esame
 - **Šaka:** `investai-v5-hybrid-intelligence` (produkcija – `main`, neliesti).
 - **Baigta:** V6.5b (+ sprendimai, bendras AUC) ir **H1 pasirengimo auditas** su preregistracijos juodraščiu (`INVESTAI_H1_VALIDATION_READINESS.md`, `INVESTAI_H1_PREREGISTRATION_DRAFT.md`). **H1 rezultatai neatverti.** Laukiama sprendimų S1–S6. V6.5c nepradėtas.
