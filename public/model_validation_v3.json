@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-13T23:57:32+00:00",
- "data_version": "v3-a03a9d615e212255-32330e4e",
+ "generated_at": "2026-12-27T15:50:40+00:00",
+ "data_version": "v3-000e690b9820253e-40793a1f",
  "config_hash": "d756a89ee3648d41",
  "model_status": {
   "y3x36": {
-   "auc_model": 0.6149,
-   "auc_size": 0.6225,
-   "p30_model": 0.1,
-   "p30_size": 0.0867,
+   "auc_model": 0.6137,
+   "auc_size": 0.6217,
+   "p30_model": 0.1267,
+   "p30_size": 0.08,
    "advantage_proven_vs": {
     "hgb_vs_size": false,
     "hgb_vs_momentum": false,
@@ -17,9 +17,9 @@
    "any_model_proven_vs_size": false
   },
   "y5x36": {
-   "auc_model": 0.5998,
-   "auc_size": 0.7078,
-   "p30_model": 0.0667,
+   "auc_model": 0.6018,
+   "auc_size": 0.7047,
+   "p30_model": 0.06,
    "p30_size": 0.0333,
    "advantage_proven_vs": {
     "hgb_vs_size": false,
@@ -30,8 +30,8 @@
    "any_model_proven_vs_size": false
   },
   "y10x60": {
-   "auc_model": 0.4349,
-   "auc_size": 0.6829,
+   "auc_model": 0.4537,
+   "auc_size": 0.6847,
    "p30_model": 0.0,
    "p30_size": 0.0,
    "advantage_proven_vs": {
